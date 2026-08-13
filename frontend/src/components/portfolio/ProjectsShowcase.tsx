@@ -63,7 +63,12 @@ function HrvAccent() {
   );
 }
 
-export function ProjectsShowcase() {
+interface Props {
+  onOpenAeroprofile: () => void;
+  onOpenHrv: () => void;
+}
+
+export function ProjectsShowcase({ onOpenAeroprofile, onOpenHrv }: Props) {
   const { t } = useTranslation();
   return (
     <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 scroll-mt-16">
@@ -81,18 +86,21 @@ export function ProjectsShowcase() {
             eyebrow={t("portfolio.projects.aeroprofile.eyebrow")}
             title={t("portfolio.projects.aeroprofile.title")}
             pitch={t("portfolio.projects.aeroprofile.pitch")}
-            tags={["Python", "FastAPI", "React", "SciPy", "Bayesian"]}
-            href="https://app.aeroprofile.cc/"
+            tags={["Python", "FastAPI", "React", "SciPy", "Docker"]}
+            appHref="https://app.aeroprofile.cc/"
             repoHref="https://github.com/loic-123/aeroprofile"
+            onOpen={onOpenAeroprofile}
             visual={<WindAccent />}
           />
           <ProjectCard
             eyebrow={t("portfolio.projects.hrv.eyebrow")}
             title={t("portfolio.projects.hrv.title")}
             pitch={t("portfolio.projects.hrv.pitch")}
+            highlight={t("portfolio.projects.hrv.highlight")}
             tags={["Python", "FastAPI", "React", "Signal Processing", "Claude API"]}
-            href="https://hrv.aeroprofile.cc/"
+            appHref="https://hrv.aeroprofile.cc/"
             repoHref="https://github.com/loic-123/hrv-analysis"
+            onOpen={onOpenHrv}
             visual={<HrvAccent />}
           />
         </div>

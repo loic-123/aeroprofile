@@ -636,7 +636,7 @@
     "projects": {
       "eyebrow": "Projects",
       "title": "Two products, one obsession: telling athletes something wearables can't.",
-      "openApp": "Open the app →",
+      "openApp": "Open the app",
       "viewCode": "Source",
       "aeroprofile": {
         "eyebrow": "AeroProfile · CdA from any ride",
@@ -646,7 +646,8 @@
       "hrv": {
         "eyebrow": "HRV Analysis · orthostatic autonomic profiling",
         "title": "HRV Analysis",
-        "pitch": "Drop a Polar H10 recording and get orthostatic HRV, Schmitt fatigue typology, readiness score, saturation detection and an AI explanation. The analysis your watch doesn't do."
+        "pitch": "Drop a Polar H10 recording and get orthostatic HRV, Schmitt fatigue typology, readiness score, saturation detection and an AI explanation. The analysis your watch doesn't do.",
+        "highlight": "Flagship: a daily training-availability score, validated on 115 days (AUC 0.91), pushed to intervals.icu automatically."
       }
     },
     "contact": {
@@ -657,6 +658,10 @@
     "footer": {
       "tagline": "Data-first performance tools · Open-source · Made in Brittany"
     }
+  },
+  "project": {
+    "back": "Back to portfolio",
+    "under_the_hood": "Under the hood"
   },
   "footer": {
     "brand": "AeroProfile",

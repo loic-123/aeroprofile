@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { Activity, Github, Linkedin, Mail } from "lucide-react";
 import { FadeIn } from "../ui/FadeIn";
 
 export function PortfolioContact() {
@@ -43,6 +43,15 @@ export function PortfolioContact() {
           >
             <Linkedin size={14} aria-hidden />
             LinkedIn
+          </a>
+          <a
+            href="https://www.strava.com/athletes/lbouxirot"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-md border border-border bg-panel px-4 py-2.5 text-sm text-text transition-colors hover:border-primary-border hover:bg-panel-2"
+          >
+            <Activity size={14} aria-hidden />
+            Strava
           </a>
         </div>
       </FadeIn>

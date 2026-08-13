@@ -636,7 +636,7 @@
     "projects": {
       "eyebrow": "Projets",
       "title": "Deux produits, une obsession : dire à l'athlète ce que sa montre ne dit pas.",
-      "openApp": "Ouvrir l'application →",
+      "openApp": "Ouvrir l'application",
       "viewCode": "Code source",
       "aeroprofile": {
         "eyebrow": "AeroProfile · CdA depuis n'importe quelle sortie",
@@ -646,7 +646,8 @@
       "hrv": {
         "eyebrow": "HRV Analysis · profil autonome orthostatique",
         "title": "HRV Analysis",
-        "pitch": "Dépose un enregistrement Polar H10 et obtiens ton HRV orthostatique, ta typologie de fatigue Schmitt, un score de readiness, la détection de saturation et une explication IA. L'analyse que ta montre ne fait pas."
+        "pitch": "Dépose un enregistrement Polar H10 et obtiens ton HRV orthostatique, ta typologie de fatigue Schmitt, un score de readiness, la détection de saturation et une explication IA. L'analyse que ta montre ne fait pas.",
+        "highlight": "Pièce maîtresse : un score quotidien de disponibilité à l'entraînement, validé sur 115 jours (AUC 0,91), poussé automatiquement sur intervals.icu."
       }
     },
     "contact": {
@@ -657,6 +658,10 @@
     "footer": {
       "tagline": "Outils de performance data-first · Open-source · Fait en Bretagne"
     }
+  },
+  "project": {
+    "back": "Retour au portfolio",
+    "under_the_hood": "Sous le capot"
   },
   "footer": {
     "brand": "AeroProfile",

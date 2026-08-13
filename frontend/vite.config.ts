@@ -1,8 +1,83 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
+// When building the landing (VITE_LANDING_MODE=1), rewrite the head metadata so
+// the shared index.html advertises the PORTFOLIO (title, description, OG/Twitter
+// cards, canonical URL, image) instead of the CdA app. The app build keeps the
+// original CdA metadata untouched.
+const LANDING = process.env.VITE_LANDING_MODE === "1";
+
+const PORTFOLIO_TITLE = "Loïc Bouxirot — Portfolio";
+const PORTFOLIO_DESC =
+  "Data Scientist × Product Manager. Portfolio de mes projets : AeroProfile (CdA cycliste), HRV Analysis (disponibilité à l'entraînement) et Lokii (SaaS). Des produits pensés end-to-end, du problème réel à la production.";
+const PORTFOLIO_IMAGE = "https://aeroprofile.cc/loic.jpg";
+
+function landingMetaPlugin() {
+  return {
+    name: "landing-meta",
+    transformIndexHtml(html: string) {
+      if (!LANDING) return html;
+      return (
+        html
+          // <title>
+          .replace(/<title>[^<]*<\/title>/, `<title>${PORTFOLIO_TITLE}</title>`)
+          // meta description
+          .replace(
+            /<meta name="description"[^>]*\/>/,
+            `<meta name="description" content="${PORTFOLIO_DESC}" />`,
+          )
+          // Open Graph title / description / url / site_name / image
+          .replace(
+            /<meta property="og:title"[^>]*\/>/,
+            `<meta property="og:title" content="${PORTFOLIO_TITLE}" />`,
+          )
+          .replace(
+            /<meta property="og:description"[^>]*\/>/,
+            `<meta property="og:description" content="${PORTFOLIO_DESC}" />`,
+          )
+          .replace(
+            /<meta property="og:site_name"[^>]*\/>/,
+            `<meta property="og:site_name" content="Loïc Bouxirot" />`,
+          )
+          .replace(
+            /<meta property="og:image"[^>]*\/>/,
+            `<meta property="og:image" content="${PORTFOLIO_IMAGE}" />`,
+          )
+          .replace(
+            /<meta property="og:image:alt"[^>]*\/>/,
+            `<meta property="og:image:alt" content="Loïc Bouxirot" />`,
+          )
+          // drop the fixed 1200x630 dimensions (the photo isn't that ratio)
+          .replace(/\s*<meta property="og:image:width"[^>]*\/>/, "")
+          .replace(/\s*<meta property="og:image:height"[^>]*\/>/, "")
+          // Twitter card → summary (square) + portfolio copy + photo
+          .replace(
+            /<meta name="twitter:card"[^>]*\/>/,
+            `<meta name="twitter:card" content="summary" />`,
+          )
+          .replace(
+            /<meta name="twitter:title"[^>]*\/>/,
+            `<meta name="twitter:title" content="${PORTFOLIO_TITLE}" />`,
+          )
+          .replace(
+            /<meta name="twitter:description"[^>]*\/>/,
+            `<meta name="twitter:description" content="${PORTFOLIO_DESC}" />`,
+          )
+          .replace(
+            /<meta name="twitter:image"[^>]*\/>/,
+            `<meta name="twitter:image" content="${PORTFOLIO_IMAGE}" />`,
+          )
+          .replace(
+            /<meta name="twitter:image:alt"[^>]*\/>/,
+            `<meta name="twitter:image:alt" content="Loïc Bouxirot" />`,
+          )
+      );
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), landingMetaPlugin()],
   server: {
     port: 5173,
     proxy: {

@@ -656,7 +656,8 @@
       "body": "Bug reports, critiques méthodologiques, collaborations autour de la data du sport d'endurance ou discussion pro. Je lis tout."
     },
     "footer": {
-      "tagline": "Outils de performance data-first · Open-source · Fait en Bretagne"
+      "tagline": "Outils de performance data-first · Open-source · Fait en Bretagne",
+      "selfhosted": "Ce site et les deux applications sont auto-hébergés sur mon propre VPS (Docker · Traefik · Let's Encrypt)."
     }
   },
   "project": {

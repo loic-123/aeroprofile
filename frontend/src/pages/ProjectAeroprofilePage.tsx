@@ -47,7 +47,7 @@ export function ProjectAeroprofilePage({ onBack }: Props) {
       visual={visual}
       eyebrow={fr ? "Projet · aérodynamique cycliste" : "Project · cycling aerodynamics"}
       title="AeroProfile"
-      tags={["Python", "FastAPI", "React", "SciPy", "Problème inverse", "Méta-analyse", "Docker"]}
+      tags={["Python", "FastAPI", "React", "SciPy", "Inférence bayésienne", "Problème inverse", "Docker"]}
       tagline={
         fr
           ? "Estimer le CdA (coefficient de traînée aérodynamique) d'un cycliste à partir de n'importe quelle sortie, sans vélodrome ni capteur dédié. Un simple fichier .fit suffit."
@@ -131,16 +131,21 @@ export function ProjectAeroprofilePage({ onBack }: Props) {
         fr
           ? [
               {
-                title: "Le cœur : un solveur vent + traînée conjoint",
+                title: "Le cœur : un solveur vent + traînée bayésien",
                 body: (
                   <>
                     <p>
                       La difficulté centrale est que le vent et la traînée ne se séparent pas
                       proprement dans les données d'une sortie. Fixer l'un pour estimer l'autre conduit
                       systématiquement à un biais. AeroProfile estime les deux <em>simultanément</em> à
-                      partir du bilan énergétique de la sortie, en s'appuyant sur les données météo
-                      (Open-Meteo) pour lever l'ambiguïté quand la sortie seule laisse plusieurs
-                      solutions plausibles.
+                      partir du bilan énergétique de la sortie.
+                    </p>
+                    <p>
+                      Le solveur est régularisé par des priors gaussiens sur le CdA, le Crr et le vent :
+                      les prévisions météo Open-Meteo servent de prior sur le vent, et un facteur adaptatif
+                      règle le poids de ces priors face aux données. On obtient une estimation par maximum
+                      a posteriori, robuste même quand la sortie seule laisse plusieurs solutions
+                      plausibles.
                     </p>
                   </>
                 ),
@@ -181,15 +186,19 @@ export function ProjectAeroprofilePage({ onBack }: Props) {
             ]
           : [
               {
-                title: "The core: a joint wind + drag solver",
+                title: "The core: a Bayesian wind + drag solver",
                 body: (
                   <>
                     <p>
                       The central difficulty is that wind and drag do not separate cleanly in ride
                       data. Pinning one to estimate the other systematically biases the result.
-                      AeroProfile estimates both <em>simultaneously</em> from the ride's energy balance,
-                      leaning on weather data (Open-Meteo) to resolve the ambiguity when the ride alone
-                      leaves several plausible answers.
+                      AeroProfile estimates both <em>simultaneously</em> from the ride's energy balance.
+                    </p>
+                    <p>
+                      The solver is regularised by Gaussian priors on CdA, Crr and wind: Open-Meteo
+                      forecasts act as a prior on the wind, and an adaptive factor tunes how much those
+                      priors weigh against the data. The result is a maximum-a-posteriori estimate,
+                      robust even when the ride alone leaves several plausible answers.
                     </p>
                   </>
                 ),

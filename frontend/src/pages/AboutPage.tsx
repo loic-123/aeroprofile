@@ -115,7 +115,7 @@ export default function AboutPage({
             Email
           </a>
           <a
-            href="https://www.linkedin.com/in/loïc-bouxirot"
+            href="https://www.linkedin.com/in/loic-bouxirot"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm text-text hover:text-primary transition-colors"

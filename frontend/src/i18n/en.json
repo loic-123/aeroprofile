@@ -656,7 +656,8 @@
       "body": "Bug reports, methodology pushback, collaborations on endurance-sport data or a job discussion. I read everything."
     },
     "footer": {
-      "tagline": "Data-first performance tools · Open-source · Made in Brittany"
+      "tagline": "Data-first performance tools · Open-source · Made in Brittany",
+      "selfhosted": "This site and both applications are self-hosted on my own VPS (Docker · Traefik · Let's Encrypt)."
     }
   },
   "project": {

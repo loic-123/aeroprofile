@@ -76,7 +76,7 @@ export function PortfolioLandingPage() {
             <Github size={16} aria-hidden />
           </a>
           <a
-            href="https://www.linkedin.com/in/loïc-bouxirot"
+            href="https://www.linkedin.com/in/loic-bouxirot"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -112,8 +112,11 @@ export function PortfolioLandingPage() {
         )}
       </main>
 
-      <footer className="border-t border-border/60 py-6 text-center text-xs text-muted">
-        © {year} Loïc Bouxirot · {t("portfolio.footer.tagline")}
+      <footer className="border-t border-border/60 py-6 text-center text-xs text-muted space-y-1">
+        <div>
+          © {year} Loïc Bouxirot · {t("portfolio.footer.tagline")}
+        </div>
+        <div className="text-muted/70">{t("portfolio.footer.selfhosted")}</div>
       </footer>
     </div>
   );

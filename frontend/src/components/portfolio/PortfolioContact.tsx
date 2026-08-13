@@ -36,7 +36,7 @@ export function PortfolioContact() {
             GitHub
           </a>
           <a
-            href="https://www.linkedin.com/in/loïc-bouxirot"
+            href="https://www.linkedin.com/in/loic-bouxirot"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-md border border-border bg-panel px-4 py-2.5 text-sm text-text transition-colors hover:border-primary-border hover:bg-panel-2"

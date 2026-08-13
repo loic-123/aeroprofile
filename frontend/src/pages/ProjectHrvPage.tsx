@@ -177,10 +177,10 @@ export function ProjectHrvPage({ onBack }: Props) {
                     <p>
                       Le score final standardise le z-score global contre la distribution des 90
                       derniers jours de l'athlète, ce qui donne une échelle 0-100 où 50 est sa journée
-                      médiane. La validation rétrospective sur 115 jours de données réelles atteint une
-                      AUC de 0,91 pour discriminer les jours de fatigue avérée, et corrèle à 0,71 avec
-                      le score de disponibilité propriétaire du device, tout en restant entièrement
-                      auditable ligne à ligne.
+                      médiane. Sur 115 jours de données réelles, il atteint une AUC de 0,91 pour
+                      discriminer les jours de fatigue avérée, converge avec le score propriétaire du
+                      device tout en restant calculable chaque jour et entièrement auditable ligne à
+                      ligne.
                     </p>
                   </>
                 ),
@@ -263,10 +263,10 @@ export function ProjectHrvPage({ onBack }: Props) {
                     </ul>
                     <p>
                       The final score standardises the global z-score against the athlete's last 90
-                      days, giving a 0-100 scale where 50 is their median day. Retrospective validation
-                      on 115 days of real data reaches an AUC of 0.91 for discriminating days of proven
-                      fatigue, and correlates at 0.71 with the device's proprietary availability score,
-                      while remaining auditable line by line.
+                      days, giving a 0-100 scale where 50 is their median day. On 115 days of real data
+                      it reaches an AUC of 0.91 for discriminating days of proven fatigue, converges with
+                      the device's proprietary score while remaining computable every day and auditable
+                      line by line.
                     </p>
                   </>
                 ),

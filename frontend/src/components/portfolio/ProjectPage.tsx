@@ -108,7 +108,7 @@ export function ProjectPage({
           {overview.map((s) => (
             <section key={s.title}>
               <h2 className="font-display text-2xl text-text tracking-tight mb-2">{s.title}</h2>
-              <div className="text-[15px] text-muted-strong leading-relaxed space-y-3">
+              <div className="text-[15px] text-muted-strong leading-relaxed space-y-3 text-justify hyphens-auto">
                 {s.body}
               </div>
             </section>
@@ -125,7 +125,7 @@ export function ProjectPage({
             {technical.map((s) => (
               <section key={s.title}>
                 <h3 className="font-display text-xl text-text tracking-tight mb-2">{s.title}</h3>
-                <div className="text-[15px] text-muted-strong leading-relaxed space-y-3">
+                <div className="text-[15px] text-muted-strong leading-relaxed space-y-3 text-justify hyphens-auto">
                   {s.body}
                 </div>
               </section>

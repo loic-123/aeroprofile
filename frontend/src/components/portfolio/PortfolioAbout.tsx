@@ -20,7 +20,7 @@ export function PortfolioAbout() {
         </h2>
       </FadeIn>
       <FadeIn delay={100}>
-        <div className="prose prose-invert max-w-none space-y-5 text-[15px] leading-relaxed text-muted-strong">
+        <div className="prose prose-invert max-w-none space-y-5 text-[15px] leading-relaxed text-muted-strong text-justify hyphens-auto">
           {(["about.p1", "about.p2", "about.p3", "about.p4"] as const).map((k, i) => (
             <p key={k} className={i === 3 ? "text-muted" : undefined}>
               <Trans

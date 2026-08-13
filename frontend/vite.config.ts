@@ -10,7 +10,8 @@ const LANDING = process.env.VITE_LANDING_MODE === "1";
 const PORTFOLIO_TITLE = "Loïc Bouxirot — Portfolio";
 const PORTFOLIO_DESC =
   "Data Scientist × Product Manager. Portfolio de mes projets : AeroProfile (CdA cycliste), HRV Analysis (disponibilité à l'entraînement) et Lokii (SaaS). Des produits pensés end-to-end, du problème réel à la production.";
-const PORTFOLIO_IMAGE = "https://aeroprofile.cc/loic.jpg";
+// Landscape action shot (GFNY Grand Ballon) — a proper 1.9:1-ish OG banner.
+const PORTFOLIO_IMAGE = "https://aeroprofile.cc/og-portfolio.jpg";
 
 function landingMetaPlugin() {
   return {
@@ -45,15 +46,21 @@ function landingMetaPlugin() {
           )
           .replace(
             /<meta property="og:image:alt"[^>]*\/>/,
-            `<meta property="og:image:alt" content="Loïc Bouxirot" />`,
+            `<meta property="og:image:alt" content="Loïc Bouxirot en course sur la GFNY Grand Ballon" />`,
           )
-          // drop the fixed 1200x630 dimensions (the photo isn't that ratio)
-          .replace(/\s*<meta property="og:image:width"[^>]*\/>/, "")
-          .replace(/\s*<meta property="og:image:height"[^>]*\/>/, "")
-          // Twitter card → summary (square) + portfolio copy + photo
+          // Real dimensions of og-portfolio.jpg (landscape action shot).
+          .replace(
+            /<meta property="og:image:width"[^>]*\/>/,
+            `<meta property="og:image:width" content="3069" />`,
+          )
+          .replace(
+            /<meta property="og:image:height"[^>]*\/>/,
+            `<meta property="og:image:height" content="2049" />`,
+          )
+          // Landscape image → large summary card.
           .replace(
             /<meta name="twitter:card"[^>]*\/>/,
-            `<meta name="twitter:card" content="summary" />`,
+            `<meta name="twitter:card" content="summary_large_image" />`,
           )
           .replace(
             /<meta name="twitter:title"[^>]*\/>/,
@@ -69,7 +76,7 @@ function landingMetaPlugin() {
           )
           .replace(
             /<meta name="twitter:image:alt"[^>]*\/>/,
-            `<meta name="twitter:image:alt" content="Loïc Bouxirot" />`,
+            `<meta name="twitter:image:alt" content="Loïc Bouxirot en course sur la GFNY Grand Ballon" />`,
           )
       );
     },

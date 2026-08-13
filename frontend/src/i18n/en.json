@@ -635,7 +635,7 @@
     },
     "projects": {
       "eyebrow": "Projects",
-      "title": "Two products, one obsession: telling athletes something wearables can't.",
+      "title": "Products built end-to-end, from the real problem all the way to production.",
       "openApp": "Open the app",
       "viewCode": "Source",
       "aeroprofile": {
@@ -648,6 +648,11 @@
         "title": "HRV Analysis",
         "pitch": "Drop a Polar H10 recording and get orthostatic HRV, Schmitt fatigue typology, readiness score, saturation detection and an AI explanation. The analysis your watch doesn't do.",
         "highlight": "Flagship: a daily training-availability score, validated on 115 days (AUC 0.91), pushed to intervals.icu automatically."
+      },
+      "lokii": {
+        "eyebrow": "Lokii · full-stack SaaS",
+        "title": "Lokii",
+        "pitch": "A complete web platform to centralise an apartment search: aggregate listings, compute real commute times, analyse each place with AI. Live in production at lokii.fr."
       }
     },
     "contact": {

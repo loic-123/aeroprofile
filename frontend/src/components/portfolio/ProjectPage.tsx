@@ -13,7 +13,8 @@ interface Props {
   tagline: string;
   appUrl: string;
   appCtaLabel: string;
-  repoUrl: string;
+  /** Public repo URL. Empty/undefined → no GitHub button (private repo). */
+  repoUrl?: string;
   tags: string[];
   /** Plain-language sections (problem, what it does, impact). */
   overview: ProjectSection[];
@@ -78,15 +79,17 @@ export function ProjectPage({
             {appCtaLabel}
             <ArrowUpRight size={15} aria-hidden />
           </a>
-          <a
-            href={repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border bg-panel text-sm text-text transition-colors hover:border-primary-border hover:bg-panel-2"
-          >
-            <Github size={14} aria-hidden />
-            GitHub
-          </a>
+          {repoUrl && (
+            <a
+              href={repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border bg-panel text-sm text-text transition-colors hover:border-primary-border hover:bg-panel-2"
+            >
+              <Github size={14} aria-hidden />
+              GitHub
+            </a>
+          )}
         </div>
         <div className="flex flex-wrap gap-1.5 mb-10">
           {tags.map((tag) => (

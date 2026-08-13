@@ -635,7 +635,7 @@
     },
     "projects": {
       "eyebrow": "Projets",
-      "title": "Deux produits, une obsession : dire à l'athlète ce que sa montre ne dit pas.",
+      "title": "Des produits pensés end-to-end, du problème réel jusqu'à la mise en production.",
       "openApp": "Ouvrir l'application",
       "viewCode": "Code source",
       "aeroprofile": {
@@ -648,6 +648,11 @@
         "title": "HRV Analysis",
         "pitch": "Dépose un enregistrement Polar H10 et obtiens ton HRV orthostatique, ta typologie de fatigue Schmitt, un score de readiness, la détection de saturation et une explication IA. L'analyse que ta montre ne fait pas.",
         "highlight": "Pièce maîtresse : un score quotidien de disponibilité à l'entraînement, validé sur 115 jours (AUC 0,91), poussé automatiquement sur intervals.icu."
+      },
+      "lokii": {
+        "eyebrow": "Lokii · SaaS full-stack",
+        "title": "Lokii",
+        "pitch": "Une plateforme web complète pour centraliser une recherche d'appartement : agréger les annonces, calculer les vrais temps de trajet, analyser chaque bien par IA. Déployée en production sur lokii.fr."
       }
     },
     "contact": {

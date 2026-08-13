@@ -63,12 +63,54 @@ function HrvAccent() {
   );
 }
 
+/**
+ * Signature accent for the Lokii card — abstract map pins over a grid,
+ * evoking geospatial apartment search. Iris + lime palette.
+ */
+function MapAccent() {
+  return (
+    <svg
+      viewBox="0 0 400 140"
+      preserveAspectRatio="none"
+      className="absolute inset-0 w-full h-full"
+      aria-hidden
+    >
+      <defs>
+        <linearGradient id="map-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#7C6FDE" stopOpacity="0.8" />
+          <stop offset="100%" stopColor="#A3E635" stopOpacity="0.6" />
+        </linearGradient>
+      </defs>
+      {[40, 90, 140, 190, 240, 290, 340].map((x) => (
+        <line key={`v${x}`} x1={x} y1={0} x2={x} y2={140} stroke="#7C6FDE" strokeWidth="0.5" opacity={0.12} />
+      ))}
+      {[35, 70, 105].map((y) => (
+        <line key={`h${y}`} x1={0} y1={y} x2={400} y2={y} stroke="#7C6FDE" strokeWidth="0.5" opacity={0.12} />
+      ))}
+      {[
+        [110, 55],
+        [230, 40],
+        [300, 85],
+      ].map(([cx, cy]) => (
+        <g key={`${cx}-${cy}`}>
+          <path
+            d={`M${cx} ${cy - 18} C${cx - 10} ${cy - 18} ${cx - 10} ${cy - 4} ${cx} ${cy + 4} C${cx + 10} ${cy - 4} ${cx + 10} ${cy - 18} ${cx} ${cy - 18} Z`}
+            fill="url(#map-grad)"
+          />
+          <circle cx={cx} cy={cy - 11} r={3.5} fill="#0A0A0B" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 interface Props {
   onOpenAeroprofile: () => void;
   onOpenHrv: () => void;
+  onOpenLokii: () => void;
 }
 
-export function ProjectsShowcase({ onOpenAeroprofile, onOpenHrv }: Props) {
+export function ProjectsShowcase({ onOpenAeroprofile, onOpenHrv, onOpenLokii }: Props) {
   const { t } = useTranslation();
   return (
     <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 scroll-mt-16">
@@ -81,7 +123,7 @@ export function ProjectsShowcase({ onOpenAeroprofile, onOpenHrv }: Props) {
         </h2>
       </FadeIn>
       <FadeIn delay={100}>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
           <ProjectCard
             eyebrow={t("portfolio.projects.aeroprofile.eyebrow")}
             title={t("portfolio.projects.aeroprofile.title")}
@@ -102,6 +144,15 @@ export function ProjectsShowcase({ onOpenAeroprofile, onOpenHrv }: Props) {
             repoHref="https://github.com/loic-123/hrv-analysis"
             onOpen={onOpenHrv}
             visual={<HrvAccent />}
+          />
+          <ProjectCard
+            eyebrow={t("portfolio.projects.lokii.eyebrow")}
+            title={t("portfolio.projects.lokii.title")}
+            pitch={t("portfolio.projects.lokii.pitch")}
+            tags={["Next.js", "TypeScript", "Supabase", "Claude Haiku", "Leaflet"]}
+            appHref="https://lokii.fr/"
+            onOpen={onOpenLokii}
+            visual={<MapAccent />}
           />
         </div>
       </FadeIn>

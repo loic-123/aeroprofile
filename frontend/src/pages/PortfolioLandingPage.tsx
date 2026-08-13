@@ -8,13 +8,15 @@ import { PortfolioAbout } from "../components/portfolio/PortfolioAbout";
 import { PortfolioContact } from "../components/portfolio/PortfolioContact";
 import { ProjectAeroprofilePage } from "./ProjectAeroprofilePage";
 import { ProjectHrvPage } from "./ProjectHrvPage";
+import { ProjectLokiiPage } from "./ProjectLokiiPage";
 
-type Route = "home" | "project-aeroprofile" | "project-hrv";
+type Route = "home" | "project-aeroprofile" | "project-hrv" | "project-lokii";
 
 function routeFromPath(pathname: string): Route {
   const p = pathname.replace(/\/$/, "");
   if (p === "/projets/aeroprofile" || p === "/projects/aeroprofile") return "project-aeroprofile";
   if (p === "/projets/hrv" || p === "/projects/hrv") return "project-hrv";
+  if (p === "/projets/lokii" || p === "/projects/lokii") return "project-lokii";
   return "home";
 }
 
@@ -22,6 +24,7 @@ const PATH_FOR: Record<Route, string> = {
   home: "/",
   "project-aeroprofile": "/projets/aeroprofile",
   "project-hrv": "/projets/hrv",
+  "project-lokii": "/projets/lokii",
 };
 
 /**
@@ -99,12 +102,14 @@ export function PortfolioLandingPage() {
       <main id="top" className="flex-1">
         {route === "project-aeroprofile" && <ProjectAeroprofilePage onBack={goHome} />}
         {route === "project-hrv" && <ProjectHrvPage onBack={goHome} />}
+        {route === "project-lokii" && <ProjectLokiiPage onBack={goHome} />}
         {route === "home" && (
           <>
             <PortfolioHero />
             <ProjectsShowcase
               onOpenAeroprofile={() => go("project-aeroprofile")}
               onOpenHrv={() => go("project-hrv")}
+              onOpenLokii={() => go("project-lokii")}
             />
             <PortfolioAbout />
             <PortfolioContact />

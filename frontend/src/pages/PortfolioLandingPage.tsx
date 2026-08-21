@@ -9,14 +9,16 @@ import { PortfolioContact } from "../components/portfolio/PortfolioContact";
 import { ProjectAeroprofilePage } from "./ProjectAeroprofilePage";
 import { ProjectHrvPage } from "./ProjectHrvPage";
 import { ProjectLokiiPage } from "./ProjectLokiiPage";
+import { ProjectDashboardPage } from "./ProjectDashboardPage";
 
-type Route = "home" | "project-aeroprofile" | "project-hrv" | "project-lokii";
+type Route = "home" | "project-aeroprofile" | "project-hrv" | "project-lokii" | "project-dashboard";
 
 function routeFromPath(pathname: string): Route {
   const p = pathname.replace(/\/$/, "");
   if (p === "/projets/aeroprofile" || p === "/projects/aeroprofile") return "project-aeroprofile";
   if (p === "/projets/hrv" || p === "/projects/hrv") return "project-hrv";
   if (p === "/projets/lokii" || p === "/projects/lokii") return "project-lokii";
+  if (p === "/projets/dashboard" || p === "/projects/dashboard") return "project-dashboard";
   return "home";
 }
 
@@ -25,6 +27,7 @@ const PATH_FOR: Record<Route, string> = {
   "project-aeroprofile": "/projets/aeroprofile",
   "project-hrv": "/projets/hrv",
   "project-lokii": "/projets/lokii",
+  "project-dashboard": "/projets/dashboard",
 };
 
 /**
@@ -103,6 +106,7 @@ export function PortfolioLandingPage() {
         {route === "project-aeroprofile" && <ProjectAeroprofilePage onBack={goHome} />}
         {route === "project-hrv" && <ProjectHrvPage onBack={goHome} />}
         {route === "project-lokii" && <ProjectLokiiPage onBack={goHome} />}
+        {route === "project-dashboard" && <ProjectDashboardPage onBack={goHome} />}
         {route === "home" && (
           <>
             <PortfolioHero />
@@ -110,6 +114,7 @@ export function PortfolioLandingPage() {
               onOpenAeroprofile={() => go("project-aeroprofile")}
               onOpenHrv={() => go("project-hrv")}
               onOpenLokii={() => go("project-lokii")}
+              onOpenDashboard={() => go("project-dashboard")}
             />
             <PortfolioAbout />
             <PortfolioContact />

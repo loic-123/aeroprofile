@@ -104,13 +104,58 @@ function MapAccent() {
   );
 }
 
+/**
+ * Signature accent for the Intervals Dashboard card — mirrored L/R pedal-
+ * dynamics bars over a faint asymmetry trace. Iris + lime palette.
+ */
+function DashboardAccent() {
+  return (
+    <svg
+      viewBox="0 0 400 140"
+      preserveAspectRatio="none"
+      className="absolute inset-0 w-full h-full"
+      aria-hidden
+    >
+      <defs>
+        <linearGradient id="dash-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#7C6FDE" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#A3E635" stopOpacity="0.7" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0 100 Q50 78 100 88 T200 74 T300 94 T400 68"
+        stroke="url(#dash-grad)"
+        strokeWidth="1.5"
+        fill="none"
+        opacity={0.5}
+      />
+      {[46, 92, 138, 184, 230, 276, 322, 368].map((x, i) => {
+        const h = 12 + ((i * 7) % 24);
+        return (
+          <g key={x}>
+            <rect x={x - 5} y={56 - h} width="4" height={h} rx="1.5" fill="#7C6FDE" opacity={0.85} />
+            <rect x={x + 1} y={56} width="4" height={h * 0.9} rx="1.5" fill="#A3E635" opacity={0.7} />
+          </g>
+        );
+      })}
+      <line x1={0} y1={56} x2={400} y2={56} stroke="#27272A" strokeWidth="1" />
+    </svg>
+  );
+}
+
 interface Props {
   onOpenAeroprofile: () => void;
   onOpenHrv: () => void;
   onOpenLokii: () => void;
+  onOpenDashboard: () => void;
 }
 
-export function ProjectsShowcase({ onOpenAeroprofile, onOpenHrv, onOpenLokii }: Props) {
+export function ProjectsShowcase({
+  onOpenAeroprofile,
+  onOpenHrv,
+  onOpenLokii,
+  onOpenDashboard,
+}: Props) {
   const { t } = useTranslation();
   return (
     <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 scroll-mt-16">
@@ -153,6 +198,16 @@ export function ProjectsShowcase({ onOpenAeroprofile, onOpenHrv, onOpenLokii }: 
             appHref="https://lokii.fr/"
             onOpen={onOpenLokii}
             visual={<MapAccent />}
+          />
+          <ProjectCard
+            eyebrow={t("portfolio.projects.dashboard.eyebrow")}
+            title={t("portfolio.projects.dashboard.title")}
+            pitch={t("portfolio.projects.dashboard.pitch")}
+            highlight={t("portfolio.projects.dashboard.highlight")}
+            tags={["Python", "FastAPI", "React", "Recharts", "FIT parsing", "Docker"]}
+            appHref="https://dashboard.aeroprofile.cc/"
+            onOpen={onOpenDashboard}
+            visual={<DashboardAccent />}
           />
         </div>
       </FadeIn>

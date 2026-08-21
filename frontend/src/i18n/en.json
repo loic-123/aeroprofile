@@ -653,6 +653,12 @@
         "eyebrow": "Lokii · full-stack SaaS",
         "title": "Lokii",
         "pitch": "A complete web platform to centralise an apartment search: aggregate listings, compute real commute times, analyse each place with AI. Live in production at lokii.fr."
+      },
+      "dashboard": {
+        "eyebrow": "Intervals Dashboard · training analysis",
+        "title": "Intervals Dashboard",
+        "pitch": "A private training dashboard wired to intervals.icu that reads the raw FIT file to reveal Cycling Dynamics — torque effectiveness, pedal smoothness, left/right asymmetry — that no consumer platform exposes.",
+        "highlight": "Centrepiece: extracting Assioma pedal dynamics from the FIT, with lap-by-lap asymmetry alerts."
       }
     },
     "contact": {

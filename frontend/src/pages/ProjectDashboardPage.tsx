@@ -88,6 +88,15 @@ export function ProjectDashboardPage({ onBack }: Props) {
                       surtout, une lecture fine de ma technique de pédalage et de mes asymétries au fil
                       de la fatigue.
                     </p>
+                    <p>
+                      Le déclencheur concret : je suis passé de manivelles de 170 mm à 165 mm. Un
+                      changement censé modifier l'angle de hanche, la cadence et la mécanique du coup de
+                      pédale — mais impossible à évaluer objectivement sur Strava ou intervals.icu. Je
+                      voulais pouvoir comparer, chiffres à l'appui, l'efficacité du couple, la fluidité
+                      de pédalage et l'asymétrie gauche/droite avant et après le changement, pour savoir
+                      si l'impact sur mes dynamiques de pédalage est réellement significatif ou dans le
+                      bruit.
+                    </p>
                   </>
                 ),
               },
@@ -127,6 +136,14 @@ export function ProjectDashboardPage({ onBack }: Props) {
                       I wanted a single screen bringing together today's form, my recent rides and, above
                       all, a fine-grained read of my pedalling technique and how my asymmetries drift with
                       fatigue.
+                    </p>
+                    <p>
+                      The concrete trigger: I switched from 170 mm to 165 mm cranks. A change that's
+                      supposed to alter hip angle, cadence and pedal-stroke mechanics — but impossible to
+                      assess objectively on Strava or intervals.icu. I wanted to compare, with hard
+                      numbers, torque effectiveness, pedal smoothness and left/right asymmetry before and
+                      after the switch, to find out whether the impact on my pedalling dynamics is
+                      genuinely significant or just noise.
                     </p>
                   </>
                 ),

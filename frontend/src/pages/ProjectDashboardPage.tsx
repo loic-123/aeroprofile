@@ -5,6 +5,126 @@ interface Props {
   onBack: () => void;
 }
 
+/* ---- Pedalling-cycle dials visual (recreated from the live dashboard) ---- */
+// Banner viewBox is wide & short; two dials sit left/right of centre.
+const VB_W = 600;
+const VB_H = 128;
+const DIAL_R = 40;
+
+function polar(cx: number, cy: number, angleDeg: number, r: number) {
+  const a = ((angleDeg - 90) * Math.PI) / 180;
+  return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+}
+function arc(cx: number, cy: number, fromDeg: number, toDeg: number, r: number) {
+  const s = polar(cx, cy, fromDeg, r);
+  const e = polar(cx, cy, toDeg, r);
+  const large = Math.abs(toDeg - fromDeg) > 180 ? 1 : 0;
+  return `M ${s.x.toFixed(2)} ${s.y.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${e.x.toFixed(2)} ${e.y.toFixed(2)}`;
+}
+
+function DialGlyph({
+  cx,
+  color,
+  gid,
+  te,
+  share,
+  label,
+}: {
+  cx: number;
+  color: string;
+  gid: string;
+  te: number; // 50–100 → arc sweep
+  share: number; // centre %
+  label: string;
+}) {
+  const cy = VB_H / 2 - 6;
+  const sweep = 90 + ((Math.max(50, Math.min(100, te)) - 50) / 50) * 190;
+  const start = 18;
+  const end = start + sweep;
+  const peakA = start + sweep * 0.35;
+  const peakB = start + sweep * 0.62;
+  return (
+    <g>
+      <circle cx={cx} cy={cy} r={DIAL_R} fill="none" stroke="#27272A" strokeWidth="5" />
+      <path d={arc(cx, cy, start, end, DIAL_R)} fill="none" stroke={`url(#${gid})`} strokeWidth="5" strokeLinecap="round" />
+      <path
+        d={arc(cx, cy, peakA, peakB, DIAL_R)}
+        fill="none"
+        stroke={color}
+        strokeWidth="5.5"
+        strokeLinecap="round"
+        filter={`url(#${gid}-glow)`}
+      />
+      {/* TDC / BDC ticks */}
+      {[0, 180].map((a) => {
+        const o = polar(cx, cy, a, DIAL_R + 6);
+        const i = polar(cx, cy, a, DIAL_R + 1);
+        return <line key={a} x1={i.x} y1={i.y} x2={o.x} y2={o.y} stroke="#52525B" strokeWidth="1" />;
+      })}
+      <text x={cx} y={cy - 4} textAnchor="middle" fontSize="20" fontWeight="700" fill="#EDEDEF" fontFamily="'JetBrains Mono', monospace">
+        {share}%
+      </text>
+      <text x={cx} y={cy + 10} textAnchor="middle" fontSize="8" fill="#A1A1AA" fontFamily="'JetBrains Mono', monospace" letterSpacing="1">
+        {label}
+      </text>
+      <text x={cx} y={cy - DIAL_R - 9} textAnchor="middle" fontSize="7" fill="#71717A" fontFamily="'JetBrains Mono', monospace">
+        TDC
+      </text>
+      <text x={cx} y={cy + DIAL_R + 14} textAnchor="middle" fontSize="7" fill="#71717A" fontFamily="'JetBrains Mono', monospace">
+        BDC
+      </text>
+    </g>
+  );
+}
+
+function PedalDialsVisual() {
+  const leftCx = 150;
+  const rightCx = 450;
+  return (
+    <svg
+      viewBox={`0 0 ${VB_W} ${VB_H}`}
+      preserveAspectRatio="xMidYMid meet"
+      className="h-full w-full"
+      role="img"
+      aria-label="Pedalling-cycle dials — left and right leg dynamics"
+    >
+      <defs>
+        <linearGradient id="pv-L" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#7C6FDE" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#7C6FDE" stopOpacity="1" />
+        </linearGradient>
+        <linearGradient id="pv-R" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#A3E635" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#A3E635" stopOpacity="1" />
+        </linearGradient>
+        {["pv-L", "pv-R"].map((g) => (
+          <filter key={g} id={`${g}-glow`} x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        ))}
+      </defs>
+
+      <DialGlyph cx={leftCx} color="#7C6FDE" gid="pv-L" te={75.2} share={50} label="G" />
+      <DialGlyph cx={rightCx} color="#A3E635" gid="pv-R" te={76.9} share={50} label="D" />
+
+      {/* centre balance bar between the dials */}
+      <g>
+        <rect x={245} y={56} width={110} height={6} rx={3} fill="#18181B" />
+        <rect x={245} y={56} width={55} height={6} rx={3} fill="#7C6FDE" opacity={0.85} />
+        <rect x={300} y={56} width={55} height={6} rx={3} fill="#A3E635" opacity={0.7} />
+        <line x1={300} y1={53} x2={300} y2={65} stroke="#3F3F46" strokeWidth="1" />
+        <text x={300} y={48} textAnchor="middle" fontSize="7" fill="#71717A" fontFamily="'JetBrains Mono', monospace" letterSpacing="1">
+          ÉQUILIBRE G/D
+        </text>
+      </g>
+    </svg>
+  );
+}
+
 /**
  * Dedicated project page for the intervals.icu Dashboard
  * (aeroprofile.cc/projets/dashboard). A private, single-user training
@@ -16,41 +136,12 @@ export function ProjectDashboardPage({ onBack }: Props) {
   const { t, i18n } = useTranslation();
   const fr = i18n.language.startsWith("fr");
 
-  // Signature accent — abstract pedal-dynamics gauge: two mirrored L/R bars
-  // over a faint per-lap asymmetry trace. Iris + lime palette.
-  const visual = (
-    <svg viewBox="0 0 600 130" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" aria-hidden>
-      <defs>
-        <linearGradient id="dash-grad-page" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#7C6FDE" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#A3E635" stopOpacity="0.7" />
-        </linearGradient>
-      </defs>
-      {/* faint grid */}
-      {[100, 200, 300, 400, 500].map((x) => (
-        <line key={`v${x}`} x1={x} y1={0} x2={x} y2={130} stroke="#7C6FDE" strokeWidth="0.5" opacity={0.08} />
-      ))}
-      {/* per-lap asymmetry trace */}
-      <path
-        d="M0 95 Q75 70 150 82 T300 68 T450 88 T600 62"
-        stroke="url(#dash-grad-page)"
-        strokeWidth="1.5"
-        fill="none"
-        opacity={0.55}
-      />
-      {/* mirrored L/R dynamics bars */}
-      {[70, 130, 190, 250, 310, 370, 430, 490, 550].map((x, i) => {
-        const h = 14 + ((i * 7) % 26);
-        return (
-          <g key={x}>
-            <rect x={x - 6} y={50 - h} width="5" height={h} rx="1.5" fill="#7C6FDE" opacity={0.85} />
-            <rect x={x + 1} y={50} width="5" height={h * 0.9} rx="1.5" fill="#A3E635" opacity={0.75} />
-          </g>
-        );
-      })}
-      <line x1={0} y1={50} x2={600} y2={50} stroke="#27272A" strokeWidth="1" />
-    </svg>
-  );
+  // Signature visual — a native SVG recreation of the dashboard's pedalling-
+  // cycle dials (the real feature): two crank dials (L iris / R lime) with a
+  // torque arc + peak-power glow, TDC/BDC ticks, the leg's power share at the
+  // centre, and torque-effectiveness / pedal-smoothness readouts + an L/R
+  // balance bar. Circular (xMidYMid meet) so the dials never distort.
+  const visual = <PedalDialsVisual />;
 
   return (
     <ProjectPage

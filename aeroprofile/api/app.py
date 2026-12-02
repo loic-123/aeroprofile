@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import logging
+import mimetypes
 from pathlib import Path
 from threading import Lock
 
@@ -11,6 +12,11 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+
+# Python 3.11 (the runtime image) does not know .webp, so the portfolio
+# images under frontend/dist/portfolio/ would be served as
+# application/octet-stream. Register it before any FileResponse is built.
+mimetypes.add_type("image/webp", ".webp")
 
 # Make aeroprofile.* loggers visible through uvicorn's stdout handler.
 # uvicorn configures its own handlers on the "uvicorn" logger tree but leaves

@@ -7,9 +7,9 @@ import react from "@vitejs/plugin-react";
 // original CdA metadata untouched.
 const LANDING = process.env.VITE_LANDING_MODE === "1";
 
-const PORTFOLIO_TITLE = "Loïc Bouxirot — Portfolio";
+const PORTFOLIO_TITLE = "Loïc Bouxirot · Portfolio";
 const PORTFOLIO_DESC =
-  "Data Scientist × Product Manager. Portfolio de mes projets : AeroProfile (CdA cycliste), HRV Analysis (disponibilité à l'entraînement) et Lokii (SaaS). Des produits pensés end-to-end, du problème réel à la production.";
+  "Ingénieur IA × Product Manager (HEC Paris, Imperial College London). Portfolio de mes projets : AeroJeune Academy (e-learning), DropWise (1er à l'AI-ckathon HEC Paris), AeroProfile, HRV Analysis, Force Max, NUMMUS, Lokii. Des produits menés de bout en bout, du problème réel à la production.";
 // Landscape action shot (GFNY Grand Ballon) — a proper 1.9:1-ish OG banner.
 const PORTFOLIO_IMAGE = "https://aeroprofile.cc/og-portfolio.jpg";
 
@@ -77,6 +77,17 @@ function landingMetaPlugin() {
           .replace(
             /<meta name="twitter:image:alt"[^>]*\/>/,
             `<meta name="twitter:image:alt" content="Loïc Bouxirot en course sur la GFNY Grand Ballon" />`,
+          )
+          // The portfolio has no map: drop the render-blocking MapLibre
+          // stylesheet that only the CdA app needs.
+          .replace(/\s*<link\s+href="https:\/\/unpkg\.com\/maplibre-gl[^>]*\/>/, "")
+          .replace(
+            /<meta name="keywords"[^>]*\/>/,
+            `<meta name="keywords" content="Loïc Bouxirot, portfolio, ingénieur IA, AI engineer, product manager, HEC Paris, Imperial College London, AeroJeune Academy, DropWise, AeroProfile" />`,
+          )
+          .replace(
+            /<meta name="apple-mobile-web-app-title"[^>]*\/>/,
+            `<meta name="apple-mobile-web-app-title" content="Loïc Bouxirot" />`,
           )
       );
     },

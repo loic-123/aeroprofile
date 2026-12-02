@@ -45,6 +45,15 @@ export function ProjectAeroprofilePage({ onBack }: Props) {
       appUrl="https://app.aeroprofile.cc/"
       repoUrl="https://github.com/loic-123/aeroprofile"
       visual={visual}
+      shotsHeading={fr ? "Aperçu de l'application" : "App preview"}
+      shots={[
+        {
+          src: "/portfolio/shot-aeroprofile.webp",
+          alt: fr ? "Page d'accueil d'AeroProfile avec un exemple d'analyse : CdA de 0,284 m² et son intervalle de confiance" : "AeroProfile home page with a sample analysis: CdA of 0.284 m² and its confidence interval",
+          width: 1264,
+          height: 790,
+        },
+      ]}
       eyebrow={fr ? "Projet · aérodynamique cycliste" : "Project · cycling aerodynamics"}
       title="AeroProfile"
       tags={["Python", "FastAPI", "React", "SciPy", "Inférence bayésienne", "Problème inverse", "Docker"]}

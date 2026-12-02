@@ -1,47 +1,43 @@
 import { useTranslation } from "react-i18next";
-import { Activity, Github, Linkedin } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Activity, ArrowRight, Github, Linkedin } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { LanguageToggle } from "../components/LanguageToggle";
 import { PortfolioHero } from "../components/portfolio/PortfolioHero";
 import { ProjectsShowcase } from "../components/portfolio/ProjectsShowcase";
+import { OtherProjects } from "../components/portfolio/OtherProjects";
+import { PortfolioJourney } from "../components/portfolio/PortfolioJourney";
 import { PortfolioAbout } from "../components/portfolio/PortfolioAbout";
 import { PortfolioContact } from "../components/portfolio/PortfolioContact";
-import { ProjectAeroprofilePage } from "./ProjectAeroprofilePage";
-import { ProjectHrvPage } from "./ProjectHrvPage";
-import { ProjectLokiiPage } from "./ProjectLokiiPage";
-import { ProjectDashboardPage } from "./ProjectDashboardPage";
+import { FEATURED, featuredBySlug, projectPath } from "../components/portfolio/projects";
+import { isPlainLeftClick, useLang } from "../components/portfolio/lang";
 
-type Route = "home" | "project-aeroprofile" | "project-hrv" | "project-lokii" | "project-dashboard";
+/** A project slug, or null for the landing itself. */
+type Route = string | null;
 
 function routeFromPath(pathname: string): Route {
-  const p = pathname.replace(/\/$/, "");
-  if (p === "/projets/aeroprofile" || p === "/projects/aeroprofile") return "project-aeroprofile";
-  if (p === "/projets/hrv" || p === "/projects/hrv") return "project-hrv";
-  if (p === "/projets/lokii" || p === "/projects/lokii") return "project-lokii";
-  if (p === "/projets/dashboard" || p === "/projects/dashboard") return "project-dashboard";
-  return "home";
+  const m = pathname.replace(/\/$/, "").match(/^\/(?:projets|projects)\/([a-z0-9-]+)$/);
+  return m && featuredBySlug(m[1]) ? m[1] : null;
 }
 
-const PATH_FOR: Record<Route, string> = {
-  home: "/",
-  "project-aeroprofile": "/projets/aeroprofile",
-  "project-hrv": "/projets/hrv",
-  "project-lokii": "/projets/lokii",
-  "project-dashboard": "/projets/dashboard",
-};
+const SITE_TITLE = "Loïc Bouxirot · Portfolio";
 
 /**
  * Root page served at aeroprofile.cc/ when `VITE_LANDING_MODE=1`.
  *
- * Presents Loïc as the person behind the two products (AeroProfile CdA on
- * app.aeroprofile.cc, HRV Analysis on hrv.aeroprofile.cc) and hosts dedicated
- * project pages at /projets/aeroprofile and /projets/hrv. A tiny pathname-based
- * router (no react-router dependency in this build) drives navigation.
+ * Presents Loïc and his projects, and hosts one dedicated page per featured
+ * project at /projets/<slug> (also /projects/<slug>). A tiny pathname-based
+ * router (no react-router dependency in this build) drives navigation; the
+ * project list itself lives in components/portfolio/projects.tsx.
  */
 export function PortfolioLandingPage() {
   const { t } = useTranslation();
+  const { fr, pick } = useLang();
   const year = new Date().getFullYear();
   const [route, setRoute] = useState<Route>(() => routeFromPath(window.location.pathname));
+  // Section to scroll to once the landing has rendered (header links used
+  // from a project page).
+  const pendingAnchor = useRef<string | null>(null);
+  const firstRender = useRef(true);
 
   useEffect(() => {
     const onPop = () => setRoute(routeFromPath(window.location.pathname));
@@ -49,36 +45,111 @@ export function PortfolioLandingPage() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const go = (next: Route) => {
-    setRoute(next);
-    if (window.location.pathname !== PATH_FOR[next]) {
-      window.history.pushState({}, "", PATH_FOR[next]);
+  // Deep link with a hash (aeroprofile.cc/#journey): the section does not
+  // exist when the browser first looks for it, so scroll once it is mounted.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
+
+  // Keep <html lang> in step with the displayed language: screen readers pick
+  // their voice from it and `hyphens: auto` its hyphenation dictionary.
+  useEffect(() => {
+    document.documentElement.lang = fr ? "fr" : "en";
+  }, [fr]);
+
+  // After a client-side navigation: update the tab title, then either scroll
+  // to the requested section or move focus to the new view's heading, so
+  // keyboard and screen-reader users land on the new content instead of on a
+  // link that no longer exists.
+  useEffect(() => {
+    const project = featuredBySlug(route);
+    document.title = project ? `${project.title} · Loïc Bouxirot` : SITE_TITLE;
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
     }
-    window.scrollTo({ top: 0 });
+    const anchor = pendingAnchor.current;
+    pendingAnchor.current = null;
+    if (anchor) {
+      document.getElementById(anchor)?.scrollIntoView();
+    } else {
+      window.scrollTo({ top: 0 });
+      document.querySelector<HTMLElement>("main h1")?.focus({ preventScroll: true });
+    }
+  }, [route]);
+
+  const go = (next: Route) => {
+    const path = next ? projectPath(next) : "/";
+    if (window.location.pathname !== path) window.history.pushState({}, "", path);
+    setRoute(next);
   };
 
-  const goHome = () => go("home");
+  /** Click handler for the in-page section links (header nav, footer). */
+  const toSection = (id: string) => (e: MouseEvent) => {
+    if (!isPlainLeftClick(e)) return;
+    e.preventDefault();
+    if (route === null) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      window.history.replaceState({}, "", `/#${id}`);
+    } else {
+      pendingAnchor.current = id;
+      window.history.pushState({}, "", `/#${id}`);
+      setRoute(null);
+    }
+  };
+
+  const current = featuredBySlug(route);
+  const next = current ? FEATURED[(FEATURED.indexOf(current) + 1) % FEATURED.length] : undefined;
+  const Page = current?.Page;
+
+  const sections = [
+    { id: "projects", label: t("portfolio.nav.projects") },
+    { id: "journey", label: t("portfolio.nav.journey") },
+    { id: "about", label: t("portfolio.nav.about") },
+    { id: "contact", label: t("portfolio.nav.contact") },
+  ];
+  const iconLink = "p-2 rounded text-muted hover:text-text hover:bg-panel transition-colors";
 
   return (
     <div className="min-h-screen flex flex-col">
+      <a
+        href="#top"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-fg"
+      >
+        {t("portfolio.nav.skip")}
+      </a>
       <header className="sticky top-0 z-30 border-b border-border/60 bg-bg/85 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-4">
-          <button
-            type="button"
-            onClick={goHome}
-            className="inline-flex items-center gap-2 text-text font-semibold tracking-tight hover:text-primary transition-colors"
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-2 sm:gap-4">
+          <a
+            href="/"
+            onClick={(e) => {
+              if (!isPlainLeftClick(e)) return;
+              e.preventDefault();
+              go(null);
+            }}
+            className="inline-flex items-center gap-2 text-base text-text font-semibold tracking-tight hover:text-primary-hover transition-colors"
           >
-            <span className="text-base">Loïc Bouxirot</span>
-          </button>
+            Loïc Bouxirot
+          </a>
+          <nav aria-label={t("portfolio.nav.label")} className="hidden md:block ml-4">
+            <ul className="flex items-center gap-1">
+              {sections.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={`/#${s.id}`}
+                    onClick={toSection(s.id)}
+                    className="px-2.5 py-1.5 rounded text-sm text-muted hover:text-text hover:bg-panel transition-colors"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
           <div className="flex-1" />
           <LanguageToggle />
-          <a
-            href="https://github.com/loic-123"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="p-2 rounded text-muted hover:text-text hover:bg-panel transition-colors"
-          >
+          <a href="https://github.com/loic-123" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={iconLink}>
             <Github size={16} aria-hidden />
           </a>
           <a
@@ -86,7 +157,7 @@ export function PortfolioLandingPage() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="p-2 rounded text-muted hover:text-text hover:bg-panel transition-colors"
+            className={iconLink}
           >
             <Linkedin size={16} aria-hidden />
           </a>
@@ -95,7 +166,7 @@ export function PortfolioLandingPage() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Strava"
-            className="p-2 rounded text-muted hover:text-text hover:bg-panel transition-colors"
+            className={`${iconLink} hidden sm:block`}
           >
             <Activity size={16} aria-hidden />
           </a>
@@ -103,30 +174,56 @@ export function PortfolioLandingPage() {
       </header>
 
       <main id="top" className="flex-1">
-        {route === "project-aeroprofile" && <ProjectAeroprofilePage onBack={goHome} />}
-        {route === "project-hrv" && <ProjectHrvPage onBack={goHome} />}
-        {route === "project-lokii" && <ProjectLokiiPage onBack={goHome} />}
-        {route === "project-dashboard" && <ProjectDashboardPage onBack={goHome} />}
-        {route === "home" && (
+        {Page && current ? (
+          <>
+            <Page key={current.slug} onBack={() => go(null)} />
+            {next && (
+              <nav
+                aria-label={pick({ fr: "Projet suivant", en: "Next project" })}
+                className="max-w-3xl mx-auto px-4 sm:px-6 pb-16 md:pb-20"
+              >
+                <a
+                  href={projectPath(next.slug)}
+                  onClick={(e) => {
+                    if (!isPlainLeftClick(e)) return;
+                    e.preventDefault();
+                    go(next.slug);
+                  }}
+                  className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-panel px-5 py-4 transition-colors hover:border-primary-border hover:bg-panel-2"
+                >
+                  <span>
+                    <span className="block text-[11px] uppercase tracking-widest text-muted mb-1">
+                      {pick({ fr: "Projet suivant", en: "Next project" })}
+                    </span>
+                    <span className="block text-lg font-semibold text-text tracking-tight">{next.title}</span>
+                    <span className="block text-sm text-muted">{pick(next.eyebrow)}</span>
+                  </span>
+                  <ArrowRight
+                    size={18}
+                    className="shrink-0 text-muted transition-all duration-base group-hover:text-primary group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                </a>
+              </nav>
+            )}
+          </>
+        ) : (
           <>
             <PortfolioHero />
-            <ProjectsShowcase
-              onOpenAeroprofile={() => go("project-aeroprofile")}
-              onOpenHrv={() => go("project-hrv")}
-              onOpenLokii={() => go("project-lokii")}
-              onOpenDashboard={() => go("project-dashboard")}
-            />
+            <ProjectsShowcase onOpen={go} />
+            <OtherProjects />
+            <PortfolioJourney />
             <PortfolioAbout />
             <PortfolioContact />
           </>
         )}
       </main>
 
-      <footer className="border-t border-border/60 py-6 text-center text-xs text-muted space-y-1">
+      <footer className="border-t border-border/60 py-6 px-4 text-center text-xs text-muted space-y-1">
         <div>
           © {year} Loïc Bouxirot · {t("portfolio.footer.tagline")}
         </div>
-        <div className="text-muted/70">{t("portfolio.footer.selfhosted")}</div>
+        <div>{t("portfolio.footer.selfhosted")}</div>
       </footer>
     </div>
   );

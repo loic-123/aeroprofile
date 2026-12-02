@@ -51,16 +51,25 @@ export function ProjectLokiiPage({ onBack }: Props) {
       backLabel={t("project.back")}
       technicalHeading={t("project.under_the_hood")}
       appCtaLabel={fr ? "Ouvrir l'application" : "Open the app"}
-      appUrl="https://lokii.fr/"
+      appUrl="https://dossier-appart.vercel.app/"
       repoUrl=""
       visual={visual}
+      shotsHeading={fr ? "Aperçu de l'application" : "App preview"}
+      shots={[
+        {
+          src: "/portfolio/shot-lokii.webp",
+          alt: fr ? "Page d'accueil de Lokii : « Trouvez votre appart, sans perdre la tête »" : "Lokii home page: 'Find your flat without losing your mind'",
+          width: 1264,
+          height: 790,
+        },
+      ]}
       eyebrow={fr ? "Projet · SaaS full-stack" : "Project · full-stack SaaS"}
       title="Lokii"
       tags={["Next.js", "TypeScript", "Supabase", "Claude Haiku", "Leaflet", "Vercel"]}
       tagline={
         fr
-          ? "Une plateforme web pour centraliser et rationaliser une recherche d'appartement : agréger les annonces, calculer les vrais temps de trajet, analyser chaque bien, monter son dossier locataire. Un SaaS complet, déployé en production sur lokii.fr."
-          : "A web platform to centralise and streamline an apartment search: aggregate listings, compute real commute times, analyse each place, assemble the tenant file. A complete SaaS, live in production at lokii.fr."
+          ? "Une plateforme web pour centraliser et rationaliser une recherche d'appartement : agréger les annonces, calculer les vrais temps de trajet, analyser chaque bien, monter son dossier locataire. Un SaaS complet, déployé en production."
+          : "A web platform to centralise and streamline an apartment search: aggregate listings, compute real commute times, analyse each place, assemble the tenant file. A complete SaaS, live in production."
       }
       overview={
         fr

@@ -626,49 +626,55 @@
     "ctaMethodsBody": "14 articles documentent les choix physiques et statistiques derrière l'outil."
   },
   "portfolio": {
+    "nav": {
+      "label": "Sections du portfolio",
+      "projects": "Projets",
+      "journey": "Parcours",
+      "about": "À propos",
+      "contact": "Contact",
+      "skip": "Aller au contenu"
+    },
     "hero": {
-      "eyebrow": "Data Scientist × Product Manager · cycliste d'endurance",
-      "title": "Des outils de performance data-first, faits par quelqu'un qui s'entraîne.",
-      "tagline": "Je construis des outils au croisement de la physique, des stats et du sport d'endurance. Open-source, honnêtes sur leur incertitude, utiles à l'athlète ou au coach.",
+      "eyebrow": "Ingénieur IA × Product Manager · HEC Paris · Imperial College London",
+      "title": "Je conçois et je livre des produits IA, du problème réel à la production.",
+      "tagline": "Co-fondateur d'AeroJeune, où j'ai conçu et lancé seul une application d'apprentissage utilisée chaque semaine par plus de 250 élèves. Cycliste d'endurance, je construis aussi mes propres outils d'analyse de la performance.",
       "ctaProjects": "Voir les projets",
-      "ctaAbout": "À propos"
+      "ctaJourney": "Mon parcours",
+      "availability": "Disponible pour un CDI à partir de juillet 2027 · déploiement IA, AI product management"
+    },
+    "proof": {
+      "rank": {
+        "value": "1er sur 18",
+        "label": "équipes à l'AI-ckathon HEC Paris × Phenix, avec DropWise"
+      },
+      "learners": {
+        "value": "250+",
+        "label": "apprenants actifs chaque semaine sur AeroJeune Academy"
+      },
+      "pass": {
+        "value": "99 %",
+        "label": "de réussite au BIA sur 300 élèves, cours en direct AeroJeune"
+      },
+      "degree": {
+        "value": "Distinction",
+        "label": "MSc Artificial Intelligence, Imperial College London"
+      }
     },
     "projects": {
       "eyebrow": "Projets",
-      "title": "Des produits pensés end-to-end, du problème réel jusqu'à la mise en production.",
+      "title": "Des produits pensés de bout en bout, du problème réel jusqu'à la mise en production.",
       "openApp": "Ouvrir l'application",
       "viewCode": "Code source",
-      "aeroprofile": {
-        "eyebrow": "AeroProfile · CdA depuis n'importe quelle sortie",
-        "title": "AeroProfile",
-        "pitch": "Charge un .fit, .gpx ou .tcx et obtiens ton coefficient de traînée aérodynamique (CdA) avec une incertitude calibrée. Sans vélodrome, sans protocole. Un solveur vent et traînée conjoint sépare honnêtement les deux."
-      },
-      "hrv": {
-        "eyebrow": "HRV Analysis · profil autonome orthostatique",
-        "title": "HRV Analysis",
-        "pitch": "Dépose un enregistrement Polar H10 et obtiens ton HRV orthostatique, ta typologie de fatigue Schmitt, un score de readiness, la détection de saturation et une explication IA. L'analyse que ta montre ne fait pas.",
-        "highlight": "Pièce maîtresse : un score quotidien de disponibilité à l'entraînement, validé sur 115 jours (AUC 0,91), poussé automatiquement sur intervals.icu."
-      },
-      "lokii": {
-        "eyebrow": "Lokii · SaaS full-stack",
-        "title": "Lokii",
-        "pitch": "Une plateforme web complète pour centraliser une recherche d'appartement : agréger les annonces, calculer les vrais temps de trajet, analyser chaque bien par IA. Déployée en production sur lokii.fr."
-      },
-      "dashboard": {
-        "eyebrow": "Intervals Dashboard · analyse d'entraînement",
-        "title": "Intervals Dashboard",
-        "pitch": "Un dashboard d'entraînement privé branché sur intervals.icu qui lit le fichier FIT brut pour révéler les Cycling Dynamics — efficacité du couple, fluidité de pédalage, asymétrie gauche/droite — qu'aucune plateforme grand public n'expose.",
-        "highlight": "Pièce maîtresse : l'extraction des dynamiques de pédalage Assioma du FIT, avec alerte d'asymétrie lap par lap."
-      }
+      "stack": "Technologies"
     },
     "contact": {
       "eyebrow": "Me contacter",
       "title": "Les meilleures conversations commencent par une question précise.",
-      "body": "Bug reports, critiques méthodologiques, collaborations autour de la data du sport d'endurance ou discussion pro. Je lis tout."
+      "body": "Une opportunité en produit ou en IA, une question sur un projet, une critique méthodologique, une collaboration autour de la data du sport d'endurance. Je lis tout."
     },
     "footer": {
-      "tagline": "Outils de performance data-first · Open-source · Fait en Bretagne",
-      "selfhosted": "Ce site et les deux applications sont auto-hébergés sur mon propre VPS (Docker · Traefik · Let's Encrypt)."
+      "tagline": "Produits IA et outils de performance · Fait en Bretagne",
+      "selfhosted": "Ce site et plusieurs des applications présentées sont auto-hébergés sur mon propre VPS (Docker · Traefik · Let's Encrypt)."
     }
   },
   "project": {

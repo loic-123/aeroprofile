@@ -15,6 +15,7 @@ export default {
 
         // Surfaces
         bg: "#0A0A0B",            // near-black, slightly warm
+        "bg-elev": "#0D0D0F",     // inset surface: visual bands, tag chips
         panel: "#111113",         // card surface
         "panel-2": "#1A1A1D",     // elevated card
         border: "#27272A",        // hairline border, warm grey

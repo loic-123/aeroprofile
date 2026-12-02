@@ -626,49 +626,55 @@
     "ctaMethodsBody": "14 articles document the physical and statistical choices behind the tool."
   },
   "portfolio": {
+    "nav": {
+      "label": "Portfolio sections",
+      "projects": "Projects",
+      "journey": "Background",
+      "about": "About",
+      "contact": "Contact",
+      "skip": "Skip to content"
+    },
     "hero": {
-      "eyebrow": "Data Scientist × Product Manager · endurance cyclist",
-      "title": "Data-first performance tools, built by someone who trains.",
-      "tagline": "I build tools where physics, statistics and endurance sports meet. Open-source, honest about their uncertainty, useful for the athlete or coach.",
+      "eyebrow": "AI Engineer × Product Manager · HEC Paris · Imperial College London",
+      "title": "I design and ship AI products, from the real problem to production.",
+      "tagline": "Co-founder of AeroJeune, where I designed and launched solo a learning app used every week by 250+ students. An endurance cyclist, I also build my own performance-analysis tools.",
       "ctaProjects": "See the projects",
-      "ctaAbout": "About"
+      "ctaJourney": "My background",
+      "availability": "Open to a full-time role from July 2027 · AI deployment, AI product management"
+    },
+    "proof": {
+      "rank": {
+        "value": "1st of 18",
+        "label": "teams at the HEC Paris × Phenix AI-ckathon, with DropWise"
+      },
+      "learners": {
+        "value": "250+",
+        "label": "weekly active learners on AeroJeune Academy"
+      },
+      "pass": {
+        "value": "99%",
+        "label": "BIA exam pass rate across 300 students, AeroJeune live classes"
+      },
+      "degree": {
+        "value": "Distinction",
+        "label": "MSc Artificial Intelligence, Imperial College London"
+      }
     },
     "projects": {
       "eyebrow": "Projects",
-      "title": "Products built end-to-end, from the real problem all the way to production.",
+      "title": "Products thought through end to end, from the real problem to production.",
       "openApp": "Open the app",
-      "viewCode": "Source",
-      "aeroprofile": {
-        "eyebrow": "AeroProfile · CdA from any ride",
-        "title": "AeroProfile",
-        "pitch": "Upload a .fit, .gpx or .tcx file and get your aerodynamic drag (CdA) with calibrated uncertainty. No velodrome, no protocol. A joint wind and drag solver honestly separates the two."
-      },
-      "hrv": {
-        "eyebrow": "HRV Analysis · orthostatic autonomic profiling",
-        "title": "HRV Analysis",
-        "pitch": "Drop a Polar H10 recording and get orthostatic HRV, Schmitt fatigue typology, readiness score, saturation detection and an AI explanation. The analysis your watch doesn't do.",
-        "highlight": "Flagship: a daily training-availability score, validated on 115 days (AUC 0.91), pushed to intervals.icu automatically."
-      },
-      "lokii": {
-        "eyebrow": "Lokii · full-stack SaaS",
-        "title": "Lokii",
-        "pitch": "A complete web platform to centralise an apartment search: aggregate listings, compute real commute times, analyse each place with AI. Live in production at lokii.fr."
-      },
-      "dashboard": {
-        "eyebrow": "Intervals Dashboard · training analysis",
-        "title": "Intervals Dashboard",
-        "pitch": "A private training dashboard wired to intervals.icu that reads the raw FIT file to reveal Cycling Dynamics — torque effectiveness, pedal smoothness, left/right asymmetry — that no consumer platform exposes.",
-        "highlight": "Centrepiece: extracting Assioma pedal dynamics from the FIT, with lap-by-lap asymmetry alerts."
-      }
+      "viewCode": "Source code",
+      "stack": "Technologies"
     },
     "contact": {
       "eyebrow": "Get in touch",
       "title": "The best conversations start with a specific question.",
-      "body": "Bug reports, methodology pushback, collaborations on endurance-sport data or a job discussion. I read everything."
+      "body": "A product or AI opportunity, a question about a project, methodology pushback, a collaboration on endurance-sport data. I read everything."
     },
     "footer": {
-      "tagline": "Data-first performance tools · Open-source · Made in Brittany",
-      "selfhosted": "This site and both applications are self-hosted on my own VPS (Docker · Traefik · Let's Encrypt)."
+      "tagline": "AI products and performance tools · Made in Brittany",
+      "selfhosted": "This site and several of the applications shown here are self-hosted on my own VPS (Docker · Traefik · Let's Encrypt)."
     }
   },
   "project": {

@@ -29,3 +29,6 @@ marketing/
 
 # Claude Code scratch (plans, session notes, memory) — local only
 .claude/
+
+# Playwright MCP scratch (screenshots, console logs) — local only
+.playwright-mcp/

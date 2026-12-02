@@ -70,3 +70,17 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Portfolio project cards ────────────────────────────────────────────
+   "Clickable card with independent actions": the title link's hit area is
+   stretched over the whole card, and the footer's own links are raised
+   above that overlay so they stay operable. */
+.portfolio-card a.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.portfolio-card footer a {
+  position: relative;
+  z-index: 1;
+}

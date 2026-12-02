@@ -1,0 +1,260 @@
+/**
+ * Signature accents for the project cards: small abstract SVGs in the iris +
+ * lime palette, one per project. Purely decorative (aria-hidden), no data.
+ * Each gradient id is unique because several accents share a page.
+ */
+
+const SVG_PROPS = {
+  viewBox: "0 0 400 140",
+  preserveAspectRatio: "none",
+  className: "absolute inset-0 w-full h-full",
+  "aria-hidden": true,
+} as const;
+
+const IRIS = "#7C6FDE";
+const LIME = "#A3E635";
+
+/** AeroProfile: wind streamlines. */
+export function WindAccent() {
+  return (
+    <svg {...SVG_PROPS}>
+      <defs>
+        <linearGradient id="wind-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor={IRIS} stopOpacity="0" />
+          <stop offset="50%" stopColor={IRIS} stopOpacity="0.9" />
+          <stop offset="100%" stopColor={LIME} stopOpacity="0.7" />
+        </linearGradient>
+      </defs>
+      {[30, 55, 80, 105].map((y, i) => (
+        <path
+          key={y}
+          d={`M0 ${y} Q100 ${y - 10 + i * 4} 200 ${y - 4 + i * 2} T400 ${y - 8 + i * 3}`}
+          stroke="url(#wind-grad)"
+          strokeWidth="1.5"
+          fill="none"
+          opacity={0.4 + i * 0.15}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** HRV Analysis: a heart-rate variability trace. */
+export function HrvAccent() {
+  return (
+    <svg {...SVG_PROPS}>
+      <defs>
+        <linearGradient id="hrv-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor={LIME} stopOpacity="0.5" />
+          <stop offset="100%" stopColor={IRIS} stopOpacity="0.9" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0 70 L40 70 L52 40 L64 100 L76 55 L88 85 L100 70 L140 70 L152 20 L164 120 L176 45 L188 90 L200 70 L240 70 L252 45 L264 95 L276 60 L288 80 L300 70 L400 70"
+        stroke="url(#hrv-grad)"
+        strokeWidth="1.75"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
+/** Lokii: map pins over a street grid. */
+export function MapAccent() {
+  return (
+    <svg {...SVG_PROPS}>
+      <defs>
+        <linearGradient id="map-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={IRIS} stopOpacity="0.8" />
+          <stop offset="100%" stopColor={LIME} stopOpacity="0.6" />
+        </linearGradient>
+      </defs>
+      {[40, 90, 140, 190, 240, 290, 340].map((x) => (
+        <line key={`v${x}`} x1={x} y1={0} x2={x} y2={140} stroke={IRIS} strokeWidth="0.5" opacity={0.12} />
+      ))}
+      {[35, 70, 105].map((y) => (
+        <line key={`h${y}`} x1={0} y1={y} x2={400} y2={y} stroke={IRIS} strokeWidth="0.5" opacity={0.12} />
+      ))}
+      {[
+        [110, 55],
+        [230, 40],
+        [300, 85],
+      ].map(([cx, cy]) => (
+        <g key={`${cx}-${cy}`}>
+          <path
+            d={`M${cx} ${cy - 18} C${cx - 10} ${cy - 18} ${cx - 10} ${cy - 4} ${cx} ${cy + 4} C${cx + 10} ${cy - 4} ${cx + 10} ${cy - 18} ${cx} ${cy - 18} Z`}
+            fill="url(#map-grad)"
+          />
+          <circle cx={cx} cy={cy - 11} r={3.5} fill="#0A0A0B" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Intervals Dashboard: mirrored left/right pedal-dynamics bars. */
+export function DashboardAccent() {
+  return (
+    <svg {...SVG_PROPS}>
+      <defs>
+        <linearGradient id="dash-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor={IRIS} stopOpacity="0.9" />
+          <stop offset="100%" stopColor={LIME} stopOpacity="0.7" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M0 100 Q50 78 100 88 T200 74 T300 94 T400 68"
+        stroke="url(#dash-grad)"
+        strokeWidth="1.5"
+        fill="none"
+        opacity={0.5}
+      />
+      {[46, 92, 138, 184, 230, 276, 322, 368].map((x, i) => {
+        const h = 12 + ((i * 7) % 24);
+        return (
+          <g key={x}>
+            <rect x={x - 5} y={56 - h} width="4" height={h} rx="1.5" fill={IRIS} opacity={0.85} />
+            <rect x={x + 1} y={56} width="4" height={h * 0.9} rx="1.5" fill={LIME} opacity={0.7} />
+          </g>
+        );
+      })}
+      <line x1={0} y1={56} x2={400} y2={56} stroke="#27272A" strokeWidth="1" />
+    </svg>
+  );
+}
+
+/** DropWise: one object, four possible routes, one of them chosen. */
+export function RoutingAccent() {
+  const targets = [22, 54, 86, 118];
+  return (
+    <svg {...SVG_PROPS}>
+      <defs>
+        <linearGradient id="route-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor={IRIS} stopOpacity="0.9" />
+          <stop offset="100%" stopColor={LIME} stopOpacity="0.9" />
+        </linearGradient>
+      </defs>
+      {targets.map((y, i) => (
+        <path
+          key={y}
+          d={`M96 70 C170 70 190 ${y} 292 ${y}`}
+          stroke={i === 1 ? "url(#route-grad)" : IRIS}
+          strokeWidth={i === 1 ? 2 : 1}
+          opacity={i === 1 ? 1 : 0.3}
+          fill="none"
+        />
+      ))}
+      <rect x={70} y={56} width={28} height={28} rx={6} fill="none" stroke={IRIS} strokeWidth="1.5" />
+      <circle cx={84} cy={70} r={4} fill={IRIS} />
+      {targets.map((y, i) => (
+        <circle
+          key={`t${y}`}
+          cx={300}
+          cy={y}
+          r={i === 1 ? 6 : 4}
+          fill={i === 1 ? LIME : "none"}
+          stroke={i === 1 ? LIME : IRIS}
+          strokeWidth="1.5"
+          opacity={i === 1 ? 0.9 : 0.5}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** Force Max: a barbell over a stepped load progression. */
+export function StrengthAccent() {
+  const steps = [0, 1, 2, 3, 4, 5, 6, 7];
+  return (
+    <svg {...SVG_PROPS}>
+      <defs>
+        <linearGradient id="strength-grad" x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0%" stopColor={IRIS} stopOpacity="0.35" />
+          <stop offset="100%" stopColor={LIME} stopOpacity="0.85" />
+        </linearGradient>
+      </defs>
+      {steps.map((i) => {
+        const h = 14 + i * 9 - (i === 4 ? 12 : 0);
+        return (
+          <rect
+            key={i}
+            x={52 + i * 38}
+            y={116 - h}
+            width={26}
+            height={h}
+            rx={3}
+            fill="url(#strength-grad)"
+            opacity={0.35 + i * 0.07}
+          />
+        );
+      })}
+      <line x1={36} y1={116} x2={372} y2={116} stroke="#27272A" strokeWidth="1" />
+      <g opacity={0.9}>
+        <line x1={150} y1={26} x2={250} y2={26} stroke={IRIS} strokeWidth="2" />
+        <rect x={138} y={14} width={8} height={24} rx={2} fill={IRIS} />
+        <rect x={128} y={18} width={6} height={16} rx={2} fill={IRIS} opacity={0.7} />
+        <rect x={254} y={14} width={8} height={24} rx={2} fill={IRIS} />
+        <rect x={266} y={18} width={6} height={16} rx={2} fill={IRIS} opacity={0.7} />
+      </g>
+    </svg>
+  );
+}
+
+/** NUMMUS: an effective marginal tax-rate curve with its 60 % spike. */
+export function TaxAccent() {
+  return (
+    <svg {...SVG_PROPS}>
+      <defs>
+        <linearGradient id="tax-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor={IRIS} stopOpacity="0.5" />
+          <stop offset="55%" stopColor={LIME} stopOpacity="0.9" />
+          <stop offset="100%" stopColor={IRIS} stopOpacity="0.8" />
+        </linearGradient>
+      </defs>
+      {[40, 75, 110].map((y) => (
+        <line key={y} x1={0} y1={y} x2={400} y2={y} stroke={IRIS} strokeWidth="0.5" opacity={0.12} />
+      ))}
+      <path
+        d="M0 112 L90 112 L90 92 L210 92 L210 36 L276 36 L276 78 L400 78"
+        stroke="url(#tax-grad)"
+        strokeWidth="2"
+        fill="none"
+        strokeLinejoin="round"
+      />
+      <rect x={210} y={36} width={66} height={104} fill={LIME} opacity={0.06} />
+      <text x={243} y={27} textAnchor="middle" fontSize="12" fontFamily="JetBrains Mono, monospace" fill={LIME} opacity={0.9}>
+        60%
+      </text>
+    </svg>
+  );
+}
+
+/** AeroJeune Academy: a climbing flight path with waypoints. */
+export function FlightAccent() {
+  return (
+    <svg {...SVG_PROPS}>
+      <defs>
+        <linearGradient id="flight-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor={IRIS} stopOpacity="0.2" />
+          <stop offset="100%" stopColor={LIME} stopOpacity="0.9" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M10 118 C110 116 150 96 210 70 S320 30 388 22"
+        stroke="url(#flight-grad)"
+        strokeWidth="2"
+        strokeDasharray="1 7"
+        strokeLinecap="round"
+        fill="none"
+      />
+      {[
+        [96, 108],
+        [190, 79],
+        [292, 42],
+      ].map(([cx, cy]) => (
+        <circle key={cx} cx={cx} cy={cy} r={4} fill="#0A0A0B" stroke={IRIS} strokeWidth="1.5" />
+      ))}
+      <path d="M388 22 l-16 -3 l5 6 l-3 7 z" fill={LIME} opacity={0.9} />
+    </svg>
+  );
+}

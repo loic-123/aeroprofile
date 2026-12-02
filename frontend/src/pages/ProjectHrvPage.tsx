@@ -41,6 +41,15 @@ export function ProjectHrvPage({ onBack }: Props) {
       appUrl="https://hrv.aeroprofile.cc/"
       repoUrl="https://github.com/loic-123/hrv-analysis"
       visual={visual}
+      shotsHeading={fr ? "Aperçu de l'application" : "App preview"}
+      shots={[
+        {
+          src: "/portfolio/shot-hrv.webp",
+          alt: fr ? "Page d'accueil de HRV Analysis avec un exemple de test : score de 78 sur 100, statut prêt" : "HRV Analysis home page with a sample test: score of 78 out of 100, status ready",
+          width: 1264,
+          height: 790,
+        },
+      ]}
       eyebrow={fr ? "Projet · physiologie & data science" : "Project · physiology & data science"}
       title="HRV Analysis"
       tags={[

@@ -130,18 +130,18 @@ export function PortfolioLandingPage() {
               e.preventDefault();
               go(null);
             }}
-            className="inline-flex items-center gap-2 text-base text-text font-semibold tracking-tight hover:text-primary-hover transition-colors"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-base text-text font-semibold tracking-tight hover:text-primary-hover transition-colors"
           >
             Loïc Bouxirot
           </a>
-          <nav aria-label={t("portfolio.nav.label")} className="hidden md:block ml-4">
+          <nav aria-label={t("portfolio.nav.label")} className="hidden md:block lg:ml-4">
             <ul className="flex items-center gap-1">
               {sections.map((s) => (
                 <li key={s.id}>
                   <a
                     href={`/#${s.id}`}
                     onClick={toSection(s.id)}
-                    className="px-2.5 py-1.5 rounded text-sm text-muted hover:text-text hover:bg-panel transition-colors"
+                    className="px-2.5 py-1.5 rounded whitespace-nowrap text-sm text-muted hover:text-text hover:bg-panel transition-colors"
                   >
                     {s.label}
                   </a>
@@ -169,7 +169,7 @@ export function PortfolioLandingPage() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Strava"
-            className={`${iconLink} hidden sm:block`}
+            className={`${iconLink} hidden sm:block md:hidden lg:block`}
           >
             <Activity size={16} aria-hidden />
           </a>

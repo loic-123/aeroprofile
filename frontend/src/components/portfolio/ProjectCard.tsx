@@ -4,13 +4,23 @@ import type { ReactNode } from "react";
 import { isPlainLeftClick, useLang } from "./lang";
 import { projectPath, type FeaturedProject } from "./projects";
 
+/**
+ * Cover area. A full-width band above the text on phones and on the wide
+ * grids; in the sideways layout (sm to lg) a padded left column holding the
+ * screenshot as a whole, framed thumbnail, so nothing is cropped.
+ */
+const COVER =
+  "border-b border-border/60 bg-bg-elev sm:w-[42%] sm:shrink-0 sm:self-start sm:border-b-0 sm:bg-transparent sm:p-6 sm:pr-0 md:p-8 md:pr-0 lg:w-auto lg:self-auto lg:border-b lg:bg-bg-elev lg:p-0";
+const FRAME =
+  "relative overflow-hidden sm:rounded-lg sm:border sm:border-border sm:bg-bg-elev lg:rounded-none lg:border-0";
+
 interface Props {
   project: FeaturedProject;
   /** Client-side navigation to the project page. */
   onOpen: () => void;
   /** Lead card: spans two columns on the three-column grid and shows `media` beside the text. */
   lead?: boolean;
-  /** Extra visual for the lead card (product screenshots). */
+  /** Extra visual for the lead card (product screenshots), shown on the three-column grid only. */
   media?: ReactNode;
 }
 
@@ -23,6 +33,14 @@ interface Props {
  * area is stretched over the whole card with ::after. The footer links
  * (open the app, source code) are separate native links raised above that
  * overlay. Hover and focus are drawn on the card, not on the stretched link.
+ *
+ * Three layouts, by viewport width:
+ *   - phone (< sm): cover on top, text below;
+ *   - narrow window or tablet (sm to lg): one card per row, laid out
+ *     sideways with the screenshot as a thumbnail on the left, so the card
+ *     uses the full width and stays short instead of becoming a tall,
+ *     narrow column;
+ *   - lg and up: cover on top again, in a two- then three-column grid.
  */
 export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
   const { t } = useTranslation();
@@ -40,26 +58,28 @@ export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
       ].join(" ")}
     >
       <div className={lead && media ? "flex flex-1 flex-col xl:flex-row" : "flex flex-1 flex-col"}>
-        <div className="flex flex-1 flex-col min-w-0">
-          {project.cover ? (
-            <div className="border-b border-border/60 bg-bg-elev overflow-hidden">
-              {/* Decorative: the card title names the product. Below the fold, so lazy. */}
-              <img
-                src={project.cover}
-                alt=""
-                width={1264}
-                height={790}
-                loading="lazy"
-                decoding="async"
-                className="block w-full aspect-[2/1] object-cover object-top transition-transform duration-slow group-hover:scale-[1.02]"
-              />
-            </div>
-          ) : (
-            <div className="relative aspect-[2/1] border-b border-border/60 bg-bg-elev overflow-hidden">
-              <Accent />
-            </div>
-          )}
-          <div className="flex flex-1 flex-col p-6 md:p-8">
+        <div className="flex flex-1 flex-col sm:flex-row lg:flex-col min-w-0">
+          <div className={COVER}>
+            {project.cover ? (
+              <div className={FRAME}>
+                {/* Decorative: the card title names the product. Below the fold, so lazy. */}
+                <img
+                  src={project.cover}
+                  alt=""
+                  width={1264}
+                  height={790}
+                  loading="lazy"
+                  decoding="async"
+                  className="block w-full aspect-[2/1] object-cover object-top transition-transform duration-slow group-hover:scale-[1.02] sm:aspect-[16/10] lg:aspect-[2/1]"
+                />
+              </div>
+            ) : (
+              <div className={`${FRAME} aspect-[2/1] sm:aspect-[16/10] lg:aspect-[2/1]`}>
+                <Accent />
+              </div>
+            )}
+          </div>
+          <div className="flex flex-1 flex-col min-w-0 p-6 md:p-8">
             <p className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-3">
               {pick(project.eyebrow)}
             </p>
@@ -88,7 +108,7 @@ export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
           </div>
         </div>
         {lead && media && (
-          <div className="relative md:hidden xl:block xl:w-[42%] shrink-0 border-t xl:border-t-0 xl:border-l border-border/60 bg-bg-elev overflow-hidden">
+          <div className="relative hidden xl:block xl:w-[42%] shrink-0 border-l border-border/60 bg-bg-elev overflow-hidden">
             {media}
           </div>
         )}

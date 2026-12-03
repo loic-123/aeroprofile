@@ -4,7 +4,7 @@ import { FadeIn } from "../ui/FadeIn";
 import { WRAP } from "./layout";
 
 const LINK =
-  "inline-flex items-center justify-center gap-2.5 rounded-md border border-border bg-bg-elev px-3 py-3.5 text-[15px] text-text transition-colors hover:border-primary-border hover:bg-panel-2";
+  "inline-flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2.5 rounded-md border border-border bg-bg-elev px-2 sm:px-3 py-3 sm:py-3.5 text-sm sm:text-[15px] text-text transition-colors hover:border-primary-border hover:bg-panel-2 [&>svg]:shrink-0";
 
 /**
  * Closing call to action: one wide panel, message on the left, links on the

@@ -107,6 +107,13 @@ function landingMetaPlugin() {
             /<meta name="apple-mobile-web-app-title"[^>]*\/>/,
             `<meta name="apple-mobile-web-app-title" content="Loïc Bouxirot" />`,
           )
+          // Tab and home-screen icons: the portfolio has its own "LB"
+          // monogram and manifest; the wind logo belongs to the CdA app.
+          .replace('href="/favicon.svg"', 'href="/portfolio-favicon.svg"')
+          .replace('href="/favicon.ico"', 'href="/portfolio-favicon.ico"')
+          .replace('href="/apple-touch-icon.png"', 'href="/portfolio-apple-touch-icon.png"')
+          .replace('href="/android-chrome-512x512.png"', 'href="/portfolio-icon-512.png"')
+          .replace('href="/manifest.webmanifest"', 'href="/portfolio.webmanifest"')
           // The portfolio ships a light and a dark palette (the CdA app is
           // dark only). `light dark` follows the system preference; the
           // inline script restores the scheme the visitor pinned with the

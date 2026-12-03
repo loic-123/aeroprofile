@@ -84,3 +84,20 @@ body {
   position: relative;
   z-index: 1;
 }
+
+/* ── Portfolio hero portrait ────────────────────────────────────────────
+   Studio shot on a near-black background (same value as the page), shown
+   without a frame on wide screens: the edges are masked so the photo melts
+   into the page instead of ending on a hard rectangle. */
+@media (min-width: 1024px) {
+  .portfolio-portrait {
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 70%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, #000 70%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-composite: intersect;
+  }
+}

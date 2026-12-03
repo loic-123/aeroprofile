@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { ArrowDown } from "lucide-react";
 import { FadeIn } from "../ui/FadeIn";
+import { WRAP } from "./layout";
 
 /** Four proof points under the hero. Every figure is sourced: hackathon
  *  ranking, AeroJeune usage and exam results, degree classification. */
@@ -8,11 +9,11 @@ function ProofPoints() {
   const { t } = useTranslation();
   const items = ["rank", "learners", "pass", "degree"] as const;
   return (
-    <dl className="mt-14 md:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-xl border border-border bg-border text-left">
+    <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-border bg-border text-left">
       {items.map((k) => (
-        <div key={k} className="flex flex-col-reverse justify-end gap-1.5 bg-panel p-5 md:p-6">
-          <dt className="text-[13px] text-muted leading-snug">{t(`portfolio.proof.${k}.label`)}</dt>
-          <dd className="font-display text-2xl md:text-3xl text-text tracking-tight">
+        <div key={k} className="flex flex-col-reverse justify-end gap-2 bg-panel p-5 md:p-8">
+          <dt className="text-sm text-muted leading-snug max-w-[30ch]">{t(`portfolio.proof.${k}.label`)}</dt>
+          <dd className="font-display text-2xl sm:text-3xl md:text-4xl xl:text-5xl text-text tracking-tight">
             {t(`portfolio.proof.${k}.value`)}
           </dd>
         </div>
@@ -21,62 +22,90 @@ function ProofPoints() {
   );
 }
 
+/**
+ * Hero: statement on the left, portrait on the right from the lg breakpoint.
+ *
+ * The portrait is a studio shot on a near-black background, the same value
+ * as the page, so it is shown without a frame and its edges are masked to
+ * melt into the page (.portfolio-portrait in index.css). Below lg the same
+ * <picture> serves a small square crop shown as a round avatar. It is the
+ * LCP element, hence the high fetch priority.
+ */
 export function PortfolioHero() {
   const { t } = useTranslation();
   return (
     <section className="relative overflow-hidden">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-16 md:pt-24 pb-12 md:pb-16 text-center">
-        <FadeIn>
-          <div className="mx-auto mb-8 w-28 h-28 md:w-32 md:h-32">
-            {/* LCP candidate: a small pre-cropped WebP, fetched at high priority. */}
-            <img
-              src="/portfolio/loic-320.webp"
-              alt="Loïc Bouxirot"
-              width={320}
-              height={320}
-              {...({ fetchpriority: "high" } as Record<string, string>)}
-              className="w-full h-full rounded-full object-cover border border-border-strong shadow-e2"
-            />
+      {/* Soft iris glow behind the statement. Decorative. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-[10%] -top-[30%] h-[720px] w-[720px] rounded-full bg-primary/10 blur-[140px]"
+      />
+      <div className={`${WRAP} relative`}>
+        <div className="grid items-center gap-x-12 lg:grid-cols-12 lg:min-h-[min(780px,calc(100svh-3.5rem))]">
+          <div className="order-2 lg:order-1 lg:col-span-7 pb-12 lg:py-20 text-center lg:text-left">
+            <FadeIn delay={80}>
+              <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-5">
+                {t("portfolio.hero.eyebrow")}
+              </p>
+              <h1
+                tabIndex={-1}
+                className="font-display text-4xl sm:text-5xl md:text-6xl xl:text-7xl leading-[1.04] text-text tracking-tight text-balance focus-visible:outline-none"
+              >
+                {t("portfolio.hero.title")}
+              </h1>
+            </FadeIn>
+            <FadeIn delay={160}>
+              <p className="mt-7 text-lg md:text-xl text-muted-strong leading-relaxed max-w-2xl mx-auto lg:mx-0 text-pretty">
+                {t("portfolio.hero.tagline")}
+              </p>
+            </FadeIn>
+            <FadeIn delay={240}>
+              <div className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-primary text-primary-fg text-[15px] font-medium transition-colors duration-base hover:bg-primary-hover"
+                >
+                  {t("portfolio.hero.ctaProjects")}
+                  <ArrowDown size={15} aria-hidden />
+                </a>
+                <a
+                  href="#journey"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-md border border-border bg-panel text-[15px] text-text transition-colors duration-base hover:border-primary-border hover:bg-panel-2"
+                >
+                  {t("portfolio.hero.ctaJourney")}
+                </a>
+              </div>
+              <p className="mt-7 inline-flex items-center gap-2 rounded-full border border-accent-border bg-accent-subtle px-4 py-1.5 text-sm text-muted-strong text-left">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
+                {t("portfolio.hero.availability")}
+              </p>
+            </FadeIn>
           </div>
-        </FadeIn>
-        <FadeIn delay={100}>
-          <p className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-4">
-            {t("portfolio.hero.eyebrow")}
-          </p>
-          <h1
-            tabIndex={-1}
-            className="font-display text-4xl md:text-6xl leading-[1.05] text-text tracking-tight text-balance focus-visible:outline-none"
-          >
-            {t("portfolio.hero.title")}
-          </h1>
-        </FadeIn>
-        <FadeIn delay={180}>
-          <p className="mt-6 text-lg md:text-xl text-muted-strong leading-relaxed max-w-2xl mx-auto text-pretty">
-            {t("portfolio.hero.tagline")}
-          </p>
-        </FadeIn>
-        <FadeIn delay={260}>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-primary-fg text-sm font-medium transition-colors duration-base hover:bg-primary-hover"
-            >
-              {t("portfolio.hero.ctaProjects")}
-              <ArrowDown size={14} aria-hidden />
-            </a>
-            <a
-              href="#journey"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-border bg-panel text-sm text-text transition-colors duration-base hover:border-primary-border hover:bg-panel-2"
-            >
-              {t("portfolio.hero.ctaJourney")}
-            </a>
+
+          <div className="order-1 lg:order-2 lg:col-span-5 lg:self-end pt-12 pb-8 lg:p-0">
+            <FadeIn>
+              <picture>
+                <source
+                  media="(min-width: 1024px)"
+                  srcSet="/portfolio/portrait-640.webp 640w, /portfolio/portrait-960.webp 960w, /portfolio/portrait-1280.webp 1280w"
+                  sizes="(min-width: 1600px) 600px, 38vw"
+                  width={960}
+                  height={1200}
+                />
+                <img
+                  src="/portfolio/portrait-avatar.webp"
+                  alt="Loïc Bouxirot"
+                  width={320}
+                  height={320}
+                  {...({ fetchpriority: "high" } as Record<string, string>)}
+                  className="portfolio-portrait mx-auto block h-32 w-32 rounded-full border border-border-strong object-cover shadow-e2 lg:ml-auto lg:mr-0 lg:h-auto lg:w-full lg:max-w-[620px] lg:rounded-none lg:border-0 lg:shadow-none"
+                />
+              </picture>
+            </FadeIn>
           </div>
-          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-accent-border bg-accent-subtle px-3.5 py-1.5 text-[13px] text-muted-strong">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-            {t("portfolio.hero.availability")}
-          </p>
-        </FadeIn>
-        <FadeIn delay={340}>
+        </div>
+
+        <FadeIn delay={320}>
           <ProofPoints />
         </FadeIn>
       </div>

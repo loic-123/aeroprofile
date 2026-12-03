@@ -1,5 +1,6 @@
 import { FadeIn } from "../ui/FadeIn";
 import { useLang, type L } from "./lang";
+import { SECTION_Y, SectionHeader, WRAP } from "./layout";
 
 interface Entry {
   period: L;
@@ -103,20 +104,28 @@ const EDUCATION: Entry[] = [
   },
 ];
 
+const SUBHEAD = "text-xs uppercase tracking-widest text-muted font-semibold mb-7";
+
 function Timeline({ entries }: { entries: Entry[] }) {
   const { pick } = useLang();
   return (
-    <ol className="border-l border-border">
+    <ol>
       {entries.map((e) => (
-        <li key={e.org} className="relative pl-6 pb-8 last:pb-0">
-          <span className="absolute -left-[4.5px] top-1.5 h-2 w-2 rounded-full bg-primary" aria-hidden />
-          <p className="text-xs font-mono text-muted mb-1">{pick(e.period)}</p>
-          <h4 className="text-base font-semibold text-text">
-            {e.org}
-            <span className="font-normal text-muted"> · {pick(e.place)}</span>
-          </h4>
-          <p className="text-sm text-muted-strong mt-0.5">{pick(e.role)}</p>
-          {e.detail && <p className="text-sm text-muted leading-relaxed mt-2">{pick(e.detail)}</p>}
+        <li
+          key={e.org}
+          className="grid gap-x-8 gap-y-1.5 border-t border-border/60 py-7 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[9.5rem_1fr]"
+        >
+          <p className="text-[13px] font-mono text-muted sm:pt-1">{pick(e.period)}</p>
+          <div>
+            <h4 className="text-lg font-semibold text-text tracking-tight">
+              {e.org}
+              <span className="font-normal text-muted text-base"> · {pick(e.place)}</span>
+            </h4>
+            <p className="text-[15px] text-muted-strong mt-1">{pick(e.role)}</p>
+            {e.detail && (
+              <p className="text-[15px] text-muted leading-relaxed mt-3 max-w-[68ch] text-pretty">{pick(e.detail)}</p>
+            )}
+          </div>
         </li>
       ))}
     </ol>
@@ -130,31 +139,30 @@ export function PortfolioJourney() {
     <section
       id="journey"
       aria-labelledby="journey-title"
-      className="border-y border-border/60 bg-panel/40 scroll-mt-14"
+      className="border-y border-border/60 bg-panel/40 scroll-mt-10"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+      <div className={`${WRAP} ${SECTION_Y}`}>
         <FadeIn>
-          <p className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-3">
-            {pick({ fr: "Parcours", en: "Background" })}
-          </p>
-          <h2 id="journey-title" className="font-display text-3xl md:text-4xl text-text tracking-tight mb-10 md:mb-14 max-w-3xl text-balance">
-            {pick({
+          <SectionHeader
+            id="journey-title"
+            eyebrow={pick({ fr: "Parcours", en: "Background" })}
+            title={pick({
               fr: "Ingénieur IA de formation, product manager par choix.",
               en: "An AI engineer by training, a product manager by choice.",
             })}
-          </h2>
+          />
         </FadeIn>
         <FadeIn delay={100}>
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
-            <div className="lg:col-span-3">
-              <h3 className="text-sm font-semibold text-text mb-6">{pick({ fr: "Expérience", en: "Experience" })}</h3>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-16 gap-y-14">
+            <div className="lg:col-span-7">
+              <h3 className={SUBHEAD}>{pick({ fr: "Expérience", en: "Experience" })}</h3>
               <Timeline entries={EXPERIENCE} />
             </div>
-            <div className="lg:col-span-2">
-              <h3 className="text-sm font-semibold text-text mb-6">{pick({ fr: "Formation", en: "Education" })}</h3>
+            <div className="lg:col-span-5">
+              <h3 className={SUBHEAD}>{pick({ fr: "Formation", en: "Education" })}</h3>
               <Timeline entries={EDUCATION} />
-              <h3 className="text-sm font-semibold text-text mt-10 mb-4">{pick({ fr: "Compétences", en: "Skills" })}</h3>
-              <ul className="flex flex-wrap gap-1.5">
+              <h3 className={`${SUBHEAD} mt-14`}>{pick({ fr: "Compétences", en: "Skills" })}</h3>
+              <ul className="flex flex-wrap gap-2">
                 {[
                   "Python",
                   "SQL",
@@ -168,12 +176,12 @@ export function PortfolioJourney() {
                   "AWS",
                   "Product discovery",
                 ].map((s) => (
-                  <li key={s} className="px-2 py-0.5 rounded text-[11px] font-mono text-muted bg-bg-elev border border-border/60">
+                  <li key={s} className="px-2.5 py-1 rounded text-xs font-mono text-muted-strong bg-bg-elev border border-border/60">
                     {s}
                   </li>
                 ))}
               </ul>
-              <p className="text-sm text-muted leading-relaxed mt-4">
+              <p className="text-[15px] text-muted leading-relaxed mt-5">
                 {pick({
                   fr: "Français (langue maternelle), anglais (courant), allemand (B1).",
                   en: "French (native), English (fluent), German (B1).",

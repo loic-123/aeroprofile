@@ -3,6 +3,7 @@ import { FadeIn } from "../ui/FadeIn";
 import { ProjectCard } from "./ProjectCard";
 import { FEATURED } from "./projects";
 import { useLang } from "./lang";
+import { SECTION_Y, SectionHeader, WRAP } from "./layout";
 
 /**
  * Product screenshots shown beside the lead card (AeroJeune Academy): two
@@ -13,7 +14,7 @@ function AcademyPhones() {
   const img = "absolute h-auto rounded-xl border border-border-strong shadow-e3";
   return (
     <div className="flex h-full items-center justify-center px-6 py-8" aria-hidden>
-      <div className="relative w-[88%] max-w-[300px] aspect-[5/6]">
+      <div className="relative w-[88%] max-w-[340px] aspect-[5/6]">
         <img
           src="/portfolio/academy-qcm.webp"
           alt=""
@@ -48,27 +49,21 @@ export function ProjectsShowcase({ onOpen }: Props) {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 scroll-mt-16"
+      className={`${WRAP} ${SECTION_Y} scroll-mt-10`}
     >
       <FadeIn>
-        <p className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-3">
-          {t("portfolio.projects.eyebrow")}
-        </p>
-        <h2
+        <SectionHeader
           id="projects-title"
-          className="font-display text-3xl md:text-4xl text-text tracking-tight mb-4 max-w-3xl text-balance"
-        >
-          {t("portfolio.projects.title")}
-        </h2>
-        <p className="text-[15px] text-muted-strong leading-relaxed max-w-2xl mb-10 md:mb-14">
-          {pick({
+          eyebrow={t("portfolio.projects.eyebrow")}
+          title={t("portfolio.projects.title")}
+          intro={pick({
             fr: "Huit projets menés de bout en bout. Chaque carte ouvre une page dédiée : le problème, ce que fait le produit, puis ce qu'il y a sous le capot.",
             en: "Eight projects taken end to end. Each card opens a dedicated page: the problem, what the product does, then what is under the hood.",
           })}
-        </p>
+        />
       </FadeIn>
       <FadeIn delay={100}>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
           {FEATURED.map((project, i) => (
             <ProjectCard
               key={project.slug}

@@ -8,7 +8,7 @@ interface Props {
   project: FeaturedProject;
   /** Client-side navigation to the project page. */
   onOpen: () => void;
-  /** Lead card: spans two columns on large screens and shows `media` beside the text. */
+  /** Lead card: spans two columns on the three-column grid and shows `media` beside the text. */
   lead?: boolean;
   /** Extra visual for the lead card (product screenshots). */
   media?: ReactNode;
@@ -33,22 +33,22 @@ export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
   return (
     <article
       className={[
-        "portfolio-card group relative flex flex-col overflow-hidden rounded-xl border border-border bg-panel",
+        "portfolio-card group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-panel",
         "transition-colors duration-base hover:border-primary-border hover:bg-panel-2",
         "has-[a.card-link:focus-visible]:outline has-[a.card-link:focus-visible]:outline-2 has-[a.card-link:focus-visible]:outline-offset-2 has-[a.card-link:focus-visible]:outline-primary",
-        lead ? "lg:col-span-2" : "",
+        lead ? "xl:col-span-2" : "",
       ].join(" ")}
     >
-      <div className={lead && media ? "flex flex-1 flex-col sm:flex-row" : "flex flex-1 flex-col"}>
+      <div className={lead && media ? "flex flex-1 flex-col xl:flex-row" : "flex flex-1 flex-col"}>
         <div className="flex flex-1 flex-col min-w-0">
-          <div className="relative h-28 md:h-32 border-b border-border/60 bg-bg-elev overflow-hidden">
+          <div className="relative h-32 md:h-40 border-b border-border/60 bg-bg-elev overflow-hidden">
             <Accent />
           </div>
-          <div className="flex flex-1 flex-col p-6 md:p-7">
-            <p className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-2">
+          <div className="flex flex-1 flex-col p-6 md:p-8">
+            <p className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-3">
               {pick(project.eyebrow)}
             </p>
-            <h3 className="font-display text-2xl md:text-[1.7rem] leading-tight text-text tracking-tight mb-3">
+            <h3 className="font-display text-2xl md:text-3xl leading-tight text-text tracking-tight mb-4">
               <a
                 href={href}
                 onClick={(e) => {
@@ -66,12 +66,12 @@ export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
                 />
               </a>
             </h3>
-            <p className="text-sm md:text-[15px] text-muted-strong leading-relaxed mb-4">{pick(project.pitch)}</p>
+            <p className="text-[15px] md:text-base text-muted-strong leading-relaxed mb-5 text-pretty">{pick(project.pitch)}</p>
             {project.highlight && (
-              <p className="text-sm text-primary-hover leading-relaxed mb-4 font-medium">{pick(project.highlight)}</p>
+              <p className="text-sm md:text-[15px] text-primary-hover leading-relaxed mb-6 font-medium">{pick(project.highlight)}</p>
             )}
             <ul className="flex flex-wrap gap-1.5 mt-auto" aria-label={t("portfolio.projects.stack")}>
-              {project.tags.map((tag) => (
+              {project.tags.slice(0, 4).map((tag) => (
                 <li
                   key={tag}
                   className="px-2 py-0.5 rounded text-[11px] font-mono text-muted bg-bg-elev border border-border/60"
@@ -83,13 +83,13 @@ export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
           </div>
         </div>
         {lead && media && (
-          <div className="relative sm:w-[44%] shrink-0 border-t sm:border-t-0 sm:border-l border-border/60 bg-bg-elev overflow-hidden">
+          <div className="relative md:hidden xl:block xl:w-[42%] shrink-0 border-t xl:border-t-0 xl:border-l border-border/60 bg-bg-elev overflow-hidden">
             {media}
           </div>
         )}
       </div>
 
-      <footer className="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 md:px-7 py-4 border-t border-border/40">
+      <footer className="flex flex-wrap items-center gap-x-5 gap-y-2 px-6 md:px-8 py-5 border-t border-border/40">
         {project.appHref ? (
           <a
             href={project.appHref}
@@ -121,7 +121,7 @@ export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
             <span className="sr-only"> {project.title}</span>
           </a>
         )}
-        <span className="w-full text-[11px] text-muted">{pick(project.context)}</span>
+        <span className="ml-auto text-xs text-muted">{pick(project.context)}</span>
       </footer>
     </article>
   );

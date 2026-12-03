@@ -1,58 +1,56 @@
 import { useTranslation } from "react-i18next";
 import { Activity, Github, Linkedin, Mail } from "lucide-react";
 import { FadeIn } from "../ui/FadeIn";
+import { WRAP } from "./layout";
 
+const LINK =
+  "inline-flex items-center gap-2.5 rounded-md border border-border bg-bg-elev px-5 py-3 text-[15px] text-text transition-colors hover:border-primary-border hover:bg-panel-2";
+
+/** Closing call to action: one wide panel, message on the left, links on the right. */
 export function PortfolioContact() {
   const { t } = useTranslation();
   return (
-    <section id="contact" className="max-w-3xl mx-auto px-4 sm:px-6 py-16 md:py-24 scroll-mt-16">
+    <section id="contact" aria-labelledby="contact-title" className={`${WRAP} pb-20 md:pb-28 scroll-mt-20`}>
       <FadeIn>
-        <div className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-4">
-          {t("portfolio.contact.eyebrow")}
-        </div>
-        <h2 className="font-display text-3xl md:text-4xl text-text tracking-tight mb-4">
-          {t("portfolio.contact.title")}
-        </h2>
-        <p className="text-[15px] text-muted-strong leading-relaxed mb-8 max-w-xl">
-          {t("portfolio.contact.body")}
-        </p>
-      </FadeIn>
-      <FadeIn delay={100}>
-        <div className="flex flex-wrap gap-3">
-          <a
-            href="mailto:loic.bouxirot@gmail.com"
-            className="inline-flex items-center gap-2 rounded-md border border-border bg-panel px-4 py-2.5 text-sm text-text transition-colors hover:border-primary-border hover:bg-panel-2"
-          >
-            <Mail size={14} aria-hidden />
-            loic.bouxirot@gmail.com
-          </a>
-          <a
-            href="https://github.com/loic-123"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-border bg-panel px-4 py-2.5 text-sm text-text transition-colors hover:border-primary-border hover:bg-panel-2"
-          >
-            <Github size={14} aria-hidden />
-            GitHub
-          </a>
-          <a
-            href="https://www.linkedin.com/in/loic-bouxirot"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-border bg-panel px-4 py-2.5 text-sm text-text transition-colors hover:border-primary-border hover:bg-panel-2"
-          >
-            <Linkedin size={14} aria-hidden />
-            LinkedIn
-          </a>
-          <a
-            href="https://www.strava.com/athletes/lbouxirot"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-border bg-panel px-4 py-2.5 text-sm text-text transition-colors hover:border-primary-border hover:bg-panel-2"
-          >
-            <Activity size={14} aria-hidden />
-            Strava
-          </a>
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-panel px-6 py-12 sm:px-10 md:px-16 md:py-20">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-primary/10 blur-[120px]"
+          />
+          <div className="relative grid items-end gap-x-16 gap-y-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-4">
+                {t("portfolio.contact.eyebrow")}
+              </p>
+              <h2
+                id="contact-title"
+                className="font-display text-3xl md:text-5xl leading-[1.08] text-text tracking-tight mb-6 text-balance"
+              >
+                {t("portfolio.contact.title")}
+              </h2>
+              <p className="text-base md:text-[17px] text-muted-strong leading-relaxed max-w-xl text-pretty">
+                {t("portfolio.contact.body")}
+              </p>
+            </div>
+            <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
+              <a href="mailto:loic.bouxirot@gmail.com" className={`${LINK} w-full sm:w-auto lg:w-full lg:justify-center`}>
+                <Mail size={15} aria-hidden />
+                loic.bouxirot@gmail.com
+              </a>
+              <a href="https://www.linkedin.com/in/loic-bouxirot" target="_blank" rel="noopener noreferrer" className={LINK}>
+                <Linkedin size={15} aria-hidden />
+                LinkedIn
+              </a>
+              <a href="https://github.com/loic-123" target="_blank" rel="noopener noreferrer" className={LINK}>
+                <Github size={15} aria-hidden />
+                GitHub
+              </a>
+              <a href="https://www.strava.com/athletes/lbouxirot" target="_blank" rel="noopener noreferrer" className={LINK}>
+                <Activity size={15} aria-hidden />
+                Strava
+              </a>
+            </div>
+          </div>
         </div>
       </FadeIn>
     </section>

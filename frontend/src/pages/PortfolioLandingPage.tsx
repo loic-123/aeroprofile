@@ -10,6 +10,7 @@ import { PortfolioAbout } from "../components/portfolio/PortfolioAbout";
 import { PortfolioContact } from "../components/portfolio/PortfolioContact";
 import { FEATURED, featuredBySlug, projectPath } from "../components/portfolio/projects";
 import { isPlainLeftClick, useLang } from "../components/portfolio/lang";
+import { WRAP } from "../components/portfolio/layout";
 
 /** A project slug, or null for the landing itself. */
 type Route = string | null;
@@ -120,7 +121,7 @@ export function PortfolioLandingPage() {
         {t("portfolio.nav.skip")}
       </a>
       <header className="sticky top-0 z-30 border-b border-border/60 bg-bg/85 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-2 sm:gap-4">
+        <div className={`${WRAP} h-14 flex items-center gap-2 sm:gap-4`}>
           <a
             href="/"
             onClick={(e) => {
@@ -180,7 +181,7 @@ export function PortfolioLandingPage() {
             {next && (
               <nav
                 aria-label={pick({ fr: "Projet suivant", en: "Next project" })}
-                className="max-w-3xl mx-auto px-4 sm:px-6 pb-16 md:pb-20"
+                className={`${WRAP} pb-20 md:pb-28`}
               >
                 <a
                   href={projectPath(next.slug)}
@@ -189,17 +190,17 @@ export function PortfolioLandingPage() {
                     e.preventDefault();
                     go(next.slug);
                   }}
-                  className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-panel px-5 py-4 transition-colors hover:border-primary-border hover:bg-panel-2"
+                  className="group flex items-center justify-between gap-6 rounded-2xl border border-border bg-panel px-6 py-6 md:px-10 md:py-8 transition-colors hover:border-primary-border hover:bg-panel-2"
                 >
                   <span>
-                    <span className="block text-[11px] uppercase tracking-widest text-muted mb-1">
+                    <span className="block text-[11px] uppercase tracking-widest text-muted mb-2">
                       {pick({ fr: "Projet suivant", en: "Next project" })}
                     </span>
-                    <span className="block text-lg font-semibold text-text tracking-tight">{next.title}</span>
-                    <span className="block text-sm text-muted">{pick(next.eyebrow)}</span>
+                    <span className="block font-display text-2xl md:text-3xl text-text tracking-tight">{next.title}</span>
+                    <span className="block text-sm text-muted mt-1">{pick(next.eyebrow)}</span>
                   </span>
                   <ArrowRight
-                    size={18}
+                    size={24}
                     className="shrink-0 text-muted transition-all duration-base group-hover:text-primary group-hover:translate-x-0.5"
                     aria-hidden
                   />
@@ -219,7 +220,7 @@ export function PortfolioLandingPage() {
         )}
       </main>
 
-      <footer className="border-t border-border/60 py-6 px-4 text-center text-xs text-muted space-y-1">
+      <footer className="border-t border-border/60 py-8 px-4 text-center text-xs text-muted space-y-1">
         <div>
           © {year} Loïc Bouxirot · {t("portfolio.footer.tagline")}
         </div>

@@ -1,30 +1,60 @@
 import { FadeIn } from "../ui/FadeIn";
 import { useLang } from "./lang";
+import { WRAP } from "./layout";
+
+const PHOTO = "block w-full rounded-2xl border border-border/60 object-cover";
 
 /**
- * About section of the portfolio landing: a short first-person bio. The
+ * About section of the portfolio landing: a short first-person bio, opened
+ * by a full-bleed cycling photo and set beside a small photo mosaic. The
  * longer AeroProfile origin story stays on the CdA app's own About page
  * (about.p1..p4 i18n keys); this one covers the whole body of work.
+ *
+ * All photos sit below the fold: lazy-loaded, with intrinsic dimensions so
+ * nothing shifts when they arrive.
  */
 export function PortfolioAbout() {
   const { fr } = useLang();
   const name = <span className="text-text font-medium">Loïc</span>;
   return (
-    <section
-      id="about"
-      aria-labelledby="about-title"
-      className="max-w-3xl mx-auto px-4 sm:px-6 py-16 md:py-24 scroll-mt-16"
-    >
-      <FadeIn>
-        <p className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-4">
-          {fr ? "À propos" : "About"}
-        </p>
-        <h2 id="about-title" className="font-display text-3xl md:text-4xl text-text tracking-tight mb-8 text-balance">
-          {fr ? "Une question qui traîne finit souvent en produit." : "A lingering question tends to end up as a product."}
-        </h2>
-      </FadeIn>
-      <FadeIn delay={100}>
-        <div className="space-y-5 text-[15px] leading-relaxed text-muted-strong text-justify hyphens-auto">
+    <section id="about" aria-labelledby="about-title" className="scroll-mt-14">
+      {/* Full-bleed opening photo, faded into the page at both ends. */}
+      <div className="relative overflow-hidden">
+        <img
+          src="/portfolio/ride-corner-1280.webp"
+          srcSet="/portfolio/ride-corner-1280.webp 1280w, /portfolio/ride-corner-2400.webp 2400w"
+          sizes="100vw"
+          alt={
+            fr
+              ? "Loïc en descente, penché dans un virage en sous-bois, sur la GFNY Grand Ballon"
+              : "Loïc descending, leaning into a wooded corner, at the GFNY Grand Ballon"
+          }
+          width={2400}
+          height={1263}
+          loading="lazy"
+          decoding="async"
+          className="block w-full aspect-[19/10] min-h-[320px] max-h-[86svh] object-cover object-[42%_50%]"
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-bg to-transparent" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-1 h-[42%] bg-gradient-to-t from-bg from-[3%] via-bg/70 to-transparent" />
+      </div>
+
+      <div className={`${WRAP} relative -mt-20 md:-mt-32 pb-20 md:pb-28`}>
+        <div className="grid gap-x-16 gap-y-12 lg:grid-cols-12">
+          <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
+            <FadeIn>
+              <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-4">
+                {fr ? "À propos" : "About"}
+              </p>
+              <h2
+                id="about-title"
+                className="font-display text-3xl md:text-5xl leading-[1.08] text-text tracking-tight mb-9 text-balance"
+              >
+                {fr ? "Une question qui traîne finit souvent en produit." : "A lingering question tends to end up as a product."}
+              </h2>
+            </FadeIn>
+            <FadeIn delay={100}>
+              <div className="space-y-5 text-base md:text-[17px] leading-relaxed text-muted-strong text-pretty">
           {fr ? (
             <>
               <p>
@@ -70,8 +100,62 @@ export function PortfolioAbout() {
               </p>
             </>
           )}
+              </div>
+            </FadeIn>
+          </div>
+
+          <FadeIn delay={160} className="lg:col-span-7 lg:pt-36">
+            <figure className="m-0">
+              <div className="grid grid-cols-2 gap-3 md:gap-4">
+                <img
+                  src="/portfolio/ride-profile.webp"
+                  alt={
+                    fr
+                      ? "Loïc de profil sur son vélo Canyon vert d'eau, sous le sommet du Grand Ballon"
+                      : "Loïc in profile on his sea-green Canyon bike, below the Grand Ballon summit"
+                  }
+                  width={1100}
+                  height={735}
+                  loading="lazy"
+                  decoding="async"
+                  className={`${PHOTO} col-span-2 aspect-[16/9]`}
+                />
+                <img
+                  src="/portfolio/ride-mountain.webp"
+                  alt={
+                    fr
+                      ? "Loïc en montée, les crêtes des Vosges à l'arrière-plan"
+                      : "Loïc climbing, with the Vosges ridges in the background"
+                  }
+                  width={1200}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className={`${PHOTO} aspect-[4/3]`}
+                />
+                <img
+                  src="/portfolio/ride-panorama.webp"
+                  alt={
+                    fr
+                      ? "Loïc sur une route de crête, au-dessus des vallées vosgiennes"
+                      : "Loïc on a ridge road above the Vosges valleys"
+                  }
+                  width={1100}
+                  height={735}
+                  loading="lazy"
+                  decoding="async"
+                  className={`${PHOTO} aspect-[4/3]`}
+                />
+              </div>
+              <figcaption className="mt-4 text-[13px] text-muted">
+                {fr
+                  ? "GFNY Grand Ballon, massif des Vosges, juillet 2026."
+                  : "GFNY Grand Ballon, Vosges mountains, July 2026."}
+              </figcaption>
+            </figure>
+          </FadeIn>
         </div>
-      </FadeIn>
+      </div>
     </section>
   );
 }

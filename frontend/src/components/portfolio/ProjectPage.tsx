@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight, Github, Lock } from "lucide-react";
 import type { ReactNode } from "react";
 import { FadeIn } from "../ui/FadeIn";
 import { isPlainLeftClick } from "./lang";
+import { WRAP } from "./layout";
 
 export interface ProjectSection {
   title: string;
@@ -109,68 +110,93 @@ export function ProjectPage({
 
   const portrait = shots?.length ? shots[0].height > shots[0].width : false;
 
+  // Editorial two-column sections: the heading sits in a left rail and the
+  // text in a column capped at a comfortable measure, so the page uses the
+  // screen width without stretching lines of prose across it.
+  const section = (s: ProjectSection, Heading: "h2" | "h3") => (
+    <section key={s.title} className="grid gap-x-12 gap-y-3 border-t border-border/60 py-10 md:py-12 lg:grid-cols-12">
+      <Heading className="lg:col-span-4 font-display text-2xl md:text-3xl leading-tight text-text tracking-tight text-balance">
+        {s.title}
+      </Heading>
+      <div className="lg:col-span-8 max-w-[70ch] text-base md:text-[17px] text-muted-strong leading-relaxed space-y-4 text-pretty">
+        {s.body}
+      </div>
+    </section>
+  );
+
   return (
-    <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-      {backLink(12, "inline-flex items-center gap-1.5 text-xs text-muted hover:text-text transition-colors mb-8")}
+    <article className={`${WRAP} py-10 md:py-14`}>
+      {backLink(13, "inline-flex items-center gap-1.5 text-sm text-muted hover:text-text transition-colors mb-10")}
 
       <FadeIn>
-        <header>
+        <header className="grid items-end gap-x-12 gap-y-10 lg:grid-cols-12 mb-12 md:mb-16">
+          <div className="lg:col-span-7">
+            <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-4">{eyebrow}</p>
+            <h1
+              tabIndex={-1}
+              className="font-display text-5xl md:text-6xl xl:text-7xl leading-[1.04] text-text tracking-tight mb-6 text-balance focus-visible:outline-none"
+            >
+              {title}
+            </h1>
+            <p className="text-lg md:text-xl text-muted-strong leading-relaxed mb-8 max-w-[62ch] text-pretty">
+              {tagline}
+            </p>
+            {(primaryButton || repoUrl) && (
+              <div className="flex flex-wrap items-center gap-3 mb-8">
+                {primaryButton}
+                {repoUrl && (
+                  <a
+                    href={repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border bg-panel text-sm text-text transition-colors hover:border-primary-border hover:bg-panel-2"
+                  >
+                    <Github size={14} aria-hidden />
+                    GitHub
+                  </a>
+                )}
+              </div>
+            )}
+            <ul className="flex flex-wrap gap-2">
+              {tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="px-2.5 py-1 rounded text-xs font-mono text-muted bg-bg-elev border border-border/60"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
           {visual && (
-            <div className="relative h-28 md:h-32 mb-6 rounded-xl overflow-hidden border border-border/60 bg-bg-elev">
+            <div className="relative lg:col-span-5 h-36 md:h-48 lg:h-64 rounded-2xl overflow-hidden border border-border/60 bg-bg-elev">
               {visual}
             </div>
           )}
-          <p className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-3">{eyebrow}</p>
-          <h1
-            tabIndex={-1}
-            className="font-display text-4xl md:text-5xl leading-[1.05] text-text tracking-tight mb-4 text-balance focus-visible:outline-none"
-          >
-            {title}
-          </h1>
-          <p className="text-lg text-muted-strong leading-relaxed mb-6 text-pretty">{tagline}</p>
-          {(primaryButton || repoUrl) && (
-            <div className="flex flex-wrap items-center gap-3 mb-6">
-              {primaryButton}
-              {repoUrl && (
-                <a
-                  href={repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border bg-panel text-sm text-text transition-colors hover:border-primary-border hover:bg-panel-2"
-                >
-                  <Github size={14} aria-hidden />
-                  GitHub
-                </a>
-              )}
-            </div>
-          )}
-          <ul className="flex flex-wrap gap-1.5 mb-8">
-            {tags.map((tag) => (
-              <li
-                key={tag}
-                className="px-2 py-0.5 rounded text-[11px] font-mono text-muted bg-bg-elev border border-border/60"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-          {facts && facts.length > 0 && (
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border mb-10">
-              {facts.map((f) => (
-                <div key={f.label} className="bg-panel px-5 py-4">
-                  <dt className="text-[11px] uppercase tracking-widest text-muted mb-1">{f.label}</dt>
-                  <dd className="text-sm text-text leading-snug">{f.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
         </header>
+
+        {facts && facts.length > 0 && (
+          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-border bg-border mb-12 md:mb-16">
+            {facts.map((f) => (
+              <div key={f.label} className="bg-panel px-6 py-5 md:py-6">
+                <dt className="text-[11px] uppercase tracking-widest text-muted mb-2">{f.label}</dt>
+                <dd className="text-[15px] text-text leading-snug">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </FadeIn>
 
       {shots && shots.length > 0 && (
         <FadeIn delay={60}>
-          <section aria-label={shotsHeading} className="mb-12">
-            <div className={portrait ? "grid grid-cols-2 sm:grid-cols-4 gap-3" : "space-y-4"}>
+          <section aria-label={shotsHeading} className="mb-12 md:mb-16">
+            <div
+              className={
+                portrait
+                  ? "mx-auto grid max-w-[1180px] grid-cols-2 gap-4 md:grid-cols-4 md:gap-6"
+                  : "mx-auto max-w-[1264px] space-y-6"
+              }
+            >
               {shots.map((s) => (
                 <figure key={s.src} className="m-0">
                   <img
@@ -180,10 +206,10 @@ export function ProjectPage({
                     height={s.height}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-auto rounded-xl border border-border-strong shadow-e2"
+                    className="w-full h-auto rounded-2xl border border-border-strong shadow-e3"
                   />
                   {s.caption && (
-                    <figcaption className="mt-2 text-xs text-muted leading-relaxed">{s.caption}</figcaption>
+                    <figcaption className="mt-3 text-[13px] text-muted leading-relaxed">{s.caption}</figcaption>
                   )}
                 </figure>
               ))}
@@ -193,38 +219,18 @@ export function ProjectPage({
       )}
 
       <FadeIn delay={80}>
-        <div className="space-y-8">
-          {overview.map((s) => (
-            <section key={s.title}>
-              <h2 className="font-display text-2xl text-text tracking-tight mb-2">{s.title}</h2>
-              <div className="text-[15px] text-muted-strong leading-relaxed space-y-3 text-justify hyphens-auto">
-                {s.body}
-              </div>
-            </section>
-          ))}
-        </div>
+        <div>{overview.map((s) => section(s, "h2"))}</div>
       </FadeIn>
 
       <FadeIn delay={140}>
-        <div className="mt-12 pt-8 border-t border-border/60">
-          <h2 className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-6">
-            {technicalHeading}
-          </h2>
-          <div className="space-y-8">
-            {technical.map((s) => (
-              <section key={s.title}>
-                <h3 className="font-display text-xl text-text tracking-tight mb-2">{s.title}</h3>
-                <div className="text-[15px] text-muted-strong leading-relaxed space-y-3 text-justify hyphens-auto">
-                  {s.body}
-                </div>
-              </section>
-            ))}
-          </div>
+        <div className="mt-10 md:mt-16">
+          <h2 className="text-xs uppercase tracking-widest text-primary font-semibold mb-6">{technicalHeading}</h2>
+          <div>{technical.map((s) => section(s, "h3"))}</div>
         </div>
       </FadeIn>
 
       <FadeIn delay={200}>
-        <div className="mt-12 pt-8 border-t border-border/60 flex flex-wrap items-center gap-4">
+        <div className="pt-10 border-t border-border/60 flex flex-wrap items-center gap-5">
           {primaryButton}
           {backLink(14, "inline-flex items-center gap-1.5 text-sm text-muted hover:text-text transition-colors")}
         </div>

@@ -4,9 +4,13 @@ import { FadeIn } from "../ui/FadeIn";
 import { WRAP } from "./layout";
 
 const LINK =
-  "inline-flex items-center gap-2.5 rounded-md border border-border bg-bg-elev px-5 py-3 text-[15px] text-text transition-colors hover:border-primary-border hover:bg-panel-2";
+  "inline-flex items-center justify-center gap-2.5 rounded-md border border-border bg-bg-elev px-3 py-3.5 text-[15px] text-text transition-colors hover:border-primary-border hover:bg-panel-2";
 
-/** Closing call to action: one wide panel, message on the left, links on the right. */
+/**
+ * Closing call to action: one wide panel, message on the left, links on the
+ * right. The links share one grid so every edge lines up: the e-mail spans
+ * the full width, the three profiles sit below in equal columns.
+ */
 export function PortfolioContact() {
   const { t } = useTranslation();
   return (
@@ -17,7 +21,7 @@ export function PortfolioContact() {
             aria-hidden
             className="pointer-events-none absolute -right-40 -top-40 h-[480px] w-[480px] rounded-full bg-primary/10 blur-[120px]"
           />
-          <div className="relative grid items-end gap-x-16 gap-y-10 lg:grid-cols-12">
+          <div className="relative grid items-center gap-x-16 gap-y-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-4">
                 {t("portfolio.contact.eyebrow")}
@@ -32,8 +36,11 @@ export function PortfolioContact() {
                 {t("portfolio.contact.body")}
               </p>
             </div>
-            <div className="lg:col-span-5 flex flex-wrap gap-3 lg:justify-end">
-              <a href="mailto:loic.bouxirot@gmail.com" className={`${LINK} w-full sm:w-auto lg:w-full lg:justify-center`}>
+            <div className="lg:col-span-5 grid grid-cols-3 gap-3">
+              <a
+                href="mailto:loic.bouxirot@gmail.com"
+                className="col-span-3 inline-flex items-center justify-center gap-2.5 rounded-md bg-primary px-5 py-4 text-base font-medium text-primary-fg transition-colors hover:bg-primary-hover"
+              >
                 <Mail size={15} aria-hidden />
                 loic.bouxirot@gmail.com
               </a>

@@ -41,9 +41,24 @@ export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
     >
       <div className={lead && media ? "flex flex-1 flex-col xl:flex-row" : "flex flex-1 flex-col"}>
         <div className="flex flex-1 flex-col min-w-0">
-          <div className="relative h-32 md:h-40 border-b border-border/60 bg-bg-elev overflow-hidden">
-            <Accent />
-          </div>
+          {project.cover ? (
+            <div className="border-b border-border/60 bg-bg-elev overflow-hidden">
+              {/* Decorative: the card title names the product. Below the fold, so lazy. */}
+              <img
+                src={project.cover}
+                alt=""
+                width={1264}
+                height={790}
+                loading="lazy"
+                decoding="async"
+                className="block w-full aspect-[2/1] object-cover object-top transition-transform duration-slow group-hover:scale-[1.02]"
+              />
+            </div>
+          ) : (
+            <div className="relative aspect-[2/1] border-b border-border/60 bg-bg-elev overflow-hidden">
+              <Accent />
+            </div>
+          )}
           <div className="flex flex-1 flex-col p-6 md:p-8">
             <p className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-3">
               {pick(project.eyebrow)}
@@ -66,20 +81,10 @@ export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
                 />
               </a>
             </h3>
-            <p className="text-[15px] md:text-base text-muted-strong leading-relaxed mb-5 text-pretty">{pick(project.pitch)}</p>
+            <p className="text-[15px] md:text-base text-muted-strong leading-relaxed mb-4 text-pretty">{pick(project.pitch)}</p>
             {project.highlight && (
-              <p className="text-sm md:text-[15px] text-primary-hover leading-relaxed mb-6 font-medium">{pick(project.highlight)}</p>
+              <p className="text-sm md:text-[15px] text-primary-hover leading-relaxed font-medium">{pick(project.highlight)}</p>
             )}
-            <ul className="flex flex-wrap gap-1.5 mt-auto" aria-label={t("portfolio.projects.stack")}>
-              {project.tags.slice(0, 4).map((tag) => (
-                <li
-                  key={tag}
-                  className="px-2 py-0.5 rounded text-[11px] font-mono text-muted bg-bg-elev border border-border/60"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
         {lead && media && (

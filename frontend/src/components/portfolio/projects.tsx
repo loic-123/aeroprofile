@@ -33,18 +33,21 @@ export interface FeaturedProject {
   title: string;
   /** Short category line above the title. */
   eyebrow: L;
+  /** One plain sentence: what it is and who it is for. Details live on the project page. */
   pitch: L;
   /** One proof point, shown in the brand colour. */
   highlight?: L;
   /** Where and when: employer, school or "personal project", plus status. */
   context: L;
-  tags: string[];
   /** Public URL of the running product. Omit when there is nothing a visitor can open. */
   appHref?: string;
   /** Shown instead of the app link when the product is not publicly accessible. */
   privateNote?: L;
   /** Public repository only. */
   repoHref?: string;
+  /** Real screenshot of the product, shown at the top of the card. Private
+   *  products without a publishable capture fall back to `Accent`. */
+  cover?: string;
   Accent: ComponentType;
   Page: ComponentType<{ onBack: () => void }>;
 }
@@ -55,16 +58,16 @@ export const FEATURED: FeaturedProject[] = [
     title: "AeroJeune Academy",
     eyebrow: { fr: "E-learning · en production", en: "E-learning · live product" },
     pitch: {
-      fr: "« Le Duolingo du BIA » : une application pour préparer le brevet d'initiation aéronautique. 202 leçons, plus de 2 300 questions, examen blanc chronométré, simulateur d'instruments, tuteur IA et défis entre élèves. Sur le web et Google Play, avec abonnement payant.",
-      en: "\"Duolingo for the BIA\": an app to prepare the French aviation initiation certificate. 202 lessons, 2,300+ questions, a timed mock exam, an instrument simulator, an AI tutor and challenges between students. On the web and Google Play, with a paid subscription.",
+      fr: "L'application de révision du brevet d'initiation aéronautique (BIA) : leçons courtes, quiz, examen blanc et tuteur IA, sur le web et Android.",
+      en: "The revision app for the French aviation initiation certificate (BIA): short lessons, quizzes, a mock exam and an AI tutor, on the web and Android.",
     },
     highlight: {
-      fr: "Conçue et développée en solo : plus de 250 apprenants actifs chaque semaine, 25 000 réponses aux quiz.",
-      en: "Designed and built solo: 250+ weekly active learners, 25,000 quiz answers.",
+      fr: "Conçue et développée en solo : plus de 250 apprenants actifs chaque semaine.",
+      en: "Designed and built solo: 250+ weekly active learners.",
     },
     context: { fr: "AeroJeune · depuis sept. 2026 · en production", en: "AeroJeune · since Sept. 2026 · in production" },
-    tags: ["React 19", "FastAPI", "PostgreSQL + pgvector", "Claude (RAG)", "Stripe", "PWA + Android"],
     appHref: "https://academy.aerojeune.fr/",
+    cover: "/portfolio/shot-academy.webp",
     Accent: FlightAccent,
     Page: ProjectAcademyPage,
   },
@@ -73,16 +76,16 @@ export const FEATURED: FeaturedProject[] = [
     title: "DropWise",
     eyebrow: { fr: "Hackathon HEC Paris · 1er sur 18", en: "HEC Paris hackathon · 1st of 18" },
     pitch: {
-      fr: "Photographie un objet que tu allais jeter : DropWise l'identifie, estime sa valeur et recommande de le vendre, le donner, le réparer ou le recycler, avec le coût en minutes de chaque option et de vrais points de collecte issus des données ouvertes de l'ADEME.",
-      en: "Photograph something you were about to throw away: DropWise identifies it, estimates its value and recommends selling, donating, repairing or recycling, with the cost in minutes of each option and real collection points from ADEME open data.",
+      fr: "Photographie un objet que tu allais jeter : l'application dit s'il vaut mieux le vendre, le donner, le réparer ou le recycler, et où.",
+      en: "Photograph something you were about to throw away: the app says whether to sell, donate, repair or recycle it, and where.",
     },
     highlight: {
-      fr: "Projet vainqueur de l'AI-ckathon HEC Paris. Produit et ingénierie livrés en 4 jours, en ligne sur dropwise.fr.",
-      en: "Winning project of the HEC Paris AI-ckathon. Product and engineering shipped in 4 days, live at dropwise.fr.",
+      fr: "1er sur 18 à l'AI-ckathon HEC Paris, livré en 4 jours.",
+      en: "1st of 18 at the HEC Paris AI-ckathon, shipped in 4 days.",
     },
     context: { fr: "HEC Paris · sept. 2026 · équipe de 6", en: "HEC Paris · Sept. 2026 · team of 6" },
-    tags: ["Next.js 16", "Claude (vision)", "ADEME open data", "PostgreSQL", "Docker"],
     appHref: "https://dropwise.fr/",
+    cover: "/portfolio/shot-dropwise.webp",
     Accent: RoutingAccent,
     Page: ProjectDropwisePage,
   },
@@ -91,17 +94,17 @@ export const FEATURED: FeaturedProject[] = [
     title: "AeroProfile",
     eyebrow: { fr: "Aérodynamique · open source", en: "Aerodynamics · open source" },
     pitch: {
-      fr: "Charge un .fit, .gpx ou .tcx et obtiens ton coefficient de traînée aérodynamique (CdA) avec une incertitude calibrée. Sans vélodrome, sans protocole. Un solveur vent et traînée conjoint sépare honnêtement les deux.",
-      en: "Drop a .fit, .gpx or .tcx file and get your aerodynamic drag coefficient (CdA) with calibrated uncertainty. No velodrome, no protocol. A joint wind and drag solver honestly disentangles the two.",
+      fr: "Mesure la traînée aérodynamique d'un cycliste (CdA) à partir d'un simple fichier de sortie, sans soufflerie ni vélodrome.",
+      en: "Measures a cyclist's aerodynamic drag (CdA) from an ordinary ride file, with no wind tunnel or velodrome.",
     },
     highlight: {
-      fr: "Un problème inverse traité proprement : solveur bayésien vent et traînée, méta-analyse multi-sorties, 14 articles de méthodologie.",
-      en: "An inverse problem done properly: a Bayesian wind and drag solver, multi-ride meta-analysis, 14 methodology articles.",
+      fr: "Solveur bayésien vent et traînée, open source, 14 articles de méthode.",
+      en: "Bayesian wind and drag solver, open source, 14 methodology articles.",
     },
     context: { fr: "Projet personnel · depuis avr. 2026 · en production", en: "Personal project · since Apr. 2026 · in production" },
-    tags: ["Python", "FastAPI", "React", "SciPy", "Docker"],
     appHref: "https://app.aeroprofile.cc/",
     repoHref: "https://github.com/loic-123/aeroprofile",
+    cover: "/portfolio/shot-aeroprofile.webp",
     Accent: WindAccent,
     Page: ProjectAeroprofilePage,
   },
@@ -110,17 +113,17 @@ export const FEATURED: FeaturedProject[] = [
     title: "HRV Analysis",
     eyebrow: { fr: "Physiologie · open source", en: "Physiology · open source" },
     pitch: {
-      fr: "Dépose un enregistrement Polar H10 et obtiens ton HRV orthostatique, ta typologie de fatigue Schmitt, un score de readiness, la détection de saturation et une explication IA. L'analyse que ta montre ne fait pas.",
-      en: "Drop a Polar H10 recording and get your orthostatic HRV, Schmitt fatigue typology, a readiness score, saturation detection and an AI-generated explanation. The analysis your watch doesn't do.",
+      fr: "Analyse la variabilité cardiaque du matin pour dire si le corps est prêt à s'entraîner, à partir d'un enregistrement Polar H10.",
+      en: "Analyses morning heart-rate variability to tell whether the body is ready to train, from a Polar H10 recording.",
     },
     highlight: {
-      fr: "Un score quotidien de disponibilité à l'entraînement, validé sur 115 jours (AUC 0,91), poussé automatiquement sur intervals.icu.",
-      en: "A daily training-availability score, validated over 115 days (AUC 0.91), pushed automatically to intervals.icu.",
+      fr: "Score quotidien validé sur 115 jours (AUC 0,91).",
+      en: "Daily score validated over 115 days (AUC 0.91).",
     },
     context: { fr: "Projet personnel · depuis mai 2026 · en production", en: "Personal project · since May 2026 · in production" },
-    tags: ["Python", "FastAPI", "React", "Signal Processing", "Claude API"],
     appHref: "https://hrv.aeroprofile.cc/",
     repoHref: "https://github.com/loic-123/hrv-analysis",
+    cover: "/portfolio/shot-hrv.webp",
     Accent: HrvAccent,
     Page: ProjectHrvPage,
   },
@@ -129,15 +132,14 @@ export const FEATURED: FeaturedProject[] = [
     title: "Force Max",
     eyebrow: { fr: "PWA hors-ligne · musculation", en: "Offline PWA · strength training" },
     pitch: {
-      fr: "Le programme de musculation de mon coach vivait dans un classeur Excel, pénible à utiliser à la salle. Force Max en fait une application mobile hors-ligne : la séance du jour, la saisie en quelques gestes, et la consigne suivante calculée exactement comme le classeur.",
-      en: "My coach's strength programme lived in an Excel workbook, painful to use at the gym. Force Max turns it into an offline mobile app: today's session, logging in a few taps, and the next target computed exactly like the workbook.",
+      fr: "Le programme de musculation de mon coach, passé d'un classeur Excel à une application mobile utilisable sans réseau à la salle.",
+      en: "My coach's strength programme, moved from an Excel workbook to a mobile app that works with no network at the gym.",
     },
     highlight: {
-      fr: "Moteur de règles vérifié contre l'Excel d'origine : 841 633 valeurs comparées, 0 écart.",
-      en: "Rules engine verified against the original Excel: 841,633 values compared, 0 differences.",
+      fr: "841 633 valeurs comparées à l'Excel d'origine, 0 écart.",
+      en: "841,633 values compared with the original Excel, 0 differences.",
     },
     context: { fr: "Projet personnel · oct. 2026 · en production", en: "Personal project · Oct. 2026 · in production" },
-    tags: ["TypeScript", "React 19", "Hono", "SQLite", "PWA", "Vitest"],
     privateNote: { fr: "Accès sur invitation", en: "Invitation only" },
     Accent: StrengthAccent,
     Page: ProjectForceMaxPage,
@@ -147,16 +149,16 @@ export const FEATURED: FeaturedProject[] = [
     title: "NUMMUS",
     eyebrow: { fr: "Product sprint · Imperial College", en: "Product sprint · Imperial College" },
     pitch: {
-      fr: "Une plateforme d'intelligence fiscale pour les hauts revenus britanniques, piégés par un taux marginal effectif de 60 %. Un sprint produit complet en équipe de 5 : hypothèses critiques, validation par la donnée, pivot, puis MVP.",
-      en: "A tax-intelligence platform for UK high earners caught in a 60% effective marginal rate. A full product sprint in a team of 5: critical assumptions, data-driven validation, a pivot, then an MVP.",
+      fr: "Un outil pour aider les salariés britanniques à éviter le piège fiscal des 60 %. Sprint produit en équipe de 5 : hypothèses, tests, pivot, MVP.",
+      en: "A tool to help UK employees avoid the 60% tax trap. A product sprint in a team of 5: assumptions, tests, pivot, MVP.",
     },
     highlight: {
-      fr: "5 077 posts Reddit classés par NLP pour tester l'hypothèse centrale : réfutée, d'où le pivot. 52 inscrits en liste d'attente sans acquisition payante.",
-      en: "5,077 Reddit posts classified with NLP to test the core assumption: rejected, hence the pivot. 52 waitlist sign-ups with zero paid acquisition.",
+      fr: "Hypothèse centrale réfutée sur 5 077 posts analysés ; 52 inscrits en liste d'attente.",
+      en: "Core assumption rejected on 5,077 analysed posts; 52 waitlist sign-ups.",
     },
     context: { fr: "Imperial College London · févr. à avr. 2026 · équipe de 5", en: "Imperial College London · Feb. to Apr. 2026 · team of 5" },
-    tags: ["React", "TypeScript", "Python", "Claude (NLP)", "Product discovery"],
     appHref: "https://venture-hackathon-imperial.vercel.app/",
+    cover: "/portfolio/shot-nummus.webp",
     Accent: TaxAccent,
     Page: ProjectNummusPage,
   },
@@ -165,13 +167,13 @@ export const FEATURED: FeaturedProject[] = [
     title: "Lokii",
     eyebrow: { fr: "SaaS full-stack · immobilier", en: "Full-stack SaaS · housing" },
     pitch: {
-      fr: "Une plateforme web complète pour centraliser une recherche d'appartement : agréger les annonces, calculer les vrais temps de trajet, analyser chaque bien par IA, monter son dossier locataire. Avec une extension navigateur pour importer une annonce en un clic.",
-      en: "A complete web platform to centralise an apartment search: aggregate listings, compute real commute times, analyse each place with AI, assemble the tenant file. With a browser extension to import a listing in one click.",
+      fr: "Une plateforme pour mener sa recherche d'appartement : annonces centralisées, vrais temps de trajet, analyse de chaque bien par IA, dossier locataire.",
+      en: "A platform to run an apartment search: listings in one place, real commute times, AI analysis of each place, tenant file.",
     },
     context: { fr: "Projet personnel · depuis mars 2026 · en production", en: "Personal project · since Mar. 2026 · in production" },
-    tags: ["Next.js", "TypeScript", "Supabase", "Claude Haiku", "Leaflet"],
     // The Vercel address keeps working whether or not the custom domain is renewed.
     appHref: "https://dossier-appart.vercel.app/",
+    cover: "/portfolio/shot-lokii.webp",
     Accent: MapAccent,
     Page: ProjectLokiiPage,
   },
@@ -180,15 +182,14 @@ export const FEATURED: FeaturedProject[] = [
     title: "Intervals Dashboard",
     eyebrow: { fr: "Analyse d'entraînement · FIT", en: "Training analysis · FIT" },
     pitch: {
-      fr: "Un dashboard d'entraînement branché sur intervals.icu qui lit le fichier FIT brut pour révéler les Cycling Dynamics (efficacité du couple, fluidité de pédalage, asymétrie gauche/droite) qu'aucune plateforme grand public n'expose.",
-      en: "A training dashboard wired to intervals.icu that reads the raw FIT file to reveal Cycling Dynamics (torque effectiveness, pedal smoothness, left/right asymmetry) that no consumer platform exposes.",
+      fr: "Un tableau de bord d'entraînement cycliste qui exploite les données de pédalage que les plateformes grand public n'affichent pas.",
+      en: "A cycling training dashboard that uses the pedalling data consumer platforms do not show.",
     },
     highlight: {
-      fr: "Extraction des dynamiques de pédalage Assioma du FIT, avec alerte d'asymétrie lap par lap.",
-      en: "Assioma pedal dynamics extracted from the FIT, with lap-by-lap asymmetry alerts.",
+      fr: "Alerte d'asymétrie gauche/droite tour par tour.",
+      en: "Lap-by-lap left/right asymmetry alerts.",
     },
     context: { fr: "Projet personnel · août 2026 · en production", en: "Personal project · Aug. 2026 · in production" },
-    tags: ["Python", "FastAPI", "React", "Recharts", "FIT parsing", "Docker"],
     privateNote: { fr: "Application privée", en: "Private application" },
     Accent: DashboardAccent,
     Page: ProjectDashboardPage,
@@ -211,14 +212,13 @@ export const CATEGORY_LABEL: Record<OtherCategory, L> = {
   research: { fr: "Recherche & ML", en: "Research & ML" },
 };
 
+/** A smaller project: a name, where it comes from and one sentence. Kept
+ *  deliberately light so the list can be scanned in a few seconds. */
 export interface OtherProject {
   title: string;
   category: OtherCategory;
   context: L;
-  description: L;
-  /** One verifiable proof point. */
-  fact?: L;
-  tags: string[];
+  summary: L;
   links?: { label: L; href: string; repo?: boolean }[];
 }
 
@@ -229,69 +229,48 @@ export const OTHER: OtherProject[] = [
   {
     title: "Facile",
     category: "ai",
-    context: { fr: "HEC Paris · nov. 2026", en: "HEC Paris · Nov. 2026" },
-    description: {
-      fr: "Prototype de test pour une expérience avec des personnes de 70 ans et plus : un bac à sable d'outils de téléphone simulés et un assistant IA qui guide pas à pas en surlignant le bouton à toucher. Les garde-fous sont dans le code, pas dans le modèle : Claude choisit un guide écrit à la main, il n'en rédige jamais les étapes.",
-      en: "A test prototype for an experiment with people aged 70 and over: a sandbox of simulated phone tools and an AI assistant that guides step by step, highlighting the button to press. Guardrails live in code, not in the model: Claude picks a hand-written guide, it never writes the steps.",
+    context: { fr: "HEC Paris · 2026", en: "HEC Paris · 2026" },
+    summary: {
+      fr: "Un assistant IA qui guide pas à pas des personnes de plus de 70 ans sur leur téléphone. Prototype pour une expérience de recherche.",
+      en: "An AI assistant that guides people over 70 step by step on their phone. A prototype for a research experiment.",
     },
-    fact: {
-      fr: "Tenue en charge mesurée : 100 téléphones simultanés, 3 876 requêtes, 0 erreur.",
-      en: "Measured under load: 100 simultaneous phones, 3,876 requests, 0 errors.",
-    },
-    tags: ["React 19", "Hono", "Claude Haiku", "Playwright", "Accessibilité"],
   },
   {
     title: "Odyssey 3.14",
     category: "ai",
-    context: { fr: "HEC Paris · oct. 2026", en: "HEC Paris · Oct. 2026" },
-    description: {
-      fr: "Une application pédagogique qui entraîne à une méthode d'innovation de business model : l'étudiant propose d'abord, l'IA challenge ensuite, puis un « board » de quatre personas IA (finance, RSE, métier historique, client) rend un verdict go, pivot ou no-go.",
-      en: "A teaching app that coaches students through a business-model innovation method: the student proposes first, the AI challenges second, then a \"board\" of four AI personas (finance, CSR, legacy business, customer) returns a go, pivot or no-go verdict.",
+    context: { fr: "HEC Paris · 2026", en: "HEC Paris · 2026" },
+    summary: {
+      fr: "Une application pédagogique où un jury de personas IA challenge le business model proposé par l'étudiant.",
+      en: "A teaching app where a board of AI personas challenges the business model the student proposes.",
     },
-    fact: {
-      fr: "Citations ancrées aux supports du cours et vérifiées par un test ; plafond de dépense quotidien ; moins d'un dollar par session complète.",
-      en: "Quotes anchored to the course material and checked by a test; a daily spend cap; under a dollar per full session.",
-    },
-    tags: ["React 19", "FastAPI", "Claude", "SSE", "Prompt caching"],
   },
   {
     title: "Connecteurs MCP personnels",
     category: "ai",
-    context: { fr: "Projet personnel · nov. 2026", en: "Personal project · Nov. 2026" },
-    description: {
-      fr: "Des serveurs MCP auto-hébergés qui donnent à Claude un accès en lecture seule à mes propres données : comptes bancaires via l'open banking (DSP2), messagerie, données d'entraînement et de santé. La lecture seule est imposée par le code et vérifiée par des tests ; accès OAuth limité à un seul compte, filtrage IP, données chiffrées.",
-      en: "Self-hosted MCP servers that give Claude read-only access to my own data: bank accounts through open banking (PSD2), messaging, training and health data. Read-only is enforced in code and checked by tests; OAuth access restricted to a single account, IP filtering, encrypted data.",
+    context: { fr: "Projet personnel · 2026", en: "Personal project · 2026" },
+    summary: {
+      fr: "Des connecteurs auto-hébergés qui donnent à Claude un accès en lecture seule à mes données : banque, entraînement, santé.",
+      en: "Self-hosted connectors that give Claude read-only access to my own data: banking, training, health.",
     },
-    fact: {
-      fr: "Connecteur bancaire : environ 130 tests, intégration continue, conteneurs sans privilèges.",
-      en: "Banking connector: about 130 tests, continuous integration, unprivileged containers.",
-    },
-    tags: ["Python", "FastMCP", "OAuth 2.1", "Docker", "Traefik"],
   },
   {
     title: "Climat France",
     category: "ai",
-    context: { fr: "Projet personnel · mars 2026", en: "Personal project · Mar. 2026" },
-    description: {
-      fr: "Une carte interactive du climat de la France métropolitaine (données ouvertes Météo-France, 2010-2024) pour choisir où vivre : 10 indicateurs, interpolation spatiale à partir d'environ 2 000 stations, score composite personnalisable et assistant IA qui traduit des préférences en pondérations.",
-      en: "An interactive climate map of mainland France (Météo-France open data, 2010-2024) to help choose where to live: 10 indicators, spatial interpolation from about 2,000 stations, a customisable composite score and an AI assistant that turns preferences into weights.",
+    context: { fr: "Projet personnel · 2026", en: "Personal project · 2026" },
+    summary: {
+      fr: "Une carte interactive du climat français pour choisir où vivre, à partir des données ouvertes de Météo-France.",
+      en: "An interactive map of the French climate to help choose where to live, built on Météo-France open data.",
     },
-    fact: {
-      fr: "Un produit freemium complet : connexion Google, abonnement Stripe, comparaison de villes.",
-      en: "A complete freemium product: Google sign-in, Stripe subscription, city comparison.",
-    },
-    tags: ["JavaScript", "Leaflet", "Python", "Supabase", "Stripe"],
     links: [{ label: OPEN, href: "https://carte-climat-france.vercel.app/" }],
   },
   {
     title: "CourseNotes AI",
     category: "ai",
-    context: { fr: "Projet personnel · janv. 2026", en: "Personal project · Jan. 2026" },
-    description: {
-      fr: "Dépose un cours (PDF, DOCX ou image) et obtiens des notes détaillées, un quiz interactif et une fiche visuelle générée par IA, avec une galerie publique de fiches. Paiement à l'usage ou clé API personnelle, OCR pour les documents scannés.",
-      en: "Upload a lecture (PDF, DOCX or image) and get detailed notes, an interactive quiz and an AI-generated visual study sheet, with a public gallery. Pay per use or bring your own API key, OCR for scanned documents.",
+    context: { fr: "Projet personnel · 2026", en: "Personal project · 2026" },
+    summary: {
+      fr: "Dépose un cours et obtiens des notes détaillées, un quiz et une fiche de révision.",
+      en: "Upload a lecture and get detailed notes, a quiz and a study sheet.",
     },
-    tags: ["Next.js", "Supabase", "Claude", "Stripe"],
     links: [
       { label: OPEN, href: "https://course-note-ai.vercel.app/" },
       { label: CODE, href: "https://github.com/loic-123/courseNoteAI", repo: true },
@@ -300,57 +279,37 @@ export const OTHER: OtherProject[] = [
   {
     title: "Correction automatique d'annales",
     category: "automation",
-    context: { fr: "Outil interne · 2026", en: "Internal tool · 2026" },
-    description: {
-      fr: "Un pipeline qui transforme le PDF officiel d'un examen du BIA (120 questions, parfois scanné) en corrigé complet : extraction, réponses générées par Claude avec double vérification et arbitrage, relecture humaine, puis PDF annoté et quiz prêts à publier.",
-      en: "A pipeline that turns the official PDF of a BIA exam (120 questions, sometimes scanned) into a full answer key: extraction, answers generated by Claude with double checking and arbitration, human review, then an annotated PDF and publish-ready quizzes.",
+    context: { fr: "AeroJeune · 2026", en: "AeroJeune · 2026" },
+    summary: {
+      fr: "Un pipeline qui transforme le PDF d'un examen du BIA en corrigé complet, avec relecture humaine.",
+      en: "A pipeline that turns a BIA exam PDF into a full answer key, with human review.",
     },
-    fact: {
-      fr: "Environ 0,22 € par sujet ; utilisé sur les sujets de la session 2026.",
-      en: "About €0.22 per exam; used on the 2026 session papers.",
-    },
-    tags: ["Python", "Streamlit", "Claude Sonnet", "Mistral OCR", "Human-in-the-loop"],
   },
   {
     title: "Back-office des cours en direct",
     category: "automation",
-    context: { fr: "AeroJeune · depuis déc. 2025", en: "AeroJeune · since Dec. 2025" },
-    description: {
-      fr: "L'administration de cours en ligne automatisée de bout en bout : inscriptions avec places vérifiées en temps réel, liste d'attente, contrats signés en ligne, paiements et factures, suivi des présences, envoi des enregistrements aux absents.",
-      en: "Online-class administration automated end to end: enrolment with seats checked in real time, a waiting list, contracts signed online, payments and invoices, attendance tracking, recordings sent to absent students.",
+    context: { fr: "AeroJeune · depuis 2025", en: "AeroJeune · since 2025" },
+    summary: {
+      fr: "Inscriptions, contrats, paiements et présences automatisés de bout en bout : inscriptions traitées 97 % plus vite.",
+      en: "Enrolment, contracts, payments and attendance automated end to end: enrolments processed 97% faster.",
     },
-    fact: {
-      fr: "Temps de traitement des inscriptions réduit de 97 %.",
-      en: "Enrolment processing time cut by 97%.",
-    },
-    tags: ["n8n", "NocoDB", "PostgreSQL", "API Zoom", "JavaScript"],
   },
   {
     title: "MSSD",
     category: "research",
-    context: { fr: "Imperial College London · projet de groupe · 2026", en: "Imperial College London · group project · 2026" },
-    description: {
-      fr: "Un moniteur de sécurité pour agents de reinforcement learning déployés : il détecte et diagnostique les changements de distribution avec trois sondes (corps, queue, structure) et des tests séquentiels par e-values, valides à tout instant.",
-      en: "A safety monitor for deployed reinforcement-learning agents: it detects and diagnoses distribution shifts with three probes (body, tail, structure) and sequential e-value tests that stay valid at any time.",
+    context: { fr: "Imperial College London · 2026", en: "Imperial College London · 2026" },
+    summary: {
+      fr: "Un moniteur de sécurité qui détecte quand un agent de reinforcement learning sort de ses conditions d'entraînement.",
+      en: "A safety monitor that detects when a reinforcement-learning agent leaves its training conditions.",
     },
-    fact: {
-      fr: "0 % de fausses alarmes sur les deux environnements de test, contre 26,7 % pour la baseline MMD ; type de shift identifié dans plus de 95 % des cas.",
-      en: "0% false alarms on both test environments, against 26.7% for the MMD baseline; shift type identified in over 95% of cases.",
-    },
-    tags: ["Python", "Reinforcement learning", "Tests séquentiels", "MMD"],
   },
   {
     title: "Pose et profondeur d'un microrobot",
     category: "research",
-    context: { fr: "Imperial College London · déc. 2025", en: "Imperial College London · Dec. 2025" },
-    description: {
-      fr: "Estimer l'orientation et la profondeur d'un microrobot à partir d'images de microscope : benchmark de sept architectures, augmentation de données et optimisation des hyperparamètres avec Optuna.",
-      en: "Estimating a microrobot's orientation and depth from microscope images: a benchmark of seven architectures, data augmentation and hyperparameter tuning with Optuna.",
+    context: { fr: "Imperial College London · 2025", en: "Imperial College London · 2025" },
+    summary: {
+      fr: "Estimer l'orientation et la profondeur d'un microrobot à partir d'images de microscope.",
+      en: "Estimating a microrobot's orientation and depth from microscope images.",
     },
-    fact: {
-      fr: "ResNet34 : 99,75 % d'exactitude sur 40 classes de pose et R² de 0,983 en profondeur, avec environ 2 000 images.",
-      en: "ResNet34: 99.75% accuracy on 40 pose classes and R² of 0.983 on depth, from about 2,000 images.",
-    },
-    tags: ["PyTorch", "Vision", "Optuna", "ResNet"],
   },
 ];

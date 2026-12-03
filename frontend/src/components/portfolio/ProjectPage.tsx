@@ -46,7 +46,7 @@ interface Props {
   technicalHeading: string;
   backLabel: string;
   onBack: () => void;
-  /** Optional signature visual rendered in the header band. */
+  /** Fallback visual for the header, used only when there is no screenshot. */
   visual?: ReactNode;
 }
 
@@ -109,6 +109,11 @@ export function ProjectPage({
   ) : null;
 
   const portrait = shots?.length ? shots[0].height > shots[0].width : false;
+  // A landscape screenshot leads the page, beside the title; any further
+  // shots (or a row of phone captures) follow below the facts. The line
+  // drawing is only a fallback for products with nothing publishable to show.
+  const lead = shots?.length && !portrait ? shots[0] : undefined;
+  const gallery = lead ? shots!.slice(1) : (shots ?? []);
 
   // Editorial two-column sections: the heading sits in a left rail and the
   // text in a column capped at a comfortable measure, so the page uses the
@@ -129,7 +134,7 @@ export function ProjectPage({
       {backLink(13, "inline-flex items-center gap-1.5 text-sm text-muted hover:text-text transition-colors mb-10")}
 
       <FadeIn>
-        <header className="grid items-end gap-x-12 gap-y-10 lg:grid-cols-12 mb-12 md:mb-16">
+        <header className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-12 mb-12 md:mb-16">
           <div className="lg:col-span-7">
             <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-4">{eyebrow}</p>
             <h1
@@ -168,10 +173,27 @@ export function ProjectPage({
               ))}
             </ul>
           </div>
-          {visual && (
-            <div className="relative lg:col-span-5 h-36 md:h-48 lg:h-64 rounded-2xl overflow-hidden border border-border/60 bg-bg-elev">
-              {visual}
-            </div>
+          {lead ? (
+            <figure className="m-0 lg:col-span-5">
+              <img
+                src={lead.src}
+                alt={lead.alt}
+                width={lead.width}
+                height={lead.height}
+                decoding="async"
+                className="w-full h-auto rounded-2xl border border-border-strong shadow-e3"
+              />
+              {lead.caption && (
+                <figcaption className="mt-3 text-[13px] text-muted leading-relaxed">{lead.caption}</figcaption>
+              )}
+            </figure>
+          ) : (
+            !shots?.length &&
+            visual && (
+              <div className="relative lg:col-span-5 h-36 md:h-48 lg:h-64 rounded-2xl overflow-hidden border border-border/60 bg-bg-elev">
+                {visual}
+              </div>
+            )
           )}
         </header>
 
@@ -187,7 +209,7 @@ export function ProjectPage({
         )}
       </FadeIn>
 
-      {shots && shots.length > 0 && (
+      {gallery.length > 0 && (
         <FadeIn delay={60}>
           <section aria-label={shotsHeading} className="mb-12 md:mb-16">
             <div
@@ -197,7 +219,7 @@ export function ProjectPage({
                   : "mx-auto max-w-[1264px] space-y-6"
               }
             >
-              {shots.map((s) => (
+              {gallery.map((s) => (
                 <figure key={s.src} className="m-0">
                   <img
                     src={s.src}

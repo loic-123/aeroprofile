@@ -6,7 +6,7 @@ const PHOTO = "block w-full rounded-2xl border border-border/60 object-cover";
 
 /**
  * About section of the portfolio landing: a short first-person bio, opened
- * by a full-bleed cycling photo and set beside a small photo mosaic. The
+ * by a full-bleed cycling photo and set beside a three-photo mosaic. The
  * longer AeroProfile origin story stays on the CdA app's own About page
  * (about.p1..p4 i18n keys); this one covers the whole body of work.
  *
@@ -110,45 +110,45 @@ export function PortfolioAbout() {
 
           <FadeIn delay={160} className="lg:col-span-7 lg:pt-36">
             <figure className="m-0">
-              <div className="grid grid-cols-2 gap-3 md:gap-4">
+              <div className="grid grid-cols-2 grid-rows-2 gap-3 md:gap-4">
+                <img
+                  src="/portfolio/ride-summit.webp"
+                  alt={
+                    fr
+                      ? "Loïc en danseuse sur son vélo Canyon, sous le sommet du Grand Ballon et son radar"
+                      : "Loïc out of the saddle on his Canyon bike, below the Grand Ballon summit and its radar dome"
+                  }
+                  width={960}
+                  height={1200}
+                  loading="lazy"
+                  decoding="async"
+                  className={`${PHOTO} row-span-2 h-full`}
+                />
                 <img
                   src="/portfolio/ride-profile.webp"
                   alt={
                     fr
-                      ? "Loïc de profil sur son vélo Canyon vert d'eau, sous le sommet du Grand Ballon"
-                      : "Loïc in profile on his sea-green Canyon bike, below the Grand Ballon summit"
+                      ? "Loïc de profil sur son vélo Canyon vert d'eau, dans les chaumes des Vosges"
+                      : "Loïc in profile on his sea-green Canyon bike, on the Vosges high pastures"
                   }
                   width={1100}
                   height={735}
                   loading="lazy"
                   decoding="async"
-                  className={`${PHOTO} col-span-2 aspect-[16/9]`}
+                  className={`${PHOTO} aspect-[16/10]`}
                 />
                 <img
-                  src="/portfolio/ride-mountain.webp"
+                  src="/portfolio/ride-group.webp"
                   alt={
                     fr
-                      ? "Loïc en montée, les crêtes des Vosges à l'arrière-plan"
-                      : "Loïc climbing, with the Vosges ridges in the background"
+                      ? "Loïc, souriant, au milieu d'un groupe de coureurs sur une route de crête"
+                      : "Loïc, smiling, in the middle of a group of riders on a ridge road"
                   }
-                  width={1200}
-                  height={800}
+                  width={1040}
+                  height={650}
                   loading="lazy"
                   decoding="async"
-                  className={`${PHOTO} aspect-[4/3]`}
-                />
-                <img
-                  src="/portfolio/ride-panorama.webp"
-                  alt={
-                    fr
-                      ? "Loïc sur une route de crête, au-dessus des vallées vosgiennes"
-                      : "Loïc on a ridge road above the Vosges valleys"
-                  }
-                  width={1100}
-                  height={735}
-                  loading="lazy"
-                  decoding="async"
-                  className={`${PHOTO} aspect-[4/3]`}
+                  className={`${PHOTO} aspect-[16/10]`}
                 />
               </div>
               <figcaption className="mt-4 text-[13px] text-muted">

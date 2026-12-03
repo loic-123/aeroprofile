@@ -45,7 +45,7 @@ function DialGlyph({
   const peakB = start + sweep * 0.62;
   return (
     <g>
-      <circle cx={cx} cy={cy} r={DIAL_R} fill="none" stroke="#27272A" strokeWidth="5" />
+      <circle cx={cx} cy={cy} r={DIAL_R} fill="none" stroke="rgb(var(--c-border))" strokeWidth="5" />
       <path d={arc(cx, cy, start, end, DIAL_R)} fill="none" stroke={`url(#${gid})`} strokeWidth="5" strokeLinecap="round" />
       <path
         d={arc(cx, cy, peakA, peakB, DIAL_R)}
@@ -59,18 +59,18 @@ function DialGlyph({
       {[0, 180].map((a) => {
         const o = polar(cx, cy, a, DIAL_R + 6);
         const i = polar(cx, cy, a, DIAL_R + 1);
-        return <line key={a} x1={i.x} y1={i.y} x2={o.x} y2={o.y} stroke="#52525B" strokeWidth="1" />;
+        return <line key={a} x1={i.x} y1={i.y} x2={o.x} y2={o.y} stroke="rgb(var(--c-border-strong))" strokeWidth="1" />;
       })}
-      <text x={cx} y={cy - 4} textAnchor="middle" fontSize="20" fontWeight="700" fill="#EDEDEF" fontFamily="'JetBrains Mono', monospace">
+      <text x={cx} y={cy - 4} textAnchor="middle" fontSize="20" fontWeight="700" fill="rgb(var(--c-text))" fontFamily="'JetBrains Mono', monospace">
         {share}%
       </text>
-      <text x={cx} y={cy + 10} textAnchor="middle" fontSize="8" fill="#A1A1AA" fontFamily="'JetBrains Mono', monospace" letterSpacing="1">
+      <text x={cx} y={cy + 10} textAnchor="middle" fontSize="8" fill="rgb(var(--c-muted))" fontFamily="'JetBrains Mono', monospace" letterSpacing="1">
         {label}
       </text>
-      <text x={cx} y={cy - DIAL_R - 9} textAnchor="middle" fontSize="7" fill="#71717A" fontFamily="'JetBrains Mono', monospace">
+      <text x={cx} y={cy - DIAL_R - 9} textAnchor="middle" fontSize="7" fill="rgb(var(--c-muted))" fontFamily="'JetBrains Mono', monospace">
         TDC
       </text>
-      <text x={cx} y={cy + DIAL_R + 14} textAnchor="middle" fontSize="7" fill="#71717A" fontFamily="'JetBrains Mono', monospace">
+      <text x={cx} y={cy + DIAL_R + 14} textAnchor="middle" fontSize="7" fill="rgb(var(--c-muted))" fontFamily="'JetBrains Mono', monospace">
         BDC
       </text>
     </g>
@@ -90,12 +90,12 @@ function PedalDialsVisual() {
     >
       <defs>
         <linearGradient id="pv-L" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7C6FDE" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#7C6FDE" stopOpacity="1" />
+          <stop offset="0%" stopColor="rgb(var(--c-primary))" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="rgb(var(--c-primary))" stopOpacity="1" />
         </linearGradient>
         <linearGradient id="pv-R" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#A3E635" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#A3E635" stopOpacity="1" />
+          <stop offset="0%" stopColor="rgb(var(--c-accent))" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="rgb(var(--c-accent))" stopOpacity="1" />
         </linearGradient>
         {["pv-L", "pv-R"].map((g) => (
           <filter key={g} id={`${g}-glow`} x="-50%" y="-50%" width="200%" height="200%">
@@ -108,16 +108,16 @@ function PedalDialsVisual() {
         ))}
       </defs>
 
-      <DialGlyph cx={leftCx} color="#7C6FDE" gid="pv-L" te={75.2} share={50} label="G" />
-      <DialGlyph cx={rightCx} color="#A3E635" gid="pv-R" te={76.9} share={50} label="D" />
+      <DialGlyph cx={leftCx} color="rgb(var(--c-primary))" gid="pv-L" te={75.2} share={50} label="G" />
+      <DialGlyph cx={rightCx} color="rgb(var(--c-accent))" gid="pv-R" te={76.9} share={50} label="D" />
 
       {/* centre balance bar between the dials */}
       <g>
-        <rect x={245} y={56} width={110} height={6} rx={3} fill="#18181B" />
-        <rect x={245} y={56} width={55} height={6} rx={3} fill="#7C6FDE" opacity={0.85} />
-        <rect x={300} y={56} width={55} height={6} rx={3} fill="#A3E635" opacity={0.7} />
-        <line x1={300} y1={53} x2={300} y2={65} stroke="#3F3F46" strokeWidth="1" />
-        <text x={300} y={48} textAnchor="middle" fontSize="7" fill="#71717A" fontFamily="'JetBrains Mono', monospace" letterSpacing="1">
+        <rect x={245} y={56} width={110} height={6} rx={3} fill="rgb(var(--c-border))" />
+        <rect x={245} y={56} width={55} height={6} rx={3} fill="rgb(var(--c-primary))" opacity={0.85} />
+        <rect x={300} y={56} width={55} height={6} rx={3} fill="rgb(var(--c-accent))" opacity={0.7} />
+        <line x1={300} y1={53} x2={300} y2={65} stroke="rgb(var(--c-border-strong))" strokeWidth="1" />
+        <text x={300} y={48} textAnchor="middle" fontSize="7" fill="rgb(var(--c-muted))" fontFamily="'JetBrains Mono', monospace" letterSpacing="1">
           ÉQUILIBRE G/D
         </text>
       </g>

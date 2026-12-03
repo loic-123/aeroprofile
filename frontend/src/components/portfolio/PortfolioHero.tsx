@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowDown } from "lucide-react";
 import { FadeIn } from "../ui/FadeIn";
 import { WRAP } from "./layout";
+import { useColorScheme } from "./theme";
 
 /** Four proof points under the hero. Every figure is sourced: hackathon
  *  ranking, AeroJeune usage and exam results, degree classification. */
@@ -25,14 +26,18 @@ function ProofPoints() {
 /**
  * Hero: statement on the left, portrait on the right from the lg breakpoint.
  *
- * The portrait is a studio shot on a near-black background, the same value
- * as the page, so it is shown without a frame and its edges are masked to
- * melt into the page (.portfolio-portrait in index.css). Below lg the same
- * <picture> serves a small square crop shown as a round avatar. It is the
- * LCP element, hence the high fetch priority.
+ * Two portraits, one per palette. On the dark page it is a studio shot on a
+ * near-black background, the same value as the page, so it is shown without
+ * a frame and its edges are masked to melt into the page (.portfolio-portrait
+ * in index.css). On the light page a bright office shot takes its place, in
+ * a rounded frame. Below lg the same <picture> serves a small square crop
+ * shown as a round avatar. It is the LCP element, hence the high fetch
+ * priority.
  */
 export function PortfolioHero() {
   const { t } = useTranslation();
+  const light = useColorScheme() === "light";
+  const portrait = light ? "/portfolio/portrait-light" : "/portfolio/portrait";
   return (
     <section className="relative overflow-hidden">
       {/* Soft iris glow behind the statement. Decorative. */}
@@ -82,23 +87,29 @@ export function PortfolioHero() {
             </FadeIn>
           </div>
 
-          <div className="order-1 lg:order-2 lg:col-span-5 lg:self-end pt-12 pb-8 lg:p-0">
+          <div
+            className={`order-1 lg:order-2 lg:col-span-5 pt-12 pb-8 ${light ? "lg:self-center lg:py-14" : "lg:self-end lg:p-0"}`}
+          >
             <FadeIn>
               <picture>
                 <source
                   media="(min-width: 1024px)"
-                  srcSet="/portfolio/portrait-640.webp 640w, /portfolio/portrait-960.webp 960w, /portfolio/portrait-1280.webp 1280w"
-                  sizes="(min-width: 1600px) 600px, 38vw"
+                  srcSet={`${portrait}-640.webp 640w, ${portrait}-960.webp 960w, ${portrait}-1280.webp 1280w`}
+                  sizes={light ? "(min-width: 1400px) 520px, 36vw" : "(min-width: 1600px) 600px, 38vw"}
                   width={960}
                   height={1200}
                 />
                 <img
-                  src="/portfolio/portrait-avatar.webp"
+                  src={`${portrait}-avatar.webp`}
                   alt="Loïc Bouxirot"
                   width={320}
                   height={320}
                   {...({ fetchpriority: "high" } as Record<string, string>)}
-                  className="portfolio-portrait mx-auto block h-32 w-32 rounded-full border border-border-strong object-cover shadow-e2 lg:ml-auto lg:mr-0 lg:h-auto lg:w-full lg:max-w-[620px] lg:rounded-none lg:border-0 lg:shadow-none"
+                  className={`mx-auto block h-32 w-32 rounded-full border border-border-strong object-cover shadow-e2 lg:ml-auto lg:mr-0 lg:h-auto lg:w-full ${
+                    light
+                      ? "lg:max-w-[520px] lg:rounded-3xl lg:border-border lg:shadow-e4"
+                      : "portfolio-portrait lg:max-w-[620px] lg:rounded-none lg:border-0 lg:shadow-none"
+                  }`}
                 />
               </picture>
             </FadeIn>

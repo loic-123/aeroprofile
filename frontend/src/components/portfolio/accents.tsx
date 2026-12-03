@@ -11,8 +11,8 @@ const SVG_PROPS = {
   "aria-hidden": true,
 } as const;
 
-const IRIS = "#7C6FDE";
-const LIME = "#A3E635";
+const IRIS = "rgb(var(--c-primary))";
+const LIME = "rgb(var(--c-accent))";
 
 /** AeroProfile: wind streamlines. */
 export function WindAccent() {
@@ -85,7 +85,7 @@ export function MapAccent() {
             d={`M${cx} ${cy - 18} C${cx - 10} ${cy - 18} ${cx - 10} ${cy - 4} ${cx} ${cy + 4} C${cx + 10} ${cy - 4} ${cx + 10} ${cy - 18} ${cx} ${cy - 18} Z`}
             fill="url(#map-grad)"
           />
-          <circle cx={cx} cy={cy - 11} r={3.5} fill="#0A0A0B" />
+          <circle cx={cx} cy={cy - 11} r={3.5} fill="rgb(var(--c-bg-elev))" />
         </g>
       ))}
     </svg>
@@ -118,7 +118,7 @@ export function DashboardAccent() {
           </g>
         );
       })}
-      <line x1={0} y1={56} x2={400} y2={56} stroke="#27272A" strokeWidth="1" />
+      <line x1={0} y1={56} x2={400} y2={56} stroke="rgb(var(--c-border))" strokeWidth="1" />
     </svg>
   );
 }
@@ -188,7 +188,7 @@ export function StrengthAccent() {
           />
         );
       })}
-      <line x1={36} y1={116} x2={372} y2={116} stroke="#27272A" strokeWidth="1" />
+      <line x1={36} y1={116} x2={372} y2={116} stroke="rgb(var(--c-border))" strokeWidth="1" />
       <g opacity={0.9}>
         <line x1={150} y1={26} x2={250} y2={26} stroke={IRIS} strokeWidth="2" />
         <rect x={138} y={14} width={8} height={24} rx={2} fill={IRIS} />
@@ -252,7 +252,7 @@ export function FlightAccent() {
         [190, 79],
         [292, 42],
       ].map(([cx, cy]) => (
-        <circle key={cx} cx={cx} cy={cy} r={4} fill="#0A0A0B" stroke={IRIS} strokeWidth="1.5" />
+        <circle key={cx} cx={cx} cy={cy} r={4} fill="rgb(var(--c-bg-elev))" stroke={IRIS} strokeWidth="1.5" />
       ))}
       <path d="M388 22 l-16 -3 l5 6 l-3 7 z" fill={LIME} opacity={0.9} />
     </svg>

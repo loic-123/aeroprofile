@@ -33,7 +33,10 @@ export function PortfolioAbout() {
           height={1263}
           loading="lazy"
           decoding="async"
-          className="block w-full aspect-[19/10] min-h-[320px] max-h-[86svh] object-cover object-[42%_50%]"
+          // The clip trims the last two rows: at a fractional height the
+          // photo's bottom edge otherwise shows through the fade as a faint
+          // line, visible on the light palette.
+          className="block w-full aspect-[19/10] min-h-[320px] max-h-[86svh] object-cover object-[42%_50%] [clip-path:inset(0_0_2px_0)]"
         />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-bg to-transparent" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-1 h-[42%] bg-gradient-to-t from-bg from-[3%] via-bg/70 to-transparent" />

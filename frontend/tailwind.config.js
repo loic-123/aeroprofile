@@ -13,40 +13,47 @@ export default {
         // className resolves automatically — only hex changes.
         // ───────────────────────────────────────────────────────────────
 
+        // Every themed token resolves to a CSS variable holding space-
+        // separated RGB channels (see the "Colour tokens" block in
+        // src/index.css), so opacity modifiers such as bg-bg/85 keep
+        // working and the portfolio can switch between its dark and light
+        // palettes without touching a single className. The CdA app only
+        // ever sees the dark values.
+
         // Surfaces
-        bg: "#0A0A0B",            // near-black, slightly warm
-        "bg-elev": "#0D0D0F",     // inset surface: visual bands, tag chips
-        panel: "#111113",         // card surface
-        "panel-2": "#1A1A1D",     // elevated card
-        border: "#27272A",        // hairline border, warm grey
-        "border-strong": "#3F3F46",
+        bg: "rgb(var(--c-bg) / <alpha-value>)",              // page background
+        "bg-elev": "rgb(var(--c-bg-elev) / <alpha-value>)",  // inset surface: visual bands, tag chips
+        panel: "rgb(var(--c-panel) / <alpha-value>)",        // card surface
+        "panel-2": "rgb(var(--c-panel-2) / <alpha-value>)",  // elevated / hovered card
+        border: "rgb(var(--c-border) / <alpha-value>)",      // hairline border
+        "border-strong": "rgb(var(--c-border-strong) / <alpha-value>)",
 
         // Foreground
-        text: "#EDEDEF",          // off-white, slightly warm
-        muted: "#A1A1AA",         // Zinc 400
-        "muted-strong": "#D4D4D8", // Zinc 300
+        text: "rgb(var(--c-text) / <alpha-value>)",
+        muted: "rgb(var(--c-muted) / <alpha-value>)",
+        "muted-strong": "rgb(var(--c-muted-strong) / <alpha-value>)",
 
         // Brand — iris (Linear-inspired purple) is the primary brand
         // colour. It's unusual for a cycling tool (teal is the default
         // in the category) and instantly signals "tool for engineers".
-        teal: "#7C6FDE",           // legacy alias, resolves to iris
-        "teal-hover": "#9489E5",
-        coral: "#A3E635",          // legacy alias, resolves to lime (secondary)
-        "coral-hover": "#BEF264",
+        teal: "rgb(var(--c-primary) / <alpha-value>)",           // legacy alias, resolves to iris
+        "teal-hover": "rgb(var(--c-primary-hover) / <alpha-value>)",
+        coral: "rgb(var(--c-accent) / <alpha-value>)",           // legacy alias, resolves to lime (secondary)
+        "coral-hover": "rgb(var(--c-accent-hover) / <alpha-value>)",
 
         primary: {
-          DEFAULT: "#7C6FDE",     // iris — primary brand
+          DEFAULT: "rgb(var(--c-primary) / <alpha-value>)",     // iris — primary brand
           fg: "#FFFFFF",
-          hover: "#9489E5",
-          subtle: "rgb(124 111 222 / 0.14)",
-          border: "rgb(124 111 222 / 0.45)",
+          hover: "rgb(var(--c-primary-hover) / <alpha-value>)",
+          subtle: "rgb(var(--c-primary) / 0.14)",
+          border: "rgb(var(--c-primary) / 0.45)",
         },
         accent: {
-          DEFAULT: "#A3E635",     // lime — secondary, "OK / positive gain"
-          fg: "#0A0A0B",
-          hover: "#BEF264",
-          subtle: "rgb(163 230 53 / 0.12)",
-          border: "rgb(163 230 53 / 0.4)",
+          DEFAULT: "rgb(var(--c-accent) / <alpha-value>)",      // lime — secondary, "OK / positive gain"
+          fg: "rgb(var(--c-accent-fg) / <alpha-value>)",
+          hover: "rgb(var(--c-accent-hover) / <alpha-value>)",
+          subtle: "rgb(var(--c-accent) / 0.12)",
+          border: "rgb(var(--c-accent) / 0.4)",
         },
 
         // Semantic (untouched — universally readable colours)
@@ -89,11 +96,13 @@ export default {
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
       boxShadow: {
-        // Calibrated for warm near-black. Inner-ring highlight at 4%.
-        e1: "0 1px 2px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.02)",
-        e2: "0 4px 12px -2px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.04)",
-        e3: "0 14px 32px -8px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.06)",
-        e4: "0 28px 56px -14px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.08)",
+        // Elevation scale. The values live in src/index.css next to the
+        // colour tokens: deep shadows with an inner highlight on the dark
+        // palette, soft neutral ones on the light palette.
+        e1: "var(--shadow-e1)",
+        e2: "var(--shadow-e2)",
+        e3: "var(--shadow-e3)",
+        e4: "var(--shadow-e4)",
         // Brand glows (used sparingly on CTAs + focus).
         "glow-primary": "0 0 24px rgb(124 111 222 / 0.35)",
         "glow-accent": "0 0 24px rgb(163 230 53 / 0.25)",

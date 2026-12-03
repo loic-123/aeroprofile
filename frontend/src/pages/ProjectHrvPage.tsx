@@ -19,8 +19,8 @@ export function ProjectHrvPage({ onBack }: Props) {
     <svg viewBox="0 0 600 130" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" aria-hidden>
       <defs>
         <linearGradient id="hrv-grad-page" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#A3E635" stopOpacity="0.5" />
-          <stop offset="100%" stopColor="#7C6FDE" stopOpacity="0.9" />
+          <stop offset="0%" stopColor="rgb(var(--c-accent))" stopOpacity="0.5" />
+          <stop offset="100%" stopColor="rgb(var(--c-primary))" stopOpacity="0.9" />
         </linearGradient>
       </defs>
       <path

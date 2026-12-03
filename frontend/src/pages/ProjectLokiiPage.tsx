@@ -19,15 +19,15 @@ export function ProjectLokiiPage({ onBack }: Props) {
     <svg viewBox="0 0 600 130" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" aria-hidden>
       <defs>
         <linearGradient id="lokii-grad-page" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7C6FDE" stopOpacity="0.8" />
-          <stop offset="100%" stopColor="#A3E635" stopOpacity="0.6" />
+          <stop offset="0%" stopColor="rgb(var(--c-primary))" stopOpacity="0.8" />
+          <stop offset="100%" stopColor="rgb(var(--c-accent))" stopOpacity="0.6" />
         </linearGradient>
       </defs>
       {[60, 130, 200, 270, 340, 410, 480, 550].map((x) => (
-        <line key={`v${x}`} x1={x} y1={0} x2={x} y2={130} stroke="#7C6FDE" strokeWidth="0.5" opacity={0.1} />
+        <line key={`v${x}`} x1={x} y1={0} x2={x} y2={130} stroke="rgb(var(--c-primary))" strokeWidth="0.5" opacity={0.1} />
       ))}
       {[32, 65, 98].map((y) => (
-        <line key={`h${y}`} x1={0} y1={y} x2={600} y2={y} stroke="#7C6FDE" strokeWidth="0.5" opacity={0.1} />
+        <line key={`h${y}`} x1={0} y1={y} x2={600} y2={y} stroke="rgb(var(--c-primary))" strokeWidth="0.5" opacity={0.1} />
       ))}
       {[
         [160, 50],
@@ -39,7 +39,7 @@ export function ProjectLokiiPage({ onBack }: Props) {
             d={`M${cx} ${cy - 20} C${cx - 11} ${cy - 20} ${cx - 11} ${cy - 5} ${cx} ${cy + 5} C${cx + 11} ${cy - 5} ${cx + 11} ${cy - 20} ${cx} ${cy - 20} Z`}
             fill="url(#lokii-grad-page)"
           />
-          <circle cx={cx} cy={cy - 12} r={4} fill="#0A0A0B" />
+          <circle cx={cx} cy={cy - 12} r={4} fill="rgb(var(--c-bg-elev))" />
         </g>
       ))}
     </svg>

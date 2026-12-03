@@ -13,6 +13,12 @@ const PORTFOLIO_DESC =
 // Landscape action shot (GFNY Grand Ballon) — a proper 1.9:1-ish OG banner.
 const PORTFOLIO_IMAGE = "https://aeroprofile.cc/og-portfolio.jpg";
 
+// Kept tiny on purpose: it only exists to prevent a flash of the wrong
+// palette. Anything other than a pinned "light" or "dark" means "follow the
+// system".
+const COLOR_SCHEME_BOOT =
+  `try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s}catch(e){}`;
+
 function landingMetaPlugin() {
   return {
     name: "landing-meta",
@@ -88,6 +94,16 @@ function landingMetaPlugin() {
           .replace(
             /<meta name="apple-mobile-web-app-title"[^>]*\/>/,
             `<meta name="apple-mobile-web-app-title" content="Loïc Bouxirot" />`,
+          )
+          // The portfolio ships a light and a dark palette (the CdA app is
+          // dark only). `light dark` follows the system preference; the
+          // inline script restores the scheme the visitor pinned with the
+          // theme toggle before first paint, so the page never flashes the
+          // wrong palette. See src/components/portfolio/theme.ts.
+          .replace(
+            /<meta name="color-scheme"[^>]*\/>/,
+            `<meta name="color-scheme" content="light dark" />
+    <script>${COLOR_SCHEME_BOOT}</script>`,
           )
       );
     },

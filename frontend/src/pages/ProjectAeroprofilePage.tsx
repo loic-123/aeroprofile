@@ -18,9 +18,9 @@ export function ProjectAeroprofilePage({ onBack }: Props) {
     <svg viewBox="0 0 600 130" preserveAspectRatio="none" className="absolute inset-0 w-full h-full" aria-hidden>
       <defs>
         <linearGradient id="ap-grad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#7C6FDE" stopOpacity="0" />
-          <stop offset="50%" stopColor="#7C6FDE" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#A3E635" stopOpacity="0.7" />
+          <stop offset="0%" stopColor="rgb(var(--c-primary))" stopOpacity="0" />
+          <stop offset="50%" stopColor="rgb(var(--c-primary))" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="rgb(var(--c-accent))" stopOpacity="0.7" />
         </linearGradient>
       </defs>
       {[28, 52, 76, 100].map((y, i) => (

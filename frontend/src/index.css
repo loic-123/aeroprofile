@@ -8,10 +8,80 @@ body,
   height: 100%;
 }
 
-body {
-  background: #0A0A0B;
-  color: #EDEDEF;
+/* ── Colour tokens ──────────────────────────────────────────────────────
+   Two palettes, one line per token. `--light` and `--dark` are a pair of
+   switches: the active one is `initial` (so `var(--x, value)` falls back to
+   its value) and the inactive one is empty (so `var(--x, value)` resolves
+   to nothing). Each token therefore reads "light value, dark value" and
+   picks whichever palette is switched on.
+
+   Colours are space-separated RGB channels because tailwind.config.js
+   wraps them as `rgb(var(--c-bg) / <alpha-value>)`.
+
+   Dark is the default and the only palette of the CdA app. The portfolio
+   build declares `<meta name="color-scheme" content="light dark">`, which
+   lets it follow the system preference; its theme toggle pins a scheme by
+   rewriting that <meta> to `light` or `dark` (components/portfolio/theme.ts). */
+:root {
   color-scheme: dark;
+  --light: ;
+  --dark: initial;
+
+  /* Surfaces */
+  --c-bg: var(--light, 250 250 249) var(--dark, 10 10 11);
+  --c-bg-elev: var(--light, 243 243 244) var(--dark, 13 13 15);
+  --c-panel: var(--light, 255 255 255) var(--dark, 17 17 19);
+  --c-panel-2: var(--light, 247 247 248) var(--dark, 26 26 29);
+  --c-border: var(--light, 228 228 231) var(--dark, 39 39 42);
+  --c-border-strong: var(--light, 212 212 216) var(--dark, 63 63 70);
+
+  /* Foreground */
+  --c-text: var(--light, 24 24 27) var(--dark, 237 237 239);
+  --c-muted: var(--light, 95 95 105) var(--dark, 161 161 170);
+  --c-muted-strong: var(--light, 63 63 70) var(--dark, 212 212 216);
+
+  /* Brand. On a light page the iris and the lime are darkened so that
+     text and thin strokes in those colours keep a 4.5:1 contrast. The
+     "hover" shade moves away from the page: lighter on dark, darker on
+     light. */
+  --c-primary: var(--light, 91 77 209) var(--dark, 124 111 222);
+  --c-primary-hover: var(--light, 70 56 181) var(--dark, 148 137 229);
+  --c-accent: var(--light, 77 124 15) var(--dark, 163 230 53);
+  --c-accent-hover: var(--light, 63 98 18) var(--dark, 190 242 100);
+  --c-accent-fg: var(--light, 255 255 255) var(--dark, 10 10 11);
+
+  /* Elevation */
+  --shadow-e1: var(--light, 0 1px 2px rgb(24 24 27 / 0.06))
+    var(--dark, 0 1px 2px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.02));
+  --shadow-e2: var(--light, 0 4px 12px -2px rgb(24 24 27 / 0.1))
+    var(--dark, 0 4px 12px -2px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.04));
+  --shadow-e3: var(--light, 0 14px 32px -8px rgb(24 24 27 / 0.14))
+    var(--dark, 0 14px 32px -8px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.06));
+  --shadow-e4: var(--light, 0 28px 56px -14px rgb(24 24 27 / 0.18))
+    var(--dark, 0 28px 56px -14px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.08));
+}
+
+/* Portfolio only: both schemes are supported, the system decides… */
+:root:has(> head > meta[name="color-scheme"][content="light dark"]) {
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:has(> head > meta[name="color-scheme"][content="light dark"]) {
+    --light: initial;
+    --dark: ;
+  }
+}
+/* …unless the visitor pinned the light scheme with the toggle. (A pinned
+   dark scheme needs no rule: it is the default above.) */
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+  --light: initial;
+  --dark: ;
+}
+
+body {
+  background: rgb(var(--c-bg));
+  color: rgb(var(--c-text));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -45,7 +115,7 @@ body {
     outline: none;
   }
   *:focus-visible {
-    outline: 2px solid #7C6FDE;
+    outline: 2px solid rgb(var(--c-primary));
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -53,8 +123,8 @@ body {
   /* Make sure ::selection uses the iris tone on any selected text —
      a tiny touch but very on-brand. */
   ::selection {
-    background: rgb(124 111 222 / 0.35);
-    color: #EDEDEF;
+    background: rgb(var(--c-primary) / 0.3);
+    color: rgb(var(--c-text));
   }
 }
 

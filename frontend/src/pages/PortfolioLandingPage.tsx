@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Activity, ArrowRight, Github, Linkedin } from "lucide-react";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { LanguageToggle } from "../components/LanguageToggle";
+import { ThemeToggle } from "../components/portfolio/ThemeToggle";
 import { PortfolioHero } from "../components/portfolio/PortfolioHero";
 import { ProjectsShowcase } from "../components/portfolio/ProjectsShowcase";
 import { OtherProjects } from "../components/portfolio/OtherProjects";
@@ -150,6 +151,7 @@ export function PortfolioLandingPage() {
           </nav>
           <div className="flex-1" />
           <LanguageToggle />
+          <ThemeToggle />
           <a href="https://github.com/loic-123" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={iconLink}>
             <Github size={16} aria-hidden />
           </a>

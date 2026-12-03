@@ -115,11 +115,11 @@ export function PortfolioAbout() {
             <figure className="m-0">
               <div className="grid grid-cols-2 grid-rows-2 gap-3 md:gap-4">
                 <img
-                  src="/portfolio/ride-summit.webp"
+                  src="/portfolio/ride-summit-smile.webp"
                   alt={
                     fr
-                      ? "Loïc en danseuse sur son vélo Canyon, sous le sommet du Grand Ballon et son radar"
-                      : "Loïc out of the saddle on his Canyon bike, below the Grand Ballon summit and its radar dome"
+                      ? "Loïc tout sourire en danseuse sur son vélo Canyon, sous le sommet du Grand Ballon et son radar"
+                      : "Loïc smiling, out of the saddle on his Canyon bike, below the Grand Ballon summit and its radar dome"
                   }
                   width={960}
                   height={1200}

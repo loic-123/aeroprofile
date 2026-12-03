@@ -16,6 +16,7 @@
 # VITE_LANDING_MODE ARG:
 #   - `aeroprofile`         → CdA app,     served on app.aeroprofile.cc
 #   - `aeroprofile-landing` → portfolio,   served on aeroprofile.cc + www
+#                             and on loicbouxirot.com + www
 
 services:
   aeroprofile:
@@ -93,6 +94,14 @@ services:
       - "traefik.http.routers.aeroprofile-landing.tls=true"
       - "traefik.http.routers.aeroprofile-landing.tls.certresolver=mytlschallenge"
       - "traefik.http.services.aeroprofile-landing.loadbalancer.server.port=8001"
+      # Portfolio on its own domain. Separate router (and certificate)
+      # from aeroprofile.cc: see deploy/add-portfolio-domain.sh.
+      - "traefik.http.routers.portfolio.rule=Host(`loicbouxirot.com`) || Host(`www.loicbouxirot.com`)"
+      - "traefik.http.routers.portfolio.priority=100"
+      - "traefik.http.routers.portfolio.entrypoints=web,websecure"
+      - "traefik.http.routers.portfolio.tls=true"
+      - "traefik.http.routers.portfolio.tls.certresolver=mytlschallenge"
+      - "traefik.http.routers.portfolio.service=aeroprofile-landing"
       # Redirect legacy CdA routes (that used to live under aeroprofile.cc/)
       # to their new home on app.aeroprofile.cc. A JS-side fallback in
       # App.tsx handles the same paths in case Traefik ever drops the

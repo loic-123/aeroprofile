@@ -10,8 +10,12 @@ const LANDING = process.env.VITE_LANDING_MODE === "1";
 const PORTFOLIO_TITLE = "Loïc Bouxirot · Portfolio";
 const PORTFOLIO_DESC =
   "Ingénieur IA, profil Forward Deployed Engineer (HEC Paris, Imperial College London). Portfolio de mes projets : AeroJeune Academy (e-learning), DropWise (1er à l'AI-ckathon HEC Paris), AeroProfile, HRV Analysis, Force Max, NUMMUS, Lokii. Des solutions menées de bout en bout, du besoin du client à la production.";
+// The portfolio's own domain. aeroprofile.cc, its former address, redirects
+// here (aeroprofile/api/canonical_host.py); the CdA app stays on
+// app.aeroprofile.cc, which is what the untouched index.html advertises.
+const PORTFOLIO_URL = "https://loicbouxirot.com";
 // Landscape action shot (GFNY Grand Ballon) — a proper 1.9:1-ish OG banner.
-const PORTFOLIO_IMAGE = "https://aeroprofile.cc/og-portfolio.jpg";
+const PORTFOLIO_IMAGE = `${PORTFOLIO_URL}/og-portfolio.jpg`;
 
 // Kept tiny on purpose: it only exists to prevent a flash of the wrong
 // palette. Anything other than a pinned "light" or "dark" means "follow the
@@ -41,6 +45,14 @@ function landingMetaPlugin() {
           .replace(
             /<meta property="og:description"[^>]*\/>/,
             `<meta property="og:description" content="${PORTFOLIO_DESC}" />`,
+          )
+          .replace(
+            /<meta property="og:url"[^>]*\/>/,
+            `<meta property="og:url" content="${PORTFOLIO_URL}" />`,
+          )
+          .replace(
+            /<link rel="canonical"[^>]*\/>/,
+            `<link rel="canonical" href="${PORTFOLIO_URL}" />`,
           )
           .replace(
             /<meta property="og:site_name"[^>]*\/>/,

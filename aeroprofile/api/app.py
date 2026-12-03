@@ -8,9 +8,9 @@ import mimetypes
 from pathlib import Path
 from threading import Lock
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 # Python 3.11 (the runtime image) does not know .webp, so the portfolio
@@ -124,6 +124,7 @@ if not _ap_logger.handlers:
     _current_session_file = _session_file
     _ap_logger.info("Logging initialised (console + %s)", _session_file)
 
+from aeroprofile.api.canonical_host import redirect_target
 from aeroprofile.api.routes import router
 from aeroprofile.api.intervals_routes import router as intervals_router
 
@@ -140,6 +141,17 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def _portfolio_canonical_host(request: Request, call_next):
+    """Send the portfolio's former addresses to loicbouxirot.com (see
+    canonical_host.py). Every other host goes through untouched."""
+    target = redirect_target(request.headers.get("host"), request.url.path, request.url.query)
+    if target is not None:
+        return RedirectResponse(target, status_code=301)
+    return await call_next(request)
+
 
 app.include_router(router, prefix="/api")
 app.include_router(intervals_router, prefix="/api/intervals")

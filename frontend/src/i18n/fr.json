@@ -635,12 +635,12 @@
       "skip": "Aller au contenu"
     },
     "hero": {
-      "eyebrow": "Ingénieur IA × Product Manager · HEC Paris · Imperial College London",
-      "title": "Je conçois et je livre des produits IA, du problème réel à la production.",
-      "tagline": "Co-fondateur d'AeroJeune, où j'ai conçu et lancé seul une application d'apprentissage utilisée chaque semaine par plus de 250 élèves. Cycliste d'endurance, je construis aussi mes propres outils d'analyse de la performance.",
+      "eyebrow": "Ingénieur IA · profil Forward Deployed Engineer · HEC Paris · Imperial College London",
+      "title": "Je construis des solutions IA avec ceux qui s'en servent, du besoin à la production.",
+      "tagline": "Mon terrain : la frontière entre la technique, la compréhension du besoin et la relation client. Co-fondateur d'AeroJeune, j'ai enseigné en direct à nos élèves avant de concevoir et lancer seul une application utilisée chaque semaine par plus de 250 apprenants.",
       "ctaProjects": "Voir les projets",
       "ctaJourney": "Mon parcours",
-      "availability": "Disponible pour un CDI à partir de juillet 2027 · déploiement IA, AI product management"
+      "availability": "Disponible pour un CDI à partir de juillet 2027 · Forward Deployed Engineer, déploiement IA chez le client"
     },
     "proof": {
       "rank": {
@@ -670,7 +670,7 @@
     "contact": {
       "eyebrow": "Me contacter",
       "title": "Les meilleures conversations commencent par une question précise.",
-      "body": "Une opportunité en produit ou en IA, une question sur un projet, une critique méthodologique, une collaboration autour de la data du sport d'endurance. Je lis tout."
+      "body": "Un poste de Forward Deployed Engineer, un projet d'IA à déployer chez un client, une question sur un projet, une critique méthodologique. Je lis tout."
     },
     "footer": {
       "tagline": "Produits IA et outils de performance · Fait en Bretagne",

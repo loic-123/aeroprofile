@@ -49,7 +49,7 @@ export function PortfolioHero() {
               </p>
               <h1
                 tabIndex={-1}
-                className="font-display text-4xl sm:text-5xl md:text-6xl xl:text-7xl leading-[1.04] text-text tracking-tight text-balance focus-visible:outline-none"
+                className="font-display text-4xl sm:text-5xl md:text-6xl 2xl:text-7xl leading-[1.05] text-text tracking-tight text-balance focus-visible:outline-none"
               >
                 {t("portfolio.hero.title")}
               </h1>

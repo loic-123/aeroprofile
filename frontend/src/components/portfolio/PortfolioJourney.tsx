@@ -147,8 +147,8 @@ export function PortfolioJourney() {
             id="journey-title"
             eyebrow={pick({ fr: "Parcours", en: "Background" })}
             title={pick({
-              fr: "Ingénieur IA de formation, product manager par choix.",
-              en: "An AI engineer by training, a product manager by choice.",
+              fr: "Ingénieur IA de formation, au contact du client par choix.",
+              en: "An AI engineer by training, client-facing by choice.",
             })}
           />
         </FadeIn>

@@ -50,7 +50,7 @@ export function PortfolioAbout() {
                 id="about-title"
                 className="font-display text-3xl md:text-5xl leading-[1.08] text-text tracking-tight mb-9 text-balance"
               >
-                {fr ? "Une question qui traîne finit souvent en produit." : "A lingering question tends to end up as a product."}
+                {fr ? "Un besoin bien compris finit souvent en produit." : "A need well understood tends to end up as a product."}
               </h2>
             </FadeIn>
             <FadeIn delay={100}>
@@ -59,15 +59,17 @@ export function PortfolioAbout() {
             <>
               <p>
                 {name}. Ingénieur IA de formation (IMT Nord Europe, Imperial College London), aujourd'hui à HEC
-                Paris en product management. Ce qui m'intéresse, c'est le trajet complet : comprendre un vrai
-                problème, décider quoi construire, le construire, puis le faire tourner en production avec de
-                vrais utilisateurs.
+                Paris en product management. Je cherche un poste de Forward Deployed Engineer : l'ingénieur qui
+                travaille directement avec le client, comprend son besoin, construit la solution et la fait
+                tourner chez lui, en production, avec de vrais utilisateurs.
               </p>
               <p>
-                La plupart de ces projets partent d'une question que je n'arrivais pas à laisser en suspens.
-                Pourquoi mon père et moi avons une dizaine de watts d'écart sur les mêmes routes bretonnes
-                (AeroProfile). Comment faire réviser le BIA à plus d'élèves que nos cours en direct ne peuvent en
-                accueillir (AeroJeune Academy). Quoi faire d'un objet qu'on s'apprête à jeter (DropWise).
+                La plupart de ces projets partent du besoin de quelqu'un que j'ai pris le temps d'écouter. Des
+                élèves plus nombreux que nos cours en direct ne peuvent en accueillir (AeroJeune Academy). Un
+                coach dont le classeur Excel devait tenir dans un téléphone sans qu'une seule de ses règles
+                change (Force Max). Un client de hackathon engagé contre le gaspillage (DropWise). Et parfois le
+                mien : comprendre pourquoi mon père et moi avons une dizaine de watts d'écart sur les mêmes
+                routes bretonnes (AeroProfile).
               </p>
               <p>
                 Je tiens à deux choses dans ce que je livre : des chiffres honnêtes, avec leur incertitude et
@@ -82,14 +84,16 @@ export function PortfolioAbout() {
             <>
               <p>
                 {name}. An AI engineer by training (IMT Nord Europe, Imperial College London), now at HEC Paris
-                in product management. What I care about is the whole journey: understanding a real problem,
-                deciding what to build, building it, then running it in production with real users.
+                in product management. I am looking for a Forward Deployed Engineer role: the engineer who
+                works directly with the client, understands the need, builds the solution and runs it on their
+                side, in production, with real users.
               </p>
               <p>
-                Most of these projects started from a question I could not leave alone. Why my dad and I are
-                ten-odd watts apart on the same Breton roads (AeroProfile). How to help more students revise
-                for the BIA than our live classes can seat (AeroJeune Academy). What to do with something you
-                are about to throw away (DropWise).
+                Most of these projects started from the need of someone I took the time to listen to. More
+                students than our live classes can seat (AeroJeune Academy). A coach whose Excel workbook had
+                to fit in a phone without a single one of his rules changing (Force Max). A hackathon client
+                fighting waste (DropWise). And sometimes my own: understanding why my dad and I are ten-odd
+                watts apart on the same Breton roads (AeroProfile).
               </p>
               <p>
                 Two things matter to me in what I ship: honest numbers, with their uncertainty and their

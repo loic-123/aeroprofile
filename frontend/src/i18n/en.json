@@ -635,12 +635,12 @@
       "skip": "Skip to content"
     },
     "hero": {
-      "eyebrow": "AI Engineer × Product Manager · HEC Paris · Imperial College London",
-      "title": "I design and ship AI products, from the real problem to production.",
-      "tagline": "Co-founder of AeroJeune, where I designed and launched solo a learning app used every week by 250+ students. An endurance cyclist, I also build my own performance-analysis tools.",
+      "eyebrow": "AI Engineer · Forward Deployed Engineer profile · HEC Paris · Imperial College London",
+      "title": "I build AI solutions with the people who use them, from need to production.",
+      "tagline": "My ground: where engineering, understanding the need and the client relationship meet. Co-founder of AeroJeune, I taught our students live before designing and launching solo an app used every week by 250+ learners.",
       "ctaProjects": "See the projects",
       "ctaJourney": "My background",
-      "availability": "Open to a full-time role from July 2027 · AI deployment, AI product management"
+      "availability": "Open to a full-time role from July 2027 · Forward Deployed Engineer, customer-facing AI deployment"
     },
     "proof": {
       "rank": {
@@ -670,7 +670,7 @@
     "contact": {
       "eyebrow": "Get in touch",
       "title": "The best conversations start with a specific question.",
-      "body": "A product or AI opportunity, a question about a project, methodology pushback, a collaboration on endurance-sport data. I read everything."
+      "body": "A Forward Deployed Engineer role, an AI project to deploy with a client, a question about a project, methodology pushback. I read everything."
     },
     "footer": {
       "tagline": "AI products and performance tools · Made in Brittany",

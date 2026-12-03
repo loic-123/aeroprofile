@@ -9,7 +9,7 @@ const LANDING = process.env.VITE_LANDING_MODE === "1";
 
 const PORTFOLIO_TITLE = "Loïc Bouxirot · Portfolio";
 const PORTFOLIO_DESC =
-  "Ingénieur IA × Product Manager (HEC Paris, Imperial College London). Portfolio de mes projets : AeroJeune Academy (e-learning), DropWise (1er à l'AI-ckathon HEC Paris), AeroProfile, HRV Analysis, Force Max, NUMMUS, Lokii. Des produits menés de bout en bout, du problème réel à la production.";
+  "Ingénieur IA, profil Forward Deployed Engineer (HEC Paris, Imperial College London). Portfolio de mes projets : AeroJeune Academy (e-learning), DropWise (1er à l'AI-ckathon HEC Paris), AeroProfile, HRV Analysis, Force Max, NUMMUS, Lokii. Des solutions menées de bout en bout, du besoin du client à la production.";
 // Landscape action shot (GFNY Grand Ballon) — a proper 1.9:1-ish OG banner.
 const PORTFOLIO_IMAGE = "https://aeroprofile.cc/og-portfolio.jpg";
 
@@ -83,7 +83,7 @@ function landingMetaPlugin() {
           .replace(/\s*<link\s+href="https:\/\/unpkg\.com\/maplibre-gl[^>]*\/>/, "")
           .replace(
             /<meta name="keywords"[^>]*\/>/,
-            `<meta name="keywords" content="Loïc Bouxirot, portfolio, ingénieur IA, AI engineer, product manager, HEC Paris, Imperial College London, AeroJeune Academy, DropWise, AeroProfile" />`,
+            `<meta name="keywords" content="Loïc Bouxirot, portfolio, ingénieur IA, AI engineer, forward deployed engineer, FDE, HEC Paris, Imperial College London, AeroJeune Academy, DropWise, AeroProfile" />`,
           )
           .replace(
             /<meta name="apple-mobile-web-app-title"[^>]*\/>/,

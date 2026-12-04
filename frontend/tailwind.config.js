@@ -25,6 +25,7 @@ export default {
         "bg-elev": "rgb(var(--c-bg-elev) / <alpha-value>)",  // inset surface: visual bands, tag chips
         panel: "rgb(var(--c-panel) / <alpha-value>)",        // card surface
         "panel-2": "rgb(var(--c-panel-2) / <alpha-value>)",  // elevated / hovered card
+        header: "rgb(var(--c-header) / <alpha-value>)",
         border: "rgb(var(--c-border) / <alpha-value>)",      // hairline border
         "border-strong": "rgb(var(--c-border-strong) / <alpha-value>)",
 

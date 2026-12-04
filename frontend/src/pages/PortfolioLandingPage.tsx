@@ -111,7 +111,7 @@ export function PortfolioLandingPage() {
     { id: "about", label: t("portfolio.nav.about") },
     { id: "contact", label: t("portfolio.nav.contact") },
   ];
-  const iconLink = "p-2 rounded text-muted hover:text-text hover:bg-panel transition-colors";
+  const iconLink = "p-2 rounded text-muted hover:text-text hover:bg-border/60 transition-colors";
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -121,7 +121,10 @@ export function PortfolioLandingPage() {
       >
         {t("portfolio.nav.skip")}
       </a>
-      <header className="sticky top-0 z-30 border-b border-border/60 bg-bg/85 backdrop-blur-md">
+      {/* A step lighter than the page (its own --c-header token), with a full-strength rule and a soft shadow,
+          so the bar reads as a surface above the content. Hover fills use the border
+          tone, including on the two toggle buttons, so they stay visible on it. */}
+      <header className="sticky top-0 z-30 border-b border-border bg-header/90 shadow-e2 backdrop-blur-md [&_button:hover]:bg-border/60">
         <div className={`${WRAP} h-14 flex items-center gap-2 sm:gap-4`}>
           <a
             href="/"
@@ -141,7 +144,7 @@ export function PortfolioLandingPage() {
                   <a
                     href={`/#${s.id}`}
                     onClick={toSection(s.id)}
-                    className="px-2.5 py-1.5 rounded whitespace-nowrap text-sm text-muted hover:text-text hover:bg-panel transition-colors"
+                    className="px-2.5 py-1.5 rounded whitespace-nowrap text-sm text-muted-strong hover:text-text hover:bg-border/60 transition-colors"
                   >
                     {s.label}
                   </a>

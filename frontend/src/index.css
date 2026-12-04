@@ -32,6 +32,8 @@ body,
   --c-bg-elev: var(--light, 243 243 244) var(--dark, 13 13 15);
   --c-panel: var(--light, 255 255 255) var(--dark, 17 17 19);
   --c-panel-2: var(--light, 247 247 248) var(--dark, 26 26 29);
+  /* Sticky header of the portfolio: one clear step above the page. */
+  --c-header: var(--light, 255 255 255) var(--dark, 23 23 26);
   --c-border: var(--light, 228 228 231) var(--dark, 39 39 42);
   --c-border-strong: var(--light, 212 212 216) var(--dark, 63 63 70);
 

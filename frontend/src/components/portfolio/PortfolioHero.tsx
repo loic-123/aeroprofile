@@ -80,8 +80,13 @@ export function PortfolioHero() {
                   {t("portfolio.hero.ctaJourney")}
                 </a>
               </div>
-              <p className="mt-7 inline-flex items-center gap-2 rounded-full border border-accent-border bg-accent-subtle px-4 py-1.5 text-sm text-muted-strong text-left">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
+              {/* Availability: a plain line with a status dot, no pill, so it
+                  reads as a note under the buttons and not as a third button. */}
+              <p className="mt-8 text-sm text-muted leading-relaxed text-pretty">
+                <span
+                  className="mr-2.5 inline-block h-2 w-2 rounded-full bg-accent align-middle ring-4 ring-accent/20 -translate-y-px"
+                  aria-hidden
+                />
                 {t("portfolio.hero.availability")}
               </p>
             </FadeIn>

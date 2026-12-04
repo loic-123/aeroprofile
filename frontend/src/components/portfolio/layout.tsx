@@ -4,8 +4,10 @@ import type { ReactNode } from "react";
  * Page gutter shared by every portfolio section. The layout is fluid: it
  * fills the viewport up to 1800 px, so a 1440 or 1920 px screen is used
  * edge to edge instead of leaving wide empty margins around a narrow column.
+ * The gutter grows with the screen (24 px on a phone, 80 px at 1440, 96 px
+ * beyond) so the content breathes without becoming a centred column again.
  */
-export const WRAP = "mx-auto w-full max-w-[1800px] px-5 sm:px-8 lg:px-12 2xl:px-16";
+export const WRAP = "mx-auto w-full max-w-[1800px] px-6 sm:px-10 lg:px-16 xl:px-20 2xl:px-24";
 
 /** Vertical rhythm between the landing sections. */
 export const SECTION_Y = "py-20 md:py-28";

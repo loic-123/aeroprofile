@@ -4,7 +4,7 @@ import {
   DashboardAccent,
   FlightAccent,
   HrvAccent,
-  MapAccent,
+  McpAccent,
   RoutingAccent,
   StrengthAccent,
   TaxAccent,
@@ -16,7 +16,7 @@ import { ProjectDashboardPage } from "../../pages/ProjectDashboardPage";
 import { ProjectDropwisePage } from "../../pages/ProjectDropwisePage";
 import { ProjectForceMaxPage } from "../../pages/ProjectForceMaxPage";
 import { ProjectHrvPage } from "../../pages/ProjectHrvPage";
-import { ProjectLokiiPage } from "../../pages/ProjectLokiiPage";
+import { ProjectMcpPage } from "../../pages/ProjectMcpPage";
 import { ProjectNummusPage } from "../../pages/ProjectNummusPage";
 
 /**
@@ -88,6 +88,24 @@ export const FEATURED: FeaturedProject[] = [
     cover: "/portfolio/shot-dropwise.webp",
     Accent: RoutingAccent,
     Page: ProjectDropwisePage,
+  },
+  {
+    slug: "mcp",
+    title: "Connecteurs MCP",
+    eyebrow: { fr: "IA appliquée · MCP auto-hébergé", en: "Applied AI · self-hosted MCP" },
+    pitch: {
+      fr: "Quatre connecteurs auto-hébergés qui laissent Claude répondre à partir de mes vraies données : banque, entraînement, messages et une mémoire partagée entre mes sessions.",
+      en: "Four self-hosted connectors that let Claude answer from my real data: banking, training, messages and a memory shared across my sessions.",
+    },
+    highlight: {
+      fr: "30 outils en production. Côté banque, Garmin et WhatsApp, le code ne sait que lire.",
+      en: "30 tools in production. For the bank, Garmin and WhatsApp, the code can only read.",
+    },
+    context: { fr: "Projet personnel · nov. et déc. 2026 · en production", en: "Personal project · Nov. and Dec. 2026 · in production" },
+    // Personal data behind every tool: no link, no repository, no screenshot.
+    privateNote: { fr: "Données personnelles, accès privé", en: "Personal data, private access" },
+    Accent: McpAccent,
+    Page: ProjectMcpPage,
   },
   {
     slug: "aeroprofile",
@@ -163,21 +181,6 @@ export const FEATURED: FeaturedProject[] = [
     Page: ProjectNummusPage,
   },
   {
-    slug: "lokii",
-    title: "Lokii",
-    eyebrow: { fr: "SaaS full-stack · immobilier", en: "Full-stack SaaS · housing" },
-    pitch: {
-      fr: "Une plateforme pour mener sa recherche d'appartement : annonces centralisées, vrais temps de trajet, analyse de chaque bien par IA, dossier locataire.",
-      en: "A platform to run an apartment search: listings in one place, real commute times, AI analysis of each place, tenant file.",
-    },
-    context: { fr: "Projet personnel · depuis mars 2026 · en production", en: "Personal project · since Mar. 2026 · in production" },
-    // The Vercel address keeps working whether or not the custom domain is renewed.
-    appHref: "https://dossier-appart.vercel.app/",
-    cover: "/portfolio/shot-lokii.webp",
-    Accent: MapAccent,
-    Page: ProjectLokiiPage,
-  },
-  {
     slug: "dashboard",
     title: "Intervals Dashboard",
     eyebrow: { fr: "Analyse d'entraînement · FIT", en: "Training analysis · FIT" },
@@ -227,6 +230,17 @@ const CODE: L = { fr: "Code source", en: "Source code" };
 
 export const OTHER: OtherProject[] = [
   {
+    title: "Lokii",
+    category: "ai",
+    context: { fr: "Projet personnel · 2026", en: "Personal project · 2026" },
+    summary: {
+      fr: "Une plateforme pour mener sa recherche d'appartement : annonces centralisées, vrais temps de trajet, analyse de chaque bien par IA, dossier locataire.",
+      en: "A platform to run an apartment search: listings in one place, real commute times, AI analysis of each place, tenant file.",
+    },
+    // The Vercel address keeps working whether or not the custom domain is renewed.
+    links: [{ label: OPEN, href: "https://dossier-appart.vercel.app/" }],
+  },
+  {
     title: "Facile",
     category: "ai",
     context: { fr: "HEC Paris · 2026", en: "HEC Paris · 2026" },
@@ -242,15 +256,6 @@ export const OTHER: OtherProject[] = [
     summary: {
       fr: "Une application pédagogique où un jury de personas IA challenge le business model proposé par l'étudiant.",
       en: "A teaching app where a board of AI personas challenges the business model the student proposes.",
-    },
-  },
-  {
-    title: "Connecteurs MCP personnels",
-    category: "ai",
-    context: { fr: "Projet personnel · 2026", en: "Personal project · 2026" },
-    summary: {
-      fr: "Des connecteurs auto-hébergés qui donnent à Claude un accès en lecture seule à mes données : banque, entraînement, santé.",
-      en: "Self-hosted connectors that give Claude read-only access to my own data: banking, training, health.",
     },
   },
   {

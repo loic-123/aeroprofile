@@ -59,33 +59,40 @@ export function HrvAccent() {
   );
 }
 
-/** Lokii: map pins over a street grid. */
-export function MapAccent() {
+/** MCP connectors: one assistant reaching four data sources through a gate. */
+export function McpAccent() {
+  const sources = [22, 54, 86, 118];
   return (
     <svg {...SVG_PROPS}>
       <defs>
-        <linearGradient id="map-grad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor={IRIS} stopOpacity="0.8" />
-          <stop offset="100%" stopColor={LIME} stopOpacity="0.6" />
+        <linearGradient id="mcp-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor={IRIS} stopOpacity="0.9" />
+          <stop offset="100%" stopColor={LIME} stopOpacity="0.8" />
         </linearGradient>
       </defs>
-      {[40, 90, 140, 190, 240, 290, 340].map((x) => (
-        <line key={`v${x}`} x1={x} y1={0} x2={x} y2={140} stroke={IRIS} strokeWidth="0.5" opacity={0.12} />
+      {sources.map((y) => (
+        <path
+          key={y}
+          d={`M92 70 C150 70 150 ${y} 200 ${y} L286 ${y}`}
+          stroke="url(#mcp-grad)"
+          strokeWidth="1.25"
+          fill="none"
+          opacity={0.75}
+        />
       ))}
-      {[35, 70, 105].map((y) => (
-        <line key={`h${y}`} x1={0} y1={y} x2={400} y2={y} stroke={IRIS} strokeWidth="0.5" opacity={0.12} />
+      <line x1={200} y1={6} x2={200} y2={134} stroke={IRIS} strokeWidth="1" strokeDasharray="3 5" opacity={0.45} />
+      {sources.map((y) => (
+        <circle key={`g${y}`} cx={200} cy={y} r={3.5} fill="rgb(var(--c-bg-elev))" stroke={LIME} strokeWidth="1.5" />
       ))}
-      {[
-        [110, 55],
-        [230, 40],
-        [300, 85],
-      ].map(([cx, cy]) => (
-        <g key={`${cx}-${cy}`}>
-          <path
-            d={`M${cx} ${cy - 18} C${cx - 10} ${cy - 18} ${cx - 10} ${cy - 4} ${cx} ${cy + 4} C${cx + 10} ${cy - 4} ${cx + 10} ${cy - 18} ${cx} ${cy - 18} Z`}
-            fill="url(#map-grad)"
-          />
-          <circle cx={cx} cy={cy - 11} r={3.5} fill="rgb(var(--c-bg-elev))" />
+      <rect x={56} y={52} width={36} height={36} rx={9} fill="none" stroke={IRIS} strokeWidth="1.5" />
+      {[66, 74, 82].map((x) => (
+        <circle key={x} cx={x} cy={70} r={2} fill={IRIS} />
+      ))}
+      {sources.map((y) => (
+        <g key={`s${y}`}>
+          <rect x={286} y={y - 9} width={58} height={18} rx={4} fill="none" stroke={IRIS} strokeWidth="1.25" opacity={0.7} />
+          <circle cx={297} cy={y} r={2} fill={LIME} />
+          <line x1={305} y1={y} x2={334} y2={y} stroke={IRIS} strokeWidth="1" opacity={0.35} />
         </g>
       ))}
     </svg>

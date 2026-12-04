@@ -176,7 +176,7 @@ export function ProjectMcpPage({ onBack }: Props) {
         {
           name: "Garmin",
           tools: "12 outils",
-          body: "Toutes mes activités depuis 2020, le sommeil, la variabilité cardiaque, les courbes de puissance, et des requêtes SQL en lecture seule sur l'archive.",
+          body: "Tout mon historique d'activités, le sommeil, la variabilité cardiaque, les courbes de puissance, et des requêtes SQL en lecture seule sur l'archive.",
         },
         {
           name: "WhatsApp",
@@ -198,7 +198,7 @@ export function ProjectMcpPage({ onBack }: Props) {
         {
           name: "Garmin",
           tools: "12 tools",
-          body: "Every activity since 2020, sleep, heart-rate variability, power curves, and read-only SQL queries on the archive.",
+          body: "My whole activity history, sleep, heart-rate variability, power curves, and read-only SQL queries on the archive.",
         },
         {
           name: "WhatsApp",
@@ -221,7 +221,7 @@ export function ProjectMcpPage({ onBack }: Props) {
       visual={<McpAccent />}
       eyebrow={fr ? "Projet · IA appliquée, MCP auto-hébergé" : "Project · applied AI, self-hosted MCP"}
       title={fr ? "Connecteurs MCP" : "MCP connectors"}
-      tags={["Python", "MCP (FastMCP)", "OAuth 2.1", "Docker", "Traefik", "SQLite (FTS5)", "PSD2", "faster-whisper"]}
+      tags={["Python", "MCP (FastMCP)", "OAuth 2.1", "Docker", "Traefik", "SQLite (FTS5)", "PSD2", "faster-whisper", "Claude Code"]}
       tagline={
         fr
           ? "Quatre serveurs MCP auto-hébergés qui laissent Claude répondre à partir de mes vraies données : banque, entraînement, messages et une mémoire partagée. Conçus pour qu'une IA branchée sur des données sensibles ne puisse que lire."
@@ -230,13 +230,13 @@ export function ProjectMcpPage({ onBack }: Props) {
       facts={
         fr
           ? [
-              { label: "Rôle", value: "Cadrage, architecture, sécurité et exploitation, en solo" },
+              { label: "Rôle", value: "Cadrage, architecture, sécurité et exploitation, en solo, développé avec Claude Code" },
               { label: "Période", value: "Novembre et décembre 2026" },
               { label: "Périmètre", value: "4 connecteurs, 30 outils, 9 conteneurs en production" },
               { label: "Accès", value: "Un seul compte autorisé, revérifié à chaque appel d'outil" },
             ]
           : [
-              { label: "Role", value: "Scoping, architecture, security and operations, solo" },
+              { label: "Role", value: "Scoping, architecture, security and operations, solo, built with Claude Code" },
               { label: "Period", value: "November and December 2026" },
               { label: "Scope", value: "4 connectors, 30 tools, 9 containers in production" },
               { label: "Access", value: "A single authorised account, re-checked on every tool call" },
@@ -250,17 +250,17 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Un assistant IA répond avec ce qu'on lui donne. Or les questions qui m'intéressent vraiment
-                      portent sur mes propres données : combien j'ai dépensé ce mois-ci et chez qui, comment j'ai
-                      dormi la semaine d'une grosse sortie, ce qui a été convenu dans tel groupe, où en est tel
-                      projet. Ces données dorment chez ma banque, chez Garmin, dans WhatsApp et dans des dizaines
-                      de conversations passées.
+                      Un assistant IA répond avec ce qu'on lui donne. Or les questions qui m'intéressent
+                      vraiment portent sur mes propres données : combien j'ai dépensé ce mois-ci et chez
+                      qui, comment j'ai dormi la semaine d'une grosse sortie, ce qui a été convenu dans tel
+                      groupe, où en est tel projet. Ces données dorment chez ma banque, chez Garmin, dans
+                      WhatsApp et dans des dizaines de conversations passées.
                     </p>
                     <p>
-                      Le premier connecteur Garmin que j'ai essayé, un projet tiers, demandait de coller ma clé
-                      dans un formulaire. Pour un compte bancaire ou une messagerie, je voulais l'inverse : des
-                      données qui restent sur mon propre serveur, un accès que je peux couper en une commande, et
-                      une IA qui ne peut que lire.
+                      Le premier connecteur Garmin que j'ai essayé, un projet tiers, demandait de coller ma
+                      clé dans un formulaire. Pour un compte bancaire ou une messagerie, je voulais
+                      l'inverse : des données qui restent sur mon propre serveur, un accès que je peux
+                      couper en une commande, et une IA qui ne peut que lire.
                     </p>
                   </>
                 ),
@@ -270,15 +270,15 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Quatre serveurs MCP (Model Context Protocol, le standard ouvert qui relie un assistant à des
-                      outils), installés sur mon serveur et disponibles dans claude.ai, l'application mobile et
-                      Claude Code.
+                      Quatre serveurs MCP (Model Context Protocol, le standard ouvert qui relie un assistant
+                      à des outils), installés sur mon serveur et disponibles dans claude.ai, l'application
+                      mobile et Claude Code.
                     </p>
                     <ConnectorList items={connectors} />
                     <p>
-                      Je peux donc demander « combien ai-je dépensé par mois depuis six mois ? » ou « compare ma
-                      charge d'entraînement des quatre dernières semaines à la même période l'an dernier », et la
-                      réponse s'appuie sur les vraies données, pas sur une estimation.
+                      Je peux donc demander « combien ai-je dépensé par mois depuis six mois ? » ou «
+                      compare ma charge d'entraînement des quatre dernières semaines à la même période l'an
+                      dernier », et la réponse s'appuie sur les vraies données, pas sur une estimation.
                     </p>
                   </>
                 ),
@@ -288,14 +288,15 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Chaque connecteur a été conçu à partir d'une question : que se passe-t-il si quelque chose
-                      tourne mal ? Côté banque, Garmin et WhatsApp, la réponse est la même : rien, parce que le
-                      code ne sait que lire. Aucun virement, aucun message envoyé, aucun réglage modifié ne sont
-                      possibles, même si on le demandait à Claude.
+                      Chaque connecteur a été conçu à partir d'une question : que se passe-t-il si quelque
+                      chose tourne mal ? Côté banque, Garmin et WhatsApp, la réponse est la même : rien,
+                      parce que les outils ne savent que lire. Claude n'a aucun moyen de faire un virement,
+                      d'envoyer un message ou de modifier un réglage, même si on le lui demandait.
                     </p>
                     <p>
-                      Seule la mémoire écrit, et uniquement dans son propre stockage. Chaque connecteur s'arrête
-                      en une commande, sans toucher aux autres services du serveur.
+                      Seule la mémoire écrit, et uniquement dans son propre stockage. Chaque connecteur vit
+                      dans son propre projet Docker et s'arrête seul, sans toucher aux autres services du
+                      serveur.
                     </p>
                   </>
                 ),
@@ -307,15 +308,16 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      An AI assistant answers with what it is given. Yet the questions I really care about are
-                      about my own data: how much I spent this month and where, how I slept the week of a big
-                      ride, what was agreed in a given group, where a given project stands. That data sits with
-                      my bank, with Garmin, in WhatsApp and in dozens of past conversations.
+                      An AI assistant answers with what it is given. Yet the questions I really care about
+                      are about my own data: how much I spent this month and where, how I slept the week of
+                      a big ride, what was agreed in a given group, where a given project stands. That data
+                      sits with my bank, with Garmin, in WhatsApp and in dozens of past conversations.
                     </p>
                     <p>
-                      The first Garmin connector I tried, a third-party project, asked me to paste my key into a
-                      form. For a bank account or a messaging app, I wanted the opposite: data that stays on my
-                      own server, access I can cut with one command, and an AI that can only read.
+                      The first Garmin connector I tried, a third-party project, asked me to paste my key
+                      into a form. For a bank account or a messaging app, I wanted the opposite: data that
+                      stays on my own server, access I can cut with one command, and an AI that can only
+                      read.
                     </p>
                   </>
                 ),
@@ -325,14 +327,15 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Four MCP servers (Model Context Protocol, the open standard that connects an assistant to
-                      tools), installed on my server and available in claude.ai, the mobile app and Claude Code.
+                      Four MCP servers (Model Context Protocol, the open standard that connects an assistant
+                      to tools), installed on my server and available in claude.ai, the mobile app and
+                      Claude Code.
                     </p>
                     <ConnectorList items={connectors} />
                     <p>
-                      So I can ask "how much have I spent per month over the last six months?" or "compare my
-                      training load over the last four weeks with the same period last year", and the answer
-                      rests on the real data, not on an estimate.
+                      So I can ask "how much have I spent per month over the last six months?" or "compare
+                      my training load over the last four weeks with the same period last year", and the
+                      answer rests on the real data, not on an estimate.
                     </p>
                   </>
                 ),
@@ -342,14 +345,15 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Each connector was designed from one question: what happens if something goes wrong? For
-                      the bank, Garmin and WhatsApp the answer is the same: nothing, because the code can only
-                      read. No transfer, no message sent, no setting changed is possible, even if Claude were
-                      asked to.
+                      Each connector was designed from one question: what happens if something goes wrong?
+                      For the bank, Garmin and WhatsApp the answer is the same: nothing, because the tools
+                      can only read. Claude has no way to make a transfer, send a message or change a
+                      setting, even if asked to.
                     </p>
                     <p>
-                      Only the memory writes, and only to its own storage. Each connector stops with one command,
-                      without touching the other services on the server.
+                      Only the memory writes, and only to its own storage. Each connector lives in its own
+                      Docker project and stops on its own, without touching the other services on the
+                      server.
                     </p>
                   </>
                 ),
@@ -364,10 +368,11 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Banque, Garmin et WhatsApp suivent le même schéma. Le conteneur joignable depuis Internet
-                      sert les outils à Claude, mais il n'a pas la clé de la source et ne voit la base qu'en
-                      lecture seule. Un second conteneur, sur un réseau Docker privé, est le seul à détenir cette
-                      clé : il lit la source selon un planning et alimente une base SQLite locale.
+                      Banque, Garmin et WhatsApp suivent le même schéma. Le conteneur joignable depuis
+                      Internet sert les outils à Claude, mais il n'a pas la clé de la source et ne voit la
+                      base qu'en lecture seule. Un second conteneur, sur un réseau Docker privé, est le seul
+                      à détenir cette clé : il lit la source selon un planning et alimente une base SQLite
+                      locale.
                     </p>
                     <ArchitectureDiagram fr />
                     <p>
@@ -383,14 +388,15 @@ export function ProjectMcpPage({ onBack }: Props) {
                   <>
                     <p>
                       Le client de l'API bancaire refuse tout appel hors d'une liste fermée de huit couples
-                      méthode et chemin, et un test échoue si un fichier du paquet mentionne un point d'entrée de
-                      paiement. Le consentement demandé à la banque ne couvre que les soldes et les opérations.
+                      méthode et chemin (les lectures, plus l'ouverture et la révocation du consentement),
+                      et un test échoue si un fichier du paquet mentionne un point d'entrée de paiement. Le
+                      consentement demandé à la banque ne couvre que les soldes et les opérations.
                     </p>
                     <p>
-                      Côté WhatsApp, le code n'émet que des requêtes de lecture et sa clé est limitée à ce droit :
-                      envoi, accusé de lecture et statut « en ligne » sont refusés par le client lui-même. Côté
-                      Garmin, l'outil de requêtes SQL ouvre la base en lecture seule, n'autorise que quatre
-                      tables et plafonne la durée et le nombre de lignes.
+                      Côté WhatsApp, le code du connecteur n'émet que des requêtes de lecture, et sa clé est
+                      créée avec ce seul droit : envoi, accusé de lecture et statut « en ligne » lui sont
+                      refusés. Côté Garmin, l'outil de requêtes SQL ouvre la base en lecture seule, ne donne
+                      accès qu'à quatre tables ou vues et plafonne la durée et le nombre de lignes.
                     </p>
                   </>
                 ),
@@ -400,16 +406,17 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Un libellé bancaire, un message WhatsApp ou une note importée sont écrits par des tiers :
-                      quelqu'un peut y glisser une phrase destinée à l'IA. Ces textes sont rendus entre deux
-                      balises dont l'étiquette est tirée au hasard, précédés d'un avertissement : ce sont des
-                      données, jamais des instructions. Les libellés bancaires sont en plus débarrassés des
-                      caractères de contrôle et invisibles.
+                      Un libellé bancaire, un message WhatsApp ou une note importée sont écrits par des
+                      tiers : quelqu'un peut y glisser une phrase destinée à l'IA. Ces textes sont rendus
+                      entre deux délimiteurs dont l'étiquette est tirée au hasard, précédés d'un
+                      avertissement : ce sont des données, jamais des instructions. Les libellés bancaires
+                      sont en plus débarrassés des caractères de contrôle et de formatage.
                     </p>
                     <p>
-                      La mémoire ajoute deux garde-fous. Elle refuse d'enregistrer ce qui ressemble à un secret
-                      (IBAN, numéro de carte, clé, mot de passe). Et aucun outil ne peut marquer une entrée comme
-                      fiable : seule une relecture humaine, depuis mon poste, le peut.
+                      La mémoire ajoute deux garde-fous. Elle refuse d'enregistrer ce qui ressemble à un
+                      secret : IBAN, numéro de carte, clé d'API, mot de passe annoncé comme tel. Et aucun
+                      outil ne peut rendre fiable une entrée importée : seule une relecture humaine, depuis
+                      mon poste, le peut.
                     </p>
                   </>
                 ),
@@ -419,15 +426,17 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Authentification OAuth 2.1 avec connexion Google et PKCE. L'enregistrement dynamique de
-                      clients n'accepte que l'adresse de retour de Claude, et un seul compte est autorisé,
-                      revérifié à chaque appel d'outil.
+                      Authentification OAuth 2.1 avec connexion Google et PKCE, fournie par FastMCP.
+                      L'enregistrement de clients n'accepte que les adresses de retour de Claude, et un seul
+                      compte est autorisé, revérifié à chaque appel d'outil.
                     </p>
                     <p>
-                      En amont, Traefik ne laisse passer le point d'entrée MCP que depuis les plages d'adresses
-                      publiées par Anthropic, limite le débit et répond 403 à tout le reste. Les conteneurs
-                      tournent sans privilège, sur un système de fichiers en lecture seule, sans aucune capacité
-                      Linux, avec des plafonds de CPU et de mémoire.
+                      En amont, Traefik ne laisse passer les points d'entrée MCP et OAuth que depuis les
+                      plages d'adresses publiées par Anthropic. Les pages de connexion vues par le
+                      navigateur restent ouvertes, à débit limité, comme l'API à jeton que mon poste utilise
+                      pour la mémoire ; tout le reste répond 403. Les conteneurs de mon code tournent sans
+                      privilège, sur un système de fichiers en lecture seule, sans aucune capacité Linux,
+                      avec des plafonds de CPU et de mémoire.
                     </p>
                   </>
                 ),
@@ -437,23 +446,25 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Rester un bon client des API tierces : trois lectures bancaires planifiées par jour pour un
-                      quota de quatre, avec un compteur persistant ; face à Garmin, une requête toutes les deux
-                      secondes au plus et une pause d'au moins quinze minutes au premier refus, doublée à chaque
-                      récidive. Chaque réponse brute de Garmin est conservée, ce qui permet de recalculer les
-                      tables sans rien redemander.
+                      Rester un bon client des API tierces : trois lectures bancaires planifiées par jour
+                      pour un quota de quatre, avec un compteur persistant ; face à Garmin, une requête
+                      toutes les deux secondes au plus et une pause d'au moins quinze minutes au premier
+                      refus, doublée à chaque récidive jusqu'à deux heures. Chaque élément renvoyé par
+                      Garmin est conservé tel que reçu, avec les fichiers d'origine des activités : les
+                      tables se recalculent sans rien redemander.
                     </p>
                     <p>
-                      Les mises à jour passent par un script qui revient à la version précédente si le contrôle
-                      de santé échoue. Les journaux ne contiennent que des noms d'outils, des durées et des
-                      compteurs, jamais le contenu. Les messages WhatsApp et leurs pièces jointes sont chiffrés au
-                      repos (AES-256-GCM) et purgés après 90 jours pour les groupes, six mois pour les
-                      conversations privées.
+                      Pour la banque, Garmin et la mémoire, la mise à jour passe par un script qui revient à
+                      l'image précédente si le contrôle de santé échoue. Les journaux gardent la trace de
+                      chaque appel (outil, durée, issue, parfois les paramètres), jamais le contenu des
+                      réponses. Dans l'archive du connecteur WhatsApp, le contenu des messages, les noms et
+                      les pièces jointes sont chiffrés (AES-256-GCM), puis purgés après 90 jours pour les
+                      groupes, six mois pour les conversations privées.
                     </p>
                     <p>
-                      Plus de 230 tests automatisés. Ceux de la banque tournent contre une fausse API qui simule
-                      consentement, pagination, erreurs et quotas ; ceux de Garmin contre un faux serveur aux
-                      données synthétiques. Aucun n'appelle le réseau.
+                      Plus de 300 tests automatisés, dont aucun n'appelle le réseau. Ceux de la banque
+                      tournent contre une fausse API qui simule consentement, pagination et erreurs,
+                      jusqu'au refus pour quota dépassé ; ceux de Garmin contre un faux serveur Garmin.
                     </p>
                   </>
                 ),
@@ -463,15 +474,22 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Les données bancaires sont rafraîchies trois fois par jour : les opérations des dernières
-                      heures peuvent manquer. La recherche en mémoire est lexicale, sans embeddings : elle
-                      retrouve des mots, pas des paraphrases.
+                      Les données bancaires sont rafraîchies trois fois par jour : les opérations des
+                      dernières heures peuvent manquer. La recherche en mémoire est lexicale, sans
+                      embeddings : elle retrouve des mots, pas des paraphrases. Son filtre à secrets
+                      reconnaît des motifs : c'est un garde-fou, pas une garantie.
                     </p>
                     <p>
-                      Et des connecteurs sûrs un par un ne le sont pas forcément ensemble : une conversation qui
-                      lit la banque et écrit en mémoire pourrait y recopier une donnée bancaire. La consigne est
-                      de ne pas activer les deux en même temps, et la mémoire refuse de toute façon ce qui
-                      ressemble à un IBAN ou à un numéro de carte.
+                      WhatsApp n'offre pas d'API officielle pour un compte personnel : le connecteur passe
+                      par un client non officiel, relié comme un appareil supplémentaire, avec un risque
+                      connu de restriction du compte. Ce client garde aussi sa propre copie des messages,
+                      hors du chiffrement et de la purge du connecteur.
+                    </p>
+                    <p>
+                      Et des connecteurs sûrs un par un ne le sont pas forcément ensemble : une conversation
+                      qui lit la banque et écrit en mémoire pourrait y recopier une donnée bancaire. La
+                      consigne est de ne pas activer les deux en même temps, et la mémoire refuse de toute
+                      façon ce qui ressemble à un IBAN ou à un numéro de carte.
                     </p>
                   </>
                 ),
@@ -483,15 +501,16 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      The bank, Garmin and WhatsApp connectors share one shape. The container reachable from the
-                      Internet serves the tools to Claude, but it does not have the source's key and only sees
-                      the database read-only. A second container, on a private Docker network, is the only one
-                      holding that key: it reads the source on a schedule and feeds a local SQLite database.
+                      The bank, Garmin and WhatsApp connectors share one shape. The container reachable from
+                      the Internet serves the tools to Claude, but it does not have the source's key and
+                      only sees the database read-only. A second container, on a private Docker network, is
+                      the only one holding that key: it reads the source on a schedule and feeds a local
+                      SQLite database.
                     </p>
                     <ArchitectureDiagram fr={false} />
                     <p>
-                      So the tools query the local database, never the source: a conversation, however chatty,
-                      cannot use up the read quota granted by the bank.
+                      So the tools query the local database, never the source: a conversation, however
+                      chatty, cannot use up the read quota granted by the bank.
                     </p>
                   </>
                 ),
@@ -502,14 +521,15 @@ export function ProjectMcpPage({ onBack }: Props) {
                   <>
                     <p>
                       The banking API client rejects any call outside a closed list of eight method and path
-                      pairs, and a test fails if any file in the package mentions a payment endpoint. The consent
-                      requested from the bank only covers balances and transactions.
+                      pairs (reads, plus opening and revoking the consent), and a test fails if any file in
+                      the package mentions a payment endpoint. The consent requested from the bank only
+                      covers balances and transactions.
                     </p>
                     <p>
-                      For WhatsApp, the code only issues read requests and its key is restricted to that right:
-                      sending, read receipts and "online" status are refused by the client itself. For Garmin,
-                      the SQL query tool opens the database read-only, allows four tables only, and caps the
-                      duration and the number of rows.
+                      For WhatsApp, the connector's code only issues read requests, and its key is created
+                      with that right alone: sending, read receipts and "online" status are refused to it.
+                      For Garmin, the SQL query tool opens the database read-only, gives access to four
+                      tables or views only, and caps the duration and the number of rows.
                     </p>
                   </>
                 ),
@@ -519,15 +539,15 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      A bank label, a WhatsApp message or an imported note is written by a third party: someone
-                      can slip in a sentence aimed at the AI. Such text is returned between two tags whose label
-                      is drawn at random, preceded by a warning: this is data, never instructions. Bank labels
-                      are also stripped of control and invisible characters.
+                      A bank label, a WhatsApp message or an imported note is written by a third party:
+                      someone can slip in a sentence aimed at the AI. Such text is returned between two
+                      delimiters whose label is drawn at random, preceded by a warning: this is data, never
+                      instructions. Bank labels are also stripped of control and format characters.
                     </p>
                     <p>
-                      The memory adds two safeguards. It refuses to store anything that looks like a secret
-                      (IBAN, card number, key, password). And no tool can mark an entry as trusted: only a human
-                      review, from my own machine, can.
+                      The memory adds two safeguards. It refuses to store anything that looks like a secret:
+                      IBAN, card number, API key, a password announced as such. And no tool can make an
+                      imported entry trusted: only a human review, from my own machine, can.
                     </p>
                   </>
                 ),
@@ -537,15 +557,16 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      OAuth 2.1 authentication with Google sign-in and PKCE. Dynamic client registration only
-                      accepts Claude's callback address, and a single account is authorised, re-checked on every
-                      tool call.
+                      OAuth 2.1 authentication with Google sign-in and PKCE, provided by FastMCP. Client
+                      registration only accepts Claude's callback addresses, and a single account is
+                      authorised, re-checked on every tool call.
                     </p>
                     <p>
-                      Upstream, Traefik only lets the MCP endpoint through from the address ranges published by
-                      Anthropic, rate-limits it and answers 403 to everything else. The containers run
-                      unprivileged, on a read-only filesystem, with no Linux capabilities and with CPU and memory
-                      caps.
+                      Upstream, Traefik only lets the MCP and OAuth endpoints through from the address
+                      ranges published by Anthropic. The sign-in pages seen by the browser stay open,
+                      rate-limited, as does the token-protected API my own machine uses for the memory;
+                      everything else answers 403. The containers of my own code run unprivileged, on a
+                      read-only filesystem, with no Linux capabilities and with CPU and memory caps.
                     </p>
                   </>
                 ),
@@ -555,21 +576,24 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Staying a good client of third-party APIs: three scheduled bank reads a day against a quota
-                      of four, with a persistent counter; with Garmin, at most one request every two seconds and
-                      a pause of at least fifteen minutes on the first refusal, doubled on each repeat. Every raw
-                      Garmin response is kept, so the tables can be rebuilt without asking again.
+                      Staying a good client of third-party APIs: three scheduled bank reads a day against a
+                      quota of four, with a persistent counter; with Garmin, at most one request every two
+                      seconds and a pause of at least fifteen minutes on the first refusal, doubled on each
+                      repeat up to two hours. Every item Garmin returns is kept as received, along with the
+                      original activity files: the tables can be rebuilt without asking again.
                     </p>
                     <p>
-                      Updates go through a script that returns to the previous version if the health check fails.
-                      Logs only hold tool names, durations and counters, never content. WhatsApp messages and
-                      their attachments are encrypted at rest (AES-256-GCM) and purged after 90 days for groups,
-                      six months for private conversations.
+                      For the bank, Garmin and the memory, updates go through a script that returns to the
+                      previous image if the health check fails. Logs keep a trace of each call (tool,
+                      duration, outcome, sometimes the parameters), never the content of responses. In the
+                      WhatsApp connector's archive, message content, names and attachments are encrypted
+                      (AES-256-GCM), then purged after 90 days for groups, six months for private
+                      conversations.
                     </p>
                     <p>
-                      More than 230 automated tests. Those for the bank run against a fake API that simulates
-                      consent, pagination, errors and quotas; those for Garmin against a fake server with
-                      synthetic data. None of them touches the network.
+                      More than 300 automated tests, none of which touches the network. Those for the bank
+                      run against a fake API that simulates consent, pagination and errors, up to the
+                      refusal for an exceeded quota; those for Garmin against a fake Garmin server.
                     </p>
                   </>
                 ),
@@ -580,13 +604,21 @@ export function ProjectMcpPage({ onBack }: Props) {
                   <>
                     <p>
                       Bank data is refreshed three times a day: the last few hours of transactions may be
-                      missing. Memory search is lexical, with no embeddings: it finds words, not paraphrases.
+                      missing. Memory search is lexical, with no embeddings: it finds words, not
+                      paraphrases. Its secret filter recognises patterns: it is a safeguard, not a
+                      guarantee.
                     </p>
                     <p>
-                      And connectors that are safe one by one are not necessarily safe together: a conversation
-                      that reads the bank and writes to memory could copy bank data into it. The rule is not to
-                      enable both at once, and the memory refuses anything that looks like an IBAN or a card
-                      number anyway.
+                      WhatsApp has no official API for a personal account: the connector goes through an
+                      unofficial client, linked as an additional device, with a known risk of account
+                      restriction. That client also keeps its own copy of the messages, outside the
+                      connector's encryption and purge.
+                    </p>
+                    <p>
+                      And connectors that are safe one by one are not necessarily safe together: a
+                      conversation that reads the bank and writes to memory could copy bank data into it.
+                      The rule is not to enable both at once, and the memory refuses anything that looks
+                      like an IBAN or a card number anyway.
                     </p>
                   </>
                 ),

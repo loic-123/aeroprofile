@@ -98,8 +98,8 @@ export const FEATURED: FeaturedProject[] = [
       en: "Four self-hosted connectors that let Claude answer from my real data: banking, training, messages and a memory shared across my sessions.",
     },
     highlight: {
-      fr: "30 outils en production. Côté banque, Garmin et WhatsApp, le code ne sait que lire.",
-      en: "30 tools in production. For the bank, Garmin and WhatsApp, the code can only read.",
+      fr: "30 outils en production. Aucun ne peut agir chez la banque, Garmin ou WhatsApp : ils ne font que lire.",
+      en: "30 tools in production. None can act on the bank, Garmin or WhatsApp: they only read.",
     },
     context: { fr: "Projet personnel · nov. et déc. 2026 · en production", en: "Personal project · Nov. and Dec. 2026 · in production" },
     // Personal data behind every tool: no link, no repository, no screenshot.

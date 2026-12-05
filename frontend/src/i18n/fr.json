@@ -644,7 +644,8 @@
     },
     "proof": {
       "rank": {
-        "value": "1er sur 18",
+        "value": "1er",
+        "suffix": "sur 18",
         "label": "équipes à l'AI-ckathon HEC Paris × Phenix, avec DropWise"
       },
       "learners": {

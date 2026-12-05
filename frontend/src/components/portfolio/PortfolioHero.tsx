@@ -9,7 +9,7 @@ import { useColorScheme } from "./theme";
 /** Four proof points under the hero. Every figure is sourced: hackathon
  *  ranking, AeroJeune usage and exam results, degree classification. */
 function ProofPoints() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const items = ["rank", "learners", "pass", "degree"] as const;
   return (
     <dl className="grid grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-border bg-border text-left">
@@ -18,6 +18,14 @@ function ProofPoints() {
           <dt className="text-sm text-muted leading-snug max-w-[30ch]">{t(`portfolio.proof.${k}.label`)}</dt>
           <dd className="font-display text-2xl sm:text-3xl md:text-4xl xl:text-5xl text-text tracking-tight">
             {t(`portfolio.proof.${k}.value`)}
+            {/* Optional qualifier ("sur 18"), set smaller and quieter so the
+                figure itself leads. */}
+            {i18n.exists(`portfolio.proof.${k}.suffix`) && (
+              <span className="ml-[0.2em] text-[0.5em] font-medium tracking-normal text-muted-strong">
+                {" "}
+                {t(`portfolio.proof.${k}.suffix`)}
+              </span>
+            )}
           </dd>
         </div>
       ))}

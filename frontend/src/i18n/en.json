@@ -644,7 +644,8 @@
     },
     "proof": {
       "rank": {
-        "value": "1st of 18",
+        "value": "1st",
+        "suffix": "of 18",
         "label": "teams at the HEC Paris × Phenix AI-ckathon, with DropWise"
       },
       "learners": {

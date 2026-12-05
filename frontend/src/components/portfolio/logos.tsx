@@ -23,10 +23,10 @@ const LOGOS: Record<string, LogoDef> = {
   "Imperial College London": { src: "/portfolio/logos/imperial.svg", ratio: 727 / 80, k: 0.62 },
   "IMT Nord Europe": { src: "/portfolio/logos/imt.svg", ratio: 547 / 323, k: 1.8 },
   "Safran Aircraft Engines": { src: "/portfolio/logos/safran.svg", ratio: 1000 / 209.827, k: 1 },
-  "Decathlon Digital": { src: "/portfolio/logos/decathlon.svg", ratio: 1958 / 389, k: 0.85 },
+  "Decathlon Digital": { src: "/portfolio/logos/decathlon.svg", ratio: 1958 / 389, k: 1.05 },
   Ochy: { src: "/portfolio/logos/ochy.svg", ratio: 907 / 290, k: 1.2 },
   AeroJeune: { src: "/portfolio/logos/aerojeune.svg", ratio: 1, k: 1.15 },
-  "Collège Stanislas": { src: "/portfolio/logos/stanislas.webp", ratio: 155 / 169, k: 1.7 },
+  "Collège Stanislas": { src: "/portfolio/logos/stanislas.webp", ratio: 155 / 169, k: 2.2 },
 };
 
 interface Props {

@@ -16,18 +16,22 @@ export function AboutTeaser({ onMore }: { onMore: () => void }) {
       <FadeIn>
         <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-12">
           <figure className="m-0 lg:col-span-5">
+            {/* Same shot as the opening of the about page, cropped to 3:2
+                around the rider. */}
             <img
-              src="/portfolio/ride-profile.webp"
+              src="/portfolio/ride-corner-1280.webp"
+              srcSet="/portfolio/ride-corner-1280.webp 1280w, /portfolio/ride-corner-2400.webp 2400w"
+              sizes="(min-width: 1024px) 40vw, 100vw"
               alt={
                 fr
-                  ? "Loïc de profil sur son vélo Canyon vert d'eau, dans les chaumes des Vosges"
-                  : "Loïc in profile on his sea-green Canyon bike, on the Vosges high pastures"
+                  ? "Loïc en descente, penché dans un virage en sous-bois, sur la GFNY Grand Ballon"
+                  : "Loïc descending, leaning into a wooded corner, at the GFNY Grand Ballon"
               }
-              width={1100}
-              height={735}
+              width={2400}
+              height={1263}
               loading="lazy"
               decoding="async"
-              className={`${PHOTO} aspect-[3/2]`}
+              className={`${PHOTO} aspect-[3/2] object-[42%_50%]`}
             />
             <figcaption className="mt-3 text-[13px] text-muted">
               {fr

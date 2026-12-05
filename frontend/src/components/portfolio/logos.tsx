@@ -19,9 +19,9 @@ interface LogoDef {
  * mask: its vector file weighs 176 kB for a mark shown at about 30 px.
  */
 const LOGOS: Record<string, LogoDef> = {
-  "HEC Paris": { src: "/portfolio/logos/hec.svg", ratio: 192.756 / 101, k: 1.5 },
+  "HEC Paris": { src: "/portfolio/logos/hec.svg", ratio: 192.756 / 101, k: 1.65 },
   "Imperial College London": { src: "/portfolio/logos/imperial.svg", ratio: 727 / 80, k: 0.62 },
-  "IMT Nord Europe": { src: "/portfolio/logos/imt.svg", ratio: 547 / 323, k: 1.8 },
+  "IMT Nord Europe": { src: "/portfolio/logos/imt.svg", ratio: 547 / 323, k: 1.65 },
   "Safran Aircraft Engines": { src: "/portfolio/logos/safran.svg", ratio: 1000 / 209.827, k: 1 },
   "Decathlon Digital": { src: "/portfolio/logos/decathlon.svg", ratio: 1958 / 389, k: 1.05 },
   Ochy: { src: "/portfolio/logos/ochy.svg", ratio: 907 / 290, k: 1.2 },

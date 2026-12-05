@@ -25,7 +25,7 @@ const LOGOS: Record<string, LogoDef> = {
   "Safran Aircraft Engines": { src: "/portfolio/logos/safran.svg", ratio: 1000 / 209.827, k: 1 },
   "Decathlon Digital": { src: "/portfolio/logos/decathlon.svg", ratio: 1958 / 389, k: 1.05 },
   Ochy: { src: "/portfolio/logos/ochy.svg", ratio: 907 / 290, k: 1.2 },
-  AeroJeune: { src: "/portfolio/logos/aerojeune.svg", ratio: 1, k: 1.15 },
+  AeroJeune: { src: "/portfolio/logos/aerojeune.webp", ratio: 454 / 150, k: 2 },
   "Collège Stanislas": { src: "/portfolio/logos/stanislas.webp", ratio: 155 / 169, k: 2.2 },
 };
 

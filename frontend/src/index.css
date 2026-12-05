@@ -157,6 +157,18 @@ body {
   z-index: 1;
 }
 
+/* Organisation logos (components/portfolio/logos.tsx): the artwork is a mask
+   over a currentColor fill, so every mark is drawn in one tint that follows
+   the theme. The prefixed form covers Chromium before 120. In forced-colors
+   mode the fill is kept and currentColor follows the forced text colour. */
+.portfolio-logo {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: var(--logo) no-repeat center / contain;
+  mask: var(--logo) no-repeat center / contain;
+  forced-color-adjust: none;
+}
+
 /* ── Portfolio hero portrait ────────────────────────────────────────────
    Studio shot on a near-black background (same value as the page), shown
    without a frame on wide screens: the edges are masked so the photo melts

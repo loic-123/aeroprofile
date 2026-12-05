@@ -1,5 +1,6 @@
 import { FadeIn } from "../ui/FadeIn";
 import { useLang, type L } from "./lang";
+import { OrgLogo } from "./logos";
 import { SECTION_Y, SectionHeader, WRAP } from "./layout";
 
 interface Entry {
@@ -115,7 +116,12 @@ function Timeline({ entries }: { entries: Entry[] }) {
           key={e.org}
           className="grid gap-x-8 gap-y-1.5 border-t border-border/60 py-7 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[9.5rem_1fr]"
         >
-          <p className="text-[13px] font-mono text-muted sm:pt-1">{pick(e.period)}</p>
+          <div className="sm:pt-1">
+            <p className="text-[13px] font-mono text-muted">{pick(e.period)}</p>
+            {/* The name is written right beside it, so the logo is decorative.
+                Hidden on phones, where the row is a single column. */}
+            <OrgLogo org={e.org} base={20} decorative className="mt-4 hidden text-muted sm:block" />
+          </div>
           <div>
             <h4 className="text-lg font-semibold text-text tracking-tight">
               {e.org}

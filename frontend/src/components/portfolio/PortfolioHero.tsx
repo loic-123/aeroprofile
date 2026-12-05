@@ -2,6 +2,8 @@ import { useTranslation } from "react-i18next";
 import { ArrowDown } from "lucide-react";
 import { FadeIn } from "../ui/FadeIn";
 import { WRAP } from "./layout";
+import { useLang } from "./lang";
+import { OrgLogo } from "./logos";
 import { useColorScheme } from "./theme";
 
 /** Four proof points under the hero. Every figure is sourced: hackathon
@@ -20,6 +22,40 @@ function ProofPoints() {
         </div>
       ))}
     </dl>
+  );
+}
+
+/** Schools then employers, in the order a recruiter looks for them. */
+const REFERENCES = [
+  "HEC Paris",
+  "Imperial College London",
+  "IMT Nord Europe",
+  "Safran Aircraft Engines",
+  "Decathlon Digital",
+  "Ochy",
+];
+
+/**
+ * One quiet line of logos under the proof points: where I studied and
+ * worked. All in a single muted tint so they read as references and do not
+ * compete with the page's own palette; the label says what they are, so the
+ * row is not mistaken for a client list.
+ */
+function References() {
+  const { pick } = useLang();
+  return (
+    <div className="mt-10 flex flex-col items-center gap-x-14 gap-y-7 md:mt-12 xl:flex-row">
+      <p className="shrink-0 text-[11px] font-semibold uppercase tracking-widest text-muted">
+        {pick({ fr: "Formation et expériences", en: "Education and experience" })}
+      </p>
+      <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-10 gap-y-7 text-muted md:gap-x-14 xl:justify-between xl:gap-x-8">
+        {REFERENCES.map((org) => (
+          <li key={org}>
+            <OrgLogo org={org} base={28} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -123,6 +159,7 @@ export function PortfolioHero() {
 
         <FadeIn delay={320}>
           <ProofPoints />
+          <References />
         </FadeIn>
       </div>
     </section>

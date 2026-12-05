@@ -2,7 +2,6 @@ import { useTranslation } from "react-i18next";
 import { FadeIn } from "../ui/FadeIn";
 import { ProjectCard } from "./ProjectCard";
 import { FEATURED } from "./projects";
-import { useLang } from "./lang";
 import { SECTION_Y, SectionHeader, WRAP } from "./layout";
 
 /**
@@ -44,7 +43,10 @@ interface Props {
 
 export function ProjectsShowcase({ onOpen }: Props) {
   const { t } = useTranslation();
-  const { pick } = useLang();
+  // The title is two clauses joined by a comma. On wide screens the second
+  // one is kept whole, so the line breaks at the comma and not mid-clause.
+  const [head, ...rest] = t("portfolio.projects.title").split(", ");
+  const tail = rest.join(", ");
   return (
     <section
       id="projects"
@@ -55,11 +57,15 @@ export function ProjectsShowcase({ onOpen }: Props) {
         <SectionHeader
           id="projects-title"
           eyebrow={t("portfolio.projects.eyebrow")}
-          title={t("portfolio.projects.title")}
-          intro={pick({
-            fr: "Huit projets menés de bout en bout. Chaque carte ouvre une page dédiée : le problème, ce que fait le produit, puis ce qu'il y a sous le capot.",
-            en: "Eight projects taken end to end. Each card opens a dedicated page: the problem, what the product does, then what is under the hood.",
-          })}
+          title={
+            tail ? (
+              <>
+                {head}, <span className="xl:whitespace-nowrap">{tail}</span>
+              </>
+            ) : (
+              head
+            )
+          }
         />
       </FadeIn>
       <FadeIn delay={100}>

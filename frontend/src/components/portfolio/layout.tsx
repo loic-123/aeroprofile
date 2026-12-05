@@ -15,7 +15,7 @@ export const SECTION_Y = "py-20 md:py-28";
 interface SectionHeaderProps {
   id: string;
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   /** Short introduction, set beside the title on wide screens. */
   intro?: ReactNode;
 }
@@ -23,12 +23,13 @@ interface SectionHeaderProps {
 /**
  * Section heading: eyebrow and title on the left, the introduction on the
  * right from the lg breakpoint, so the header uses the width instead of
- * stacking three blocks.
+ * stacking three blocks. Without an introduction the title takes the full
+ * width and sets on one or two lines.
  */
 export function SectionHeader({ id, eyebrow, title, intro }: SectionHeaderProps) {
   return (
     <div className="grid gap-x-12 gap-y-5 lg:grid-cols-12 lg:items-end mb-12 md:mb-16">
-      <div className="lg:col-span-7">
+      <div className={intro ? "lg:col-span-7" : "lg:col-span-12"}>
         <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-4">{eyebrow}</p>
         <h2
           id={id}

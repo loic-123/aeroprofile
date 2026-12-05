@@ -10,26 +10,43 @@ import { PortfolioJourney } from "../components/portfolio/PortfolioJourney";
 import { PortfolioAbout } from "../components/portfolio/PortfolioAbout";
 import { PortfolioContact } from "../components/portfolio/PortfolioContact";
 import { FEATURED, featuredBySlug, projectPath } from "../components/portfolio/projects";
-import { isPlainLeftClick, useLang } from "../components/portfolio/lang";
-import { WRAP } from "../components/portfolio/layout";
-
-/** A project slug, or null for the landing itself. */
-type Route = string | null;
+import { isPlainLeftClick, useLang, type L } from "../components/portfolio/lang";
+import { BackLink, WRAP } from "../components/portfolio/layout";
+import { HOME, PAGE_BY_PATH, PAGE_PATH, type DetailPage, type Route } from "../components/portfolio/routes";
 
 function routeFromPath(pathname: string): Route {
-  const m = pathname.replace(/\/$/, "").match(/^\/(?:projets|projects)\/([a-z0-9-]+)$/);
-  return m && featuredBySlug(m[1]) ? m[1] : null;
+  const path = pathname.replace(/\/$/, "");
+  const m = path.match(/^\/(?:projets|projects)\/([a-z0-9-]+)$/);
+  if (m && featuredBySlug(m[1])) return { view: "project", slug: m[1] };
+  const page = PAGE_BY_PATH[path];
+  return page ? { view: page } : HOME;
+}
+
+function pathOf(route: Route): string {
+  if (route.view === "home") return "/";
+  if (route.view === "project") return projectPath(route.slug);
+  return PAGE_PATH[route.view];
 }
 
 const SITE_TITLE = "Loïc Bouxirot · Portfolio";
 
+const PAGE_TITLE: Record<DetailPage, L> = {
+  projects: { fr: "Projets", en: "Projects" },
+  journey: { fr: "Parcours", en: "Background" },
+  about: { fr: "À propos", en: "About" },
+};
+
 /**
- * Root page served at aeroprofile.cc/ when `VITE_LANDING_MODE=1`.
+ * Root page served at loicbouxirot.com/ when `VITE_LANDING_MODE=1`.
  *
- * Presents Loïc and his projects, and hosts one dedicated page per featured
- * project at /projets/<slug> (also /projects/<slug>). A tiny pathname-based
- * router (no react-router dependency in this build) drives navigation; the
- * project list itself lives in components/portfolio/projects.tsx.
+ * The landing keeps the essentials: who I am, the leading projects, a
+ * summary of the journey, how to reach me. The long versions each have a
+ * page: every project (/projets), the detailed journey (/parcours), the
+ * about page (/a-propos), plus one page per featured project at
+ * /projets/<slug>. English aliases (/projects, /journey, /about) answer too.
+ * A tiny pathname-based router (no react-router dependency in this build)
+ * drives navigation; the project list itself lives in
+ * components/portfolio/projects.tsx.
  */
 export function PortfolioLandingPage() {
   const { t } = useTranslation();
@@ -47,11 +64,19 @@ export function PortfolioLandingPage() {
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  // Deep link with a hash (aeroprofile.cc/#journey): the section does not
+  // Deep link with a hash (loicbouxirot.com/#journey): the section does not
   // exist when the browser first looks for it, so scroll once it is mounted.
+  // Two sections of the former single page now have a page of their own:
+  // their old anchors are sent there.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id) document.getElementById(id)?.scrollIntoView();
+    const moved: Record<string, DetailPage> = { about: "about", more: "projects" };
+    if (window.location.pathname === "/" && moved[id]) {
+      window.history.replaceState({}, "", PAGE_PATH[moved[id]]);
+      setRoute({ view: moved[id] });
+    } else if (id) {
+      document.getElementById(id)?.scrollIntoView();
+    }
   }, []);
 
   // Keep <html lang> in step with the displayed language: screen readers pick
@@ -60,13 +85,19 @@ export function PortfolioLandingPage() {
     document.documentElement.lang = fr ? "fr" : "en";
   }, [fr]);
 
-  // After a client-side navigation: update the tab title, then either scroll
-  // to the requested section or move focus to the new view's heading, so
-  // keyboard and screen-reader users land on the new content instead of on a
-  // link that no longer exists.
+  // Tab title: the project or page name, in the displayed language.
   useEffect(() => {
-    const project = featuredBySlug(route);
-    document.title = project ? `${project.title} · Loïc Bouxirot` : SITE_TITLE;
+    const project = route.view === "project" ? featuredBySlug(route.slug) : undefined;
+    const name =
+      project?.title ??
+      (route.view !== "home" && route.view !== "project" ? (fr ? PAGE_TITLE[route.view].fr : PAGE_TITLE[route.view].en) : null);
+    document.title = name ? `${name} · Loïc Bouxirot` : SITE_TITLE;
+  }, [route, fr]);
+
+  // After a client-side navigation: either scroll to the requested section
+  // or move focus to the new view's heading, so keyboard and screen-reader
+  // users land on the new content instead of on a link that no longer exists.
+  useEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
       return;
@@ -82,35 +113,56 @@ export function PortfolioLandingPage() {
   }, [route]);
 
   const go = (next: Route) => {
-    const path = next ? projectPath(next) : "/";
+    const path = pathOf(next);
     if (window.location.pathname !== path) window.history.pushState({}, "", path);
     setRoute(next);
   };
+  const goHome = () => go(HOME);
+  const openProject = (slug: string) => go({ view: "project", slug });
 
-  /** Click handler for the in-page section links (header nav, footer). */
+  /** Click handler for the links to a landing section (header nav). */
   const toSection = (id: string) => (e: MouseEvent) => {
     if (!isPlainLeftClick(e)) return;
     e.preventDefault();
-    if (route === null) {
-      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const here = document.getElementById(id);
+    if (route.view === "home") {
+      here?.scrollIntoView({ behavior: "smooth" });
       window.history.replaceState({}, "", `/#${id}`);
+    } else if (here) {
+      // The section also exists on this page (the contact panel closes
+      // every detail page): scroll to it and stay here.
+      here.scrollIntoView({ behavior: "smooth" });
     } else {
       pendingAnchor.current = id;
       window.history.pushState({}, "", `/#${id}`);
-      setRoute(null);
+      setRoute(HOME);
     }
   };
 
-  const current = featuredBySlug(route);
+  /** Click handler for the links to a detail page (header nav). */
+  const toPage = (page: DetailPage) => (e: MouseEvent) => {
+    if (!isPlainLeftClick(e)) return;
+    e.preventDefault();
+    go({ view: page });
+  };
+
+  const current = route.view === "project" ? featuredBySlug(route.slug) : undefined;
   const next = current ? FEATURED[(FEATURED.indexOf(current) + 1) % FEATURED.length] : undefined;
   const Page = current?.Page;
 
-  const sections = [
+  // Projects, journey and contact are sections of the landing; "about" has
+  // no section there and opens its page.
+  const sections: { id: string; label: string; page?: DetailPage }[] = [
     { id: "projects", label: t("portfolio.nav.projects") },
     { id: "journey", label: t("portfolio.nav.journey") },
-    { id: "about", label: t("portfolio.nav.about") },
+    { id: "about", label: t("portfolio.nav.about"), page: "about" },
     { id: "contact", label: t("portfolio.nav.contact") },
   ];
+  const back = (
+    <BackLink href="/" onNavigate={goHome}>
+      {t("project.back")}
+    </BackLink>
+  );
   const iconLink = "p-2 rounded text-muted hover:text-text hover:bg-border/60 transition-colors";
 
   return (
@@ -131,7 +183,7 @@ export function PortfolioLandingPage() {
             onClick={(e) => {
               if (!isPlainLeftClick(e)) return;
               e.preventDefault();
-              go(null);
+              goHome();
             }}
             className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-base text-text font-semibold tracking-tight hover:text-primary-hover transition-colors"
           >
@@ -142,8 +194,9 @@ export function PortfolioLandingPage() {
               {sections.map((s) => (
                 <li key={s.id}>
                   <a
-                    href={`/#${s.id}`}
-                    onClick={toSection(s.id)}
+                    href={s.page ? PAGE_PATH[s.page] : `/#${s.id}`}
+                    onClick={s.page ? toPage(s.page) : toSection(s.id)}
+                    aria-current={s.page && route.view === s.page ? "page" : undefined}
                     className="px-2.5 py-1.5 rounded whitespace-nowrap text-sm text-muted-strong hover:text-text hover:bg-border/60 transition-colors"
                   >
                     {s.label}
@@ -182,7 +235,7 @@ export function PortfolioLandingPage() {
       <main id="top" className="flex-1">
         {Page && current ? (
           <>
-            <Page key={current.slug} onBack={() => go(null)} />
+            <Page key={current.slug} onBack={goHome} />
             {next && (
               <nav
                 aria-label={pick({ fr: "Projet suivant", en: "Next project" })}
@@ -193,7 +246,7 @@ export function PortfolioLandingPage() {
                   onClick={(e) => {
                     if (!isPlainLeftClick(e)) return;
                     e.preventDefault();
-                    go(next.slug);
+                    openProject(next.slug);
                   }}
                   className="group flex items-center justify-between gap-6 rounded-2xl border border-border bg-panel px-6 py-6 md:px-10 md:py-8 transition-colors hover:border-primary-border hover:bg-panel-2"
                 >
@@ -213,14 +266,31 @@ export function PortfolioLandingPage() {
               </nav>
             )}
           </>
+        ) : route.view === "projects" ? (
+          <>
+            <div className={`${WRAP} pt-10 md:pt-14`}>{back}</div>
+            <ProjectsShowcase onOpen={openProject} />
+            <OtherProjects />
+            <PortfolioContact />
+          </>
+        ) : route.view === "journey" ? (
+          <>
+            <div className={`${WRAP} pt-10 md:pt-14`}>{back}</div>
+            <PortfolioJourney />
+            <PortfolioContact />
+          </>
+        ) : route.view === "about" ? (
+          <>
+            <div className={`${WRAP} py-6`}>{back}</div>
+            <PortfolioAbout />
+            <PortfolioContact />
+          </>
         ) : (
           <>
             <PortfolioHero />
-            <ProjectsShowcase onOpen={go} />
-            <OtherProjects />
-            <PortfolioJourney />
-            <PortfolioAbout />
-            <PortfolioContact />
+            <ProjectsShowcase onOpen={openProject} onSeeAll={() => go({ view: "projects" })} />
+            <PortfolioJourney onMore={() => go({ view: "journey" })} onAbout={() => go({ view: "about" })} />
+            <PortfolioContact padTop />
           </>
         )}
       </main>

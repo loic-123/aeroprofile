@@ -1,7 +1,8 @@
 import { FadeIn } from "../ui/FadeIn";
 import { useLang, type L } from "./lang";
 import { OrgLogo } from "./logos";
-import { SECTION_Y, SectionHeader, WRAP } from "./layout";
+import { MoreLink, PAGE_Y, SECTION_Y, SectionHeader, WRAP } from "./layout";
+import { PAGE_PATH } from "./routes";
 
 interface Entry {
   period: L;
@@ -107,6 +108,7 @@ const EDUCATION: Entry[] = [
 
 const SUBHEAD = "text-xs uppercase tracking-widest text-muted font-semibold mb-7";
 
+/** Full timeline of the journey page: dates, logo, role and what was done. */
 function Timeline({ entries }: { entries: Entry[] }) {
   const { pick } = useLang();
   return (
@@ -123,10 +125,10 @@ function Timeline({ entries }: { entries: Entry[] }) {
             <OrgLogo org={e.org} base={20} decorative className="mt-4 hidden text-muted sm:block" />
           </div>
           <div>
-            <h4 className="text-lg font-semibold text-text tracking-tight">
+            <h3 className="text-lg font-semibold text-text tracking-tight">
               {e.org}
               <span className="font-normal text-muted text-base"> · {pick(e.place)}</span>
-            </h4>
+            </h3>
             <p className="text-[15px] text-muted-strong mt-1">{pick(e.role)}</p>
             {e.detail && (
               <p className="text-[15px] text-muted leading-relaxed mt-3 max-w-[68ch] text-pretty">{pick(e.detail)}</p>
@@ -138,65 +140,141 @@ function Timeline({ entries }: { entries: Entry[] }) {
   );
 }
 
-/** Experience and education, side by side on wide screens. */
-export function PortfolioJourney() {
+/** Landing version: one short row per entry, logo first, no description. */
+function Summary({ entries }: { entries: Entry[] }) {
   const { pick } = useLang();
   return (
-    <section
-      id="journey"
-      aria-labelledby="journey-title"
-      className="border-y border-border/60 bg-panel/40 scroll-mt-10"
-    >
-      <div className={`${WRAP} ${SECTION_Y}`}>
-        <FadeIn>
-          <SectionHeader
-            id="journey-title"
-            eyebrow={pick({ fr: "Parcours", en: "Background" })}
-            title={pick({
-              fr: "Ingénieur IA de formation, au contact du client par choix.",
-              en: "An AI engineer by training, client-facing by choice.",
-            })}
-          />
-        </FadeIn>
-        <FadeIn delay={100}>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-16 gap-y-14">
-            <div className="lg:col-span-7">
-              <h3 className={SUBHEAD}>{pick({ fr: "Expérience", en: "Experience" })}</h3>
-              <Timeline entries={EXPERIENCE} />
-            </div>
-            <div className="lg:col-span-5">
-              <h3 className={SUBHEAD}>{pick({ fr: "Formation", en: "Education" })}</h3>
-              <Timeline entries={EDUCATION} />
-              <h3 className={`${SUBHEAD} mt-14`}>{pick({ fr: "Compétences", en: "Skills" })}</h3>
-              <ul className="flex flex-wrap gap-2">
-                {[
-                  "Python",
-                  "SQL",
-                  "PyTorch",
-                  "scikit-learn",
-                  "LLM (Claude API, RAG)",
-                  "FastAPI",
-                  "React",
-                  "TypeScript",
-                  "Docker",
-                  "AWS",
-                  "Product discovery",
-                ].map((s) => (
-                  <li key={s} className="px-2.5 py-1 rounded text-xs font-mono text-muted-strong bg-bg-elev border border-border/60">
-                    {s}
-                  </li>
-                ))}
-              </ul>
-              <p className="text-[15px] text-muted leading-relaxed mt-5">
-                {pick({
-                  fr: "Français (langue maternelle), anglais (courant), allemand (B1).",
-                  en: "French (native), English (fluent), German (B1).",
-                })}
-              </p>
-            </div>
+    <ol>
+      {entries.map((e) => (
+        <li
+          key={e.org}
+          className="grid items-center gap-x-6 border-t border-border/60 py-4 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[7.5rem_1fr]"
+        >
+          <OrgLogo org={e.org} base={18} decorative className="mb-2 text-muted sm:mb-0" />
+          <div>
+            <h4 className="text-[17px] font-semibold text-text tracking-tight">
+              {e.org}
+              <span className="font-normal text-muted text-[15px]"> · {pick(e.period)}</span>
+            </h4>
+            <p className="text-[15px] text-muted-strong mt-0.5 text-pretty">{pick(e.role)}</p>
           </div>
-        </FadeIn>
-      </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+const SKILLS = [
+  "Python",
+  "SQL",
+  "PyTorch",
+  "scikit-learn",
+  "LLM (Claude API, RAG)",
+  "FastAPI",
+  "React",
+  "TypeScript",
+  "Docker",
+  "AWS",
+  "Product discovery",
+];
+
+interface Props {
+  /** Landing only: go to the detailed journey page. Leave it out on that
+   *  page, which then shows the full timeline and the skills under an h1. */
+  onMore?: () => void;
+  /** Landing only: go to the about page. The header menu is hidden on
+   *  phones, so this is the way to that page there. */
+  onAbout?: () => void;
+}
+
+/**
+ * Experience and education, side by side on wide screens. The landing shows
+ * a summary (who, when, what role); the journey page adds what was done in
+ * each role, the skills and the languages.
+ */
+export function PortfolioJourney({ onMore, onAbout }: Props) {
+  const { pick } = useLang();
+  const page = !onMore;
+  const title = pick({
+    fr: "Ingénieur IA de formation, au contact du client par choix.",
+    en: "An AI engineer by training, client-facing by choice.",
+  });
+  const eyebrow = pick({ fr: "Parcours", en: "Background" });
+  const experience = pick({ fr: "Expérience", en: "Experience" });
+  const education = pick({ fr: "Formation", en: "Education" });
+
+  if (!page) {
+    return (
+      <section
+        id="journey"
+        aria-labelledby="journey-title"
+        className="border-y border-border/60 bg-panel/40 scroll-mt-10"
+      >
+        <div className={`${WRAP} ${SECTION_Y}`}>
+          <FadeIn>
+            <SectionHeader id="journey-title" eyebrow={eyebrow} title={title} />
+          </FadeIn>
+          <FadeIn delay={100}>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12">
+              <div>
+                <h3 className={SUBHEAD}>{experience}</h3>
+                <Summary entries={EXPERIENCE} />
+              </div>
+              <div>
+                <h3 className={SUBHEAD}>{education}</h3>
+                <Summary entries={EDUCATION} />
+              </div>
+            </div>
+            <div className="mt-10 flex flex-wrap gap-3 md:mt-12">
+              <MoreLink href={PAGE_PATH.journey} onNavigate={onMore}>
+                {pick({ fr: "Parcours détaillé et compétences", en: "Detailed background and skills" })}
+              </MoreLink>
+              {onAbout && (
+                <MoreLink href={PAGE_PATH.about} onNavigate={onAbout}>
+                  {pick({ fr: "À propos de moi", en: "About me" })}
+                </MoreLink>
+              )}
+            </div>
+          </FadeIn>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section id="journey" aria-labelledby="journey-title" className={`${WRAP} ${PAGE_Y}`}>
+      <FadeIn>
+        <SectionHeader as="h1" id="journey-title" eyebrow={eyebrow} title={title} />
+      </FadeIn>
+      <FadeIn delay={100}>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-16 gap-y-14">
+          <div className="lg:col-span-7">
+            <h2 className={SUBHEAD}>{experience}</h2>
+            <Timeline entries={EXPERIENCE} />
+          </div>
+          <div className="lg:col-span-5">
+            <h2 className={SUBHEAD}>{education}</h2>
+            <Timeline entries={EDUCATION} />
+            <h2 className={`${SUBHEAD} mt-14`}>{pick({ fr: "Compétences", en: "Skills" })}</h2>
+            <ul className="flex flex-wrap gap-2">
+              {SKILLS.map((s) => (
+                <li
+                  key={s}
+                  className="px-2.5 py-1 rounded text-xs font-mono text-muted-strong bg-bg-elev border border-border/60"
+                >
+                  {s}
+                </li>
+              ))}
+            </ul>
+            <p className="text-[15px] text-muted leading-relaxed mt-5">
+              {pick({
+                fr: "Français (langue maternelle), anglais (courant), allemand (B1).",
+                en: "French (native), English (fluent), German (B1).",
+              })}
+            </p>
+          </div>
+        </div>
+      </FadeIn>
     </section>
   );
 }

@@ -5,13 +5,14 @@ import { WRAP } from "./layout";
 const PHOTO = "block w-full rounded-2xl border border-border/60 object-cover";
 
 /**
- * About section of the portfolio landing: a short first-person bio, opened
+ * About page of the portfolio (/a-propos): a short first-person bio, opened
  * by a full-bleed cycling photo and set beside a three-photo mosaic. The
  * longer AeroProfile origin story stays on the CdA app's own About page
  * (about.p1..p4 i18n keys); this one covers the whole body of work.
  *
- * All photos sit below the fold: lazy-loaded, with intrinsic dimensions so
- * nothing shifts when they arrive.
+ * The opening photo is the first thing on the page, so it loads eagerly; the
+ * mosaic is lazy-loaded. All have intrinsic dimensions, so nothing shifts
+ * when they arrive.
  */
 export function PortfolioAbout() {
   const { fr } = useLang();
@@ -31,7 +32,6 @@ export function PortfolioAbout() {
           }
           width={2400}
           height={1263}
-          loading="lazy"
           decoding="async"
           // The clip trims the last two rows: at a fractional height the
           // photo's bottom edge otherwise shows through the fade as a faint
@@ -49,12 +49,15 @@ export function PortfolioAbout() {
               <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-4">
                 {fr ? "À propos" : "About"}
               </p>
-              <h2
+              {/* The section is a page of its own (/a-propos): its title is
+                  the h1 and takes focus after a client-side navigation. */}
+              <h1
                 id="about-title"
-                className="font-display text-3xl md:text-5xl leading-[1.08] text-text tracking-tight mb-9 text-balance"
+                tabIndex={-1}
+                className="font-display text-3xl md:text-5xl leading-[1.08] text-text tracking-tight mb-9 text-balance focus-visible:outline-none"
               >
                 {fr ? "Un besoin bien compris finit souvent en produit." : "A need well understood tends to end up as a product."}
-              </h2>
+              </h1>
             </FadeIn>
             <FadeIn delay={100}>
               <div className="space-y-5 text-base md:text-[17px] leading-relaxed text-muted-strong text-pretty">

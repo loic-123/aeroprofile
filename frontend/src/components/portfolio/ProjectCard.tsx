@@ -22,6 +22,10 @@ interface Props {
   lead?: boolean;
   /** Extra visual for the lead card (product screenshots), shown on the three-column grid only. */
   media?: ReactNode;
+  /** Title level: "h2" on the page that lists every project. */
+  heading?: "h2" | "h3";
+  /** Extra classes on the card (used to hide one at a given breakpoint). */
+  className?: string;
 }
 
 /**
@@ -42,7 +46,7 @@ interface Props {
  *     narrow column;
  *   - lg and up: cover on top again, in a two- then three-column grid.
  */
-export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
+export function ProjectCard({ project, onOpen, lead = false, media, heading: Heading = "h3", className = "" }: Props) {
   const { t } = useTranslation();
   const { pick } = useLang();
   const { Accent } = project;
@@ -55,6 +59,7 @@ export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
         "transition-colors duration-base hover:border-primary-border hover:bg-panel-2",
         "has-[a.card-link:focus-visible]:outline has-[a.card-link:focus-visible]:outline-2 has-[a.card-link:focus-visible]:outline-offset-2 has-[a.card-link:focus-visible]:outline-primary",
         lead ? "xl:col-span-2" : "",
+        className,
       ].join(" ")}
     >
       <div className={lead && media ? "flex flex-1 flex-col xl:flex-row" : "flex flex-1 flex-col"}>
@@ -83,7 +88,7 @@ export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
             <p className="text-[11px] uppercase tracking-widest text-primary font-semibold mb-3">
               {pick(project.eyebrow)}
             </p>
-            <h3 className="font-display text-2xl md:text-3xl leading-tight text-text tracking-tight mb-4">
+            <Heading className="font-display text-2xl md:text-3xl leading-tight text-text tracking-tight mb-4">
               <a
                 href={href}
                 onClick={(e) => {
@@ -100,7 +105,7 @@ export function ProjectCard({ project, onOpen, lead = false, media }: Props) {
                   aria-hidden
                 />
               </a>
-            </h3>
+            </Heading>
             <p className="text-[15px] md:text-base text-muted-strong leading-relaxed mb-4 text-pretty">{pick(project.pitch)}</p>
             {project.highlight && (
               <p className="text-sm md:text-[15px] text-primary-hover leading-relaxed font-medium">{pick(project.highlight)}</p>

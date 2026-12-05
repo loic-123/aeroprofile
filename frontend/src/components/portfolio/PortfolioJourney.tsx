@@ -182,9 +182,6 @@ interface Props {
   /** Landing only: go to the detailed journey page. Leave it out on that
    *  page, which then shows the full timeline and the skills under an h1. */
   onMore?: () => void;
-  /** Landing only: go to the about page. The header menu is hidden on
-   *  phones, so this is the way to that page there. */
-  onAbout?: () => void;
 }
 
 /**
@@ -192,7 +189,7 @@ interface Props {
  * a summary (who, when, what role); the journey page adds what was done in
  * each role, the skills and the languages.
  */
-export function PortfolioJourney({ onMore, onAbout }: Props) {
+export function PortfolioJourney({ onMore }: Props) {
   const { pick } = useLang();
   const page = !onMore;
   const title = pick({
@@ -225,15 +222,10 @@ export function PortfolioJourney({ onMore, onAbout }: Props) {
                 <Summary entries={EDUCATION} />
               </div>
             </div>
-            <div className="mt-10 flex flex-wrap gap-3 md:mt-12">
+            <div className="mt-10 md:mt-12">
               <MoreLink href={PAGE_PATH.journey} onNavigate={onMore}>
                 {pick({ fr: "Parcours détaillé et compétences", en: "Detailed background and skills" })}
               </MoreLink>
-              {onAbout && (
-                <MoreLink href={PAGE_PATH.about} onNavigate={onAbout}>
-                  {pick({ fr: "À propos de moi", en: "About me" })}
-                </MoreLink>
-              )}
             </div>
           </FadeIn>
         </div>

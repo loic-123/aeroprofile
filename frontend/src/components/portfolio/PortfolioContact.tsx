@@ -10,18 +10,11 @@ const LINK =
  * Closing call to action: one wide panel, message on the left, links on the
  * right. The links share one grid so every edge lines up: the e-mail spans
  * the full width, the three profiles sit below in equal columns.
- *
- * `padTop` adds the section's top spacing when the block above brings none
- * of its own (the journey band on the landing ends flush with its border).
  */
-export function PortfolioContact({ padTop = false }: { padTop?: boolean }) {
+export function PortfolioContact() {
   const { t } = useTranslation();
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-title"
-      className={`${WRAP} ${padTop ? "pt-20 md:pt-28" : ""} pb-20 md:pb-28 scroll-mt-20`}
-    >
+    <section id="contact" aria-labelledby="contact-title" className={`${WRAP} pb-20 md:pb-28 scroll-mt-20`}>
       <FadeIn>
         <div className="relative overflow-hidden rounded-3xl border border-border bg-panel px-6 py-12 sm:px-10 md:px-16 md:py-20">
           <div

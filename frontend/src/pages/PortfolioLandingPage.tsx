@@ -7,7 +7,7 @@ import { PortfolioHero } from "../components/portfolio/PortfolioHero";
 import { ProjectsShowcase } from "../components/portfolio/ProjectsShowcase";
 import { OtherProjects } from "../components/portfolio/OtherProjects";
 import { PortfolioJourney } from "../components/portfolio/PortfolioJourney";
-import { PortfolioAbout } from "../components/portfolio/PortfolioAbout";
+import { AboutTeaser, PortfolioAbout } from "../components/portfolio/PortfolioAbout";
 import { PortfolioContact } from "../components/portfolio/PortfolioContact";
 import { FEATURED, featuredBySlug, projectPath } from "../components/portfolio/projects";
 import { isPlainLeftClick, useLang, type L } from "../components/portfolio/lang";
@@ -66,14 +66,13 @@ export function PortfolioLandingPage() {
 
   // Deep link with a hash (loicbouxirot.com/#journey): the section does not
   // exist when the browser first looks for it, so scroll once it is mounted.
-  // Two sections of the former single page now have a page of their own:
-  // their old anchors are sent there.
+  // The "more projects" section of the former single page now lives on the
+  // projects page: its old anchor is sent there.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    const moved: Record<string, DetailPage> = { about: "about", more: "projects" };
-    if (window.location.pathname === "/" && moved[id]) {
-      window.history.replaceState({}, "", PAGE_PATH[moved[id]]);
-      setRoute({ view: moved[id] });
+    if (window.location.pathname === "/" && id === "more") {
+      window.history.replaceState({}, "", PAGE_PATH.projects);
+      setRoute({ view: "projects" });
     } else if (id) {
       document.getElementById(id)?.scrollIntoView();
     }
@@ -129,8 +128,8 @@ export function PortfolioLandingPage() {
       here?.scrollIntoView({ behavior: "smooth" });
       window.history.replaceState({}, "", `/#${id}`);
     } else if (here) {
-      // The section also exists on this page (the contact panel closes
-      // every detail page): scroll to it and stay here.
+      // The section also exists on this page (its own subject, or the
+      // contact panel that closes every detail page): scroll and stay here.
       here.scrollIntoView({ behavior: "smooth" });
     } else {
       pendingAnchor.current = id;
@@ -139,23 +138,17 @@ export function PortfolioLandingPage() {
     }
   };
 
-  /** Click handler for the links to a detail page (header nav). */
-  const toPage = (page: DetailPage) => (e: MouseEvent) => {
-    if (!isPlainLeftClick(e)) return;
-    e.preventDefault();
-    go({ view: page });
-  };
-
   const current = route.view === "project" ? featuredBySlug(route.slug) : undefined;
   const next = current ? FEATURED[(FEATURED.indexOf(current) + 1) % FEATURED.length] : undefined;
   const Page = current?.Page;
 
-  // Projects, journey and contact are sections of the landing; "about" has
-  // no section there and opens its page.
-  const sections: { id: string; label: string; page?: DetailPage }[] = [
+  // Each entry is a section of the landing; from there a button leads to
+  // the detail page. On a detail page that holds a section of the same id
+  // (its own subject, or the contact panel), the link scrolls in place.
+  const sections = [
     { id: "projects", label: t("portfolio.nav.projects") },
     { id: "journey", label: t("portfolio.nav.journey") },
-    { id: "about", label: t("portfolio.nav.about"), page: "about" },
+    { id: "about", label: t("portfolio.nav.about") },
     { id: "contact", label: t("portfolio.nav.contact") },
   ];
   const back = (
@@ -194,9 +187,8 @@ export function PortfolioLandingPage() {
               {sections.map((s) => (
                 <li key={s.id}>
                   <a
-                    href={s.page ? PAGE_PATH[s.page] : `/#${s.id}`}
-                    onClick={s.page ? toPage(s.page) : toSection(s.id)}
-                    aria-current={s.page && route.view === s.page ? "page" : undefined}
+                    href={`/#${s.id}`}
+                    onClick={toSection(s.id)}
                     className="px-2.5 py-1.5 rounded whitespace-nowrap text-sm text-muted-strong hover:text-text hover:bg-border/60 transition-colors"
                   >
                     {s.label}
@@ -289,8 +281,9 @@ export function PortfolioLandingPage() {
           <>
             <PortfolioHero />
             <ProjectsShowcase onOpen={openProject} onSeeAll={() => go({ view: "projects" })} />
-            <PortfolioJourney onMore={() => go({ view: "journey" })} onAbout={() => go({ view: "about" })} />
-            <PortfolioContact padTop />
+            <PortfolioJourney onMore={() => go({ view: "journey" })} />
+            <AboutTeaser onMore={() => go({ view: "about" })} />
+            <PortfolioContact />
           </>
         )}
       </main>

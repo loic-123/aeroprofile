@@ -1,8 +1,64 @@
 import { FadeIn } from "../ui/FadeIn";
 import { useLang } from "./lang";
-import { WRAP } from "./layout";
+import { MoreLink, SECTION_Y, WRAP } from "./layout";
+import { PAGE_PATH } from "./routes";
 
 const PHOTO = "block w-full rounded-2xl border border-border/60 object-cover";
+
+/**
+ * The personal note on the landing: one photo and a few lines beside it,
+ * about as tall as the photo, with a link to the about page.
+ */
+export function AboutTeaser({ onMore }: { onMore: () => void }) {
+  const { fr, pick } = useLang();
+  return (
+    <section id="about" aria-labelledby="about-title" className={`${WRAP} ${SECTION_Y} scroll-mt-10`}>
+      <FadeIn>
+        <div className="grid items-center gap-x-16 gap-y-10 lg:grid-cols-12">
+          <figure className="m-0 lg:col-span-5">
+            <img
+              src="/portfolio/ride-profile.webp"
+              alt={
+                fr
+                  ? "Loïc de profil sur son vélo Canyon vert d'eau, dans les chaumes des Vosges"
+                  : "Loïc in profile on his sea-green Canyon bike, on the Vosges high pastures"
+              }
+              width={1100}
+              height={735}
+              loading="lazy"
+              decoding="async"
+              className={`${PHOTO} aspect-[3/2]`}
+            />
+            <figcaption className="mt-3 text-[13px] text-muted">
+              {fr
+                ? "GFNY Grand Ballon, massif des Vosges, juillet 2026."
+                : "GFNY Grand Ballon, Vosges mountains, July 2026."}
+            </figcaption>
+          </figure>
+          <div className="lg:col-span-7">
+            <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-4">
+              {fr ? "À propos" : "About"}
+            </p>
+            <h2
+              id="about-title"
+              className="font-display text-3xl md:text-5xl leading-[1.08] text-text tracking-tight mb-6 text-balance"
+            >
+              {fr ? "En dehors du code." : "Away from code."}
+            </h2>
+            <p className="max-w-[62ch] text-base md:text-[17px] leading-relaxed text-muted-strong text-pretty mb-8">
+              {fr
+                ? "Triathlon, vélo et course à pied, judo, danse à deux, et tout ce qui vole. Le sport nourrit aussi ce que je construis : AeroProfile est né d'une question de cycliste, comprendre pourquoi mon père et moi avons une dizaine de watts d'écart sur les mêmes routes bretonnes."
+                : "Triathlon, cycling and running, judo, partner dancing, and anything that flies. Sport also feeds what I build: AeroProfile started as a cyclist's question, understanding why my dad and I are ten-odd watts apart on the same Breton roads."}
+            </p>
+            <MoreLink href={PAGE_PATH.about} onNavigate={onMore}>
+              {pick({ fr: "À propos de moi", en: "About me" })}
+            </MoreLink>
+          </div>
+        </div>
+      </FadeIn>
+    </section>
+  );
+}
 
 /**
  * About page of the portfolio (/a-propos): a short first-person bio, opened

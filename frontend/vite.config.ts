@@ -16,9 +16,9 @@ const PORTFOLIO_DESC =
 const PORTFOLIO_URL = "https://loicbouxirot.com";
 // Share card shown by LinkedIn, Slack, WhatsApp and others: name, headline and
 // portrait on the site's dark palette, at the standard 1200 x 630 and under
-// 200 kB so every crawler accepts it. Rendered from an HTML card and saved
-// as a plain baseline JPEG; give it a new file name when it changes, since
-// the platforms cache the image by URL.
+// 200 kB so every crawler accepts it. Rendered from scripts/og-card/card.html
+// (steps in that file) and saved as a plain baseline JPEG; give it a new file
+// name when it changes, since the platforms cache the image by URL.
 const PORTFOLIO_IMAGE = `${PORTFOLIO_URL}/og-portfolio-card.jpg`;
 const PORTFOLIO_IMAGE_ALT =
   "Loïc Bouxirot, ingénieur IA, profil Forward Deployed Engineer : du besoin client à l'IA en production";

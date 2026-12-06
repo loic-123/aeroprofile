@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+  Source of the portfolio's link preview image (frontend/public/og-portfolio-card.jpg),
+  the card LinkedIn, Slack or WhatsApp show when loicbouxirot.com is shared.
+
+  To regenerate it after a change:
+    1. from the repository root:  python -m http.server 4320 --bind 127.0.0.1
+    2. open http://127.0.0.1:4320/scripts/og-card/card.html in a 2400 x 1260 viewport
+       and take a screenshot (the card is drawn at 1200 x 630 and zoomed 2x);
+    3. downscale it to 1200 x 630 and save it as a baseline JPEG, quality 90,
+       under a NEW file name, then update PORTFOLIO_IMAGE in frontend/vite.config.ts
+       (the platforms cache the image by URL).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; background: #0a0a0b; }
+  .card {
+    position: relative; width: 1200px; height: 630px; overflow: hidden; zoom: 2;
+    background: #0a0a0b; color: #ededef;
+    font-family: "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  }
+  .glow {
+    position: absolute; left: -220px; top: -300px; width: 820px; height: 820px; border-radius: 50%;
+    background: rgba(124, 111, 222, .20); filter: blur(140px);
+  }
+  .portrait {
+    position: absolute; right: -4px; bottom: -96px; height: 690px; width: auto;
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 3.5%, #000 72%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 16%, #000 88%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 3.5%, #000 72%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 16%, #000 88%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .text { position: absolute; left: 76px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; }
+  .name { position: absolute; left: 76px; top: 58px; font-size: 25px; font-weight: 600; letter-spacing: -0.02em; }
+  .eyebrow { font-size: 14.5px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; color: #9489e5; margin: 0 0 22px; }
+  h1 { font-size: 67px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; margin: 0 0 26px; }
+  .sub { font-size: 22px; line-height: 1.5; color: #d4d4d8; margin: 0; }
+  .url { position: absolute; left: 76px; bottom: 54px; font-family: "JetBrains Mono", monospace; font-size: 17px; color: #a1a1aa; }
+</style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="glow"></div>
+    <img class="portrait" src="/frontend/public/portfolio/portrait-1280.webp" alt="">
+    <div class="name">Loïc Bouxirot</div>
+    <div class="text">
+      <p class="eyebrow">Ingénieur IA · Forward Deployed Engineer</p>
+      <h1>Du besoin client à<br>l'IA en production.</h1>
+      <p class="sub">HEC Paris · Imperial College London</p>
+    </div>
+    <div class="url">loicbouxirot.com</div>
+  </div>
+</body>
+</html>

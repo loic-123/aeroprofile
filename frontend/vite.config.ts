@@ -14,8 +14,14 @@ const PORTFOLIO_DESC =
 // here (aeroprofile/api/canonical_host.py); the CdA app stays on
 // app.aeroprofile.cc, which is what the untouched index.html advertises.
 const PORTFOLIO_URL = "https://loicbouxirot.com";
-// Landscape action shot (GFNY Grand Ballon) — a proper 1.9:1-ish OG banner.
-const PORTFOLIO_IMAGE = `${PORTFOLIO_URL}/og-portfolio.jpg`;
+// Share card shown by LinkedIn, Slack, WhatsApp and others: name, headline and
+// portrait on the site's dark palette, at the standard 1200 x 630 and under
+// 200 kB so every crawler accepts it. Rendered from an HTML card and saved
+// as a plain baseline JPEG; give it a new file name when it changes, since
+// the platforms cache the image by URL.
+const PORTFOLIO_IMAGE = `${PORTFOLIO_URL}/og-portfolio-card.jpg`;
+const PORTFOLIO_IMAGE_ALT =
+  "Loïc Bouxirot, ingénieur IA, profil Forward Deployed Engineer : du besoin client à l'IA en production";
 
 // Kept tiny on purpose: it only exists to prevent a flash of the wrong
 // palette. Anything other than a pinned "light" or "dark" means "follow the
@@ -64,16 +70,16 @@ function landingMetaPlugin() {
           )
           .replace(
             /<meta property="og:image:alt"[^>]*\/>/,
-            `<meta property="og:image:alt" content="Loïc Bouxirot en course sur la GFNY Grand Ballon" />`,
+            `<meta property="og:image:alt" content="${PORTFOLIO_IMAGE_ALT}" />`,
           )
-          // Real dimensions of og-portfolio.jpg (landscape action shot).
+          // Real dimensions of the share card.
           .replace(
             /<meta property="og:image:width"[^>]*\/>/,
-            `<meta property="og:image:width" content="3069" />`,
+            `<meta property="og:image:width" content="1200" />`,
           )
           .replace(
             /<meta property="og:image:height"[^>]*\/>/,
-            `<meta property="og:image:height" content="2049" />`,
+            `<meta property="og:image:height" content="630" />`,
           )
           // Landscape image → large summary card.
           .replace(
@@ -94,7 +100,7 @@ function landingMetaPlugin() {
           )
           .replace(
             /<meta name="twitter:image:alt"[^>]*\/>/,
-            `<meta name="twitter:image:alt" content="Loïc Bouxirot en course sur la GFNY Grand Ballon" />`,
+            `<meta name="twitter:image:alt" content="${PORTFOLIO_IMAGE_ALT}" />`,
           )
           // The portfolio has no map: drop the render-blocking MapLibre
           // stylesheet that only the CdA app needs.

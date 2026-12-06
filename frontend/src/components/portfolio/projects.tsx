@@ -94,12 +94,12 @@ export const FEATURED: FeaturedProject[] = [
     title: "Connecteurs MCP",
     eyebrow: { fr: "IA appliquée · MCP auto-hébergé", en: "Applied AI · self-hosted MCP" },
     pitch: {
-      fr: "Quatre connecteurs auto-hébergés qui laissent Claude répondre à partir de mes vraies données : banque, entraînement, messages et une mémoire partagée entre mes sessions.",
-      en: "Four self-hosted connectors that let Claude answer from my real data: banking, training, messages and a memory shared across my sessions.",
+      fr: "Cinq connecteurs auto-hébergés qui laissent Claude répondre à partir de mes vraies données : banque, entraînement, messages, consommation électrique et une mémoire partagée entre mes sessions.",
+      en: "Five self-hosted connectors that let Claude answer from my real data: banking, training, messages, electricity use and a memory shared across my sessions.",
     },
     highlight: {
-      fr: "30 outils en production. Aucun ne peut agir chez la banque, Garmin ou WhatsApp : ils ne font que lire.",
-      en: "30 tools in production. None can act on the bank, Garmin or WhatsApp: they only read.",
+      fr: "43 outils en production. Aucun ne peut agir chez la banque, Garmin, WhatsApp ou Enedis : ils ne font que lire.",
+      en: "43 tools in production. None can act on the bank, Garmin, WhatsApp or the electricity meter: they only read.",
     },
     context: { fr: "Projet personnel · nov. et déc. 2026 · en production", en: "Personal project · Nov. and Dec. 2026 · in production" },
     // Personal data behind every tool: no link, no repository, no screenshot.

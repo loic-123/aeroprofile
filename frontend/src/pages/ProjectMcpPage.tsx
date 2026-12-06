@@ -56,7 +56,7 @@ function Link({ Narrow, Wide, label, className }: LinkProps) {
 }
 
 /**
- * The shape shared by the bank, Garmin and WhatsApp connectors, drawn with
+ * The shape shared by the bank, Garmin, WhatsApp and Linky connectors, drawn with
  * real text so it stays readable at any width and in both themes. One column
  * on phones (top to bottom, in DOM order); from sm up, two rows: the request
  * path on top, the private side below, joined on the right by the read-only
@@ -117,7 +117,7 @@ function ArchitectureDiagram({ fr }: { fr: boolean }) {
         <Node
           external
           title={fr ? "Source" : "Source"}
-          note={fr ? "banque, Garmin, WhatsApp" : "bank, Garmin, WhatsApp"}
+          note={fr ? "banque, Garmin, WhatsApp, Enedis" : "bank, Garmin, WhatsApp, Enedis"}
           className="sm:col-start-1 sm:row-start-3"
         />
       </div>
@@ -154,8 +154,9 @@ function ConnectorList({ items }: { items: Connector[] }) {
 
 /**
  * Dedicated project page for the self-hosted MCP connectors
- * (loicbouxirot.com/projets/mcp): four servers that let Claude read my own
- * bank, Garmin and WhatsApp data, plus a memory shared across sessions.
+ * (loicbouxirot.com/projets/mcp): five servers that let Claude read my own
+ * bank, Garmin, WhatsApp and electricity-meter data, plus a memory shared
+ * across sessions.
  *
  * Everything behind them is personal data, so there is no link, no repository
  * and no screenshot: the page shows an access note, an abstract accent and an
@@ -184,6 +185,11 @@ export function ProjectMcpPage({ onBack }: Props) {
           body: "Lister, lire et chercher dans les conversations. Images, PDF et messages vocaux sont décodés et transcrits sur le serveur, dans un bac à sable sans réseau.",
         },
         {
+          name: "Linky",
+          tools: "13 outils",
+          body: "Ma consommation électrique, relevée par le compteur toutes les demi-heures : coût par jour ou par mois, part du chauffage estimée à partir de la météo, simulation des options tarifaires, repérage des jours anormaux.",
+        },
+        {
           name: "Mémoire",
           tools: "8 outils",
           body: "Une mémoire durable commune à toutes mes sessions Claude : brief en début de conversation, recherche, enregistrement des décisions, oubli restaurable.",
@@ -206,6 +212,11 @@ export function ProjectMcpPage({ onBack }: Props) {
           body: "List, read and search conversations. Images, PDFs and voice notes are decoded and transcribed on the server, in a sandbox with no network.",
         },
         {
+          name: "Linky",
+          tools: "13 tools",
+          body: "My electricity use, recorded by the smart meter every half hour: cost per day or month, the heating share estimated from the weather, a simulation of tariff options, a flag on abnormal days.",
+        },
+        {
           name: "Memory",
           tools: "8 tools",
           body: "A durable memory shared by all my Claude sessions: a brief at the start of a conversation, search, recording decisions, restorable forgetting.",
@@ -224,21 +235,21 @@ export function ProjectMcpPage({ onBack }: Props) {
       tags={["Python", "MCP (FastMCP)", "OAuth 2.1", "Docker", "Traefik", "SQLite (FTS5)", "PSD2", "faster-whisper", "Claude Code"]}
       tagline={
         fr
-          ? "Quatre serveurs MCP auto-hébergés qui laissent Claude répondre à partir de mes vraies données : banque, entraînement, messages et une mémoire partagée. Conçus pour qu'une IA branchée sur des données sensibles ne puisse que lire."
-          : "Four self-hosted MCP servers that let Claude answer from my real data: banking, training, messages and a shared memory. Designed so that an AI plugged into sensitive data can only read."
+          ? "Cinq serveurs MCP auto-hébergés qui laissent Claude répondre à partir de mes vraies données : banque, entraînement, messages, consommation électrique et une mémoire partagée. Conçus pour qu'une IA branchée sur des données sensibles ne puisse que lire."
+          : "Five self-hosted MCP servers that let Claude answer from my real data: banking, training, messages, electricity use and a shared memory. Designed so that an AI plugged into sensitive data can only read."
       }
       facts={
         fr
           ? [
               { label: "Rôle", value: "Cadrage, architecture, sécurité et exploitation, en solo, développé avec Claude Code" },
               { label: "Période", value: "Novembre et décembre 2026" },
-              { label: "Périmètre", value: "4 connecteurs, 30 outils, 9 conteneurs en production" },
+              { label: "Périmètre", value: "5 connecteurs, 43 outils, 11 conteneurs en production" },
               { label: "Accès", value: "Un seul compte autorisé, revérifié à chaque appel d'outil" },
             ]
           : [
               { label: "Role", value: "Scoping, architecture, security and operations, solo, built with Claude Code" },
               { label: "Period", value: "November and December 2026" },
-              { label: "Scope", value: "4 connectors, 30 tools, 9 containers in production" },
+              { label: "Scope", value: "5 connectors, 43 tools, 11 containers in production" },
               { label: "Access", value: "A single authorised account, re-checked on every tool call" },
             ]
       }
@@ -253,8 +264,9 @@ export function ProjectMcpPage({ onBack }: Props) {
                       Un assistant IA répond avec ce qu'on lui donne. Or les questions qui m'intéressent
                       vraiment portent sur mes propres données : combien j'ai dépensé ce mois-ci et chez
                       qui, comment j'ai dormi la semaine d'une grosse sortie, ce qui a été convenu dans tel
-                      groupe, où en est tel projet. Ces données dorment chez ma banque, chez Garmin, dans
-                      WhatsApp et dans des dizaines de conversations passées.
+                      groupe, à quelles heures je consomme le plus d'électricité, où en est tel projet. Ces
+                      données dorment chez ma banque, chez Garmin, dans WhatsApp, dans mon compteur
+                      électrique et dans des dizaines de conversations passées.
                     </p>
                     <p>
                       Le premier connecteur Garmin que j'ai essayé, un projet tiers, demandait de coller ma
@@ -266,19 +278,20 @@ export function ProjectMcpPage({ onBack }: Props) {
                 ),
               },
               {
-                title: "Quatre connecteurs, un seul assistant",
+                title: "Cinq connecteurs, un seul assistant",
                 body: (
                   <>
                     <p>
-                      Quatre serveurs MCP (Model Context Protocol, le standard ouvert qui relie un assistant
+                      Cinq serveurs MCP (Model Context Protocol, le standard ouvert qui relie un assistant
                       à des outils), installés sur mon serveur et disponibles dans claude.ai, l'application
                       mobile et Claude Code.
                     </p>
                     <ConnectorList items={connectors} />
                     <p>
-                      Je peux donc demander « combien ai-je dépensé par mois depuis six mois ? » ou «
-                      compare ma charge d'entraînement des quatre dernières semaines à la même période l'an
-                      dernier », et la réponse s'appuie sur les vraies données, pas sur une estimation.
+                      Je peux donc demander « combien ai-je dépensé par mois depuis six mois ? », « compare
+                      ma charge d'entraînement des quatre dernières semaines à la même période l'an dernier
+                      » ou « combien m'a coûté l'électricité la semaine dernière ? », et la réponse s'appuie
+                      sur les vraies données, pas sur une estimation.
                     </p>
                   </>
                 ),
@@ -289,9 +302,9 @@ export function ProjectMcpPage({ onBack }: Props) {
                   <>
                     <p>
                       Chaque connecteur a été conçu à partir d'une question : que se passe-t-il si quelque
-                      chose tourne mal ? Côté banque, Garmin et WhatsApp, la réponse est la même : rien,
-                      parce que les outils ne savent que lire. Claude n'a aucun moyen de faire un virement,
-                      d'envoyer un message ou de modifier un réglage, même si on le lui demandait.
+                      chose tourne mal ? Côté banque, Garmin, WhatsApp et Linky, la réponse est la même :
+                      rien, parce que les outils ne savent que lire. Claude n'a aucun moyen de faire un
+                      virement, d'envoyer un message ou de modifier un réglage, même si on le lui demandait.
                     </p>
                     <p>
                       Seule la mémoire écrit, et uniquement dans son propre stockage. Chaque connecteur vit
@@ -310,8 +323,9 @@ export function ProjectMcpPage({ onBack }: Props) {
                     <p>
                       An AI assistant answers with what it is given. Yet the questions I really care about
                       are about my own data: how much I spent this month and where, how I slept the week of
-                      a big ride, what was agreed in a given group, where a given project stands. That data
-                      sits with my bank, with Garmin, in WhatsApp and in dozens of past conversations.
+                      a big ride, what was agreed in a given group, at what time of day I use the most
+                      electricity, where a given project stands. That data sits with my bank, with Garmin,
+                      in WhatsApp, in my electricity meter and in dozens of past conversations.
                     </p>
                     <p>
                       The first Garmin connector I tried, a third-party project, asked me to paste my key
@@ -323,19 +337,20 @@ export function ProjectMcpPage({ onBack }: Props) {
                 ),
               },
               {
-                title: "Four connectors, one assistant",
+                title: "Five connectors, one assistant",
                 body: (
                   <>
                     <p>
-                      Four MCP servers (Model Context Protocol, the open standard that connects an assistant
+                      Five MCP servers (Model Context Protocol, the open standard that connects an assistant
                       to tools), installed on my server and available in claude.ai, the mobile app and
                       Claude Code.
                     </p>
                     <ConnectorList items={connectors} />
                     <p>
-                      So I can ask "how much have I spent per month over the last six months?" or "compare
-                      my training load over the last four weeks with the same period last year", and the
-                      answer rests on the real data, not on an estimate.
+                      So I can ask "how much have I spent per month over the last six months?", "compare my
+                      training load over the last four weeks with the same period last year" or "how much
+                      did electricity cost me last week?", and the answer rests on the real data, not on an
+                      estimate.
                     </p>
                   </>
                 ),
@@ -346,8 +361,8 @@ export function ProjectMcpPage({ onBack }: Props) {
                   <>
                     <p>
                       Each connector was designed from one question: what happens if something goes wrong?
-                      For the bank, Garmin and WhatsApp the answer is the same: nothing, because the tools
-                      can only read. Claude has no way to make a transfer, send a message or change a
+                      For the bank, Garmin, WhatsApp and Linky the answer is the same: nothing, because the
+                      tools can only read. Claude has no way to make a transfer, send a message or change a
                       setting, even if asked to.
                     </p>
                     <p>
@@ -368,7 +383,7 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Banque, Garmin et WhatsApp suivent le même schéma. Le conteneur joignable depuis
+                      Banque, Garmin, WhatsApp et Linky suivent le même schéma. Le conteneur joignable depuis
                       Internet sert les outils à Claude, mais il n'a pas la clé de la source et ne voit la
                       base qu'en lecture seule. Un second conteneur, sur un réseau Docker privé, est le seul
                       à détenir cette clé : il lit la source selon un planning et alimente une base SQLite
@@ -397,6 +412,11 @@ export function ProjectMcpPage({ onBack }: Props) {
                       créée avec ce seul droit : envoi, accusé de lecture et statut « en ligne » lui sont
                       refusés. Côté Garmin, l'outil de requêtes SQL ouvre la base en lecture seule, ne donne
                       accès qu'à quatre tables ou vues et plafonne la durée et le nombre de lignes.
+                    </p>
+                    <p>
+                      Côté Linky, le client ne sait émettre que des lectures, et le conteneur exposé n'a ni
+                      le jeton ni le numéro du compteur : la base qu'il lit n'en garde que les quatre
+                      derniers chiffres.
                     </p>
                   </>
                 ),
@@ -454,7 +474,16 @@ export function ProjectMcpPage({ onBack }: Props) {
                       tables se recalculent sans rien redemander.
                     </p>
                     <p>
-                      Pour la banque, Garmin et la mémoire, la mise à jour passe par un script qui revient à
+                      Le cas le plus strict est Linky. Les mesures d'Enedis arrivent par une passerelle
+                      gratuite, tenue par une seule personne, qui demande une requête par jour et par
+                      compteur ; un abus bloque le serveur pour des mois. Le service s'y tient par
+                      construction : trois appels par jour au plus, chacun inscrit dans la base avant d'être
+                      envoyé, aucun réessai après une erreur, aucun rattrapage après un arrêt, et plus aucun
+                      appel après un refus d'accès.
+                    </p>
+                    <p>
+                      Pour la banque, Garmin, Linky et la mémoire, la mise à jour passe par un script qui
+                      revient à
                       l'image précédente si le contrôle de santé échoue. Les journaux gardent la trace de
                       chaque appel (outil, durée, issue, parfois les paramètres), jamais le contenu des
                       réponses. Dans l'archive du connecteur WhatsApp, le contenu des messages, les noms et
@@ -462,9 +491,11 @@ export function ProjectMcpPage({ onBack }: Props) {
                       groupes, six mois pour les conversations privées.
                     </p>
                     <p>
-                      Plus de 300 tests automatisés, dont aucun n'appelle le réseau. Ceux de la banque
+                      Plus de 600 tests automatisés, dont aucun n'appelle le réseau. Ceux de la banque
                       tournent contre une fausse API qui simule consentement, pagination et erreurs,
-                      jusqu'au refus pour quota dépassé ; ceux de Garmin contre un faux serveur Garmin.
+                      jusqu'au refus pour quota dépassé ; ceux de Garmin contre un faux serveur Garmin ;
+                      ceux de Linky rejouent une dizaine de jours simulés, pannes et redémarrages compris,
+                      et vérifient qu'aucune journée ne dépasse trois appels.
                     </p>
                   </>
                 ),
@@ -478,6 +509,11 @@ export function ProjectMcpPage({ onBack }: Props) {
                       dernières heures peuvent manquer. La recherche en mémoire est lexicale, sans
                       embeddings : elle retrouve des mots, pas des paraphrases. Son filtre à secrets
                       reconnaît des motifs : c'est un garde-fou, pas une garantie.
+                    </p>
+                    <p>
+                      Le compteur n'envoie ses mesures qu'une fois par jour : l'archive Linky s'arrête au
+                      mieux à la veille. La part du chauffage, la consommation de fond et les jours anormaux
+                      sont des estimations tirées de la courbe et de la météo, et les réponses le disent.
                     </p>
                     <p>
                       WhatsApp n'offre pas d'API officielle pour un compte personnel : le connecteur passe
@@ -501,7 +537,7 @@ export function ProjectMcpPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      The bank, Garmin and WhatsApp connectors share one shape. The container reachable from
+                      The bank, Garmin, WhatsApp and Linky connectors share one shape. The container reachable from
                       the Internet serves the tools to Claude, but it does not have the source's key and
                       only sees the database read-only. A second container, on a private Docker network, is
                       the only one holding that key: it reads the source on a schedule and feeds a local
@@ -530,6 +566,10 @@ export function ProjectMcpPage({ onBack }: Props) {
                       with that right alone: sending, read receipts and "online" status are refused to it.
                       For Garmin, the SQL query tool opens the database read-only, gives access to four
                       tables or views only, and caps the duration and the number of rows.
+                    </p>
+                    <p>
+                      For Linky, the client can only issue reads, and the exposed container has neither the
+                      token nor the meter number: the database it reads keeps only its last four digits.
                     </p>
                   </>
                 ),
@@ -583,7 +623,14 @@ export function ProjectMcpPage({ onBack }: Props) {
                       original activity files: the tables can be rebuilt without asking again.
                     </p>
                     <p>
-                      For the bank, Garmin and the memory, updates go through a script that returns to the
+                      Linky is the strictest case. Enedis readings come through a free gateway run by a
+                      single person, who asks for one request per day and per meter; abuse gets the server
+                      blocked for months. The service complies by construction: at most three calls a day,
+                      each written to the database before it is sent, no retry after an error, no catching
+                      up after downtime, and no further call after an access refusal.
+                    </p>
+                    <p>
+                      For the bank, Garmin, Linky and the memory, updates go through a script that returns to the
                       previous image if the health check fails. Logs keep a trace of each call (tool,
                       duration, outcome, sometimes the parameters), never the content of responses. In the
                       WhatsApp connector's archive, message content, names and attachments are encrypted
@@ -591,9 +638,11 @@ export function ProjectMcpPage({ onBack }: Props) {
                       conversations.
                     </p>
                     <p>
-                      More than 300 automated tests, none of which touches the network. Those for the bank
+                      More than 600 automated tests, none of which touches the network. Those for the bank
                       run against a fake API that simulates consent, pagination and errors, up to the
-                      refusal for an exceeded quota; those for Garmin against a fake Garmin server.
+                      refusal for an exceeded quota; those for Garmin against a fake Garmin server; those
+                      for Linky replay about ten simulated days, outages and restarts included, and check
+                      that no day goes over three calls.
                     </p>
                   </>
                 ),
@@ -607,6 +656,11 @@ export function ProjectMcpPage({ onBack }: Props) {
                       missing. Memory search is lexical, with no embeddings: it finds words, not
                       paraphrases. Its secret filter recognises patterns: it is a safeguard, not a
                       guarantee.
+                    </p>
+                    <p>
+                      The meter only reports once a day: the Linky archive stops at the previous day at
+                      best. The heating share, the baseload and the abnormal days are estimates drawn from
+                      the load curve and the weather, and the answers say so.
                     </p>
                     <p>
                       WhatsApp has no official API for a personal account: the connector goes through an

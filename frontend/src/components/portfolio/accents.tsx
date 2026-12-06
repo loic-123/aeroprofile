@@ -59,13 +59,15 @@ export function HrvAccent() {
   );
 }
 
-/** MCP connectors: one assistant reaching four data sources through a gate. */
+/** MCP connectors: one assistant reaching five data sources through a gate. */
 export function McpAccent() {
-  const sources = [22, 54, 86, 118];
+  const sources = [18, 44, 70, 96, 122];
   return (
     <svg {...SVG_PROPS}>
       <defs>
-        <linearGradient id="mcp-grad" x1="0" y1="0" x2="1" y2="0">
+        {/* User-space units: the middle link is a flat line, whose bounding
+            box has no height, and a box-relative gradient would not paint it. */}
+        <linearGradient id="mcp-grad" gradientUnits="userSpaceOnUse" x1="92" y1="0" x2="286" y2="0">
           <stop offset="0%" stopColor={IRIS} stopOpacity="0.9" />
           <stop offset="100%" stopColor={LIME} stopOpacity="0.8" />
         </linearGradient>

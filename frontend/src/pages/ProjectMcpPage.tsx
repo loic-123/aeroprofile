@@ -1,133 +1,10 @@
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
 import { McpAccent } from "../components/portfolio/accents";
+import { DiagramLoopMap, DiagramOverview } from "../components/portfolio/McpDiagrams";
 
 interface Props {
   onBack: () => void;
-}
-
-interface NodeProps {
-  title: string;
-  note: string;
-  /** Small label above the title: which side of the trust boundary this box is on. */
-  badge?: string;
-  /** A service I do not run (Claude, the data source): dashed outline, no fill. */
-  external?: boolean;
-  className: string;
-}
-
-function Node({ title, note, badge, external, className }: NodeProps) {
-  return (
-    <div
-      className={[
-        "flex flex-col justify-center rounded-lg border px-3 py-3 text-center",
-        external ? "border-dashed border-border-strong" : "border-border bg-panel",
-        className,
-      ].join(" ")}
-    >
-      {badge && <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-primary">{badge}</p>}
-      <p className="text-sm font-medium text-text">{title}</p>
-      <p className="mt-1 text-xs leading-snug text-muted">{note}</p>
-    </div>
-  );
-}
-
-interface LinkProps {
-  /** Arrow in the single-column layout (phones). */
-  Narrow: LucideIcon;
-  /** Arrow in the two-row layout (sm and up). */
-  Wide: LucideIcon;
-  label?: string;
-  className: string;
-}
-
-function Link({ Narrow, Wide, label, className }: LinkProps) {
-  return (
-    <div
-      aria-hidden
-      className={`flex items-center justify-center gap-1.5 py-0.5 text-muted sm:flex-col-reverse sm:gap-0.5 ${className}`}
-    >
-      <Narrow size={16} className="sm:hidden" />
-      <Wide size={16} className="hidden sm:block" />
-      {label && <span className="text-[11px] leading-none">{label}</span>}
-    </div>
-  );
-}
-
-/**
- * The shape shared by the bank, Garmin, WhatsApp and Linky connectors, drawn with
- * real text so it stays readable at any width and in both themes. One column
- * on phones (top to bottom, in DOM order); from sm up, two rows: the request
- * path on top, the private side below, joined on the right by the read-only
- * database mount.
- */
-function ArchitectureDiagram({ fr }: { fr: boolean }) {
-  return (
-    <figure className="m-0 py-2">
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)]">
-        <Node
-          external
-          title="Claude"
-          note={fr ? "claude.ai, mobile, Claude Code" : "claude.ai, mobile, Claude Code"}
-          className="sm:col-start-1 sm:row-start-1"
-        />
-        <Link Narrow={ArrowDown} Wide={ArrowRight} className="sm:col-start-2 sm:row-start-1" />
-        <Node
-          title="Traefik"
-          note={fr ? "TLS, adresses d'Anthropic uniquement, débit limité" : "TLS, Anthropic addresses only, rate limited"}
-          className="sm:col-start-3 sm:row-start-1"
-        />
-        <Link Narrow={ArrowDown} Wide={ArrowRight} className="sm:col-start-4 sm:row-start-1" />
-        <Node
-          badge={fr ? "Exposé" : "Exposed"}
-          title={fr ? "Serveur MCP" : "MCP server"}
-          note={fr ? "OAuth 2.1, un seul compte, aucune clé de la source" : "OAuth 2.1, one account, no source key"}
-          className="sm:col-start-5 sm:row-start-1"
-        />
-        <Link
-          Narrow={ArrowDown}
-          Wide={ArrowDown}
-          label={fr ? "lit" : "reads"}
-          className="sm:col-start-5 sm:row-start-2 sm:flex-row sm:gap-1.5"
-        />
-        <Node
-          title={fr ? "Base locale" : "Local database"}
-          note={fr ? "SQLite, montée en lecture seule côté MCP" : "SQLite, mounted read-only on the MCP side"}
-          className="sm:col-start-5 sm:row-start-3"
-        />
-        <Link
-          Narrow={ArrowUp}
-          Wide={ArrowRight}
-          label={fr ? "écrit" : "writes"}
-          className="sm:col-start-4 sm:row-start-3"
-        />
-        <Node
-          badge={fr ? "Réseau privé" : "Private network"}
-          title={fr ? "Synchronisation" : "Sync worker"}
-          note={fr ? "seule à détenir la clé, lit selon un planning" : "sole holder of the key, reads on a schedule"}
-          className="sm:col-start-3 sm:row-start-3"
-        />
-        <Link
-          Narrow={ArrowDown}
-          Wide={ArrowLeft}
-          label={fr ? "lit" : "reads"}
-          className="sm:col-start-2 sm:row-start-3"
-        />
-        <Node
-          external
-          title={fr ? "Source" : "Source"}
-          note={fr ? "banque, Garmin, WhatsApp, Enedis" : "bank, Garmin, WhatsApp, Enedis"}
-          className="sm:col-start-1 sm:row-start-3"
-        />
-      </div>
-      <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">
-        {fr
-          ? "Le chemin d'une question : Claude passe par Traefik puis par le serveur MCP, qui ne lit qu'une base locale. Cette base est alimentée à part par un conteneur de synchronisation, le seul à parler à la source. En pointillés, les services que je n'héberge pas."
-          : "The path of a question: Claude goes through Traefik, then the MCP server, which only reads a local database. That database is fed separately by a sync container, the only one that talks to the source. Dashed boxes are services I do not host."}
-      </figcaption>
-    </figure>
-  );
 }
 
 interface Connector {
@@ -159,9 +36,9 @@ function ConnectorList({ items }: { items: Connector[] }) {
  * across sessions.
  *
  * Everything behind them is personal data, so there is no link, no repository
- * and no screenshot: the page shows an access note, an abstract accent and an
- * architecture diagram. It names no host, account or bank, and quotes no real
- * figure from the data.
+ * and no screenshot: the page shows an access note, an abstract accent and
+ * two diagrams (components/portfolio/McpDiagrams.tsx). It names no host,
+ * account or bank, and quotes no real figure from the data.
  */
 export function ProjectMcpPage({ onBack }: Props) {
   const { t, i18n } = useTranslation();
@@ -295,6 +172,7 @@ export function ProjectMcpPage({ onBack }: Props) {
                     </p>
                   </>
                 ),
+                figure: <DiagramOverview fr />,
               },
               {
                 title: "La règle du projet : l'IA lit, elle n'agit pas",
@@ -354,6 +232,7 @@ export function ProjectMcpPage({ onBack }: Props) {
                     </p>
                   </>
                 ),
+                figure: <DiagramOverview fr={false} />,
               },
               {
                 title: "The project's rule: the AI reads, it does not act",
@@ -389,13 +268,13 @@ export function ProjectMcpPage({ onBack }: Props) {
                       à détenir cette clé : il lit la source selon un planning et alimente une base SQLite
                       locale.
                     </p>
-                    <ArchitectureDiagram fr />
                     <p>
                       Les outils interrogent donc la base locale, jamais la source : une conversation, même
                       bavarde, ne peut pas épuiser le quota de lectures accordé par la banque.
                     </p>
                   </>
                 ),
+                figure: <DiagramLoopMap fr />,
               },
               {
                 title: "Lecture seule par construction, pas par consigne",
@@ -543,13 +422,13 @@ export function ProjectMcpPage({ onBack }: Props) {
                       the only one holding that key: it reads the source on a schedule and feeds a local
                       SQLite database.
                     </p>
-                    <ArchitectureDiagram fr={false} />
                     <p>
                       So the tools query the local database, never the source: a conversation, however
                       chatty, cannot use up the read quota granted by the bank.
                     </p>
                   </>
                 ),
+                figure: <DiagramLoopMap fr={false} />,
               },
               {
                 title: "Read-only by construction, not by instruction",

@@ -7,6 +7,8 @@ import { WRAP } from "./layout";
 export interface ProjectSection {
   title: string;
   body: ReactNode;
+  /** Diagram set under the text, across the full width of the page. */
+  figure?: ReactNode;
 }
 
 export interface ProjectFact {
@@ -117,7 +119,8 @@ export function ProjectPage({
 
   // Editorial two-column sections: the heading sits in a left rail and the
   // text in a column capped at a comfortable measure, so the page uses the
-  // screen width without stretching lines of prose across it.
+  // screen width without stretching lines of prose across it. A figure, when
+  // there is one, takes the whole width under both.
   const section = (s: ProjectSection, Heading: "h2" | "h3") => (
     <section key={s.title} className="grid gap-x-12 gap-y-3 border-t border-border/60 py-10 md:py-12 lg:grid-cols-12">
       <Heading className="lg:col-span-4 font-display text-2xl md:text-3xl leading-tight text-text tracking-tight text-balance">
@@ -126,6 +129,7 @@ export function ProjectPage({
       <div className="lg:col-span-8 max-w-[70ch] text-base md:text-[17px] text-muted-strong leading-relaxed space-y-4 text-pretty">
         {s.body}
       </div>
+      {s.figure && <div className="mt-5 md:mt-8 lg:col-span-12">{s.figure}</div>}
     </section>
   );
 

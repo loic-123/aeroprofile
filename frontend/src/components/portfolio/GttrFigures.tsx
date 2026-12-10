@@ -295,6 +295,180 @@ export function GttrPipeline({ fr }: { fr: boolean }) {
 
 // ───────────────────────────────────────────────────────────────────────────
 
+interface RetrievalCopy {
+  indexTitle: string;
+  claimLabel: string;
+  claim: string;
+  aliasLabel: string;
+  indexFoot: string;
+  scoreTitle: string;
+  scoreLead: string;
+  rows: { label: string; value: number; used?: boolean }[];
+  used: string;
+  threshold: string;
+  formula: string;
+  sourcesTitle: string;
+  sourcesLead: string;
+  types: { label: string; n: number }[];
+  caption: string;
+}
+
+/** What people actually write: the index is in English, so are the aliases. */
+const ALIASES = [
+  "rosemary oil regrew my hairline in 30 days",
+  "rosemary oil works as well as minoxidil, there is a study on it",
+  "rosemary water spray for faster hair growth",
+];
+
+const RETRIEVAL: Record<"fr" | "en", RetrievalCopy> = {
+  fr: {
+    indexTitle: "Une fiche, dix façons de la dire",
+    claimLabel: "Affirmation de la fiche",
+    claim: "L'huile de romarin fait repousser les cheveux aussi bien que le minoxidil.",
+    aliasLabel: "Alias indexés avec elle",
+    indexFoot: "47 fiches → 454 vecteurs de 384 dimensions",
+    scoreTitle: "Le classement, puis le seuil",
+    scoreLead: "Exemple\u00a0: le reel de la démo sur l'huile de romarin.",
+    rows: [
+      { label: "Huile de romarin", value: 1.0, used: true },
+      { label: "Efficacité du minoxidil", value: 0.78 },
+      { label: "Chute sous minoxidil", value: 0.71 },
+    ],
+    used: "retenue",
+    threshold: "Seuil 0,45\u00a0: en dessous, pas de réponse",
+    formula: "score = meilleure similarité cosinus + bonus de preuve (0 à 0,03)",
+    sourcesTitle: "160 sources, par type d'étude",
+    sourcesLead: "À pertinence égale, les passages des études les plus solides passent devant.",
+    types: [
+      { label: "Études observationnelles", n: 53 },
+      { label: "Méta-analyses", n: 36 },
+      { label: "Essais randomisés", n: 27 },
+      { label: "Revues", n: 18 },
+      { label: "Revues systématiques", n: 15 },
+      { label: "Séries de cas", n: 5 },
+      { label: "Recommandations", n: 4 },
+      { label: "Sociétés savantes", n: 2 },
+    ],
+    caption:
+      "La recherche en trois vues\u00a0: ce qui est indexé pour une fiche, le classement des trois meilleures fiches avec le seuil d'abstention, et la composition de la base de sources.",
+  },
+  en: {
+    indexTitle: "One card, ten ways to say it",
+    claimLabel: "The card's claim",
+    claim: "Rosemary oil regrows hair as well as minoxidil.",
+    aliasLabel: "Aliases indexed with it",
+    indexFoot: "47 cards → 454 vectors of 384 dimensions",
+    scoreTitle: "The ranking, then the threshold",
+    scoreLead: "Example: the demo reel about rosemary oil.",
+    rows: [
+      { label: "Rosemary oil", value: 1.0, used: true },
+      { label: "Minoxidil efficacy", value: 0.78 },
+      { label: "Shedding on minoxidil", value: 0.71 },
+    ],
+    used: "used",
+    threshold: "Threshold 0.45: below it, no answer",
+    formula: "score = best cosine similarity + evidence bonus (0 to 0.03)",
+    sourcesTitle: "160 sources, by study type",
+    sourcesLead: "At equal relevance, passages from the most solid studies rank first.",
+    types: [
+      { label: "Observational studies", n: 53 },
+      { label: "Meta-analyses", n: 36 },
+      { label: "Randomised trials", n: 27 },
+      { label: "Reviews", n: 18 },
+      { label: "Systematic reviews", n: 15 },
+      { label: "Case series", n: 5 },
+      { label: "Guidelines", n: 4 },
+      { label: "Professional societies", n: 2 },
+    ],
+    caption:
+      "Retrieval in three views: what is indexed for one card, the ranking of the top three cards with the abstention threshold, and the make-up of the source base.",
+  },
+};
+
+const PANEL = "flex flex-col rounded-xl border border-border-strong/70 bg-panel p-5 shadow-e1 md:p-6";
+const PANEL_TITLE = "text-[13px] font-semibold uppercase tracking-[0.14em] text-primary";
+const SMALL_LABEL = "font-mono text-[10px] uppercase tracking-[0.12em] text-muted";
+
+/** Retrieval, as a data problem: the index, the score and the source base. */
+export function GttrRetrieval({ fr }: { fr: boolean }) {
+  const c = RETRIEVAL[fr ? "fr" : "en"];
+  const num = (v: number) => (fr ? v.toFixed(2).replace(".", ",") : v.toFixed(2));
+  const max = Math.max(...c.types.map((t) => t.n));
+  return (
+    <figure className="m-0">
+      <div className="grid gap-3 rounded-2xl border border-border bg-bg-elev p-4 sm:p-6 md:p-8 xl:grid-cols-3 xl:gap-4">
+        <div className={PANEL}>
+          <p className={PANEL_TITLE}>{c.indexTitle}</p>
+          <p className={`mt-5 ${SMALL_LABEL}`}>{c.claimLabel}</p>
+          <p className="mt-1.5 text-[17px] font-medium leading-snug text-text">{c.claim}</p>
+          <p className={`mt-5 ${SMALL_LABEL}`}>{c.aliasLabel}</p>
+          <ul className="mt-2 flex-1 space-y-2">
+            {ALIASES.map((a) => (
+              <li key={a} lang="en" className="rounded-lg border border-border bg-bg-elev px-3 py-2 text-sm leading-snug text-muted-strong">
+                {a}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 border-t border-border pt-3 text-sm font-medium text-text">{c.indexFoot}</p>
+        </div>
+
+        <div className={PANEL}>
+          <p className={PANEL_TITLE}>{c.scoreTitle}</p>
+          <p className="mt-2 text-sm leading-snug text-muted">{c.scoreLead}</p>
+          <div className="mt-6 flex-1">
+            <ul className="space-y-5">
+              {c.rows.map((r) => (
+                <li key={r.label}>
+                  <p className="flex items-baseline justify-between gap-3 text-sm text-text">
+                    <span className="font-medium">
+                      {r.label}
+                      {r.used && (
+                        <span className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-white ${SOLID}`}>
+                          {c.used}
+                        </span>
+                      )}
+                    </span>
+                    <span className="num">{num(r.value)}</span>
+                  </p>
+                  <div className="relative mt-1.5 h-2 rounded-full bg-border">
+                    <div
+                      className={`h-full rounded-full ${r.used ? "bg-primary" : "bg-primary/45"}`}
+                      style={{ width: `${r.value * 100}%` }}
+                    />
+                    {/* The abstention threshold, as a tick on each bar. */}
+                    <span aria-hidden className="absolute -inset-y-1.5 left-[45%] w-0.5 rounded-full bg-text" />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="mt-4 text-sm font-medium text-text">{c.threshold}</p>
+          <p className="mt-4 border-t border-border pt-3 font-mono text-[11px] leading-relaxed text-muted">{c.formula}</p>
+        </div>
+
+        <div className={PANEL}>
+          <p className={PANEL_TITLE}>{c.sourcesTitle}</p>
+          <p className="mt-2 text-sm leading-snug text-muted">{c.sourcesLead}</p>
+          <ul className="mt-5 flex-1 space-y-2.5">
+            {c.types.map((t) => (
+              <li key={t.label} className="grid grid-cols-[minmax(0,11rem)_1fr_2rem] items-center gap-3 text-sm">
+                <span className="truncate text-muted-strong">{t.label}</span>
+                <span className="h-2 rounded-full bg-border">
+                  <span className="block h-full rounded-full bg-primary" style={{ width: `${(t.n / max) * 100}%` }} />
+                </span>
+                <span className="num text-right text-text">{t.n}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <figcaption className="mt-3 max-w-[90ch] text-[13px] leading-relaxed text-muted">{c.caption}</figcaption>
+    </figure>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+
 /** The last run of the test set, with the caveat that goes with it. */
 export function GttrScores({ fr }: { fr: boolean }) {
   const scores = fr

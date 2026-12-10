@@ -5,6 +5,7 @@ import {
   GttrHero,
   GttrPipeline,
   GttrPlatformShots,
+  GttrRetrieval,
   GttrScores,
   GttrStations,
 } from "../components/portfolio/GttrFigures";
@@ -38,7 +39,7 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
       hero={<GttrHero fr={fr} />}
       eyebrow={fr ? "Projet · bootcamp HEC Paris × L'Oréal" : "Project · HEC Paris × L'Oréal bootcamp"}
       title="Get to the Root"
-      tags={["FastAPI", "React", "TypeScript", "Tailwind", "Claude Haiku + Sonnet", "fastembed (ONNX)", "Docker", "GitHub Actions"]}
+      tags={["FastAPI", "React", "TypeScript", "Claude Haiku + Sonnet", "RAG", "fastembed (ONNX)", "Docker", "GitHub Actions"]}
       tagline={
         fr
           ? "Un vérificateur d'affirmations sur la chute de cheveux, fondé uniquement sur des études publiées."
@@ -242,6 +243,42 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
                 figure: <GttrPipeline fr />,
               },
               {
+                title: "Le RAG, vu de près",
+                body: (
+                  <>
+                    <p>
+                      Chaque fiche est indexée sous plusieurs textes courts&nbsp;: l'affirmation, son explication
+                      et surtout ses alias, c'est-à-dire les façons dont les gens la formulent vraiment. 47 fiches
+                      donnent 454 vecteurs, et la proximité d'une fiche est celle de son meilleur texte.
+                    </p>
+                    <p>
+                      Les vecteurs viennent du modèle all-MiniLM-L6-v2 (384 dimensions) et sont normalisés&nbsp;:
+                      un produit scalaire donne la similarité cosinus. À cette taille, une recherche exacte
+                      suffit, sans base vectorielle ni index approché. La requête n'est pas le commentaire brut
+                      mais l'affirmation extraite à l'étape 1, ce qui retire le bruit du langage des réseaux.
+                    </p>
+                    <p>
+                      Le classement ajoute à la similarité un petit bonus selon le niveau de preuve&nbsp;: à
+                      pertinence égale, la connaissance la mieux étayée passe devant. Le seuil d'abstention, lui,
+                      s'applique à la similarité brute, pas au score bonifié.
+                    </p>
+                    <p>
+                      Les embeddings assurent le rappel, pas la décision. Les trois meilleures fiches sont
+                      transmises au second modèle, qui dit laquelle traite vraiment l'affirmation, ou aucune,
+                      et si l'affirmation va dans le sens de la fiche ou à l'opposé. Dans ce dernier cas, c'est
+                      le code qui inverse le verdict.
+                    </p>
+                    <p>
+                      Le chatbot s'appuie sur un second index&nbsp;: les extraits des 160 sources, découpés en
+                      fenêtres de 110 mots avec 25 mots de recouvrement, soit 501 passages. Le bonus dépend
+                      alors du type d'étude, une même source ne fournit pas plus de deux passages, et seuls
+                      les contenus relus par les pairs ou issus de recommandations sont utilisés.
+                    </p>
+                  </>
+                ),
+                figure: <GttrRetrieval fr />,
+              },
+              {
                 title: "Savoir dire «\u00a0on ne sait pas\u00a0»",
                 body: (
                   <>
@@ -295,6 +332,13 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
                       affirme figure dans la fiche citée (61 sur 61), et chaque citation est contrôlée&nbsp;: elle
                       doit appartenir à la fiche et avoir un extrait vérifié (61 sur 61).
                     </p>
+                    <p>
+                      Le jeu de test couvre cinq familles&nbsp;: 57 affirmations couvertes par la bibliothèque,
+                      écrites comme sur les réseaux, 4 formulées à l'envers pour vérifier l'inversion du verdict,
+                      5 hors bibliothèque, 4 hors sujet et 5 signaux d'alerte. Un score parfait sur un jeu écrit
+                      par les auteurs des fiches est un contrôle de non-régression, pas une preuve de
+                      généralisation&nbsp;: la suite logique est un jeu écrit par des tiers.
+                    </p>
                   </>
                 ),
                 figure: <GttrScores fr />,
@@ -339,6 +383,41 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
                   </>
                 ),
                 figure: <GttrPipeline fr={false} />,
+              },
+              {
+                title: "The RAG, up close",
+                body: (
+                  <>
+                    <p>
+                      Each card is indexed under several short texts: the claim, its explanation and above all
+                      its aliases, the ways people actually phrase it. 47 cards give 454 vectors, and a card's
+                      similarity is that of its best text.
+                    </p>
+                    <p>
+                      The vectors come from the all-MiniLM-L6-v2 model (384 dimensions) and are normalised: a
+                      dot product gives the cosine similarity. At this size an exact search is enough, with no
+                      vector database and no approximate index. The query is not the raw comment but the claim
+                      extracted in step 1, which removes the noise of social-media language.
+                    </p>
+                    <p>
+                      The ranking adds to the similarity a small bonus for the evidence level: at equal
+                      relevance, the better-supported knowledge ranks first. The abstention threshold applies
+                      to the raw similarity, not to the boosted score.
+                    </p>
+                    <p>
+                      Embeddings handle recall, not the decision. The top three cards go to the second model,
+                      which says which one really addresses the claim, or none, and whether the claim agrees
+                      with the card or says the opposite. In that last case, code flips the verdict.
+                    </p>
+                    <p>
+                      The chatbot relies on a second index: the excerpts of the 160 sources, cut into windows
+                      of 110 words with a 25-word overlap, 501 passages in all. The bonus then depends on the
+                      study type, one source gives at most two passages, and only peer-reviewed content or
+                      guidelines are used.
+                    </p>
+                  </>
+                ),
+                figure: <GttrRetrieval fr={false} />,
               },
               {
                 title: "Knowing how to say \"we don't know\"",
@@ -390,6 +469,13 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
                       Each reply is also read by a separate model, which checks that everything it states is in
                       the cited card (61 of 61), and each citation is checked: it must belong to the card and
                       have a verified excerpt (61 of 61).
+                    </p>
+                    <p>
+                      The test set covers five families: 57 claims covered by the library, written the way
+                      people post, 4 phrased the other way round to check that the verdict flips, 5 outside the
+                      library, 4 off topic and 5 warning signs. A perfect score on a set written by the authors
+                      of the cards is a regression check, not proof of generalisation: the logical next step is
+                      a set written by third parties.
                     </p>
                   </>
                 ),

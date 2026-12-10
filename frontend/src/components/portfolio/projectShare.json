@@ -32,12 +32,8 @@
     "line": "Mon assistant piloté par WhatsApp : il prépare, demande mon accord, puis agit.",
     "description": "Mon assistant façon Jarvis, piloté par WhatsApp : il tourne en continu sur mon serveur, prépare le travail qu'on me demande et attend mon accord avant d'agir. Le modèle ne détient aucune clé capable d'agir.",
     "accent": "#22d3ee",
-    "points": [
-      "Piloté par WhatsApp",
-      "Rien d'important sans mon accord",
-      "Le modèle ne détient aucune clé"
-    ],
-    "image": "/og/agent-1.jpg"
+    "image": "/og/agent-2.jpg",
+    "cover": "/portfolio/shot-agent.webp"
   },
   "mcp": {
     "title": "Connecteurs MCP",
@@ -45,12 +41,8 @@
     "line": "Cinq connecteurs qui laissent Claude répondre à partir de mes vraies données.",
     "description": "Cinq connecteurs MCP auto-hébergés qui laissent Claude répondre à partir de mes vraies données : banque, entraînement, messages, consommation électrique et une mémoire partagée. 43 outils en production, en lecture seule.",
     "accent": "#9489e5",
-    "points": [
-      "5 connecteurs auto-hébergés",
-      "43 outils en production",
-      "Lecture seule"
-    ],
-    "image": "/og/mcp-1.jpg"
+    "image": "/og/mcp-2.jpg",
+    "cover": "/portfolio/shot-mcp.webp"
   },
   "back-office": {
     "title": "Back-office AeroJeune",
@@ -58,12 +50,8 @@
     "line": "Le système qui fait tourner les cours en direct, de l'inscription à la vidéo des absents.",
     "description": "Le système qui fait tourner les cours en direct d'AeroJeune : inscriptions, contrats, paiements, présences et vidéos pour les absents, automatisés de bout en bout. Inscriptions traitées 97 % plus vite ; une personne valide, le reste suit tout seul.",
     "accent": "#60a5fa",
-    "points": [
-      "Inscriptions traitées 97 % plus vite",
-      "Contrats, paiements, présences",
-      "Une personne valide, le reste suit"
-    ],
-    "image": "/og/back-office-1.jpg"
+    "image": "/og/back-office-2.jpg",
+    "cover": "/portfolio/shot-backoffice.webp"
   },
   "aeroprofile": {
     "title": "AeroProfile",

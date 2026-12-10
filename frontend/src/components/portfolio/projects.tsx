@@ -54,8 +54,9 @@ export interface FeaturedProject {
   privateNote?: L;
   /** Public repository only. */
   repoHref?: string;
-  /** Real screenshot of the product, shown at the top of the card. Private
-   *  products without a publishable capture fall back to `Accent`. */
+  /** Image shown at the top of the card: a real screenshot of the product,
+   *  or, for private products with nothing publishable on screen, a generated
+   *  illustration. Without one the card falls back to `Accent`. */
   cover?: string;
   /** Project theme worn by the page while it is open: the product's own
    *  colours (and typeface, for some). One of the `data-project-theme` blocks
@@ -136,29 +137,13 @@ export const FEATURED: FeaturedProject[] = [
       en: "The model holds no key that can act: every effect goes through code, after my yes.",
     },
     context: { fr: "Projet personnel · déc. 2026 · en service", en: "Personal project · Dec. 2026 · in service" },
-    // Personal data behind everything: no link, no repository, no screenshot.
+    // Personal data behind everything: no link, no repository, no screenshot:
+    // the cover is a generated illustration, not the product.
     privateNote: { fr: "Données personnelles, accès privé", en: "Personal data, private access" },
     theme: "agent",
+    cover: "/portfolio/shot-agent.webp",
     Accent: AgentAccent,
     Page: ProjectAgentPage,
-  },
-  {
-    slug: "mcp",
-    title: "Connecteurs MCP",
-    eyebrow: { fr: "IA appliquée · MCP auto-hébergé", en: "Applied AI · self-hosted MCP" },
-    pitch: {
-      fr: "Cinq connecteurs auto-hébergés qui laissent Claude répondre à partir de mes vraies données : banque, entraînement, messages, consommation électrique et une mémoire partagée entre mes sessions.",
-      en: "Five self-hosted connectors that let Claude answer from my real data: banking, training, messages, electricity use and a memory shared across my sessions.",
-    },
-    highlight: {
-      fr: "43 outils en production. Aucun ne peut agir chez la banque, Garmin, WhatsApp ou Enedis : ils ne font que lire.",
-      en: "43 tools in production. None can act on the bank, Garmin, WhatsApp or the electricity meter: they only read.",
-    },
-    context: { fr: "Projet personnel · nov. et déc. 2026 · en production", en: "Personal project · Nov. and Dec. 2026 · in production" },
-    // Personal data behind every tool: no link, no repository, no screenshot.
-    privateNote: { fr: "Données personnelles, accès privé", en: "Personal data, private access" },
-    Accent: McpAccent,
-    Page: ProjectMcpPage,
   },
   {
     slug: "back-office",
@@ -173,11 +158,33 @@ export const FEATURED: FeaturedProject[] = [
       en: "Enrolments processed 97% faster. A person approves, the rest follows by itself.",
     },
     context: { fr: "AeroJeune · depuis déc. 2025 · en production", en: "AeroJeune · since Dec. 2025 · in production" },
-    // Student records behind everything: no link, no repository, no screenshot.
+    // Student records behind everything: no link, no repository, no screenshot:
+    // the cover is a generated illustration, not the product.
     privateNote: { fr: "Données d'élèves, accès privé", en: "Student data, private access" },
     theme: "academy",
+    cover: "/portfolio/shot-backoffice.webp",
     Accent: BackofficeAccent,
     Page: ProjectBackofficePage,
+  },
+  {
+    slug: "mcp",
+    title: "Connecteurs MCP",
+    eyebrow: { fr: "IA appliquée · MCP auto-hébergé", en: "Applied AI · self-hosted MCP" },
+    pitch: {
+      fr: "Cinq connecteurs auto-hébergés qui laissent Claude répondre à partir de mes vraies données : banque, entraînement, messages, consommation électrique et une mémoire partagée entre mes sessions.",
+      en: "Five self-hosted connectors that let Claude answer from my real data: banking, training, messages, electricity use and a memory shared across my sessions.",
+    },
+    highlight: {
+      fr: "43 outils en production. Aucun ne peut agir chez la banque, Garmin, WhatsApp ou Enedis : ils ne font que lire.",
+      en: "43 tools in production. None can act on the bank, Garmin, WhatsApp or the electricity meter: they only read.",
+    },
+    context: { fr: "Projet personnel · nov. et déc. 2026 · en production", en: "Personal project · Nov. and Dec. 2026 · in production" },
+    // Personal data behind every tool: no link, no repository, no screenshot:
+    // the cover is a generated illustration, not the product.
+    privateNote: { fr: "Données personnelles, accès privé", en: "Personal data, private access" },
+    cover: "/portfolio/shot-mcp.webp",
+    Accent: McpAccent,
+    Page: ProjectMcpPage,
   },
   {
     slug: "aeroprofile",

@@ -134,6 +134,53 @@ export function AgentAccent() {
   );
 }
 
+/** AeroJeune back-office: a file moving through its stages (three done, one
+ *  waiting for a person, one to come), with the documents it produces. */
+export function BackofficeAccent() {
+  const stages = [56, 128, 200, 272, 344];
+  return (
+    <svg {...SVG_PROPS}>
+      <defs>
+        <linearGradient id="backoffice-grad" gradientUnits="userSpaceOnUse" x1="56" y1="0" x2="344" y2="0">
+          <stop offset="0%" stopColor={IRIS} stopOpacity="0.9" />
+          <stop offset="100%" stopColor={LIME} stopOpacity="0.8" />
+        </linearGradient>
+      </defs>
+      <line x1={56} y1={86} x2={272} y2={86} stroke="url(#backoffice-grad)" strokeWidth="1.5" opacity={0.85} />
+      <line x1={272} y1={86} x2={344} y2={86} stroke={IRIS} strokeWidth="1" strokeDasharray="3 5" opacity={0.5} />
+      {stages.map((x, i) => (
+        <g key={x}>
+          {i < 3 && (
+            <>
+              <circle cx={x} cy={86} r={11} fill="rgb(var(--c-bg-elev))" stroke={IRIS} strokeWidth="1.5" />
+              <path d={`M${x - 5} 86 l4 4 l7 -8`} fill="none" stroke={IRIS} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </>
+          )}
+          {i === 3 && (
+            <>
+              <circle cx={x} cy={86} r={15} fill="none" stroke={LIME} strokeWidth="1" opacity={0.45} />
+              <circle cx={x} cy={86} r={11} fill="rgb(var(--c-bg-elev))" stroke={LIME} strokeWidth="1.5" />
+              <circle cx={x} cy={86} r={3} fill={LIME} />
+            </>
+          )}
+          {i === 4 && (
+            <circle cx={x} cy={86} r={11} fill="rgb(var(--c-bg-elev))" stroke={IRIS} strokeWidth="1.25" strokeDasharray="3 4" opacity={0.6} />
+          )}
+        </g>
+      ))}
+      {[128, 200].map((x) => (
+        <g key={x} opacity={0.8}>
+          <line x1={x} y1={75} x2={x} y2={56} stroke={IRIS} strokeWidth="1" strokeDasharray="2 4" opacity={0.6} />
+          <path d={`M${x - 11} 22 h15 l7 7 v25 h-22 z`} fill="none" stroke={IRIS} strokeWidth="1.25" />
+          <line x1={x - 6} y1={36} x2={x + 6} y2={36} stroke={IRIS} strokeWidth="1" opacity={0.5} />
+          <line x1={x - 6} y1={42} x2={x + 6} y2={42} stroke={IRIS} strokeWidth="1" opacity={0.5} />
+          <line x1={x - 6} y1={48} x2={x + 2} y2={48} stroke={IRIS} strokeWidth="1" opacity={0.5} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 /** Get to the Root: a claim on the surface, and the roots under it. Only a
  *  fallback: the card shows the Lab. */
 export function RootAccent() {

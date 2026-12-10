@@ -125,6 +125,7 @@ if not _ap_logger.handlers:
     _ap_logger.info("Logging initialised (console + %s)", _session_file)
 
 from aeroprofile.api.canonical_host import redirect_target
+from aeroprofile.api.spa import resolve_frontend_file
 from aeroprofile.api.routes import router
 from aeroprofile.api.intervals_routes import router as intervals_router
 
@@ -170,8 +171,6 @@ if _FRONTEND_DIST.is_dir():
 
     @app.get("/{full_path:path}")
     async def _spa_fallback(full_path: str):
-        # SPA fallback: anything not matched by /api or /assets → index.html
-        target = _FRONTEND_DIST / full_path
-        if target.is_file():
-            return FileResponse(target)
-        return FileResponse(_FRONTEND_DIST / "index.html")
+        # A real file is sent as is, a project page gets its own document
+        # (its link preview), anything else is the SPA's index.html.
+        return FileResponse(resolve_frontend_file(_FRONTEND_DIST, full_path))

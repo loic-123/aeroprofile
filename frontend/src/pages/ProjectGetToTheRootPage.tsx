@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
 import {
-  GttrDemoShot,
+  GttrDemoVideo,
   GttrHero,
   GttrPipeline,
   GttrPlatformShots,
@@ -101,7 +101,7 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
                     </p>
                   </>
                 ),
-                figure: <GttrDemoShot fr />,
+                figure: <GttrDemoVideo fr />,
               },
               {
                 title: "Derrière le commentaire, une plateforme",
@@ -179,7 +179,7 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
                     </p>
                   </>
                 ),
-                figure: <GttrDemoShot fr={false} />,
+                figure: <GttrDemoVideo fr={false} />,
               },
               {
                 title: "Behind the comment, a platform",

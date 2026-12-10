@@ -1,7 +1,9 @@
 import type { ComponentType } from "react";
 import type { L } from "./lang";
+import projectShare from "./projectShare.json";
 import {
   AgentAccent,
+  BackofficeAccent,
   DashboardAccent,
   FlightAccent,
   HrvAccent,
@@ -15,6 +17,7 @@ import {
 import { ProjectAcademyPage } from "../../pages/ProjectAcademyPage";
 import { ProjectAeroprofilePage } from "../../pages/ProjectAeroprofilePage";
 import { ProjectAgentPage } from "../../pages/ProjectAgentPage";
+import { ProjectBackofficePage } from "../../pages/ProjectBackofficePage";
 import { ProjectDashboardPage } from "../../pages/ProjectDashboardPage";
 import { ProjectDropwisePage } from "../../pages/ProjectDropwisePage";
 import { ProjectForceMaxPage } from "../../pages/ProjectForceMaxPage";
@@ -33,7 +36,9 @@ import { ProjectNummusPage } from "../../pages/ProjectNummusPage";
  * link all read from these arrays.
  */
 export interface FeaturedProject {
-  slug: string;
+  /** Also the key of the project's link preview (title, description, share
+   *  card) in projectShare.json: a project without one does not compile. */
+  slug: keyof typeof projectShare;
   title: string;
   /** Short category line above the title. */
   eyebrow: L;
@@ -154,6 +159,25 @@ export const FEATURED: FeaturedProject[] = [
     privateNote: { fr: "Données personnelles, accès privé", en: "Personal data, private access" },
     Accent: McpAccent,
     Page: ProjectMcpPage,
+  },
+  {
+    slug: "back-office",
+    title: "Back-office AeroJeune",
+    eyebrow: { fr: "Automatisation · en production", en: "Automation · in production" },
+    pitch: {
+      fr: "Le système qui fait tourner les cours en direct\u00a0: inscriptions, contrats, paiements, présences et vidéos pour les absents, automatisés de bout en bout.",
+      en: "The system that runs the live classes: enrolments, contracts, payments, attendance and recordings for absentees, automated end to end.",
+    },
+    highlight: {
+      fr: "Inscriptions traitées 97\u00a0% plus vite. Une personne valide, le reste suit tout seul.",
+      en: "Enrolments processed 97% faster. A person approves, the rest follows by itself.",
+    },
+    context: { fr: "AeroJeune · depuis déc. 2025 · en production", en: "AeroJeune · since Dec. 2025 · in production" },
+    // Student records behind everything: no link, no repository, no screenshot.
+    privateNote: { fr: "Données d'élèves, accès privé", en: "Student data, private access" },
+    theme: "academy",
+    Accent: BackofficeAccent,
+    Page: ProjectBackofficePage,
   },
   {
     slug: "aeroprofile",
@@ -338,15 +362,6 @@ export const OTHER: OtherProject[] = [
     summary: {
       fr: "Un pipeline qui transforme le PDF d'un examen du BIA en corrigé complet, avec relecture humaine.",
       en: "A pipeline that turns a BIA exam PDF into a full answer key, with human review.",
-    },
-  },
-  {
-    title: "Back-office des cours en direct",
-    category: "automation",
-    context: { fr: "AeroJeune · depuis 2025", en: "AeroJeune · since 2025" },
-    summary: {
-      fr: "Inscriptions, contrats, paiements et présences automatisés de bout en bout : inscriptions traitées 97 % plus vite.",
-      en: "Enrolment, contracts, payments and attendance automated end to end: enrolments processed 97% faster.",
     },
   },
   {

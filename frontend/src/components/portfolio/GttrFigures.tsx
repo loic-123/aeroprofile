@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 /**
@@ -531,24 +533,79 @@ function Capture({ src, alt, caption }: CaptureProps) {
   );
 }
 
-/** The demo: the reel, the reply in the comments and the "Behind the answer" panel. */
-export function GttrDemoShot({ fr }: { fr: boolean }) {
+/**
+ * The demo, filmed: a reel, the comment, the reply, the "Behind the answer"
+ * panel, then the Lab. A silent 22-second loop that plays only while it is on
+ * screen and never starts by itself for visitors who asked for less motion;
+ * the native controls let anyone pause it.
+ */
+export function GttrDemoVideo({ fr }: { fr: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const reduce = useReducedMotion();
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || reduce) return;
+    let visible = false;
+    let byScroll = false;
+    let stopped = false;
+    // A pause the visitor asked for is kept when the video comes back on screen.
+    const onPause = () => {
+      if (visible && !byScroll) stopped = true;
+      byScroll = false;
+    };
+    const onPlay = () => {
+      stopped = false;
+    };
+    video.addEventListener("pause", onPause);
+    video.addEventListener("play", onPlay);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) {
+          if (!stopped) video.play().catch(() => {});
+        } else if (!video.paused) {
+          byScroll = true;
+          video.pause();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(video);
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("pause", onPause);
+      video.removeEventListener("play", onPlay);
+    };
+  }, [reduce]);
+
   return (
-    <div className="max-w-[1264px]">
-      <Capture
-        src={fr ? "/portfolio/gttr/demo-fr.webp" : "/portfolio/gttr/demo-en.webp"}
-        alt={
+    <figure className="m-0 max-w-[1264px]">
+      <video
+        ref={ref}
+        poster="/portfolio/gttr/demo-loop-poster.webp"
+        width={1600}
+        height={850}
+        muted
+        loop
+        playsInline
+        controls
+        preload="none"
+        aria-label={
           fr
-            ? "La démo\u00a0: sous un reel qui vante l'huile de romarin, la réponse de Get to the Root avec le verdict «\u00a0à nuancer\u00a0», le niveau de preuve et deux sources\u00a0; à droite, le panneau qui détaille les étapes de la réponse"
-            : "The demo: under a reel praising rosemary oil, the Get to the Root reply with the verdict \"context matters\", the evidence level and two sources; on the right, the panel that details the steps of the answer"
+            ? "Vidéo sans son de la démo : sous un reel qui affirme que l'eau de la douche rend chauve, un commentaire interpelle Get to the Root ; la réponse arrive avec son verdict, le niveau de preuve et ses sources, pendant que le panneau de droite détaille chaque étape ; puis la plateforme s'ouvre sur le Lab et sa première station"
+            : "Silent video of the demo: under a reel claiming that shower water makes you bald, a comment calls Get to the Root; the reply arrives with its verdict, the evidence level and its sources, while the panel on the right details each step; then the platform opens on the Lab and its first station"
         }
-        caption={
-          fr
-            ? "La démo, dans un fil social simulé et annoncé comme tel. À droite, «\u00a0Les coulisses de la réponse\u00a0» montre chaque étape, la fiche retenue et son score."
-            : "The demo, in a social feed that is simulated and labelled as such. On the right, \"Behind the answer\" shows each step, the card that was used and its score."
-        }
-      />
-    </div>
+        className="block h-auto w-full rounded-2xl border border-border-strong bg-black shadow-e3"
+      >
+        <source src="/portfolio/gttr/demo-loop.mp4" type="video/mp4" />
+      </video>
+      <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">
+        {fr
+          ? "La démo en 22 secondes, sans son : le reel, le commentaire, la réponse, puis « Les coulisses de la réponse » qui montre chaque étape, la fiche retenue et son score. Le fil social est simulé et annoncé comme tel."
+          : "The demo in 22 seconds, without sound, recorded with the French interface: the reel, the comment, the reply, then \"Behind the answer\", which shows each step, the card that was used and its score. The social feed is simulated and labelled as such."}
+      </figcaption>
+    </figure>
   );
 }
 

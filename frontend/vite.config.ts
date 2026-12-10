@@ -1,5 +1,8 @@
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import projectShare from "./src/components/portfolio/projectShare.json";
 
 // When building the landing (VITE_LANDING_MODE=1), rewrite the head metadata so
 // the shared index.html advertises the PORTFOLIO (title, description, OG/Twitter
@@ -29,9 +32,73 @@ const PORTFOLIO_IMAGE_ALT =
 const COLOR_SCHEME_BOOT =
   `try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s}catch(e){}`;
 
+interface ShareMeta {
+  title: string;
+  description: string;
+  url: string;
+  image: string;
+  imageAlt: string;
+}
+
+const attr = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+
+/** Rewrites what a link preview reads: title, description, address and image. */
+function withShareMeta(html: string, meta: ShareMeta): string {
+  const title = attr(meta.title);
+  const description = attr(meta.description);
+  const alt = attr(meta.imageAlt);
+  return html
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`)
+    .replace(/<meta name="description"[^>]*\/>/, () => `<meta name="description" content="${description}" />`)
+    .replace(/<meta property="og:title"[^>]*\/>/, () => `<meta property="og:title" content="${title}" />`)
+    .replace(
+      /<meta property="og:description"[^>]*\/>/,
+      () => `<meta property="og:description" content="${description}" />`,
+    )
+    .replace(/<meta property="og:url"[^>]*\/>/, () => `<meta property="og:url" content="${meta.url}" />`)
+    .replace(/<link rel="canonical"[^>]*\/>/, () => `<link rel="canonical" href="${meta.url}" />`)
+    .replace(/<meta property="og:image"[^>]*\/>/, () => `<meta property="og:image" content="${meta.image}" />`)
+    .replace(/<meta property="og:image:alt"[^>]*\/>/, () => `<meta property="og:image:alt" content="${alt}" />`)
+    .replace(/<meta name="twitter:title"[^>]*\/>/, () => `<meta name="twitter:title" content="${title}" />`)
+    .replace(
+      /<meta name="twitter:description"[^>]*\/>/,
+      () => `<meta name="twitter:description" content="${description}" />`,
+    )
+    .replace(/<meta name="twitter:image"[^>]*\/>/, () => `<meta name="twitter:image" content="${meta.image}" />`)
+    .replace(/<meta name="twitter:image:alt"[^>]*\/>/, () => `<meta name="twitter:image:alt" content="${alt}" />`);
+}
+
 function landingMetaPlugin() {
+  let outDir = "dist";
   return {
     name: "landing-meta",
+    configResolved(config: { root: string; build: { outDir: string } }) {
+      outDir = resolve(config.root, config.build.outDir);
+    },
+    // A shared link is read by a crawler that does not run the page's code, so
+    // every project needs its own document: the same page as index.html, with
+    // the project's title, description, address and share card. Written to
+    // projets/<slug>/index.html (and the English alias), which the server
+    // serves for /projets/<slug> (aeroprofile/api/spa.py). Texts and cards
+    // come from src/components/portfolio/projectShare.json.
+    closeBundle() {
+      if (!LANDING) return;
+      const index = readFileSync(resolve(outDir, "index.html"), "utf8");
+      for (const [slug, share] of Object.entries(projectShare)) {
+        const html = withShareMeta(index, {
+          title: `${share.title} · Loïc Bouxirot`,
+          description: share.description,
+          url: `${PORTFOLIO_URL}/projets/${slug}`,
+          image: `${PORTFOLIO_URL}${share.image}`,
+          imageAlt: `${share.title} : ${share.line}`,
+        });
+        for (const section of ["projets", "projects"]) {
+          const dir = resolve(outDir, section, slug);
+          mkdirSync(dir, { recursive: true });
+          writeFileSync(resolve(dir, "index.html"), html);
+        }
+      }
+    },
     transformIndexHtml(html: string) {
       if (!LANDING) return html;
       return (

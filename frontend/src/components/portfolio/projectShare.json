@@ -1,0 +1,121 @@
+{
+  "academy": {
+    "title": "AeroJeune Academy",
+    "eyebrow": "E-learning · en production",
+    "line": "L'application de révision du BIA : leçons, quiz, examen blanc et tuteur IA.",
+    "description": "AeroJeune Academy, l'application de révision du brevet d'initiation aéronautique (BIA) : leçons courtes, quiz, examen blanc et tuteur IA, sur le web et Android. Conçue et développée en solo, plus de 250 apprenants actifs chaque semaine.",
+    "accent": "#60a5fa",
+    "cover": "/portfolio/shot-academy.webp",
+    "image": "/og/academy-1.jpg"
+  },
+  "dropwise": {
+    "title": "DropWise",
+    "eyebrow": "Hackathon HEC Paris · 1er sur 18",
+    "line": "Photographie un objet : mieux vaut le vendre, le donner, le réparer ou le recycler ?",
+    "description": "DropWise : photographie un objet que tu allais jeter, l'application dit s'il vaut mieux le vendre, le donner, le réparer ou le recycler, et où. 1er sur 18 à l'AI-ckathon HEC Paris, livré en 4 jours.",
+    "accent": "#4ade80",
+    "cover": "/portfolio/shot-dropwise.webp",
+    "image": "/og/dropwise-1.jpg"
+  },
+  "get-to-the-root": {
+    "title": "Get to the Root",
+    "eyebrow": "Bootcamp HEC Paris × L'Oréal · prototype",
+    "line": "Un verdict sourcé sous chaque affirmation sur la chute de cheveux.",
+    "description": "Get to the Root, un vérificateur d'affirmations sur la chute de cheveux : on tague @gettotheroot sous un reel et l'on reçoit un verdict, le niveau de preuve et les sources. Le verdict vient d'une fiche sourcée, jamais du modèle. Prototype étudiant pour Vichy Dercos.",
+    "accent": "#f87171",
+    "cover": "/portfolio/shot-gttr.webp",
+    "image": "/og/get-to-the-root-1.jpg"
+  },
+  "agent": {
+    "title": "Agent proactif",
+    "eyebrow": "Agent IA · un Claude Duet avant l'heure",
+    "line": "Mon assistant piloté par WhatsApp : il prépare, demande mon accord, puis agit.",
+    "description": "Mon assistant façon Jarvis, piloté par WhatsApp : il tourne en continu sur mon serveur, prépare le travail qu'on me demande et attend mon accord avant d'agir. Le modèle ne détient aucune clé capable d'agir.",
+    "accent": "#22d3ee",
+    "points": [
+      "Piloté par WhatsApp",
+      "Rien d'important sans mon accord",
+      "Le modèle ne détient aucune clé"
+    ],
+    "image": "/og/agent-1.jpg"
+  },
+  "mcp": {
+    "title": "Connecteurs MCP",
+    "eyebrow": "IA appliquée · MCP auto-hébergé",
+    "line": "Cinq connecteurs qui laissent Claude répondre à partir de mes vraies données.",
+    "description": "Cinq connecteurs MCP auto-hébergés qui laissent Claude répondre à partir de mes vraies données : banque, entraînement, messages, consommation électrique et une mémoire partagée. 43 outils en production, en lecture seule.",
+    "accent": "#9489e5",
+    "points": [
+      "5 connecteurs auto-hébergés",
+      "43 outils en production",
+      "Lecture seule"
+    ],
+    "image": "/og/mcp-1.jpg"
+  },
+  "back-office": {
+    "title": "Back-office AeroJeune",
+    "eyebrow": "Automatisation · en production",
+    "line": "Le système qui fait tourner les cours en direct, de l'inscription à la vidéo des absents.",
+    "description": "Le système qui fait tourner les cours en direct d'AeroJeune : inscriptions, contrats, paiements, présences et vidéos pour les absents, automatisés de bout en bout. Inscriptions traitées 97 % plus vite ; une personne valide, le reste suit tout seul.",
+    "accent": "#60a5fa",
+    "points": [
+      "Inscriptions traitées 97 % plus vite",
+      "Contrats, paiements, présences",
+      "Une personne valide, le reste suit"
+    ],
+    "image": "/og/back-office-1.jpg"
+  },
+  "aeroprofile": {
+    "title": "AeroProfile",
+    "eyebrow": "Aérodynamique · open source",
+    "line": "Mesurer la traînée d'un cycliste à partir d'un simple fichier de sortie.",
+    "description": "AeroProfile mesure la traînée aérodynamique d'un cycliste (CdA) à partir d'un simple fichier de sortie, sans soufflerie ni vélodrome. Solveur bayésien vent et traînée, open source, 14 articles de méthode.",
+    "accent": "#9489e5",
+    "cover": "/portfolio/shot-aeroprofile.webp",
+    "image": "/og/aeroprofile-1.jpg"
+  },
+  "hrv": {
+    "title": "HRV Analysis",
+    "eyebrow": "Physiologie · open source",
+    "line": "La variabilité cardiaque du matin dit si le corps est prêt à s'entraîner.",
+    "description": "HRV Analysis analyse la variabilité cardiaque du matin pour dire si le corps est prêt à s'entraîner, à partir d'un enregistrement Polar H10. Score quotidien validé sur 115 jours (AUC 0,91), open source.",
+    "accent": "#a78bfa",
+    "cover": "/portfolio/shot-hrv.webp",
+    "image": "/og/hrv-1.jpg"
+  },
+  "force-max": {
+    "title": "Force Max",
+    "eyebrow": "PWA hors-ligne · musculation",
+    "line": "Un programme de musculation passé d'un classeur Excel à une application mobile.",
+    "description": "Force Max : le programme de musculation de mon coach, passé d'un classeur Excel à une application mobile utilisable sans réseau à la salle. 841 633 valeurs comparées à l'Excel d'origine, 0 écart.",
+    "accent": "#9489e5",
+    "points": [
+      "Utilisable sans réseau à la salle",
+      "841 633 valeurs comparées à l'Excel",
+      "0 écart"
+    ],
+    "image": "/og/force-max-1.jpg"
+  },
+  "nummus": {
+    "title": "NUMMUS",
+    "eyebrow": "Product sprint · Imperial College",
+    "line": "Aider les salariés britanniques à éviter le piège fiscal des 60 %.",
+    "description": "NUMMUS, un outil pour aider les salariés britanniques à éviter le piège fiscal des 60 %. Sprint produit en équipe de 5 à Imperial College London : hypothèses, tests, pivot, MVP. Hypothèse centrale réfutée sur 5 077 posts analysés.",
+    "accent": "#fbbf24",
+    "cover": "/portfolio/shot-nummus.webp",
+    "image": "/og/nummus-1.jpg"
+  },
+  "dashboard": {
+    "title": "Intervals Dashboard",
+    "eyebrow": "Analyse d'entraînement · FIT",
+    "line": "Les données de pédalage que les plateformes grand public n'affichent pas.",
+    "description": "Un tableau de bord d'entraînement cycliste qui exploite les données de pédalage que les plateformes grand public n'affichent pas, avec une alerte d'asymétrie gauche/droite tour par tour.",
+    "accent": "#9489e5",
+    "points": [
+      "Données de pédalage des fichiers FIT",
+      "Alerte d'asymétrie gauche/droite",
+      "Tour par tour"
+    ],
+    "image": "/og/dashboard-1.jpg"
+  }
+}

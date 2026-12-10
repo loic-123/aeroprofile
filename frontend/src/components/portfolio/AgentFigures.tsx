@@ -87,8 +87,8 @@ export function AgentChat({ fr }: { fr: boolean }) {
           </Bubble>
           <Bubble time="18:40">
             {fr
-              ? "Noté dans ta mémoire\u00a0: relancer l'imprimeur jeudi matin."
-              : "Saved to your memory: chase the printer on Thursday morning."}
+              ? "Noté dans ta mémoire\u00a0: réserver le train pour samedi."
+              : "Saved to your memory: book the train for Saturday."}
           </Bubble>
         </ul>
       </div>

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Activity, ArrowRight, Github, Linkedin } from "lucide-react";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { LanguageToggle } from "../components/LanguageToggle";
 import { ThemeToggle } from "../components/portfolio/ThemeToggle";
 import { PortfolioHero } from "../components/portfolio/PortfolioHero";
@@ -141,6 +141,19 @@ export function PortfolioLandingPage() {
   const current = route.view === "project" ? featuredBySlug(route.slug) : undefined;
   const next = current ? FEATURED[(FEATURED.indexOf(current) + 1) % FEATURED.length] : undefined;
   const Page = current?.Page;
+
+  // A project page can wear the colours of its product (see "Project themes"
+  // in index.css). Set on <html>, before paint, so the page background and
+  // the header follow as well.
+  const theme = current?.theme;
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (theme) root.dataset.projectTheme = theme;
+    else delete root.dataset.projectTheme;
+    return () => {
+      delete root.dataset.projectTheme;
+    };
+  }, [theme]);
 
   // Each entry is a section of the landing; from there a button leads to
   // the detail page. On a detail page that holds a section of the same id

@@ -32,7 +32,7 @@ interface BlockProps {
   className?: string;
 }
 
-function Block({ title, note, tone = "default", className = "" }: BlockProps) {
+export function Block({ title, note, tone = "default", className = "" }: BlockProps) {
   const inverse = tone === "claude";
   return (
     <div className={`flex flex-col justify-center rounded-xl border px-4 py-3.5 text-center ${TONE[tone]} ${className}`}>
@@ -58,7 +58,7 @@ interface ZoneProps {
   children?: ReactNode;
 }
 
-function Zone({ label, inner, className = "", style, children }: ZoneProps) {
+export function Zone({ label, inner, className = "", style, children }: ZoneProps) {
   return (
     <div
       style={style}
@@ -95,7 +95,7 @@ interface ArrowProps {
 }
 
 /** Vertical link, label on its right. `className` sets its height. */
-function VArrow({ label, back, both, className = "h-11" }: ArrowProps) {
+export function VArrow({ label, back, both, className = "h-11" }: ArrowProps) {
   return (
     <div aria-hidden className={`relative mx-auto flex w-2.5 flex-col items-center text-primary ${className}`}>
       {(back || both) && <Head className="-rotate-90" />}
@@ -111,7 +111,7 @@ function VArrow({ label, back, both, className = "h-11" }: ArrowProps) {
 }
 
 /** Horizontal link, label above. */
-function HArrow({ label, back, className = "", labelClassName = "inset-x-0" }: ArrowProps) {
+export function HArrow({ label, back, className = "", labelClassName = "inset-x-0" }: ArrowProps) {
   return (
     <div aria-hidden className={`relative flex items-center text-primary ${className}`}>
       {back && <Head className="rotate-180" />}
@@ -127,7 +127,7 @@ function HArrow({ label, back, className = "", labelClassName = "inset-x-0" }: A
 }
 
 /** Frame shared by the figures: a quiet dotted sheet, then the caption. */
-function Canvas({ caption, children }: { caption: string; children: ReactNode }) {
+export function Canvas({ caption, children }: { caption: string; children: ReactNode }) {
   return (
     <figure className="m-0">
       <div className="rounded-2xl border border-border bg-bg-elev px-5 py-8 [background-image:radial-gradient(rgb(var(--c-border-strong)/0.5)_1px,transparent_1px)] [background-size:18px_18px] sm:px-8 md:px-10 md:py-12">

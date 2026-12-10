@@ -1,10 +1,12 @@
 import type { ComponentType } from "react";
 import type { L } from "./lang";
 import {
+  AgentAccent,
   DashboardAccent,
   FlightAccent,
   HrvAccent,
   McpAccent,
+  RootAccent,
   RoutingAccent,
   StrengthAccent,
   TaxAccent,
@@ -12,9 +14,11 @@ import {
 } from "./accents";
 import { ProjectAcademyPage } from "../../pages/ProjectAcademyPage";
 import { ProjectAeroprofilePage } from "../../pages/ProjectAeroprofilePage";
+import { ProjectAgentPage } from "../../pages/ProjectAgentPage";
 import { ProjectDashboardPage } from "../../pages/ProjectDashboardPage";
 import { ProjectDropwisePage } from "../../pages/ProjectDropwisePage";
 import { ProjectForceMaxPage } from "../../pages/ProjectForceMaxPage";
+import { ProjectGetToTheRootPage } from "../../pages/ProjectGetToTheRootPage";
 import { ProjectHrvPage } from "../../pages/ProjectHrvPage";
 import { ProjectMcpPage } from "../../pages/ProjectMcpPage";
 import { ProjectNummusPage } from "../../pages/ProjectNummusPage";
@@ -48,6 +52,10 @@ export interface FeaturedProject {
   /** Real screenshot of the product, shown at the top of the card. Private
    *  products without a publishable capture fall back to `Accent`. */
   cover?: string;
+  /** Project theme worn by the page while it is open: the product's own
+   *  colours (and typeface, for some). One of the `data-project-theme` blocks
+   *  of index.css. Omit to keep the portfolio's palette. */
+  theme?: string;
   Accent: ComponentType;
   Page: ComponentType<{ onBack: () => void }>;
 }
@@ -68,6 +76,7 @@ export const FEATURED: FeaturedProject[] = [
     context: { fr: "AeroJeune · depuis sept. 2026 · en production", en: "AeroJeune · since Sept. 2026 · in production" },
     appHref: "https://academy.aerojeune.fr/",
     cover: "/portfolio/shot-academy.webp",
+    theme: "academy",
     Accent: FlightAccent,
     Page: ProjectAcademyPage,
   },
@@ -86,8 +95,47 @@ export const FEATURED: FeaturedProject[] = [
     context: { fr: "HEC Paris · sept. 2026 · équipe de 6", en: "HEC Paris · Sept. 2026 · team of 6" },
     appHref: "https://dropwise.fr/",
     cover: "/portfolio/shot-dropwise.webp",
+    theme: "dropwise",
     Accent: RoutingAccent,
     Page: ProjectDropwisePage,
+  },
+  {
+    slug: "get-to-the-root",
+    title: "Get to the Root",
+    eyebrow: { fr: "Bootcamp HEC Paris × L'Oréal · prototype", en: "HEC Paris × L'Oréal bootcamp · prototype" },
+    pitch: {
+      fr: "Un vérificateur d'affirmations sur la chute de cheveux\u00a0: on tague @gettotheroot sous un reel et l'on reçoit un verdict, le niveau de preuve et les sources. Prototype étudiant pour Vichy Dercos.",
+      en: "A hair loss fact-checker: tag @gettotheroot under a reel and get a verdict, the evidence level and the sources. A student prototype for Vichy Dercos.",
+    },
+    highlight: {
+      fr: "Le verdict vient d'une fiche sourcée, jamais du modèle\u00a0: 47 fiches, 160 sources publiées.",
+      en: "The verdict comes from a sourced card, never from the model: 47 cards, 160 published sources.",
+    },
+    context: { fr: "HEC Paris × L'Oréal · déc. 2026 · équipe de 9", en: "HEC Paris × L'Oréal · Dec. 2026 · team of 9" },
+    appHref: "https://gettotheroot.fr/",
+    cover: "/portfolio/shot-gttr.webp",
+    theme: "gttr",
+    Accent: RootAccent,
+    Page: ProjectGetToTheRootPage,
+  },
+  {
+    slug: "agent",
+    title: "Agent proactif",
+    eyebrow: { fr: "Agent IA · un Claude Duet avant l'heure", en: "AI agent · a Claude Duet ahead of time" },
+    pitch: {
+      fr: "Mon assistant façon Jarvis, piloté par WhatsApp\u00a0: il tourne en continu, prépare le travail qu'on me demande et attend mon accord avant d'agir. Commencé quand Claude Duet était encore en preview.",
+      en: "My Jarvis-style assistant, driven from WhatsApp: it runs around the clock, prepares the work people ask of me and waits for my approval before acting. Started while Claude Duet was still in preview.",
+    },
+    highlight: {
+      fr: "Le modèle ne détient aucune clé capable d'agir\u00a0: tout effet passe par du code, après mon oui.",
+      en: "The model holds no key that can act: every effect goes through code, after my yes.",
+    },
+    context: { fr: "Projet personnel · déc. 2026 · en service", en: "Personal project · Dec. 2026 · in service" },
+    // Personal data behind everything: no link, no repository, no screenshot.
+    privateNote: { fr: "Données personnelles, accès privé", en: "Personal data, private access" },
+    theme: "agent",
+    Accent: AgentAccent,
+    Page: ProjectAgentPage,
   },
   {
     slug: "mcp",
@@ -142,6 +190,7 @@ export const FEATURED: FeaturedProject[] = [
     appHref: "https://hrv.aeroprofile.cc/",
     repoHref: "https://github.com/loic-123/hrv-analysis",
     cover: "/portfolio/shot-hrv.webp",
+    theme: "hrv",
     Accent: HrvAccent,
     Page: ProjectHrvPage,
   },
@@ -177,6 +226,7 @@ export const FEATURED: FeaturedProject[] = [
     context: { fr: "Imperial College London · févr. à avr. 2026 · équipe de 5", en: "Imperial College London · Feb. to Apr. 2026 · team of 5" },
     appHref: "https://venture-hackathon-imperial.vercel.app/",
     cover: "/portfolio/shot-nummus.webp",
+    theme: "nummus",
     Accent: TaxAccent,
     Page: ProjectNummusPage,
   },

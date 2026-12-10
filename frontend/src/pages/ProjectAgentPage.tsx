@@ -1,0 +1,359 @@
+import { useTranslation } from "react-i18next";
+import { ProjectPage } from "../components/portfolio/ProjectPage";
+import { AgentChat, AgentFlow, AgentLevels, AgentStages } from "../components/portfolio/AgentFigures";
+
+interface Props {
+  onBack: () => void;
+}
+
+/**
+ * Dedicated project page for the proactive agent (/projets/agent): a personal
+ * assistant driven from WhatsApp, running on Loïc's own server. Started while
+ * Anthropic's Claude Duet was still a waitlisted preview; Duet left preview on
+ * 10 December 2026 in 150+ countries, not yet in the European Union.
+ *
+ * Personal data behind everything: no link, no repository, no capture. The
+ * page never names the people or groups the agent listens to, and it states
+ * the rollout stage as it is (the agent prepares for real, it does not act
+ * yet). Update the "stages" figure and the status fact when that changes.
+ */
+export function ProjectAgentPage({ onBack }: Props) {
+  const { t, i18n } = useTranslation();
+  const fr = i18n.language.startsWith("fr");
+
+  return (
+    <ProjectPage
+      onBack={onBack}
+      backLabel={t("project.back")}
+      technicalHeading={t("project.under_the_hood")}
+      accessNote={fr ? "Données personnelles\u00a0: pas de démo publique" : "Personal data: no public demo"}
+      aside={<AgentChat fr={fr} />}
+      eyebrow={fr ? "Projet · mon assistant personnel" : "Project · my personal assistant"}
+      title="Agent proactif"
+      tags={["Python", "Claude Code (headless)", "MCP", "WhatsApp", "GitHub API", "Gmail API", "Docker", "pytest"]}
+      tagline={
+        fr
+          ? "Mon Jarvis\u00a0: un assistant qui tourne en continu sur mon serveur, lit les demandes qui m'arrivent sur WhatsApp, prépare le travail et ne fait rien d'important sans mon accord. Un Claude Duet avant Claude Duet\u00a0: je l'ai commencé quand l'assistant d'Anthropic était encore en preview sur liste d'attente."
+          : "My own Jarvis: an assistant that runs around the clock on my server, reads the requests I get on WhatsApp, prepares the work and does nothing that matters without my approval. A Claude Duet before Claude Duet: I started it while Anthropic's assistant was still a waitlisted preview."
+      }
+      facts={
+        fr
+          ? [
+              { label: "Rôle", value: "Conception et développement en solo, avec Claude Code" },
+              { label: "Période", value: "Depuis décembre 2026" },
+              { label: "Contexte", value: "Projet personnel, hébergé sur mon propre serveur" },
+              { label: "État", value: "En service, par paliers\u00a0: il prépare pour de vrai, il n'exécute pas encore" },
+            ]
+          : [
+              { label: "Role", value: "Designed and built solo, with Claude Code" },
+              { label: "Period", value: "Since December 2026" },
+              { label: "Context", value: "Personal project, hosted on my own server" },
+              { label: "Status", value: "In service, in stages: it prepares for real, it does not act yet" },
+            ]
+      }
+      overview={
+        fr
+          ? [
+              {
+                title: "Un Claude Duet avant Claude Duet",
+                body: (
+                  <>
+                    <p>
+                      Claude Duet est l'assistant proactif d'Anthropic&nbsp;: il surveille les services qu'on lui
+                      connecte, lance des tâches de lui-même et demande l'accord de son utilisateur avant toute
+                      action sensible. Il est sorti de preview le 10 décembre 2026, dans plus de 150 pays. Pas
+                      encore dans l'Union européenne.
+                    </p>
+                    <p>
+                      Cela faisait un moment que je voulais un assistant au quotidien, un Jarvis à mon échelle.
+                      Je n'ai pas attendu&nbsp;: j'ai commencé le mien alors que Duet était encore en preview sur
+                      liste d'attente.
+                    </p>
+                    <p>
+                      L'idée est la même, réduite à ce dont j'ai besoin&nbsp;: WhatsApp comme interface, mes dépôts
+                      GitHub, mes mails, ma mémoire. Et tout tourne sur mon propre serveur.
+                    </p>
+                  </>
+                ),
+              },
+              {
+                title: "Ce qu'il fait au quotidien",
+                body: (
+                  <>
+                    <p>
+                      Quand une personne que j'ai autorisée demande quelque chose sur WhatsApp (corriger une
+                      page, préparer un mail), l'agent fait le travail sans rien publier, puis me soumet sa
+                      proposition dans ma propre conversation.
+                    </p>
+                    <p>
+                      Il répond aussi à mes messages&nbsp;: une question, un «&nbsp;résume-moi ce groupe&nbsp;», une note
+                      vocale qu'il transcrit, une information à garder en mémoire. Il connaît mes 56 dépôts
+                      GitHub et sait lequel est concerné par une demande.
+                    </p>
+                    <p>
+                      Je lui réponds comme à un collègue&nbsp;: oui, non, ou une phrase pour faire changer la
+                      proposition. STOP l'arrête net, «&nbsp;reprends&nbsp;» le relance.
+                    </p>
+                  </>
+                ),
+              },
+              {
+                title: "Rien d'important sans mon accord",
+                body: (
+                  <>
+                    <p>
+                      Chaque action possible appartient à l'un de trois niveaux. Ce qui ne se voit pas et se
+                      défait facilement est libre. Ce qui est visible par quelqu'un d'autre, ou difficile à
+                      défaire, attend mon oui. Le reste est interdit, même avec mon accord.
+                    </p>
+                    <p>
+                      Une action qui ne figure dans aucune liste est traitée comme la plus sensible&nbsp;: l'agent ne
+                      peut ni la faire, ni même me la proposer.
+                    </p>
+                  </>
+                ),
+                figure: <AgentLevels fr />,
+              },
+              {
+                title: "Une mise en service par paliers",
+                body: (
+                  <>
+                    <p>
+                      Un agent qui peut écrire à ma place ne se branche pas d'un coup. Il a d'abord tourné en
+                      observation&nbsp;: il écrivait ce qu'il aurait fait, sans rien faire. Il prépare aujourd'hui de
+                      vraies pull requests et de vrais brouillons, sans rien fusionner ni envoyer.
+                    </p>
+                    <p>
+                      Le passage au palier suivant est une décision que je prends, pas un réglage que l'agent
+                      peut changer.
+                    </p>
+                  </>
+                ),
+                figure: <AgentStages fr />,
+              },
+            ]
+          : [
+              {
+                title: "A Claude Duet before Claude Duet",
+                body: (
+                  <>
+                    <p>
+                      Claude Duet is Anthropic's proactive assistant: it watches the services you connect, starts
+                      tasks on its own and asks for its user's approval before any sensitive action. It left
+                      preview on 10 December 2026, in more than 150 countries. Not yet in the European Union.
+                    </p>
+                    <p>
+                      I had wanted a day-to-day assistant for a while, a Jarvis at my own scale. I did not wait:
+                      I started mine while Duet was still a waitlisted preview.
+                    </p>
+                    <p>
+                      The idea is the same, cut down to what I need: WhatsApp as the interface, my GitHub
+                      repositories, my email, my memory. And all of it runs on my own server.
+                    </p>
+                  </>
+                ),
+              },
+              {
+                title: "What it does day to day",
+                body: (
+                  <>
+                    <p>
+                      When someone I have authorised asks for something on WhatsApp (fix a page, prepare an
+                      email), the agent does the work without publishing anything, then submits its proposal in
+                      my own chat.
+                    </p>
+                    <p>
+                      It also answers my messages: a question, a "summarise this group for me", a voice note it
+                      transcribes, something to keep in memory. It knows my 56 GitHub repositories and works out
+                      which one a request is about.
+                    </p>
+                    <p>
+                      I answer it like a colleague: yes, no, or a sentence to change the proposal. STOP halts it
+                      at once, "resume" starts it again.
+                    </p>
+                  </>
+                ),
+              },
+              {
+                title: "Nothing that matters without my approval",
+                body: (
+                  <>
+                    <p>
+                      Every possible action belongs to one of three levels. What nobody else sees and is easy to
+                      undo is free. What is visible to someone else, or hard to undo, waits for my yes. The rest
+                      is forbidden, even with my approval.
+                    </p>
+                    <p>
+                      An action that appears on no list is treated as the most sensitive kind: the agent can
+                      neither do it nor even propose it to me.
+                    </p>
+                  </>
+                ),
+                figure: <AgentLevels fr={false} />,
+              },
+              {
+                title: "A rollout in stages",
+                body: (
+                  <>
+                    <p>
+                      An agent that can write on my behalf is not switched on in one go. It first ran in
+                      observation: it wrote down what it would have done, and did nothing. Today it prepares
+                      real pull requests and real drafts, without merging or sending anything.
+                    </p>
+                    <p>
+                      Moving to the next stage is a decision I take, not a setting the agent can change.
+                    </p>
+                  </>
+                ),
+                figure: <AgentStages fr={false} />,
+              },
+            ]
+      }
+      technical={
+        fr
+          ? [
+              {
+                title: "Le modèle ne détient aucune clé capable d'agir",
+                body: (
+                  <>
+                    <p>
+                      La règle qui structure tout&nbsp;: Claude n'a aucun identifiant permettant une action soumise à
+                      validation. Il tourne dans un bac à sable, sans shell ni accès web, avec un dossier de
+                      travail par tâche et son seul jeton.
+                    </p>
+                    <p>
+                      Tout ce qui a un effet passe par un second conteneur, l'orchestrateur&nbsp;: du code Python
+                      déterministe qui tient la liste blanche, trie les demandes, attend ma réponse et exécute.
+                      Si le modèle se trompe, ou si un message cherche à le manipuler, il n'a rien dans les mains
+                      pour agir.
+                    </p>
+                  </>
+                ),
+                figure: <AgentFlow fr />,
+              },
+              {
+                title: "Exécuter exactement ce qui a été validé",
+                body: (
+                  <>
+                    <p>
+                      Entre ma réponse et l'exécution, rien ne doit pouvoir changer. La fusion passe par l'API
+                      de GitHub, verrouillée sur le commit exact que j'ai validé&nbsp;: si la branche a bougé
+                      entre-temps, elle échoue.
+                    </p>
+                    <p>
+                      Un oui ne vaut que pour la question qui vient d'être posée&nbsp;; quand plusieurs choses
+                      attendent, il faut dire de laquelle on parle. Et avant chaque effet, l'agent relit l'arrêt
+                      d'urgence.
+                    </p>
+                  </>
+                ),
+              },
+              {
+                title: "Tenir tout seul, sans rien laisser traîner",
+                body: (
+                  <>
+                    <p>
+                      Le serveur redémarre régulièrement pour ses mises à jour&nbsp;: l'agent repart seul et retrouve
+                      les demandes en attente. Son état est chiffré, et ses journaux ne contiennent pas le
+                      contenu des messages.
+                    </p>
+                    <p>
+                      341 tests rejouent des scénarios de bout en bout avec WhatsApp, GitHub, Gmail et Claude
+                      simulés, sans réseau. Chaque écart par rapport au cahier des charges est consigné avec sa
+                      raison&nbsp;: 49 décisions à ce jour.
+                    </p>
+                  </>
+                ),
+              },
+              {
+                title: "Branché sur mes connecteurs",
+                body: (
+                  <>
+                    <p>
+                      L'agent s'appuie sur les connecteurs MCP que j'héberge déjà&nbsp;: l'archive WhatsApp, en
+                      lecture seule, pour savoir ce qu'on lui demande, et la mémoire partagée pour retenir ce
+                      qui doit l'être. Les notes vocales sont transcrites sur le serveur.
+                    </p>
+                    <p>
+                      La banque, elle, est hors de portée par construction&nbsp;: son connecteur n'est sur aucun
+                      réseau que l'agent peut joindre, et la règle l'interdit même avec mon accord.
+                    </p>
+                  </>
+                ),
+              },
+            ]
+          : [
+              {
+                title: "The model holds no key that can act",
+                body: (
+                  <>
+                    <p>
+                      The rule that shapes everything: Claude has no credential that allows an action subject
+                      to approval. It runs in a sandbox, with no shell and no web access, with one working
+                      folder per task and only its own token.
+                    </p>
+                    <p>
+                      Anything with an effect goes through a second container, the orchestrator: deterministic
+                      Python code that keeps the allowlist, triages requests, waits for my answer and acts. If
+                      the model gets it wrong, or if a message tries to manipulate it, it has nothing in its
+                      hands to act with.
+                    </p>
+                  </>
+                ),
+                figure: <AgentFlow fr={false} />,
+              },
+              {
+                title: "Doing exactly what was approved",
+                body: (
+                  <>
+                    <p>
+                      Between my answer and the action, nothing must be able to change. The merge goes through
+                      the GitHub API, locked on the exact commit I approved: if the branch has moved in the
+                      meantime, it fails.
+                    </p>
+                    <p>
+                      A yes only counts for the question that was just asked; when several things are waiting,
+                      you have to say which one you mean. And before every effect, the agent re-reads the
+                      emergency stop.
+                    </p>
+                  </>
+                ),
+              },
+              {
+                title: "Running on its own, leaving nothing lying around",
+                body: (
+                  <>
+                    <p>
+                      The server restarts regularly for its updates: the agent comes back by itself and finds
+                      the pending requests again. Its state is encrypted, and its logs do not contain the
+                      content of messages.
+                    </p>
+                    <p>
+                      341 tests replay end-to-end scenarios with simulated WhatsApp, GitHub, Gmail and Claude,
+                      with no network. Every departure from the original brief is recorded with its reason: 49
+                      decisions so far.
+                    </p>
+                  </>
+                ),
+              },
+              {
+                title: "Plugged into my connectors",
+                body: (
+                  <>
+                    <p>
+                      The agent builds on the MCP connectors I already host: the WhatsApp archive, read-only, to
+                      know what it is being asked, and the shared memory to keep what should be kept. Voice
+                      notes are transcribed on the server.
+                    </p>
+                    <p>
+                      The bank is out of reach by construction: its connector sits on no network the agent can
+                      join, and the policy forbids it even with my approval.
+                    </p>
+                  </>
+                ),
+              },
+            ]
+      }
+    />
+  );
+}

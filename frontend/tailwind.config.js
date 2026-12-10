@@ -44,7 +44,7 @@ export default {
 
         primary: {
           DEFAULT: "rgb(var(--c-primary) / <alpha-value>)",     // iris — primary brand
-          fg: "#FFFFFF",
+          fg: "rgb(var(--c-primary-fg) / <alpha-value>)", // white, unless a project theme says otherwise
           hover: "rgb(var(--c-primary-hover) / <alpha-value>)",
           subtle: "rgb(var(--c-primary) / 0.14)",
           border: "rgb(var(--c-primary) / 0.45)",

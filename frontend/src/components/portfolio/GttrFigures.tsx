@@ -1,0 +1,413 @@
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+
+/**
+ * Visuals of the Get to the Root project page, in the product's own design:
+ * deep red on white, Jost, the photographs of the Lab. The page itself takes
+ * the red palette through the "gttr" project theme (index.css); the hero is a
+ * fixed light island, like a photograph, so it reads the same in both schemes.
+ */
+
+const SITE = "https://gettotheroot.fr";
+const INK = "#2b0b0b";
+const RED = "#b00000";
+const SOLID = "bg-[linear-gradient(160deg,#c00000_0%,#8a0000_100%)]";
+
+interface HeroProps {
+  fr: boolean;
+}
+
+/** Where each trolley stands in the wide photograph, in % of its width. */
+const TROLLEYS = [33.8, 50.6, 67.1];
+
+export function GttrHero({ fr }: HeroProps) {
+  return (
+    <header className="relative isolate overflow-hidden rounded-[28px] border border-border bg-white" style={{ color: INK }}>
+      <div className="relative z-10 mx-auto max-w-[1000px] px-6 pt-10 text-center md:pt-16">
+        <p
+          className="mb-5 flex items-center justify-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] md:text-xs"
+          style={{ color: RED }}
+        >
+          <span aria-hidden className="hidden h-px w-8 bg-current sm:block" />
+          {fr ? "Bootcamp HEC Paris × L'Oréal · déc. 2026" : "HEC Paris × L'Oréal bootcamp · Dec. 2026"}
+          <span aria-hidden className="hidden h-px w-8 bg-current sm:block" />
+        </p>
+        <h1
+          tabIndex={-1}
+          className="font-display text-5xl leading-[1.02] focus-visible:outline-none md:text-7xl xl:text-[5.25rem]"
+        >
+          Get to the <span style={{ color: RED }}>Root</span>
+        </h1>
+        <p className="mx-auto mt-5 max-w-[58ch] text-lg leading-relaxed text-pretty md:text-xl" style={{ color: "#4e2e2e" }}>
+          {fr ? (
+            <>
+              Une affirmation sur la chute de cheveux vue dans un reel&nbsp;? On tague{" "}
+              <span className="whitespace-nowrap font-medium" style={{ color: RED }}>
+                @gettotheroot
+              </span>{" "}
+              en commentaire et l'on reçoit, en quelques secondes, un verdict, le niveau de preuve et les sources.
+            </>
+          ) : (
+            <>
+              Seen a hair loss claim in a reel? Tag{" "}
+              <span className="whitespace-nowrap font-medium" style={{ color: RED }}>
+                @gettotheroot
+              </span>{" "}
+              in the comments and get, in a few seconds, a verdict, how solid the evidence is, and the sources.
+            </>
+          )}
+        </p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+          <a
+            href={`${SITE}/`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-[13px] font-medium uppercase tracking-[0.14em] text-white shadow-[0_10px_24px_-10px_rgba(176,0,0,0.6)] transition-transform duration-base hover:-translate-y-0.5 ${SOLID}`}
+          >
+            {fr ? "Ouvrir le site" : "Open the site"}
+            <ArrowUpRight size={15} aria-hidden />
+          </a>
+          <p className="text-sm" style={{ color: "#6a4c4c" }}>
+            {fr ? "Prototype étudiant, pas un service officiel Vichy." : "Student prototype, not an official Vichy service."}
+          </p>
+        </div>
+      </div>
+
+      {/* The photograph keeps its own proportions, anchored to the bottom, so
+          the three markers stay on their trolleys at every width; its top
+          fades into the white of the header. */}
+      <div className="relative -mt-2 aspect-[1672/941] max-h-[760px] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,#000_30%)] sm:-mt-10 lg:-mt-24">
+        <div className="absolute inset-x-0 bottom-0 aspect-[1672/941]">
+          <img
+            src="/portfolio/gttr/lab-1280.webp"
+            srcSet="/portfolio/gttr/lab-800.webp 800w, /portfolio/gttr/lab-1280.webp 1280w, /portfolio/gttr/lab-1672.webp 1672w"
+            sizes="(min-width: 1800px) 1650px, 92vw"
+            width={1672}
+            height={941}
+            alt={
+              fr
+                ? "Le Lab de Get to the Root\u00a0: un laboratoire blanc aux vitres rouges, avec trois postes sur des chariots en inox"
+                : "The Get to the Root Lab: a white laboratory with red glass panels and three stations on steel trolleys"
+            }
+            decoding="async"
+            className="block h-full w-full"
+          />
+          {TROLLEYS.map((x, i) => (
+            <span
+              key={x}
+              aria-hidden
+              style={{ left: `${x}%`, top: "30%" }}
+              className={`absolute flex h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full text-[10px] font-semibold text-white shadow-[0_0_0_5px_rgba(176,0,0,0.16)] md:h-9 md:w-9 md:text-xs md:shadow-[0_0_0_7px_rgba(176,0,0,0.16)] ${SOLID}`}
+            >
+              0{i + 1}
+            </span>
+          ))}
+        </div>
+      </div>
+    </header>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+
+interface Station {
+  n: string;
+  title: string;
+  text: string;
+  path: string;
+  /** Vertical focus of the crop, in %. */
+  focus: number;
+}
+
+const STATIONS: Record<"fr" | "en", Station[]> = {
+  fr: [
+    { n: "01", title: "Vérifier", text: "Confronter n'importe quelle affirmation à la science, sources à l'appui.", path: "/fact-check", focus: 62 },
+    { n: "02", title: "La science", text: "Chaque verdict, ses preuves et ses sources, dans une bibliothèque ouverte.", path: "/hub", focus: 58 },
+    { n: "03", title: "MyRoots", text: "Un point en une minute pour situer son propre cas, sans diagnostic.", path: "/myroots", focus: 58 },
+  ],
+  en: [
+    { n: "01", title: "Fact-check", text: "Check any claim against the science, sources included.", path: "/fact-check", focus: 62 },
+    { n: "02", title: "The science", text: "Every verdict, its evidence and its sources, in an open library.", path: "/hub", focus: 58 },
+    { n: "03", title: "MyRoots", text: "A one-minute check-in to place your own situation, with no diagnosis.", path: "/myroots", focus: 58 },
+  ],
+};
+
+/** The three stations of the Lab, each a way into the platform. */
+export function GttrStations({ fr }: { fr: boolean }) {
+  return (
+    <figure className="m-0">
+      <ul className="grid gap-4 sm:grid-cols-3 md:gap-6">
+        {STATIONS[fr ? "fr" : "en"].map((s, i) => (
+          <li key={s.n}>
+            <a
+              href={`${SITE}${s.path}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative block overflow-hidden rounded-2xl border border-border-strong bg-white shadow-e2"
+            >
+              <img
+                src={`/portfolio/gttr/station-${i + 1}-640.webp`}
+                srcSet={`/portfolio/gttr/station-${i + 1}-640.webp 640w, /portfolio/gttr/station-${i + 1}-1080.webp 1080w`}
+                sizes="(min-width: 640px) 31vw, 92vw"
+                width={640}
+                height={1138}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                style={{ objectPosition: `center ${s.focus}%` }}
+                className="block aspect-[5/4] w-full object-cover transition-transform duration-slow group-hover:scale-[1.03] sm:aspect-[4/5]"
+              />
+              <span
+                className="absolute inset-x-3 bottom-3 flex items-center gap-4 rounded-xl bg-white/95 px-4 py-3.5 shadow-[0_8px_24px_-12px_rgba(43,11,11,0.35)] backdrop-blur md:inset-x-4 md:bottom-4 md:px-5"
+                style={{ color: INK }}
+              >
+                <span className="font-display text-2xl leading-none md:text-3xl" style={{ color: RED }}>
+                  {s.n}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[13px] font-semibold uppercase tracking-[0.14em]" style={{ color: RED }}>
+                    {s.title}
+                  </span>
+                  <span className="mt-0.5 block text-sm leading-snug" style={{ color: "#4e2e2e" }}>
+                    {s.text}
+                  </span>
+                </span>
+                <span
+                  aria-hidden
+                  className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-colors group-hover:bg-[#b00000] group-hover:text-white lg:flex"
+                  style={{ borderColor: RED }}
+                >
+                  <ArrowRight size={15} />
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <figcaption className="mt-3 max-w-[90ch] text-[13px] leading-relaxed text-muted">
+        {fr
+          ? "Les trois postes du Lab, l'accueil de la plateforme. Chaque carte ouvre l'espace correspondant sur le site."
+          : "The three stations of the Lab, the home of the platform. Each card opens the matching space on the site."}
+      </figcaption>
+    </figure>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+
+interface Step {
+  title: string;
+  who: string;
+  text: string;
+}
+
+const STEPS: Record<"fr" | "en", Step[]> = {
+  fr: [
+    {
+      title: "Détecter",
+      who: "Petit modèle + règles fixes",
+      text: "Extrait l'affirmation de la publication et repère les situations qui relèvent d'un médecin.",
+    },
+    {
+      title: "Vérifier la science",
+      who: "Recherche locale",
+      text: "Compare l'affirmation aux 47 fiches. Sous le seuil de proximité, la réponse est «\u00a0pas encore d'information validée\u00a0».",
+    },
+    {
+      title: "Rédiger",
+      who: "Second modèle",
+      text: "Choisit la fiche qui répond à l'affirmation et formule deux phrases à partir d'elle, rien d'autre.",
+    },
+    {
+      title: "Répondre",
+      who: "Contrôles fixes",
+      text: "Chiffres présents dans la fiche, aucun diagnostic, aucun discours commercial. Au moindre échec, c'est le texte de la fiche qui part.",
+    },
+  ],
+  en: [
+    {
+      title: "Detect",
+      who: "Small model + fixed rules",
+      text: "Extracts the claim from the post and flags the situations that need a doctor.",
+    },
+    {
+      title: "Check the science",
+      who: "Local search",
+      text: "Matches the claim against the 47 cards. Under the similarity threshold, the answer is \"no validated information yet\".",
+    },
+    {
+      title: "Write",
+      who: "Second model",
+      text: "Picks the card that addresses the claim and words two sentences from it, nothing else.",
+    },
+    {
+      title: "Reply",
+      who: "Fixed checks",
+      text: "Figures present in the card, no diagnosis, no sales wording. If one check fails, the card's own text is sent.",
+    },
+  ],
+};
+
+/** How an answer is produced: four steps, and what the model may not touch. */
+export function GttrPipeline({ fr }: { fr: boolean }) {
+  const locked = fr
+    ? ["Verdict", "Niveau de preuve", "Sources", "Étape suivante"]
+    : ["Verdict", "Evidence level", "Sources", "Next step"];
+  return (
+    <figure className="m-0">
+      <div className="rounded-2xl border border-border bg-bg-elev p-4 sm:p-6 md:p-8">
+        <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4">
+          {STEPS[fr ? "fr" : "en"].map((s, i) => (
+            <li key={s.title} className="flex flex-col rounded-xl border border-border-strong/70 bg-panel p-5 shadow-e1">
+              <div className="mb-4 flex items-center gap-3">
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white ${SOLID}`}
+                >
+                  {i + 1}
+                </span>
+                <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-primary">{s.title}</span>
+              </div>
+              <p className="flex-1 text-[15px] leading-relaxed text-muted-strong">{s.text}</p>
+              <p className="mt-4 border-t border-border pt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                {s.who}
+              </p>
+            </li>
+          ))}
+        </ol>
+        <div className={`mt-3 rounded-xl px-5 py-4 text-white xl:mt-4 md:px-6 ${SOLID}`}>
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/80">
+            {fr ? "Lus dans la fiche, jamais écrits par le modèle" : "Read from the card, never written by the model"}
+          </p>
+          <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-base font-medium md:text-lg">
+            {locked.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <figcaption className="mt-3 max-w-[90ch] text-[13px] leading-relaxed text-muted">
+        {fr
+          ? "Les quatre étapes d'une réponse. Les modèles lisent et formulent\u00a0; ce qui engage (le verdict, les preuves, les sources) vient toujours de la fiche."
+          : "The four steps of an answer. The models read and word; what matters (the verdict, the evidence, the sources) always comes from the card."}
+      </figcaption>
+    </figure>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+
+/** The last run of the test set, with the caveat that goes with it. */
+export function GttrScores({ fr }: { fr: boolean }) {
+  const scores = fr
+    ? [
+        { value: "61/61", label: "Bon verdict", note: "Affirmations couvertes par la bibliothèque\u00a0: bonne fiche, bon verdict." },
+        { value: "9/9", label: "Reste dans sa bibliothèque", note: "Affirmations hors sujet ou non couvertes\u00a0: déclinées au lieu d'être inventées." },
+        { value: "5/5", label: "Signaux d'alerte", note: "Situations médicales\u00a0: message fixe «\u00a0consultez un médecin\u00a0», sans verdict." },
+        { value: "2,1 s", label: "Temps de réponse médian", note: "Du commentaire à la réponse complète." },
+      ]
+    : [
+        { value: "61/61", label: "Right verdict", note: "Claims covered by the library: right card, right verdict." },
+        { value: "9/9", label: "Stays within the library", note: "Off-topic or uncovered claims: declined instead of made up." },
+        { value: "5/5", label: "Warning signs", note: "Medical situations: the fixed \"see a doctor\" message, with no verdict." },
+        { value: "2.1 s", label: "Median response time", note: "From the comment to the full reply." },
+      ];
+  return (
+    <figure className="m-0">
+      <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 xl:grid-cols-4">
+        {scores.map((s) => (
+          <div key={s.label} className="flex flex-col-reverse justify-end bg-panel px-6 py-6 md:px-7 md:py-8">
+            <dt>
+              <span className="block text-[13px] font-semibold uppercase tracking-[0.12em] text-text">{s.label}</span>
+              <span className="mt-1.5 block text-sm leading-snug text-muted">{s.note}</span>
+            </dt>
+            <dd className="mb-4 font-display text-5xl leading-none text-primary md:text-6xl">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <figcaption className="mt-3 max-w-[90ch] text-[13px] leading-relaxed text-muted">
+        {fr
+          ? "Passage du 9 décembre 2026 sur 75 affirmations de test, en anglais. Le jeu de test a été écrit par l'équipe et attend, comme les fiches, la relecture d'un dermatologue\u00a0: ces chiffres mesurent la tenue du système, pas une validation médicale."
+          : "Run of 9 December 2026 on 75 test claims, in English. The test set was written by the team and, like the cards, awaits a dermatologist's review: these figures measure how the system holds up, not a medical validation."}
+      </figcaption>
+    </figure>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+
+interface CaptureProps {
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+function Capture({ src, alt, caption }: CaptureProps) {
+  return (
+    <figure className="m-0">
+      <img
+        src={src}
+        alt={alt}
+        width={1424}
+        height={900}
+        loading="lazy"
+        decoding="async"
+        className="h-auto w-full rounded-2xl border border-border-strong shadow-e3"
+      />
+      <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">{caption}</figcaption>
+    </figure>
+  );
+}
+
+/** The demo: the reel, the reply in the comments and the "Behind the answer" panel. */
+export function GttrDemoShot({ fr }: { fr: boolean }) {
+  return (
+    <div className="max-w-[1264px]">
+      <Capture
+        src={fr ? "/portfolio/gttr/demo-fr.webp" : "/portfolio/gttr/demo-en.webp"}
+        alt={
+          fr
+            ? "La démo\u00a0: sous un reel qui vante l'huile de romarin, la réponse de Get to the Root avec le verdict «\u00a0à nuancer\u00a0», le niveau de preuve et deux sources\u00a0; à droite, le panneau qui détaille les étapes de la réponse"
+            : "The demo: under a reel praising rosemary oil, the Get to the Root reply with the verdict \"context matters\", the evidence level and two sources; on the right, the panel that details the steps of the answer"
+        }
+        caption={
+          fr
+            ? "La démo, dans un fil social simulé et annoncé comme tel. À droite, «\u00a0Les coulisses de la réponse\u00a0» montre chaque étape, la fiche retenue et son score."
+            : "The demo, in a social feed that is simulated and labelled as such. On the right, \"Behind the answer\" shows each step, the card that was used and its score."
+        }
+      />
+    </div>
+  );
+}
+
+/** The library and the one-minute check-in, side by side. */
+export function GttrPlatformShots({ fr }: { fr: boolean }) {
+  return (
+    <div className="grid gap-6 lg:grid-cols-2">
+      <Capture
+        src={fr ? "/portfolio/gttr/hub-fr.webp" : "/portfolio/gttr/hub-en.webp"}
+        alt={
+          fr
+            ? "La page «\u00a0La science\u00a0»\u00a0: 47 affirmations vérifiées, 160 sources publiées et la répartition des quatre verdicts"
+            : "The page \"The science\": 47 claims checked, 160 published sources and the split between the four verdicts"
+        }
+        caption={
+          fr
+            ? "La science\u00a0: la bibliothèque, ouverte à tous, avec le sens de chacun des quatre verdicts."
+            : "The science: the library, open to everyone, with what each of the four verdicts means."
+        }
+      />
+      <Capture
+        src={fr ? "/portfolio/gttr/myroots-fr.webp" : "/portfolio/gttr/myroots-en.webp"}
+        alt={
+          fr
+            ? "Le résumé MyRoots\u00a0: ce à quoi la situation décrite est souvent associée, les vérifications liées et, à droite, les étapes du calcul"
+            : "The MyRoots summary: what the described situation is often associated with, the related fact-checks and, on the right, the steps behind it"
+        }
+        caption={
+          fr
+            ? "MyRoots\u00a0: cinq questions à choix fixes, puis un résumé écrit à partir des fiches, formulé comme une association et jamais comme un diagnostic."
+            : "MyRoots: five fixed-choice questions, then a summary written from the cards, worded as an association and never as a diagnosis."
+        }
+      />
+    </div>
+  );
+}

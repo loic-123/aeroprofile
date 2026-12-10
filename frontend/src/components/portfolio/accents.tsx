@@ -101,6 +101,61 @@ export function McpAccent() {
   );
 }
 
+/** Proactive agent: a message comes in, waits at the approval gate, then
+ *  fans out to the services it may act on; the dashed arc is the question
+ *  going back to its owner. */
+export function AgentAccent() {
+  const targets = [34, 70, 106];
+  return (
+    <svg {...SVG_PROPS}>
+      <defs>
+        <linearGradient id="agent-grad" gradientUnits="userSpaceOnUse" x1="96" y1="0" x2="290" y2="0">
+          <stop offset="0%" stopColor={IRIS} stopOpacity="0.9" />
+          <stop offset="100%" stopColor={LIME} stopOpacity="0.8" />
+        </linearGradient>
+      </defs>
+      <path d="M186 55 C186 16 74 16 74 50" stroke={IRIS} strokeWidth="1" strokeDasharray="3 5" fill="none" opacity={0.5} />
+      <path d="M52 52 h44 a6 6 0 0 1 6 6 v20 a6 6 0 0 1 -6 6 h-30 l-10 9 v-9 h-4 a6 6 0 0 1 -6 -6 v-20 a6 6 0 0 1 6 -6 z" fill="none" stroke={IRIS} strokeWidth="1.5" />
+      {[64, 74, 84].map((x) => (
+        <circle key={x} cx={x} cy={68} r={2} fill={IRIS} />
+      ))}
+      <line x1={102} y1={70} x2={171} y2={70} stroke="url(#agent-grad)" strokeWidth="1.25" opacity={0.8} />
+      <circle cx={186} cy={70} r={15} fill="rgb(var(--c-bg-elev))" stroke={LIME} strokeWidth="1.5" />
+      <path d="M179 70 l5 5 l9 -10" fill="none" stroke={LIME} strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+      {targets.map((y) => (
+        <g key={y}>
+          <path d={`M201 70 C244 70 244 ${y} 290 ${y}`} stroke="url(#agent-grad)" strokeWidth="1.25" fill="none" opacity={0.75} />
+          <rect x={290} y={y - 9} width={58} height={18} rx={4} fill="none" stroke={IRIS} strokeWidth="1.25" opacity={0.7} />
+          <circle cx={301} cy={y} r={2} fill={LIME} />
+          <line x1={309} y1={y} x2={338} y2={y} stroke={IRIS} strokeWidth="1" opacity={0.35} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Get to the Root: a claim on the surface, and the roots under it. Only a
+ *  fallback: the card shows the Lab. */
+export function RootAccent() {
+  return (
+    <svg {...SVG_PROPS}>
+      <line x1={40} y1={48} x2={360} y2={48} stroke={IRIS} strokeWidth="1" strokeDasharray="3 5" opacity={0.45} />
+      <line x1={200} y1={14} x2={200} y2={48} stroke={IRIS} strokeWidth="1.5" />
+      {[
+        "M200 48 C200 80 150 82 120 118",
+        "M200 48 C200 86 182 96 172 126",
+        "M200 48 C200 86 218 96 228 126",
+        "M200 48 C200 80 250 82 280 118",
+        "M200 48 C200 70 240 66 318 86",
+        "M200 48 C200 70 160 66 82 86",
+      ].map((d) => (
+        <path key={d} d={d} stroke={IRIS} strokeWidth="1.25" fill="none" opacity={0.7} />
+      ))}
+      <circle cx={200} cy={48} r={4} fill="rgb(var(--c-bg-elev))" stroke={LIME} strokeWidth="1.5" />
+    </svg>
+  );
+}
+
 /** Intervals Dashboard: mirrored left/right pedal-dynamics bars. */
 export function DashboardAccent() {
   return (

@@ -50,6 +50,13 @@ interface Props {
   onBack: () => void;
   /** Fallback visual for the header, used only when there is no screenshot. */
   visual?: ReactNode;
+  /** Free-form content for the right-hand column of the header (a mock-up,
+   *  a diagram), for products with no publishable screenshot. Wins over `visual`. */
+  aside?: ReactNode;
+  /** Replaces the whole header (title, tagline, buttons, lead image) with a
+   *  layout of the project's own. It must render the page's <h1 tabIndex={-1}>:
+   *  the router moves focus there. The tags are still listed under it. */
+  hero?: ReactNode;
 }
 
 /**
@@ -75,6 +82,8 @@ export function ProjectPage({
   backLabel,
   onBack,
   visual,
+  aside,
+  hero,
 }: Props) {
   // "Back" is navigation, so it is a real link to the landing; plain clicks
   // are routed client-side, modified clicks keep the browser behaviour.
@@ -110,6 +119,16 @@ export function ProjectPage({
     </span>
   ) : null;
 
+  const tagList = (
+    <ul className="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <li key={tag} className="px-2.5 py-1 rounded text-xs font-mono text-muted bg-bg-elev border border-border/60">
+          {tag}
+        </li>
+      ))}
+    </ul>
+  );
+
   const portrait = shots?.length ? shots[0].height > shots[0].width : false;
   // A landscape screenshot leads the page, beside the title; any further
   // shots (or a row of phone captures) follow below the facts. The line
@@ -138,6 +157,12 @@ export function ProjectPage({
       {backLink(13, "inline-flex items-center gap-1.5 text-sm text-muted hover:text-text transition-colors mb-10")}
 
       <FadeIn>
+        {hero ? (
+          <div className="mb-12 md:mb-16">
+            {hero}
+            <div className="mt-6">{tagList}</div>
+          </div>
+        ) : (
         <header className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-12 mb-12 md:mb-16">
           <div className="lg:col-span-7">
             <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-4">{eyebrow}</p>
@@ -166,18 +191,11 @@ export function ProjectPage({
                 )}
               </div>
             )}
-            <ul className="flex flex-wrap gap-2">
-              {tags.map((tag) => (
-                <li
-                  key={tag}
-                  className="px-2.5 py-1 rounded text-xs font-mono text-muted bg-bg-elev border border-border/60"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
+            {tagList}
           </div>
-          {lead ? (
+          {aside ? (
+            <div className="lg:col-span-5">{aside}</div>
+          ) : lead ? (
             <figure className="m-0 lg:col-span-5">
               <img
                 src={lead.src}
@@ -200,6 +218,7 @@ export function ProjectPage({
             )
           )}
         </header>
+        )}
 
         {facts && facts.length > 0 && (
           <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-border bg-border mb-12 md:mb-16">

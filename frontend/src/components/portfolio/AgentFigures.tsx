@@ -94,8 +94,8 @@ export function AgentChat({ fr }: { fr: boolean }) {
       </div>
       <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">
         {fr
-          ? "Exemple reconstitué, sans donnée réelle. L'exécution après accord est le dernier palier de la mise en service."
-          : "Reconstructed example, with no real data. Acting after approval is the last stage of the rollout."}
+          ? "Exemple reconstitué, sans donnée réelle."
+          : "Reconstructed example, with no real data."}
       </figcaption>
     </figure>
   );
@@ -373,25 +373,25 @@ export function AgentStages({ fr }: { fr: boolean }) {
   const stages = fr
     ? [
         { name: "Observer", text: "Il lit, prépare, et écrit seulement ce qu'il ferait. Rien n'est publié.", state: "Fait" },
-        { name: "Préparer", text: "Les actions sans impact sont réelles\u00a0: branches, pull requests, brouillons. Aucune fusion, aucun envoi.", state: "En cours" },
-        { name: "Agir après accord", text: "Les actions à impact s'exécutent après mon oui.", state: "Palier suivant" },
+        { name: "Préparer", text: "Les actions sans impact sont réelles\u00a0: branches, pull requests, brouillons. Aucune fusion, aucun envoi.", state: "Fait" },
+        { name: "Agir après accord", text: "Les actions à impact s'exécutent après mon oui.", state: "En service" },
       ]
     : [
         { name: "Observe", text: "It reads, prepares, and only writes down what it would do. Nothing is published.", state: "Done" },
-        { name: "Prepare", text: "Actions with no impact are real: branches, pull requests, drafts. No merge, no send.", state: "Current" },
-        { name: "Act after approval", text: "Actions with an impact run after my yes.", state: "Next stage" },
+        { name: "Prepare", text: "Actions with no impact are real: branches, pull requests, drafts. No merge, no send.", state: "Done" },
+        { name: "Act after approval", text: "Actions with an impact run after my yes.", state: "In service" },
       ];
   return (
     <ol className="grid gap-3 md:grid-cols-3 md:gap-4">
       {stages.map((s, i) => {
-        const current = i === 1;
+        const current = i === 2;
         return (
           <li
             key={s.name}
             aria-current={current ? "step" : undefined}
             className={`rounded-2xl border px-6 py-5 ${
               current ? "border-primary/60 bg-primary/[0.08]" : "border-border bg-panel"
-            } ${i === 2 ? "border-dashed" : ""}`}
+            }`}
           >
             <p className="flex items-center justify-between gap-3">
               <span className="font-mono text-xs text-primary">0{i + 1}</span>

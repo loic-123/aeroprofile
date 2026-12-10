@@ -14,8 +14,8 @@ interface Props {
  *
  * Personal data behind everything: no link, no repository, no capture. The
  * page never names the people or groups the agent listens to, and it states
- * the rollout stage as it is (the agent prepares for real, it does not act
- * yet). Update the "stages" figure and the status fact when that changes.
+ * the rollout stage: the last one, acting after approval (said to be in
+ * service by the owner on 10 December 2026, for the next morning).
  */
 export function ProjectAgentPage({ onBack }: Props) {
   const { t, i18n } = useTranslation();
@@ -42,13 +42,13 @@ export function ProjectAgentPage({ onBack }: Props) {
               { label: "Rôle", value: "Conception et développement en solo, avec Claude Code" },
               { label: "Période", value: "Depuis décembre 2026" },
               { label: "Contexte", value: "Projet personnel, hébergé sur mon propre serveur" },
-              { label: "État", value: "En service, par paliers\u00a0: il prépare pour de vrai, il n'exécute pas encore" },
+              { label: "État", value: "En service\u00a0: il prépare, demande mon accord, puis exécute" },
             ]
           : [
               { label: "Role", value: "Designed and built solo, with Claude Code" },
               { label: "Period", value: "Since December 2026" },
               { label: "Context", value: "Personal project, hosted on my own server" },
-              { label: "Status", value: "In service, in stages: it prepares for real, it does not act yet" },
+              { label: "Status", value: "In service: it prepares, asks for my approval, then acts" },
             ]
       }
       overview={
@@ -120,12 +120,13 @@ export function ProjectAgentPage({ onBack }: Props) {
                   <>
                     <p>
                       Un agent qui peut écrire à ma place ne se branche pas d'un coup. Il a d'abord tourné en
-                      observation&nbsp;: il écrivait ce qu'il aurait fait, sans rien faire. Il prépare aujourd'hui de
-                      vraies pull requests et de vrais brouillons, sans rien fusionner ni envoyer.
+                      observation&nbsp;: il écrivait ce qu'il aurait fait, sans rien faire. Il a ensuite préparé
+                      de vraies pull requests et de vrais brouillons, sans rien fusionner ni envoyer. Il exécute
+                      aujourd'hui les actions à impact, après mon oui.
                     </p>
                     <p>
-                      Le passage au palier suivant est une décision que je prends, pas un réglage que l'agent
-                      peut changer.
+                      Chaque passage au palier suivant a été une décision que j'ai prise, pas un réglage que
+                      l'agent peut changer.
                     </p>
                   </>
                 ),
@@ -197,11 +198,12 @@ export function ProjectAgentPage({ onBack }: Props) {
                   <>
                     <p>
                       An agent that can write on my behalf is not switched on in one go. It first ran in
-                      observation: it wrote down what it would have done, and did nothing. Today it prepares
-                      real pull requests and real drafts, without merging or sending anything.
+                      observation: it wrote down what it would have done, and did nothing. It then prepared
+                      real pull requests and real drafts, without merging or sending anything. Today it carries
+                      out the actions that have an impact, after my yes.
                     </p>
                     <p>
-                      Moving to the next stage is a decision I take, not a setting the agent can change.
+                      Each move to the next stage was a decision I took, not a setting the agent can change.
                     </p>
                   </>
                 ),

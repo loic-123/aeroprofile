@@ -22,8 +22,8 @@ const EXPERIENCE: Entry[] = [
       en: "Co-founder · online prep for the BIA (French aviation initiation certificate)",
     },
     detail: {
-      fr: "Programme conçu et enseigné en direct, en équipe de 3 : 163 élèves payants, 99 % de réussite à l'examen sur 300 élèves. Rentable dès la première année, sans financement externe. Quand la demande a dépassé la capacité (262 candidatures pour 163 places), j'ai défini et développé seul l'application AeroJeune Academy.",
-      en: "Curriculum designed and taught live, in a team of 3: 163 paying students, 99% exam pass rate across 300 students. Profitable from year one with no external funding. When demand outgrew capacity (262 applicants for 163 seats), I defined and built the AeroJeune Academy app solo.",
+      fr: "Programme conçu et enseigné en direct, en équipe de 3 : 163 élèves payants, 99 % de réussite à l'examen sur 300 élèves, en deux promotions. Rentable dès la première année, sans financement externe. Quand la demande a dépassé la capacité (262 candidatures pour 163 places), j'ai défini et développé seul l'application AeroJeune Academy.",
+      en: "Curriculum designed and taught live, in a team of 3: 163 paying students, 99% exam pass rate across 300 students in two cohorts. Profitable from year one with no external funding. When demand outgrew capacity (262 applicants for 163 seats), I defined and built the AeroJeune Academy app solo.",
     },
   },
   {

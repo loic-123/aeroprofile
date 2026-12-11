@@ -182,17 +182,15 @@ export function ProjectPage({
   // there is one, takes the whole width under both.
   const number = (n: number) => <p className="mb-3 font-mono text-xs text-primary">{String(n).padStart(2, "0")}</p>;
   const claimTitle = "text-balance font-display text-3xl leading-[1.1] tracking-tight text-text md:text-4xl";
-  const claimLead = "max-w-[58ch] text-pretty text-base leading-relaxed text-muted-strong md:text-[17px] lg:col-span-6";
+  const claimLead = "mt-4 max-w-[68ch] text-pretty text-base leading-relaxed text-muted-strong md:text-lg";
 
-  // A section as a claim: its number and title on the left, one line on the
-  // right, and the visual under both on the full width.
+  // A section as a claim: its number, its title and one line under it, all
+  // on the same left edge, then the visual on the full width.
   const claim = (s: ProjectSection, n: number) => (
     <section key={s.title} className="border-t border-border/60 py-12 md:py-16">
-      <div className={`grid gap-x-12 gap-y-3 lg:grid-cols-12 lg:items-end ${s.figure ? "mb-8 md:mb-10" : ""}`}>
-        <div className="lg:col-span-6">
-          {number(n)}
-          <h2 className={claimTitle}>{s.title}</h2>
-        </div>
+      <div className={s.figure ? "mb-8 md:mb-10" : ""}>
+        {number(n)}
+        <h2 className={claimTitle}>{s.title}</h2>
         <div className={claimLead}>{s.lead}</div>
       </div>
       {s.figure}
@@ -204,11 +202,9 @@ export function ProjectPage({
   const claimed = Boolean(hood?.length) || technical.some((s) => s.lead);
   const hoodBlock = (
     <section className="border-t border-border/60 py-12 md:py-16">
-      <div className="grid gap-x-12 gap-y-3 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-6">
-          {number(overview.length + 1)}
-          <h2 className={claimTitle}>{technicalHeading}</h2>
-        </div>
+      <div>
+        {number(overview.length + 1)}
+        <h2 className={claimTitle}>{technicalHeading}</h2>
         {technicalLead && <p className={claimLead}>{technicalLead}</p>}
       </div>
       {technical.map((s) => (

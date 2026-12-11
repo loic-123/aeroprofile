@@ -16,7 +16,11 @@ interface Props {
  * Dedicated project page for the proactive agent (/projets/agent): a personal
  * assistant driven from WhatsApp, running on Loïc's own server. Started while
  * Anthropic's Claude Duet was still a waitlisted preview; Duet left preview on
- * 10 December 2026 in 150+ countries, not yet in the European Union.
+ * 10 December 2026 in 150+ countries, the EEA, the UK and Switzerland excluded.
+ *
+ * Keep this page in step with the agent's repository (read-only source):
+ * what is in service, the executors, the counts of tests and decisions. Last
+ * aligned on 11 December 2026 (AP_PHASE full, 421 tests, decisions up to D60).
  *
  * Personal data behind everything: no link, no repository, no capture. The
  * page never names the people or groups the agent listens to, and it states
@@ -36,7 +40,7 @@ export function ProjectAgentPage({ onBack }: Props) {
       aside={<AgentChat fr={fr} />}
       eyebrow={fr ? "Projet · mon assistant personnel" : "Project · my personal assistant"}
       title="Agent proactif"
-      tags={["Python", "Claude Code (headless)", "MCP", "WhatsApp", "GitHub API", "Gmail API", "Docker", "pytest"]}
+      tags={["Python", "Claude Code (headless)", "MCP", "WhatsApp", "GitHub API", "Gmail API", "Google Calendar API", "Docker", "pytest"]}
       tagline={
         fr
           ? "Mon Jarvis\u00a0: un assistant qui tourne en continu sur mon serveur, lit les demandes qui m'arrivent sur WhatsApp, prépare le travail et ne fait rien d'important sans mon accord. Un Claude Duet avant Claude Duet\u00a0: je l'ai commencé quand l'assistant d'Anthropic était encore en preview sur liste d'attente."
@@ -109,13 +113,19 @@ export function ProjectAgentPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      Quand une personne que j'ai autorisée demande quelque chose sur WhatsApp (corriger une
-                      page, préparer un mail), l'agent fait le travail sans rien publier, puis me soumet sa
-                      proposition dans ma propre conversation.
+                      Quand quelqu'un m'écrit sur WhatsApp, l'agent prépare la réponse dans mon style et me la
+                      soumet. Si la demande appelle du travail (corriger une page, préparer un mail), il le fait
+                      sans rien publier, puis me montre sa proposition. Dans un groupe, il ne réagit que si l'on
+                      me nomme.
+                    </p>
+                    <p>
+                      Il surveille aussi ma boîte mail, signale ce qui compte et prépare les réponses. Il lit
+                      tous mes agendas et n'accepte aucun horaire sans les avoir consultés. Chaque matin à
+                      7&nbsp;h&nbsp;30, il m'envoie le programme du jour, les rappels et ce qui attend ma réponse.
                     </p>
                     <p>
                       Il répond aussi à mes messages&nbsp;: une question, un «&nbsp;résume-moi ce groupe&nbsp;», une note
-                      vocale qu'il transcrit, une information à garder en mémoire. Il connaît mes 56 dépôts
+                      vocale qu'il transcrit, un rappel à programmer, une information à garder en mémoire. Il connaît mes 56 dépôts
                       GitHub et sait lequel est concerné par une demande.
                     </p>
                     <p>
@@ -208,13 +218,19 @@ export function ProjectAgentPage({ onBack }: Props) {
                 body: (
                   <>
                     <p>
-                      When someone I have authorised asks for something on WhatsApp (fix a page, prepare an
-                      email), the agent does the work without publishing anything, then submits its proposal in
-                      my own chat.
+                      When someone writes to me on WhatsApp, the agent drafts the reply in my style and submits
+                      it to me. If the request calls for work (fix a page, prepare an email), it does it without
+                      publishing anything, then shows me its proposal. In a group, it only reacts when I am
+                      named.
+                    </p>
+                    <p>
+                      It also watches my inbox, flags what matters and drafts the replies. It reads all my
+                      calendars and accepts no time slot without checking them. Every morning at 7:30 it sends me
+                      the day's schedule, the reminders and what is waiting for my answer.
                     </p>
                     <p>
                       It also answers my messages: a question, a "summarise this group for me", a voice note it
-                      transcribes, something to keep in memory. It knows my 56 GitHub repositories and works out
+                      transcribes, a reminder to schedule, something to keep in memory. It knows my 56 GitHub repositories and works out
                       which one a request is about.
                     </p>
                     <p>
@@ -309,9 +325,9 @@ export function ProjectAgentPage({ onBack }: Props) {
                       contenu des messages.
                     </p>
                     <p>
-                      341 tests rejouent des scénarios de bout en bout avec WhatsApp, GitHub, Gmail et Claude
+                      421 tests rejouent des scénarios de bout en bout avec WhatsApp, GitHub, Gmail et Claude
                       simulés, sans réseau. Chaque écart par rapport au cahier des charges est consigné avec sa
-                      raison&nbsp;: 49 décisions à ce jour.
+                      raison&nbsp;: 60 décisions à ce jour.
                     </p>
                   </>
                 ),
@@ -380,8 +396,8 @@ export function ProjectAgentPage({ onBack }: Props) {
                       content of messages.
                     </p>
                     <p>
-                      341 tests replay end-to-end scenarios with simulated WhatsApp, GitHub, Gmail and Claude,
-                      with no network. Every departure from the original brief is recorded with its reason: 49
+                      421 tests replay end-to-end scenarios with simulated WhatsApp, GitHub, Gmail and Claude,
+                      with no network. Every departure from the original brief is recorded with its reason: 60
                       decisions so far.
                     </p>
                   </>

@@ -127,12 +127,12 @@ const FLOW: Record<"fr" | "en", FlowCopy> = {
     steps: [
       {
         title: "Une demande arrive",
-        text: "Une personne que j'ai autorisée écrit sur WhatsApp. L'agent lit l'archive des messages, en lecture seule.",
+        text: "Un message sur WhatsApp, un mail dans ma boîte ou l'heure d'un rappel. L'agent lit l'archive des messages, en lecture seule.",
         who: "orchestrator",
       },
       {
         title: "Il prépare",
-        text: "Claude Code prépare le travail sans rien publier\u00a0: une branche et sa pull request, un brouillon de mail.",
+        text: "Claude Code prépare le travail sans rien publier\u00a0: une réponse, un brouillon de mail, une branche et sa pull request.",
         who: "sandbox",
       },
       {
@@ -152,7 +152,7 @@ const FLOW: Record<"fr" | "en", FlowCopy> = {
       title: "Orchestrateur, de confiance",
       lines: [
         "Code Python déterministe\u00a0: liste blanche, tri, demandes d'accord",
-        "Exécuteurs GitHub, Gmail et WhatsApp",
+        "Exécuteurs GitHub, Gmail, Agenda et WhatsApp",
         "Détient les clés capables d'agir",
       ],
     },
@@ -173,12 +173,12 @@ const FLOW: Record<"fr" | "en", FlowCopy> = {
     steps: [
       {
         title: "A request comes in",
-        text: "Someone I have authorised writes on WhatsApp. The agent reads the message archive, read-only.",
+        text: "A WhatsApp message, an email in my inbox or a reminder falling due. The agent reads the message archive, read-only.",
         who: "orchestrator",
       },
       {
         title: "It prepares",
-        text: "Claude Code prepares the work without publishing anything: a branch and its pull request, an email draft.",
+        text: "Claude Code prepares the work without publishing anything: a reply, an email draft, a branch and its pull request.",
         who: "sandbox",
       },
       {
@@ -198,7 +198,7 @@ const FLOW: Record<"fr" | "en", FlowCopy> = {
       title: "Orchestrator, trusted",
       lines: [
         "Deterministic Python code: allowlist, triage, approval requests",
-        "GitHub, Gmail and WhatsApp executors",
+        "GitHub, Gmail, Calendar and WhatsApp executors",
         "Holds the keys that can act",
       ],
     },
@@ -302,7 +302,7 @@ export function AgentLevels({ fr }: { fr: boolean }) {
         {
           name: "Libre",
           rule: "Sans effet visible par quelqu'un d'autre, et facile à défaire.",
-          examples: ["Lire, chercher, résumer", "Préparer une branche et sa pull request", "Écrire un brouillon de mail", "Prendre une note en mémoire"],
+          examples: ["Lire, chercher, résumer", "Préparer une branche et sa pull request", "Écrire un brouillon de mail", "Ajouter un événement à mon agenda", "Prendre une note en mémoire"],
           Icon: Check,
           tone: "text-primary",
         },
@@ -325,7 +325,7 @@ export function AgentLevels({ fr }: { fr: boolean }) {
         {
           name: "Free",
           rule: "Nothing anyone else can see, and easy to undo.",
-          examples: ["Read, search, summarise", "Prepare a branch and its pull request", "Write an email draft", "Save a note to memory"],
+          examples: ["Read, search, summarise", "Prepare a branch and its pull request", "Write an email draft", "Add an event to my calendar", "Save a note to memory"],
           Icon: Check,
           tone: "text-primary",
         },
@@ -489,7 +489,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
         label: "Lit les messages qu'on m'envoie et prépare ma réponse",
         agent: yes("dans mon style\u00a0; envoi après mon oui"),
         duet: unknown("suit «\u00a0les conversations connectées\u00a0», sans détail"),
-        muse: no("pas lors de mon essai"),
+        muse: no("ne voit que sa propre conversation (FAQ WhatsApp)"),
       },
       {
         label: "Mails\u00a0: surveille, prépare la réponse, envoie après accord",
@@ -549,7 +549,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
     caption:
       "État au 11 décembre 2026, depuis la France. Duet et Muse couvrent sur le papier bien plus de services que mon agent\u00a0; la colonne Muse mêle ce que Meta annonce et ce que j'ai constaté en l'essayant.",
     sources:
-      "Sources\u00a0: annonce d'Anthropic du 10 décembre 2026\u00a0; TechCrunch du 8 septembre 2026 et la presse du lancement européen de Muse, le 7 décembre 2026\u00a0; mon essai de Muse.",
+      "Sources\u00a0: annonce d'Anthropic du 10 décembre 2026\u00a0; TechCrunch du 8 septembre 2026 et la presse du lancement européen de Muse, le 7 décembre 2026\u00a0; la FAQ de WhatsApp sur Muse\u00a0; mon essai de Muse.",
   },
   en: {
     columns: { agent: "My agent", duet: "Claude Duet", muse: "Meta Muse" },
@@ -579,7 +579,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
         label: "Reads the messages people send me and drafts my reply",
         agent: yes("in my style; sent after my yes"),
         duet: unknown("follows \"connected chats\", no further detail"),
-        muse: no("not during my trial"),
+        muse: no("only sees its own chat with me (WhatsApp FAQ)"),
       },
       {
         label: "Email: watches, drafts the reply, sends after approval",
@@ -639,7 +639,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
     caption:
       "State on 11 December 2026, from France. On paper Duet and Muse cover far more services than my agent; the Muse column mixes what Meta announces and what I observed when trying it.",
     sources:
-      "Sources: Anthropic's announcement of 10 December 2026; TechCrunch of 8 September 2026 and the coverage of Muse's European launch on 7 December 2026; my own trial of Muse.",
+      "Sources: Anthropic's announcement of 10 December 2026; TechCrunch of 8 September 2026 and the coverage of Muse's European launch on 7 December 2026; WhatsApp's FAQ on Muse; my own trial of Muse.",
   },
 };
 

@@ -9,7 +9,9 @@ import type { CSSProperties, ReactNode } from "react";
  *  - DiagramLoopMap: the shape one connector follows, the question along the
  *    top, the data along the bottom, meeting at the local database;
  *  - DiagramNeed: the questions I wanted answered, where their data sits,
- *    and what I wanted from a connector.
+ *    and what I wanted from a connector;
+ *  - DiagramMemory: who reads and feeds the shared memory, and where an
+ *    entry is kept (its own sub-page, ProjectMcpMemoryPage).
  *
  * Arrows and their labels are decorative (aria-hidden): each figure carries
  * a caption that states the same flow in words.
@@ -113,12 +115,12 @@ export function VArrow({ label, back, both, className = "h-11" }: ArrowProps) {
 }
 
 /** Horizontal link, label above. */
-export function HArrow({ label, back, className = "", labelClassName = "inset-x-0" }: ArrowProps) {
+export function HArrow({ label, back, both, className = "", labelClassName = "inset-x-0" }: ArrowProps) {
   return (
     <div aria-hidden className={`relative flex items-center text-primary ${className}`}>
-      {back && <Head className="rotate-180" />}
+      {(back || both) && <Head className="rotate-180" />}
       <span className="h-[1.5px] flex-1 bg-current" />
-      {!back && <Head />}
+      {(!back || both) && <Head />}
       {label && (
         <span className={`absolute bottom-full mb-1.5 text-center text-xs leading-tight text-muted-strong ${labelClassName}`}>
           {label}
@@ -590,6 +592,97 @@ export function DiagramNeed({ fr }: { fr: boolean }) {
             ))}
           </ul>
         </div>
+      </div>
+    </Canvas>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// The shared memory: who reads it, who feeds it, where an entry is kept
+// ───────────────────────────────────────────────────────────────────────────
+
+const MEMORY_COPY = {
+  fr: {
+    vps: "Mon serveur",
+    claudeNote: "Web, ordinateur et mobile. Un connecteur MCP, avec connexion Google.",
+    codeNote: "Brief au démarrage, résumé en fin de session, outils par un relais local.",
+    goldfishNote: "Une application tierce, qui résume mon activité sur l'ordinateur.",
+    server: "Serveur mémoire",
+    serverNote: "Huit outils MCP et une API à jeton. Il refuse les secrets et étiquette ce que je n'ai pas validé.",
+    files: "Fichiers Markdown",
+    filesNote: "Une entrée par fichier, datée, avec sa source. Ce sont eux qui font foi.",
+    index: "Index de recherche",
+    indexNote: "SQLite FTS5, reconstruit à partir des fichiers.",
+    readsWrites: "lit et écrit",
+    summaries: "résumés seulement",
+    indexed: "indexés",
+    searches: "cherche",
+    caption:
+      "claude.ai et Claude Code lisent et écrivent dans la même mémoire, par le même serveur. Goldfish n'y verse que des résumés, à sens unique. Chaque entrée est un fichier Markdown, et l'index de recherche est reconstruit à partir de ces fichiers. En pointillés, ce que je n'ai pas écrit.",
+  },
+  en: {
+    vps: "My server",
+    claudeNote: "Web, desktop and mobile. An MCP connector, with Google sign-in.",
+    codeNote: "Brief at start, summary at the end of a session, tools through a local relay.",
+    goldfishNote: "A third-party app that summarises my activity on the computer.",
+    server: "Memory server",
+    serverNote: "Eight MCP tools and a token API. It refuses secrets and labels what I have not validated.",
+    files: "Markdown files",
+    filesNote: "One entry per file, dated, with its source. They are the source of truth.",
+    index: "Search index",
+    indexNote: "SQLite FTS5, rebuilt from the files.",
+    readsWrites: "reads and writes",
+    summaries: "summaries only",
+    indexed: "indexed",
+    searches: "searches",
+    caption:
+      "claude.ai and Claude Code read and write to the same memory, through the same server. Goldfish only feeds it summaries, one way. Each entry is a Markdown file, and the search index is rebuilt from those files. Dashed, what I did not write.",
+  },
+};
+
+export function DiagramMemory({ fr }: { fr: boolean }) {
+  const c = MEMORY_COPY[fr ? "fr" : "en"];
+  // A link that crosses the edge of the server zone keeps its label outside.
+  const crossing = "left-0 right-5";
+  const entering = "z-10 col-start-2 col-end-4 self-center pl-2";
+  return (
+    <Canvas caption={c.caption}>
+      {/* lg and up: the three sources on the left, the server in the middle,
+          its two stores on the right. The server zone is a backdrop. */}
+      <div className="mx-auto hidden max-w-[1080px] grid-cols-[minmax(0,1fr)_132px_20px_minmax(0,1fr)_124px_minmax(0,1fr)_20px] grid-rows-[28px_auto_auto_auto_8px] gap-y-4 lg:grid">
+        <Zone label={c.vps} className="col-start-3 col-end-8 row-start-1 row-end-6" />
+
+        <Block tone="claude" title="claude.ai" note={c.claudeNote} className="col-start-1 row-start-2" />
+        <HArrow both label={c.readsWrites} labelClassName={crossing} className={`${entering} row-start-2`} />
+        <Block tone="claude" title="Claude Code" note={c.codeNote} className="col-start-1 row-start-3" />
+        <HArrow both label={c.readsWrites} labelClassName={crossing} className={`${entering} row-start-3`} />
+        <Block tone="external" title="Goldfish" note={c.goldfishNote} className="col-start-1 row-start-4" />
+        <HArrow label={c.summaries} labelClassName={crossing} className={`${entering} row-start-4`} />
+
+        <Block title={c.server} note={c.serverNote} className="z-10 col-start-4 row-start-2 row-end-5" />
+
+        <HArrow both label={c.readsWrites} className="z-10 col-start-5 row-start-2 self-center px-2" />
+        <Block tone="store" title={c.files} note={c.filesNote} className="z-10 col-start-6 row-start-2" />
+        <VArrow label={c.indexed} className="z-10 col-start-6 row-start-3 min-h-[44px]" />
+        <HArrow label={c.searches} className="z-10 col-start-5 row-start-4 self-center px-2" />
+        <Block title={c.index} note={c.indexNote} className="z-10 col-start-6 row-start-4" />
+      </div>
+
+      {/* Below lg: the same blocks, top to bottom. */}
+      <div className="mx-auto max-w-[460px] lg:hidden">
+        <div className="mx-4 space-y-3">
+          <Block tone="claude" title="claude.ai" note={c.claudeNote} />
+          <Block tone="claude" title="Claude Code" note={c.codeNote} />
+          <Block tone="external" title="Goldfish" note={c.goldfishNote} />
+        </div>
+        <VArrow />
+        <Zone label={c.vps} className="px-3 pb-3 pt-10">
+          <Block title={c.server} note={c.serverNote} />
+          <VArrow both label={c.readsWrites} />
+          <Block tone="store" title={c.files} note={c.filesNote} />
+          <VArrow label={c.indexed} />
+          <Block title={c.index} note={c.indexNote} />
+        </Zone>
       </div>
     </Canvas>
   );

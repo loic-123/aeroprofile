@@ -32,6 +32,20 @@ const PORTFOLIO_IMAGE_ALT =
 const COLOR_SCHEME_BOOT =
   `try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s}catch(e){}`;
 
+// Pages under a project's page (see `subpages` in
+// src/components/portfolio/projects.tsx): French segment first, then its
+// English alias.
+const SUB_PAGES: { project: keyof typeof projectShare; segments: string[]; title: string; line: string; description: string }[] = [
+  {
+    project: "mcp",
+    segments: ["memoire", "memory"],
+    title: "Mémoire unifiée",
+    line: "La même mémoire pour claude.ai, l'application mobile et Claude Code.",
+    description:
+      "Une mémoire durable, auto-hébergée, que claude.ai, l'application mobile et Claude Code lisent et alimentent : brief en début de conversation, notes de travail, oubli restaurable, garde-fous sur ce qui s'y écrit.",
+  },
+];
+
 interface ShareMeta {
   title: string;
   description: string;
@@ -96,6 +110,23 @@ function landingMetaPlugin() {
           const dir = resolve(outDir, section, slug);
           mkdirSync(dir, { recursive: true });
           writeFileSync(resolve(dir, "index.html"), html);
+        }
+      }
+      // Sub-pages: their own title and text, the share card of their project.
+      for (const sub of SUB_PAGES) {
+        const html = withShareMeta(index, {
+          title: `${sub.title} · Loïc Bouxirot`,
+          description: sub.description,
+          url: `${PORTFOLIO_URL}/projets/${sub.project}/${sub.segments[0]}`,
+          image: `${PORTFOLIO_URL}${projectShare[sub.project].image}`,
+          imageAlt: `${sub.title} : ${sub.line}`,
+        });
+        for (const section of ["projets", "projects"]) {
+          for (const segment of sub.segments) {
+            const dir = resolve(outDir, section, sub.project, segment);
+            mkdirSync(dir, { recursive: true });
+            writeFileSync(resolve(dir, "index.html"), html);
+          }
         }
       }
     },

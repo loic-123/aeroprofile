@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { L } from "./lang";
 import projectShare from "./projectShare.json";
+export { projectPath } from "./routes";
 import {
   AgentAccent,
   BackofficeAccent,
@@ -23,6 +24,7 @@ import { ProjectDropwisePage } from "../../pages/ProjectDropwisePage";
 import { ProjectForceMaxPage } from "../../pages/ProjectForceMaxPage";
 import { ProjectGetToTheRootPage } from "../../pages/ProjectGetToTheRootPage";
 import { ProjectHrvPage } from "../../pages/ProjectHrvPage";
+import { ProjectMcpMemoryPage } from "../../pages/ProjectMcpMemoryPage";
 import { ProjectMcpPage } from "../../pages/ProjectMcpPage";
 import { ProjectNummusPage } from "../../pages/ProjectNummusPage";
 
@@ -35,6 +37,16 @@ import { ProjectNummusPage } from "../../pages/ProjectNummusPage";
  * component for a featured one); the router, the cards and the "next project"
  * link all read from these arrays.
  */
+/** A page under a project's own page: one part of it, told in detail. */
+export interface SubPage {
+  /** Last segment of its address: /projets/<project>/<slug>. */
+  slug: string;
+  /** English alias of that segment. */
+  slugEn?: string;
+  title: L;
+  Page: ComponentType<{ onBack: () => void }>;
+}
+
 export interface FeaturedProject {
   /** Also the key of the project's link preview (title, description, share
    *  card) in projectShare.json: a project without one does not compile. */
@@ -66,6 +78,8 @@ export interface FeaturedProject {
   theme?: string;
   Accent: ComponentType;
   Page: ComponentType<{ onBack: () => void }>;
+  /** Pages under this one. Their link previews are in vite.config.ts. */
+  subpages?: SubPage[];
 }
 
 export const FEATURED: FeaturedProject[] = [
@@ -190,6 +204,14 @@ export const FEATURED: FeaturedProject[] = [
     cover: "/portfolio/shot-mcp.webp",
     Accent: McpAccent,
     Page: ProjectMcpPage,
+    subpages: [
+      {
+        slug: "memoire",
+        slugEn: "memory",
+        title: { fr: "Mémoire unifiée", en: "Unified memory" },
+        Page: ProjectMcpMemoryPage,
+      },
+    ],
   },
   {
     slug: "aeroprofile",
@@ -288,7 +310,11 @@ export function featuredBySlug(slug: string | null): FeaturedProject | undefined
   return FEATURED.find((p) => p.slug === slug);
 }
 
-export const projectPath = (slug: string) => `/projets/${slug}`;
+/** The sub-page of a project that answers to this address segment. */
+export function subPageOf(project: FeaturedProject | undefined, segment: string | undefined): SubPage | undefined {
+  if (!segment) return undefined;
+  return project?.subpages?.find((s) => s.slug === segment || s.slugEn === segment);
+}
 
 /** A project's title in the displayed language. */
 export const projectTitle = (p: FeaturedProject, fr: boolean) => (fr ? p.title : (p.titleEn ?? p.title));

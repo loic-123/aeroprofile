@@ -1,5 +1,7 @@
-import type { LucideIcon } from "lucide-react";
+import { ArrowRight, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import { isPlainLeftClick } from "./lang";
+import { navigate } from "./routes";
 
 /**
  * Building blocks of a project page. A page says each thing once, as a
@@ -47,7 +49,11 @@ export function StatBand({ stats }: { stats: ProjectStat[] }) {
   return (
     <dl className={`grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border ${STAT_COLS[stats.length] ?? "lg:grid-cols-4"}`}>
       {stats.map((s) => (
-        <div key={s.label} className="flex flex-col-reverse justify-end bg-panel px-6 py-6 md:px-7 md:py-7">
+        // On two columns an odd count leaves the last figure alone: it takes the row.
+        <div
+          key={s.label}
+          className="flex flex-col-reverse justify-end bg-panel px-6 py-6 md:px-7 md:py-7 [&:last-child:nth-child(odd)]:col-span-2 lg:[&:last-child:nth-child(odd)]:col-span-1"
+        >
           <dt className="mt-2 text-sm leading-snug text-muted-strong">{s.label}</dt>
           <dd className="font-display text-4xl tracking-tight text-text md:text-5xl">{s.value}</dd>
         </div>
@@ -223,5 +229,46 @@ export function FigureNote({ icon: Icon, tone = "accent", children }: { icon: Lu
       <Icon size={15} aria-hidden className={`mt-0.5 shrink-0 ${TEXT[tone]}`} />
       <span>{children}</span>
     </p>
+  );
+}
+
+// ── Link to a sub-page ─────────────────────────────────────────────────────
+
+interface SubPageLinkProps {
+  href: string;
+  icon: LucideIcon;
+  /** What the sub-page is to this one: "the fifth connector in detail". */
+  eyebrow: string;
+  title: string;
+  /** One sentence. */
+  text: string;
+}
+
+/** A part of the project that has a page of its own. */
+export function SubPageLink({ href, icon: Icon, eyebrow, title, text }: SubPageLinkProps) {
+  return (
+    <a
+      href={href}
+      onClick={(e) => {
+        if (!isPlainLeftClick(e)) return;
+        e.preventDefault();
+        navigate(href);
+      }}
+      className="group flex items-center gap-4 rounded-2xl border border-primary/30 bg-primary/[0.06] px-5 py-5 transition-colors duration-base hover:border-primary-border hover:bg-primary/10 md:gap-6 md:px-8 md:py-6"
+    >
+      <span className="hidden h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary sm:grid">
+        <Icon size={22} aria-hidden />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-primary">{eyebrow}</span>
+        <span className="mt-1.5 block font-display text-2xl leading-tight tracking-tight text-text md:text-3xl">{title}</span>
+        <span className="mt-1.5 block max-w-[75ch] text-sm leading-relaxed text-muted-strong md:text-[15px]">{text}</span>
+      </span>
+      <ArrowRight
+        size={22}
+        aria-hidden
+        className="shrink-0 text-muted transition-all duration-base group-hover:translate-x-0.5 group-hover:text-primary"
+      />
+    </a>
   );
 }

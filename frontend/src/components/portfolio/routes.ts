@@ -6,7 +6,8 @@ export type DetailPage = "projects" | "journey" | "about";
 
 export type Route =
   | { view: "home" }
-  | { view: "project"; slug: string }
+  /** A project page, or one of its sub-pages (`sub`, its French segment). */
+  | { view: "project"; slug: string; sub?: string }
   | { view: DetailPage }
   /** An address that matches no page. */
   | { view: "notfound" };
@@ -29,3 +30,15 @@ export const PAGE_BY_PATH: Record<string, DetailPage> = {
   "/a-propos": "about",
   "/about": "about",
 };
+
+/** Canonical path of a project page, or of one of its sub-pages. */
+export const projectPath = (slug: string, sub?: string) => `/projets/${slug}${sub ? `/${sub}` : ""}`;
+
+/**
+ * Client-side navigation from anywhere in the page tree: the router of
+ * PortfolioLandingPage reads the address again on `popstate`.
+ */
+export function navigate(path: string) {
+  if (window.location.pathname !== path) window.history.pushState({}, "", path);
+  window.dispatchEvent(new PopStateEvent("popstate"));
+}

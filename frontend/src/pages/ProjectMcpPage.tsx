@@ -1,6 +1,5 @@
 import {
   Activity,
-  BookOpen,
   Brain,
   Eye,
   Gauge,
@@ -9,20 +8,18 @@ import {
   MessageCircle,
   PenLine,
   Power,
-  Search,
   Sparkles,
   TextQuote,
   TriangleAlert,
-  Undo2,
-  UserCheck,
   Watch,
   Zap,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
-import { TileGrid, type Tile } from "../components/portfolio/ProjectBlocks";
+import { SubPageLink, TileGrid, type Tile } from "../components/portfolio/ProjectBlocks";
 import { McpAccent } from "../components/portfolio/accents";
 import { DiagramLoopMap, DiagramNeed, DiagramOverview } from "../components/portfolio/McpDiagrams";
+import { projectPath } from "../components/portfolio/routes";
 
 interface Props {
   onBack: () => void;
@@ -148,75 +145,6 @@ function ruleTiles(fr: boolean): Tile[] {
       ];
 }
 
-/** The fifth connector: what the shared memory does, and its safeguards. */
-function memoryTiles(fr: boolean): Tile[] {
-  return fr
-    ? [
-        {
-          icon: BookOpen,
-          title: "Un brief en début de conversation",
-          text: "Claude part de ce qu'il doit savoir, sans que j'aie à lui réexpliquer le contexte.",
-        },
-        {
-          icon: PenLine,
-          title: "Les décisions sont enregistrées",
-          text: "En notes datées, dans le stockage du connecteur.",
-        },
-        {
-          icon: Search,
-          title: "Une recherche par mots",
-          text: "Lexicale, sans embeddings\u00a0: elle retrouve des mots, pas des paraphrases.",
-        },
-        {
-          icon: Undo2,
-          title: "Un oubli restaurable",
-          text: "Une entrée oubliée peut être restaurée.",
-        },
-        {
-          icon: KeyRound,
-          title: "Pas de secret en mémoire",
-          text: "Elle refuse ce qui ressemble à un IBAN, un numéro de carte, une clé d'API ou un mot de passe. Le filtre reconnaît des motifs, sans garantie.",
-        },
-        {
-          icon: UserCheck,
-          title: "Une entrée importée reste à relire",
-          text: "Aucun outil ne peut la rendre fiable\u00a0: seule une relecture humaine, depuis mon poste, le peut.",
-        },
-      ]
-    : [
-        {
-          icon: BookOpen,
-          title: "A brief at the start of a conversation",
-          text: "Claude starts from what it needs to know, without my explaining the context again.",
-        },
-        {
-          icon: PenLine,
-          title: "Decisions are recorded",
-          text: "As dated notes, in the connector's own storage.",
-        },
-        {
-          icon: Search,
-          title: "A search by words",
-          text: "Lexical, with no embeddings: it finds words, not paraphrases.",
-        },
-        {
-          icon: Undo2,
-          title: "Forgetting can be undone",
-          text: "A forgotten entry can be restored.",
-        },
-        {
-          icon: KeyRound,
-          title: "No secret in memory",
-          text: "It refuses anything that looks like an IBAN, a card number, an API key or a password. The filter recognises patterns, with no guarantee.",
-        },
-        {
-          icon: UserCheck,
-          title: "An imported entry stays to be reviewed",
-          text: "No tool can make it trusted: only a human review, from my own machine, can.",
-        },
-      ];
-}
-
 /** Read-only by construction: where the limit is written, connector by connector. */
 function lockTiles(fr: boolean): Tile[] {
   return fr
@@ -270,7 +198,7 @@ function lockTiles(fr: boolean): Tile[] {
  * Dedicated project page for the self-hosted MCP connectors
  * (loicbouxirot.com/projets/mcp): five servers that let Claude read my own
  * bank, Garmin, WhatsApp and electricity-meter data, plus a memory shared
- * across sessions.
+ * across sessions, which has its own sub-page (ProjectMcpMemoryPage).
  *
  * Everything behind them is personal data, so there is no link, no repository
  * and no screenshot: the page shows an access note, an abstract accent and
@@ -347,12 +275,20 @@ export function ProjectMcpPage({ onBack }: Props) {
               {
                 title: "La règle du projet : l'IA ne peut que lire",
                 lead: "J'ai conçu chaque connecteur en me demandant ce qui se passe si quelque chose tourne mal. Pour quatre d'entre eux, la réponse est la même : rien.",
-                figure: <TileGrid tiles={ruleTiles(true)} />,
-              },
-              {
-                title: "Une mémoire commune à toutes mes sessions Claude",
-                lead: "Le cinquième connecteur est le seul qui écrit. Il donne la même mémoire à claude.ai, à l'application mobile et à Claude Code.",
-                figure: <TileGrid tiles={memoryTiles(true)} />,
+                figure: (
+                  <>
+                    <TileGrid tiles={ruleTiles(true)} />
+                    <div className="mt-3 md:mt-4">
+                      <SubPageLink
+                        href={projectPath("mcp", "memoire")}
+                        icon={Brain}
+                        eyebrow="Le cinquième connecteur, en détail"
+                        title="Mémoire unifiée"
+                        text={"La même mémoire pour claude.ai, l'application mobile et Claude Code\u00a0: un brief en début de conversation, des notes de travail, et des garde-fous sur ce qui s'y écrit."}
+                      />
+                    </div>
+                  </>
+                ),
               },
             ]
           : [
@@ -376,12 +312,20 @@ export function ProjectMcpPage({ onBack }: Props) {
               {
                 title: "The project's rule: the AI can only read",
                 lead: "I designed each connector by asking what happens if something goes wrong. For four of them the answer is the same: nothing.",
-                figure: <TileGrid tiles={ruleTiles(false)} />,
-              },
-              {
-                title: "One memory shared by all my Claude sessions",
-                lead: "The fifth connector is the only one that writes. It gives claude.ai, the mobile app and Claude Code the same memory.",
-                figure: <TileGrid tiles={memoryTiles(false)} />,
+                figure: (
+                  <>
+                    <TileGrid tiles={ruleTiles(false)} />
+                    <div className="mt-3 md:mt-4">
+                      <SubPageLink
+                        href={projectPath("mcp", "memoire")}
+                        icon={Brain}
+                        eyebrow="The fifth connector, in detail"
+                        title="Unified memory"
+                        text="The same memory for claude.ai, the mobile app and Claude Code: a brief at the start of a conversation, working notes, and safeguards on what gets written to it."
+                      />
+                    </div>
+                  </>
+                ),
               },
             ]
       }

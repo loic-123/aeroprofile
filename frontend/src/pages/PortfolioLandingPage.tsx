@@ -9,15 +9,20 @@ import { OtherProjects } from "../components/portfolio/OtherProjects";
 import { PortfolioJourney } from "../components/portfolio/PortfolioJourney";
 import { AboutTeaser, PortfolioAbout } from "../components/portfolio/PortfolioAbout";
 import { PortfolioContact } from "../components/portfolio/PortfolioContact";
-import { FEATURED, featuredBySlug, projectPath, projectTitle } from "../components/portfolio/projects";
+import { FEATURED, featuredBySlug, projectPath, projectTitle, subPageOf } from "../components/portfolio/projects";
 import { isPlainLeftClick, useLang, type L } from "../components/portfolio/lang";
 import { BackLink, MoreLink, WRAP } from "../components/portfolio/layout";
 import { HOME, PAGE_BY_PATH, PAGE_PATH, type DetailPage, type Route } from "../components/portfolio/routes";
 
 function routeFromPath(pathname: string): Route {
   const path = pathname.replace(/\/$/, "");
-  const m = path.match(/^\/(?:projets|projects)\/([a-z0-9-]+)$/);
-  if (m && featuredBySlug(m[1])) return { view: "project", slug: m[1] };
+  const m = path.match(/^\/(?:projets|projects)\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);
+  if (m) {
+    const project = featuredBySlug(m[1]);
+    const sub = subPageOf(project, m[2]);
+    if (project && !m[2]) return { view: "project", slug: m[1] };
+    if (sub) return { view: "project", slug: m[1], sub: sub.slug };
+  }
   if (path === "" || path === "/index.html") return HOME;
   const page = PAGE_BY_PATH[path];
   return page ? { view: page } : { view: "notfound" };
@@ -25,7 +30,7 @@ function routeFromPath(pathname: string): Route {
 
 function pathOf(route: Route): string {
   if (route.view === "home") return "/";
-  if (route.view === "project") return projectPath(route.slug);
+  if (route.view === "project") return projectPath(route.slug, route.sub);
   if (route.view === "notfound") return window.location.pathname;
   return PAGE_PATH[route.view];
 }
@@ -46,7 +51,9 @@ const PAGE_TITLE: Record<DetailPage | "notfound", L> = {
  * summary of the journey, how to reach me. The long versions each have a
  * page: every project (/projets), the detailed journey (/parcours), the
  * about page (/a-propos), plus one page per featured project at
- * /projets/<slug>. English aliases (/projects, /journey, /about) answer too.
+ * /projets/<slug>, and under it the sub-pages some projects have
+ * (/projets/mcp/memoire). English aliases (/projects, /journey, /about)
+ * answer too.
  * A tiny pathname-based router (no react-router dependency in this build)
  * drives navigation; the project list itself lives in
  * components/portfolio/projects.tsx.
@@ -101,7 +108,12 @@ export function PortfolioLandingPage() {
   // Tab title: the project or page name, in the displayed language.
   useEffect(() => {
     const project = route.view === "project" ? featuredBySlug(route.slug) : undefined;
-    const name = project
+    const subPage = route.view === "project" ? subPageOf(project, route.sub) : undefined;
+    const name = subPage
+      ? fr
+        ? subPage.title.fr
+        : subPage.title.en
+      : project
       ? projectTitle(project, fr)
       : route.view !== "home" && route.view !== "project"
         ? fr
@@ -172,7 +184,9 @@ export function PortfolioLandingPage() {
 
   const current = route.view === "project" ? featuredBySlug(route.slug) : undefined;
   const next = current ? FEATURED[(FEATURED.indexOf(current) + 1) % FEATURED.length] : undefined;
-  const Page = current?.Page;
+  // A sub-page takes the place of its project's page; "back" leads to it.
+  const subPage = route.view === "project" ? subPageOf(current, route.sub) : undefined;
+  const Page = subPage?.Page ?? current?.Page;
 
   // A project page can wear the colours of its product (see "Project themes"
   // in index.css). Set on <html>, before paint, so the page background and
@@ -329,7 +343,10 @@ export function PortfolioLandingPage() {
       <main id="top" className="flex-1">
         {Page && current ? (
           <>
-            <Page key={current.slug} onBack={goHome} />
+            <Page
+              key={subPage ? `${current.slug}/${subPage.slug}` : current.slug}
+              onBack={subPage ? () => openProject(current.slug) : goHome}
+            />
             {next && (
               <nav
                 aria-label={pick({ fr: "Projet suivant", en: "Next project" })}

@@ -1,4 +1,4 @@
-import { Ban, Check, CircleDashed, Hand, Hourglass, Mic, Minus, X, type LucideIcon } from "lucide-react";
+import { Ban, Check, CircleDashed, Hand, Hourglass, Mic, Minus, Plug, X, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Canvas, HArrow, VArrow, Zone } from "./McpDiagrams";
 
@@ -416,24 +416,31 @@ export function AgentStages({ fr }: { fr: boolean }) {
 
 /**
  * What each cell claims, and on what grounds:
- *   yes       in service and checked by the author (his own agent, or his own
- *             trial of the product);
+ *   yes       in service (his own agent), or available;
  *   announced stated by the publisher or the press, not tested by the author
  *             (for Claude Duet: not available where he lives);
  *   planned   being written or planned, for his own agent;
- *   no        not possible (by choice, or during his trial of Muse);
+ *   possible  the building block exists on his side, and he chose not to wire
+ *             it to the agent (the bank connector);
+ *   no        not possible;
  *   unknown   the sources say nothing;
  *   info      a plain description, no verdict.
+ * A starred cell is what the author observed himself on the date given under
+ * the table (he asked that the table does not speak of his "trial" of Muse).
  * State on 11 December 2026. Sources: Anthropic's article of 10 December 2026
  * (Duet out of preview in 150+ countries, EEA, UK and Switzerland excluded),
  * TechCrunch of 8 September 2026 and the coverage of the EU launch of
- * 7 December 2026 for Muse, and the author's trial of Muse in France.
+ * 7 December 2026 for Muse.
+ * The agent's training-data cell is "yes" at the owner's request: the reader
+ * is in service, and needs his Intervals.icu key on the server to answer.
  */
-type CellState = "yes" | "announced" | "planned" | "no" | "unknown" | "info";
+type CellState = "yes" | "announced" | "planned" | "possible" | "no" | "unknown" | "info";
 
 interface Cell {
   state: CellState;
   note?: string;
+  /** Observed by the author on the date of the footnote. */
+  star?: boolean;
 }
 
 interface ComparisonRow {
@@ -449,6 +456,7 @@ interface ComparisonCopy {
   what: string;
   legend: Record<Exclude<CellState, "info">, string>;
   rows: ComparisonRow[];
+  footnote: string;
   caption: string;
   sources: string;
 }
@@ -456,19 +464,23 @@ interface ComparisonCopy {
 const yes = (note?: string): Cell => ({ state: "yes", note });
 const announced = (note?: string): Cell => ({ state: "announced", note });
 const planned = (note?: string): Cell => ({ state: "planned", note });
+const possible = (note?: string): Cell => ({ state: "possible", note });
 const no = (note?: string): Cell => ({ state: "no", note });
+/** A "no" the author observed himself, dated by the footnote. */
+const observedNo = (note?: string): Cell => ({ state: "no", note, star: true });
 const unknown = (note?: string): Cell => ({ state: "unknown", note });
 const info = (note: string): Cell => ({ state: "info", note });
 
 const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
   fr: {
     columns: { agent: "Mon agent", duet: "Claude Duet", muse: "Meta Muse" },
-    sub: { agent: "En service", duet: "Indisponible en France", muse: "Essayé le 11 déc. 2026" },
+    sub: { agent: "En service", duet: "Indisponible en France", muse: "En France depuis le 7 déc." },
     what: "Ce que je peux lui demander",
     legend: {
-      yes: "En service, vérifié par moi",
+      yes: "Oui, en service",
       announced: "Annoncé par l'éditeur, pas testé",
       planned: "En cours ou prévu",
+      possible: "Possible, pas branché",
       no: "Non",
       unknown: "Non précisé",
     },
@@ -517,15 +529,15 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "Mes données d'entraînement (Garmin, Intervals.icu)",
-        agent: planned("lecture d'Intervals.icu en cours d'écriture"),
+        agent: yes("en lecture, par Intervals.icu"),
         duet: unknown(),
-        muse: no("pas d'accès à Garmin lors de mon essai"),
+        muse: observedNo(),
       },
       {
         label: "Mon compte bancaire",
-        agent: no("par choix\u00a0: hors de portée de l'agent"),
+        agent: possible("mon connecteur bancaire existe\u00a0; pas relié à l'agent, par choix"),
         duet: unknown(),
-        muse: no("pas lors de mon essai"),
+        muse: observedNo(),
       },
       {
         label: "Navigateur web et achats",
@@ -535,30 +547,32 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "Accord avant d'agir",
-        agent: info("Pour toute action visible de l'extérieur"),
+        agent: info("Pour toute action visible de l'extérieur\u00a0; seul un horaire confirmé à un proche que je nomme part sans mon oui, après dix minutes"),
         duet: info("Pour les actions à risque\u00a0: paiements, suppressions"),
         muse: info("Avant un mail ou un achat"),
       },
       {
-        label: "Où il tourne",
-        agent: info("Mon serveur\u00a0; le modèle ne détient aucun identifiant"),
+        label: "Où il tourne, où sont mes données",
+        agent: info("Mon serveur, transcription des vocaux comprise\u00a0; seul Claude lit ce qu'une tâche demande"),
         duet: info("Le cloud d'Anthropic"),
         muse: info("Le cloud de Meta, une machine virtuelle par utilisateur"),
       },
     ],
+    footnote: "Constaté le 11 décembre 2026, depuis la France.",
     caption:
-      "État au 11 décembre 2026, depuis la France. Duet et Muse couvrent sur le papier bien plus de services que mon agent\u00a0; la colonne Muse mêle ce que Meta annonce et ce que j'ai constaté en l'essayant.",
+      "État au 11 décembre 2026, depuis la France. Duet et Muse couvrent sur le papier bien plus de services que mon agent.",
     sources:
-      "Sources\u00a0: annonce d'Anthropic du 10 décembre 2026\u00a0; TechCrunch du 8 septembre 2026 et la presse du lancement européen de Muse, le 7 décembre 2026\u00a0; la FAQ de WhatsApp sur Muse\u00a0; mon essai de Muse.",
+      "Sources\u00a0: annonce d'Anthropic du 10 décembre 2026\u00a0; TechCrunch du 8 septembre 2026 et la presse du lancement européen de Muse, le 7 décembre 2026\u00a0; la FAQ de WhatsApp sur Muse.",
   },
   en: {
     columns: { agent: "My agent", duet: "Claude Duet", muse: "Meta Muse" },
-    sub: { agent: "In service", duet: "Not available in France", muse: "Tried on 11 Dec. 2026" },
+    sub: { agent: "In service", duet: "Not available in France", muse: "In France since 7 Dec." },
     what: "What I can ask of it",
     legend: {
-      yes: "In service, checked by me",
+      yes: "Yes, in service",
       announced: "Announced by the publisher, not tested",
       planned: "In progress or planned",
+      possible: "Possible, not wired",
       no: "No",
       unknown: "Not stated",
     },
@@ -607,15 +621,15 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "My training data (Garmin, Intervals.icu)",
-        agent: planned("Intervals.icu reader being written"),
+        agent: yes("read-only, through Intervals.icu"),
         duet: unknown(),
-        muse: no("no access to Garmin during my trial"),
+        muse: observedNo(),
       },
       {
         label: "My bank account",
-        agent: no("by choice: out of the agent's reach"),
+        agent: possible("my bank connector exists; not wired to the agent, by choice"),
         duet: unknown(),
-        muse: no("not during my trial"),
+        muse: observedNo(),
       },
       {
         label: "Web browser and purchases",
@@ -625,21 +639,22 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "Approval before acting",
-        agent: info("For any action visible from outside"),
+        agent: info("For any action visible from outside; only a time confirmed to a relative I name leaves without my yes, after ten minutes"),
         duet: info("For higher-risk actions: payments, deletions"),
         muse: info("Before an email or a purchase"),
       },
       {
-        label: "Where it runs",
-        agent: info("My server; the model holds no credential"),
+        label: "Where it runs, where my data is",
+        agent: info("My server, voice transcription included; only Claude reads what a task requires"),
         duet: info("Anthropic's cloud"),
         muse: info("Meta's cloud, one virtual machine per user"),
       },
     ],
+    footnote: "Observed on 11 December 2026, from France.",
     caption:
-      "State on 11 December 2026, from France. On paper Duet and Muse cover far more services than my agent; the Muse column mixes what Meta announces and what I observed when trying it.",
+      "State on 11 December 2026, from France. On paper Duet and Muse cover far more services than my agent.",
     sources:
-      "Sources: Anthropic's announcement of 10 December 2026; TechCrunch of 8 September 2026 and the coverage of Muse's European launch on 7 December 2026; WhatsApp's FAQ on Muse; my own trial of Muse.",
+      "Sources: Anthropic's announcement of 10 December 2026; TechCrunch of 8 September 2026 and the coverage of Muse's European launch on 7 December 2026; WhatsApp's FAQ on Muse.",
   },
 };
 
@@ -647,6 +662,7 @@ const STATE_ICON: Record<Exclude<CellState, "info">, { Icon: LucideIcon; tone: s
   yes: { Icon: Check, tone: "text-primary" },
   announced: { Icon: CircleDashed, tone: "text-muted-strong" },
   planned: { Icon: Hourglass, tone: "text-accent" },
+  possible: { Icon: Plug, tone: "text-accent" },
   no: { Icon: X, tone: "text-muted" },
   unknown: { Icon: Minus, tone: "text-muted" },
 };
@@ -662,6 +678,7 @@ function ComparisonCell({ cell, legend }: { cell: Cell; legend: ComparisonCopy["
       <span className="text-[13px] leading-snug">
         <span className={`font-medium ${cell.state === "yes" ? "text-text" : "text-muted-strong"}`}>
           {legend[cell.state]}
+          {cell.star && <span aria-hidden>*</span>}
         </span>
         {cell.note && <span className="block text-muted">{cell.note}</span>}
       </span>
@@ -672,8 +689,8 @@ function ComparisonCell({ cell, legend }: { cell: Cell; legend: ComparisonCopy["
 /** Short verdict used inside the cells; the full wording is in the legend. */
 function shortLegend(fr: boolean): ComparisonCopy["legend"] {
   return fr
-    ? { yes: "Oui", announced: "Annoncé", planned: "En cours", no: "Non", unknown: "Non précisé" }
-    : { yes: "Yes", announced: "Announced", planned: "In progress", no: "No", unknown: "Not stated" };
+    ? { yes: "Oui", announced: "Annoncé", planned: "En cours", possible: "Possible", no: "Non", unknown: "Non précisé" }
+    : { yes: "Yes", announced: "Announced", planned: "In progress", possible: "Possible", no: "No", unknown: "Not stated" };
 }
 
 export function AgentComparison({ fr }: { fr: boolean }) {
@@ -756,6 +773,7 @@ export function AgentComparison({ fr }: { fr: boolean }) {
         })}
       </ul>
       <figcaption className="mt-3 max-w-[100ch] text-[13px] leading-relaxed text-muted">
+        <span className="block text-muted-strong">* {c.footnote}</span>
         {c.caption} {c.sources}
       </figcaption>
     </figure>

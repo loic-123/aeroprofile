@@ -129,8 +129,8 @@ export const FEATURED: FeaturedProject[] = [
     title: "Agent proactif",
     eyebrow: { fr: "Agent IA · un Claude Duet avant l'heure", en: "AI agent · a Claude Duet ahead of time" },
     pitch: {
-      fr: "Mon assistant façon Jarvis, piloté par WhatsApp\u00a0: il tourne en continu, prépare le travail qu'on me demande et attend mon accord avant d'agir. Commencé quand Claude Duet était encore en preview.",
-      en: "My Jarvis-style assistant, driven from WhatsApp: it runs around the clock, prepares the work people ask of me and waits for my approval before acting. Started while Claude Duet was still in preview.",
+      fr: "Mon assistant façon Jarvis, piloté par WhatsApp et hébergé sur mon propre serveur\u00a0: il tourne en continu, prépare le travail qu'on me demande et attend mon accord avant d'agir. Commencé quand Claude Duet était encore en preview.",
+      en: "My Jarvis-style assistant, driven from WhatsApp and hosted on my own server: it runs around the clock, prepares the work people ask of me and waits for my approval before acting. Started while Claude Duet was still in preview.",
     },
     highlight: {
       fr: "Le modèle ne détient aucune clé capable d'agir\u00a0: tout effet passe par du code, après mon oui.",

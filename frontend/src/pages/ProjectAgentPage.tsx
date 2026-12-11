@@ -20,7 +20,9 @@ interface Props {
  *
  * Keep this page in step with the agent's repository (read-only source):
  * what is in service, the executors, the counts of tests and decisions. Last
- * aligned on 11 December 2026 (AP_PHASE full, 421 tests, decisions up to D60).
+ * aligned on 11 December 2026, in the evening (AP_PHASE full, 441 tests, 63
+ * decisions, numbered up to D65; Drive and Intervals.icu readers, D59 and D61;
+ * a time-only reply to named contacts leaves after ten silent minutes, D64).
  *
  * Personal data behind everything: no link, no repository, no capture. The
  * page never names the people or groups the agent listens to, and it states
@@ -40,7 +42,7 @@ export function ProjectAgentPage({ onBack }: Props) {
       aside={<AgentChat fr={fr} />}
       eyebrow={fr ? "Projet · mon assistant personnel" : "Project · my personal assistant"}
       title="Agent proactif"
-      tags={["Python", "Claude Code (headless)", "MCP", "WhatsApp", "GitHub API", "Gmail API", "Google Calendar API", "Docker", "pytest"]}
+      tags={["Python", "Claude Code (headless)", "MCP", "WhatsApp", "GitHub API", "Gmail API", "Google Calendar API", "Google Drive API", "Whisper", "Docker", "pytest"]}
       tagline={
         fr
           ? "Mon Jarvis\u00a0: un assistant qui tourne en continu sur mon serveur, lit les demandes qui m'arrivent sur WhatsApp, prépare le travail et ne fait rien d'important sans mon accord. Un Claude Duet avant Claude Duet\u00a0: je l'ai commencé quand l'assistant d'Anthropic était encore en preview sur liste d'attente."
@@ -125,8 +127,10 @@ export function ProjectAgentPage({ onBack }: Props) {
                     </p>
                     <p>
                       Il répond aussi à mes messages&nbsp;: une question, un «&nbsp;résume-moi ce groupe&nbsp;», une note
-                      vocale qu'il transcrit, un rappel à programmer, une information à garder en mémoire. Il connaît mes 56 dépôts
-                      GitHub et sait lequel est concerné par une demande.
+                      vocale qu'il transcrit, un rappel à programmer, une information à garder en mémoire. Il
+                      retrouve un fichier dans mon Drive et me dit ce qu'il contient, et répond à mes questions
+                      sur mon entraînement à partir d'Intervals.icu. Il connaît mes 56 dépôts GitHub et sait
+                      lequel est concerné par une demande.
                     </p>
                     <p>
                       Je lui réponds comme à un collègue&nbsp;: oui, non, ou une phrase pour faire changer la
@@ -148,9 +152,35 @@ export function ProjectAgentPage({ onBack }: Props) {
                       Une action qui ne figure dans aucune liste est traitée comme la plus sensible&nbsp;: l'agent ne
                       peut ni la faire, ni même me la proposer.
                     </p>
+                    <p>
+                      Une seule exception, que j'ai décidée moi-même&nbsp;: pour quelques proches que je nomme,
+                      une réponse qui ne donne qu'un jour ou une heure part seule si je n'ai rien dit au bout de
+                      dix minutes.
+                    </p>
                   </>
                 ),
                 figure: <AgentLevels fr />,
+              },
+              {
+                title: "Une solution souveraine",
+                body: (
+                  <>
+                    <p>
+                      Tout tourne sur un serveur que j'administre&nbsp;: l'agent, l'archive de mes messages, sa
+                      mémoire, son journal et ses clés. Aucune plateforme d'automatisation, aucune base
+                      hébergée ailleurs.
+                    </p>
+                    <p>
+                      Même les notes vocales y sont transcrites, par un modèle qui tourne sur place, sans accès
+                      au réseau. Aucun service de transcription ne les reçoit.
+                    </p>
+                    <p>
+                      Une seule chose en sort&nbsp;: ce que Claude, le modèle, doit lire pour une tâche, par mon
+                      abonnement. Pour le reste, l'agent parle directement à WhatsApp, Gmail, Google Agenda et
+                      GitHub, là où mes données se trouvent déjà, sans intermédiaire.
+                    </p>
+                  </>
+                ),
               },
               {
                 title: "Une mise en service par paliers",
@@ -230,8 +260,10 @@ export function ProjectAgentPage({ onBack }: Props) {
                     </p>
                     <p>
                       It also answers my messages: a question, a "summarise this group for me", a voice note it
-                      transcribes, a reminder to schedule, something to keep in memory. It knows my 56 GitHub repositories and works out
-                      which one a request is about.
+                      transcribes, a reminder to schedule, something to keep in memory. It finds a file in my
+                      Drive and tells me what it says, and answers my questions about my training from
+                      Intervals.icu. It knows my 56 GitHub repositories and works out which one a request is
+                      about.
                     </p>
                     <p>
                       I answer it like a colleague: yes, no, or a sentence to change the proposal. STOP halts it
@@ -253,9 +285,33 @@ export function ProjectAgentPage({ onBack }: Props) {
                       An action that appears on no list is treated as the most sensitive kind: the agent can
                       neither do it nor even propose it to me.
                     </p>
+                    <p>
+                      One exception, which I decided myself: for a few relatives I name, a reply that only gives
+                      a day or a time leaves on its own if I have said nothing after ten minutes.
+                    </p>
                   </>
                 ),
                 figure: <AgentLevels fr={false} />,
+              },
+              {
+                title: "A sovereign setup",
+                body: (
+                  <>
+                    <p>
+                      Everything runs on a server I administer: the agent, the archive of my messages, its
+                      memory, its log and its keys. No automation platform, no database hosted elsewhere.
+                    </p>
+                    <p>
+                      Even voice notes are transcribed there, by a model that runs on the machine with no
+                      network access. No transcription service ever receives them.
+                    </p>
+                    <p>
+                      One thing leaves it: what Claude, the model, has to read for a task, through my
+                      subscription. For the rest, the agent talks directly to WhatsApp, Gmail, Google Calendar
+                      and GitHub, where my data already is, with nothing in between.
+                    </p>
+                  </>
+                ),
               },
               {
                 title: "A rollout in stages",
@@ -325,9 +381,9 @@ export function ProjectAgentPage({ onBack }: Props) {
                       contenu des messages.
                     </p>
                     <p>
-                      421 tests rejouent des scénarios de bout en bout avec WhatsApp, GitHub, Gmail et Claude
+                      441 tests rejouent des scénarios de bout en bout avec WhatsApp, GitHub, Gmail et Claude
                       simulés, sans réseau. Chaque écart par rapport au cahier des charges est consigné avec sa
-                      raison&nbsp;: 60 décisions à ce jour.
+                      raison&nbsp;: 63 décisions à ce jour.
                     </p>
                   </>
                 ),
@@ -396,8 +452,8 @@ export function ProjectAgentPage({ onBack }: Props) {
                       content of messages.
                     </p>
                     <p>
-                      421 tests replay end-to-end scenarios with simulated WhatsApp, GitHub, Gmail and Claude,
-                      with no network. Every departure from the original brief is recorded with its reason: 60
+                      441 tests replay end-to-end scenarios with simulated WhatsApp, GitHub, Gmail and Claude,
+                      with no network. Every departure from the original brief is recorded with its reason: 63
                       decisions so far.
                     </p>
                   </>

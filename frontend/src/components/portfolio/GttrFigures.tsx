@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, AtSign, MessageCircle, PanelRightOpen } from "lucide-react";
+import { Sheet, StepLine } from "./ProjectBlocks";
 
 /**
  * Visuals of the Get to the Root project page, in the product's own design:
@@ -288,8 +289,8 @@ export function GttrPipeline({ fr }: { fr: boolean }) {
       </div>
       <figcaption className="mt-3 max-w-[90ch] text-[13px] leading-relaxed text-muted">
         {fr
-          ? "Les quatre étapes d'une réponse. Les modèles lisent et formulent\u00a0; ce qui engage (le verdict, les preuves, les sources) vient toujours de la fiche."
-          : "The four steps of an answer. The models read and word; what matters (the verdict, the evidence, the sources) always comes from the card."}
+          ? "Les quatre étapes d'une réponse."
+          : "The four steps of an answer."}
       </figcaption>
     </figure>
   );
@@ -639,6 +640,107 @@ export function GttrPlatformShots({ fr }: { fr: boolean }) {
             : "MyRoots: five fixed-choice questions, then a summary written from the cards, worded as an association and never as a diagnosis."
         }
       />
+    </div>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+
+/**
+ * The journey of a claim, from the comment to the open hood, then the four
+ * verdicts a reply can carry.
+ */
+export function GttrJourney({ fr }: { fr: boolean }) {
+  const steps = fr
+    ? [
+        {
+          icon: AtSign,
+          title: "On tague @gettotheroot",
+          text: "En commentaire, sous la vidéo. Personne n'installe d'application.",
+        },
+        {
+          icon: MessageCircle,
+          title: "Un compte répond en quelques secondes",
+          text: "Un verdict, la solidité des preuves, une ou deux sources publiées et une étape suivante.",
+        },
+        {
+          icon: PanelRightOpen,
+          title: "Le prototype ouvre le capot",
+          text: "On voit ce que le système a lu, la fiche qu'il a retenue et pourquoi.",
+        },
+      ]
+    : [
+        {
+          icon: AtSign,
+          title: "You tag @gettotheroot",
+          text: "In the comments, under the video. Nobody installs an app.",
+        },
+        {
+          icon: MessageCircle,
+          title: "An account replies in a few seconds",
+          text: "A verdict, how solid the evidence is, one or two published sources and a next step.",
+        },
+        {
+          icon: PanelRightOpen,
+          title: "The prototype lifts the hood",
+          text: "You see what the system read, the card it used and why.",
+        },
+      ];
+  const verdicts = fr
+    ? ["Fondé scientifiquement", "À nuancer", "Recherche en cours", "Infondé"]
+    : ["Rooted in science", "Context matters", "Still researching", "Uprooted"];
+  return (
+    <Sheet>
+      <StepLine steps={steps} />
+      <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border-strong/50 pt-6">
+        <p className={SMALL_LABEL}>{fr ? "Quatre verdicts possibles" : "Four possible verdicts"}</p>
+        <ul className="flex flex-wrap gap-2">
+          {verdicts.map((v) => (
+            <li key={v} className="rounded-full border border-primary/40 bg-panel px-3.5 py-1.5 text-sm font-medium text-text">
+              {v}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Sheet>
+  );
+}
+
+/** The 47 cards by verdict: most claims are neither true nor false. */
+export function GttrVerdictSplit({ fr }: { fr: boolean }) {
+  const rows = fr
+    ? [
+        { label: "À nuancer", n: 23 },
+        { label: "Recherche en cours", n: 16 },
+        { label: "Fondé scientifiquement", n: 5 },
+        { label: "Infondé", n: 3 },
+      ]
+    : [
+        { label: "Context matters", n: 23 },
+        { label: "Still researching", n: 16 },
+        { label: "Rooted in science", n: 5 },
+        { label: "Uprooted", n: 3 },
+      ];
+  const max = Math.max(...rows.map((r) => r.n));
+  return (
+    <div className="grid gap-x-10 gap-y-5 rounded-2xl border border-border bg-panel px-6 py-6 shadow-e1 md:px-8 md:py-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center">
+      <div>
+        <p className={PANEL_TITLE}>{fr ? "47 fiches, par verdict" : "47 cards, by verdict"}</p>
+        <p className="mt-3 text-balance font-display text-2xl leading-snug text-text md:text-3xl">
+          {fr ? "La plupart des affirmations ne sont ni vraies ni fausses." : "Most claims are neither true nor false."}
+        </p>
+      </div>
+      <ul className="space-y-3">
+        {rows.map((r) => (
+          <li key={r.label} className="grid grid-cols-[minmax(0,11rem)_1fr_2rem] items-center gap-3 text-sm">
+            <span className="text-muted-strong">{r.label}</span>
+            <span className="h-2 rounded-full bg-border">
+              <span className="block h-full rounded-full bg-primary" style={{ width: `${(r.n / max) * 100}%` }} />
+            </span>
+            <span className="num text-right text-text">{r.n}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

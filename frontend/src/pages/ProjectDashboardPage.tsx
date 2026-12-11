@@ -1,5 +1,21 @@
-import { ProjectPage } from "../components/portfolio/ProjectPage";
+import {
+  Activity,
+  BarChart3,
+  Container,
+  FileSearch,
+  History,
+  LayoutDashboard,
+  List,
+  Scale,
+  ScanSearch,
+  Server,
+  TrendingUp,
+  TriangleAlert,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Block, HArrow, VArrow, Zone } from "../components/portfolio/McpDiagrams";
+import { FigureNote, Sheet, TileGrid, type Tile } from "../components/portfolio/ProjectBlocks";
+import { ProjectPage } from "../components/portfolio/ProjectPage";
 
 interface Props {
   onBack: () => void;
@@ -86,7 +102,7 @@ function PedalDialsVisual() {
       preserveAspectRatio="xMidYMid meet"
       className="h-full w-full"
       role="img"
-      aria-label="Pedalling-cycle dials — left and right leg dynamics"
+      aria-label="Pedalling-cycle dials: left and right leg dynamics"
     >
       <defs>
         <linearGradient id="pv-L" x1="0" y1="0" x2="1" y2="1">
@@ -125,6 +141,176 @@ function PedalDialsVisual() {
   );
 }
 
+/* ---- Diagrams of the overview ---- */
+
+/** Where the pedalling metrics go: recorded, stored in the FIT file, then
+ *  shown or not. Dashed, the platforms I do not run. */
+function DataGap({ fr }: { fr: boolean }) {
+  const c = fr
+    ? {
+        pedals: "Mes pédales Assioma",
+        pedalsNote: "Efficacité du couple et fluidité de pédalage de chaque jambe.",
+        records: "seconde par seconde",
+        fit: "Fichier FIT brut",
+        fitNote: "Ces métriques y restent enfouies.",
+        platforms: "Strava, intervals.icu, Garmin",
+        platformsNote: "Affichent la puissance, la fréquence cardiaque et la charge.",
+        dashboard: "Mon dashboard",
+        dashboardNote: "Lit le fichier FIT brut et en extrait les Cycling Dynamics.",
+      }
+    : {
+        pedals: "My Assioma pedals",
+        pedalsNote: "Each leg's torque effectiveness and pedal smoothness.",
+        records: "second by second",
+        fit: "Raw FIT file",
+        fitNote: "These metrics stay buried in it.",
+        platforms: "Strava, intervals.icu, Garmin",
+        platformsNote: "Show power, heart rate and load.",
+        dashboard: "My dashboard",
+        dashboardNote: "Reads the raw FIT file and extracts the Cycling Dynamics.",
+      };
+  return (
+    <Sheet>
+      {/* lg and up: left to right, the FIT file feeding both readers. */}
+      <div className="mx-auto hidden max-w-[1180px] grid-cols-[minmax(0,1fr)_170px_minmax(0,1fr)_90px_minmax(0,1fr)] grid-rows-2 gap-y-4 lg:grid">
+        <Block title={c.pedals} note={c.pedalsNote} className="col-start-1 row-span-2 row-start-1 self-center" />
+        <HArrow label={c.records} className="col-start-2 row-span-2 row-start-1 self-center px-3" />
+        <Block tone="store" title={c.fit} note={c.fitNote} className="col-start-3 row-span-2 row-start-1" />
+        <HArrow className="col-start-4 row-start-1 self-center px-3" />
+        <Block tone="external" title={c.platforms} note={c.platformsNote} className="col-start-5 row-start-1" />
+        <HArrow className="col-start-4 row-start-2 self-center px-3" />
+        <Block tone="claude" title={c.dashboard} note={c.dashboardNote} className="col-start-5 row-start-2" />
+      </div>
+
+      {/* Below lg: the same blocks, top to bottom. */}
+      <div className="mx-auto max-w-[460px] lg:hidden">
+        <Block title={c.pedals} note={c.pedalsNote} />
+        <VArrow label={c.records} />
+        <Block tone="store" title={c.fit} note={c.fitNote} />
+        <VArrow />
+        <div className="grid gap-3">
+          <Block tone="external" title={c.platforms} note={c.platformsNote} />
+          <Block tone="claude" title={c.dashboard} note={c.dashboardNote} />
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+/** The crank change, and the three metrics compared before and after. */
+function CrankSwitch({ fr }: { fr: boolean }) {
+  const c = fr
+    ? {
+        before: "Manivelles de 170\u00a0mm",
+        beforeNote: "avant",
+        after: "Manivelles de 165\u00a0mm",
+        afterNote: "après",
+        compared: "Comparé avant et après",
+        metrics: ["Efficacité du couple", "Fluidité de pédalage", "Asymétrie gauche/droite"],
+        caption:
+          "Un changement censé modifier l'angle de hanche, la cadence et la mécanique du coup de pédale, mais impossible à évaluer objectivement sur Strava ou intervals.icu.",
+      }
+    : {
+        before: "170\u00a0mm cranks",
+        beforeNote: "before",
+        after: "165\u00a0mm cranks",
+        afterNote: "after",
+        compared: "Compared before and after",
+        metrics: ["Torque effectiveness", "Pedal smoothness", "Left/right asymmetry"],
+        caption:
+          "A change that is supposed to alter hip angle, cadence and pedal-stroke mechanics, but impossible to assess objectively on Strava or intervals.icu.",
+      };
+  return (
+    <Sheet caption={c.caption}>
+      <div className="mx-auto max-w-[1040px]">
+        <div className="grid lg:grid-cols-[minmax(0,1fr)_200px_minmax(0,1fr)] lg:items-center">
+          <Block title={c.before} note={c.beforeNote} />
+          <HArrow className="px-3 max-lg:hidden" />
+          <VArrow className="h-9 lg:hidden" />
+          <Block tone="claude" title={c.after} note={c.afterNote} />
+        </div>
+        <Zone label={c.compared} className="mt-6 px-4 pb-4 pt-10 sm:px-5 sm:pb-5">
+          <ul className="grid gap-2.5 sm:grid-cols-3">
+            {c.metrics.map((m) => (
+              <li key={m}>
+                <Block title={m} className="h-full py-3" />
+              </li>
+            ))}
+          </ul>
+        </Zone>
+      </div>
+    </Sheet>
+  );
+}
+
+/** The four sections of the single page. */
+function sectionTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: Activity,
+          title: "Vue d'ensemble",
+          text: "La courbe PMC (CTL, ATL, TSB) sur 90 jours et le volume de la semaine.",
+        },
+        { icon: List, title: "Dernières activités", text: "La liste de mes dernières sorties." },
+        { icon: ScanSearch, title: "Analyse par activité", text: "Une analyse détaillée de chaque sortie." },
+        { icon: History, title: "Historique long terme", text: "Les courbes de puissance dans la durée." },
+      ]
+    : [
+        {
+          icon: Activity,
+          title: "Overview",
+          text: "The 90-day PMC curve (CTL, ATL, TSB) and the week's volume.",
+        },
+        { icon: List, title: "Recent activities", text: "The list of my recent rides." },
+        { icon: ScanSearch, title: "Per-activity deep dive", text: "A detailed analysis of each ride." },
+        { icon: History, title: "Long-term history", text: "The power curves over time." },
+      ];
+}
+
+/** What the Cycling Dynamics block shows. */
+function dynamicsTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: Scale,
+          title: "Une barre par jambe",
+          text: "Efficacité du couple et fluidité de pédalage, à gauche et à droite.",
+        },
+        {
+          icon: TriangleAlert,
+          title: "Un badge d'alerte",
+          text: "Il s'affiche dès que l'asymétrie dépasse 5\u00a0%.",
+          chip: "seuil\u00a0: 5\u00a0%",
+          chipTone: "accent",
+        },
+        {
+          icon: TrendingUp,
+          title: "L'asymétrie lap par lap",
+          text: "Un graphe pour voir si elle s'accentue avec la fatigue.",
+        },
+      ]
+    : [
+        {
+          icon: Scale,
+          title: "A bar per leg",
+          text: "Torque effectiveness and pedal smoothness, left and right.",
+        },
+        {
+          icon: TriangleAlert,
+          title: "A warning badge",
+          text: "It shows as soon as asymmetry exceeds 5%.",
+          chip: "threshold: 5%",
+          chipTone: "accent",
+        },
+        {
+          icon: TrendingUp,
+          title: "Asymmetry lap by lap",
+          text: "A chart to see whether it worsens with fatigue.",
+        },
+      ];
+}
+
 /**
  * Dedicated project page for the intervals.icu Dashboard
  * (aeroprofile.cc/projets/dashboard). A private, single-user training
@@ -153,238 +339,170 @@ export function ProjectDashboardPage({ onBack }: Props) {
       repoUrl=""
       visual={visual}
       eyebrow={fr ? "Projet · Dashboard d'entraînement" : "Project · training dashboard"}
-      title={fr ? "Intervals Dashboard" : "Intervals Dashboard"}
+      title="Intervals Dashboard"
       tags={["Python", "FastAPI", "React", "Recharts", "FIT parsing", "Docker", "Traefik"]}
       tagline={
         fr
-          ? "Un dashboard d'entraînement privé branché sur intervals.icu qui va plus loin que la plateforme : il lit le fichier FIT brut pour en extraire les Cycling Dynamics (efficacité du couple, fluidité de pédalage, asymétrie gauche/droite) qu'aucun tableau de bord grand public n'expose. Déployé en production, derrière authentification, sur dashboard.aeroprofile.cc."
-          : "A private training dashboard wired to intervals.icu that goes beyond the platform: it reads the raw FIT file to extract Cycling Dynamics (torque effectiveness, pedal smoothness, left/right asymmetry) that no consumer dashboard surfaces. Deployed to production, behind authentication, at dashboard.aeroprofile.cc."
+          ? "Un dashboard d'entraînement privé, branché sur intervals.icu, qui lit le fichier FIT brut pour en extraire les Cycling Dynamics qu'aucun tableau de bord grand public n'expose."
+          : "A private training dashboard wired to intervals.icu that reads the raw FIT file to extract the Cycling Dynamics no consumer dashboard surfaces."
+      }
+      facts={
+        fr
+          ? [
+              { label: "Contexte", value: "Projet personnel" },
+              { label: "Période", value: "Août 2026" },
+              { label: "État", value: "En production, derrière authentification" },
+            ]
+          : [
+              { label: "Context", value: "Personal project" },
+              { label: "Period", value: "August 2026" },
+              { label: "Status", value: "In production, behind authentication" },
+            ]
       }
       overview={
         fr
           ? [
               {
-                title: "Le problème",
-                body: (
-                  <>
-                    <p>
-                      Les plateformes d'entraînement (Strava, intervals.icu, Garmin) affichent la
-                      puissance, la fréquence cardiaque et la charge, mais laissent dormir une partie des
-                      données du capteur. Mes pédales Assioma enregistrent, seconde par seconde,
-                      l'efficacité du couple et la fluidité de pédalage de chaque jambe — des métriques
-                      de qualité de coup de pédale qui restent enfouies dans le fichier FIT brut.
-                    </p>
-                    <p>
-                      Je voulais un seul écran qui rassemble ma forme du jour, mes dernières sorties et,
-                      surtout, une lecture fine de ma technique de pédalage et de mes asymétries au fil
-                      de la fatigue.
-                    </p>
-                    <p>
-                      Le déclencheur concret : je suis passé de manivelles de 170 mm à 165 mm. Un
-                      changement censé modifier l'angle de hanche, la cadence et la mécanique du coup de
-                      pédale — mais impossible à évaluer objectivement sur Strava ou intervals.icu. Je
-                      voulais pouvoir comparer, chiffres à l'appui, l'efficacité du couple, la fluidité
-                      de pédalage et l'asymétrie gauche/droite avant et après le changement, pour savoir
-                      si l'impact sur mes dynamiques de pédalage est réellement significatif ou dans le
-                      bruit.
-                    </p>
-                  </>
-                ),
+                title: "Les plateformes laissent dormir une partie des données",
+                lead: "Strava, intervals.icu et Garmin affichent la puissance, la fréquence cardiaque et la charge. La qualité de mon coup de pédale, elle, reste enfouie dans le fichier FIT brut.",
+                figure: <DataGap fr />,
               },
               {
-                title: "Ce que fait le dashboard",
-                body: (
+                title: "Le déclencheur\u00a0: des manivelles de 170\u00a0mm à 165\u00a0mm",
+                lead: "Je voulais savoir, chiffres à l'appui, si l'impact sur mes dynamiques de pédalage est réellement significatif ou dans le bruit.",
+                figure: <CrankSwitch fr />,
+              },
+              {
+                title: "Un seul écran, quatre sections",
+                lead: "Ma forme du jour, mes dernières sorties et, surtout, une lecture fine de ma technique de pédalage et de mes asymétries au fil de la fatigue.",
+                figure: <TileGrid tiles={sectionTiles(true)} columns={4} />,
+              },
+              {
+                title: "La pièce maîtresse\u00a0: le bloc Cycling Dynamics",
+                lead: "La qualité de mon coup de pédale, jambe par jambe, et la façon dont l'asymétrie évolue avec la fatigue.",
+                figure: (
                   <>
-                    <p>
-                      Une page unique en quatre sections : la vue d'ensemble (courbe PMC CTL/ATL/TSB sur
-                      90 jours, volume de la semaine), la liste des dernières activités, une analyse
-                      détaillée par activité, et l'historique long-terme des courbes de puissance.
-                    </p>
-                    <p>
-                      La pièce maîtresse est le bloc Cycling Dynamics : efficacité du couple et fluidité
-                      de pédalage gauche/droite, avec une barre visuelle par jambe, un badge d'alerte
-                      dès que l'asymétrie dépasse 5 %, et un graphe de l'asymétrie lap par lap pour voir
-                      si elle s'accentue avec la fatigue. À côté : courbe de puissance en échelle log,
-                      histogramme de puissance, variabilité cardiaque de la séance, et un instantané des
-                      capteurs (FTP du jour, batteries).
-                    </p>
+                    <TileGrid tiles={dynamicsTiles(true)} />
+                    <FigureNote icon={LayoutDashboard} tone="primary">
+                      À côté&nbsp;: la courbe de puissance en échelle log, l'histogramme de puissance, la variabilité
+                      cardiaque de la séance et un instantané des capteurs (FTP du jour, batteries).
+                    </FigureNote>
                   </>
                 ),
               },
             ]
           : [
               {
-                title: "The problem",
-                body: (
-                  <>
-                    <p>
-                      Training platforms (Strava, intervals.icu, Garmin) show power, heart rate and load,
-                      but leave part of the sensor data untouched. My Assioma pedals record, second by
-                      second, each leg's torque effectiveness and pedal smoothness — pedal-stroke quality
-                      metrics that stay buried in the raw FIT file.
-                    </p>
-                    <p>
-                      I wanted a single screen bringing together today's form, my recent rides and, above
-                      all, a fine-grained read of my pedalling technique and how my asymmetries drift with
-                      fatigue.
-                    </p>
-                    <p>
-                      The concrete trigger: I switched from 170 mm to 165 mm cranks. A change that's
-                      supposed to alter hip angle, cadence and pedal-stroke mechanics — but impossible to
-                      assess objectively on Strava or intervals.icu. I wanted to compare, with hard
-                      numbers, torque effectiveness, pedal smoothness and left/right asymmetry before and
-                      after the switch, to find out whether the impact on my pedalling dynamics is
-                      genuinely significant or just noise.
-                    </p>
-                  </>
-                ),
+                title: "Platforms leave part of the sensor data untouched",
+                lead: "Strava, intervals.icu and Garmin show power, heart rate and load. The quality of my pedal stroke stays buried in the raw FIT file.",
+                figure: <DataGap fr={false} />,
               },
               {
-                title: "What the dashboard does",
-                body: (
+                title: "The trigger: cranks from 170\u00a0mm to 165\u00a0mm",
+                lead: "I wanted to find out, with hard numbers, whether the impact on my pedalling dynamics is genuinely significant or just noise.",
+                figure: <CrankSwitch fr={false} />,
+              },
+              {
+                title: "One screen, four sections",
+                lead: "Today's form, my recent rides and, above all, a fine-grained read of my pedalling technique and how my asymmetries drift with fatigue.",
+                figure: <TileGrid tiles={sectionTiles(false)} columns={4} />,
+              },
+              {
+                title: "The centrepiece: the Cycling Dynamics block",
+                lead: "The quality of my pedal stroke, leg by leg, and how the asymmetry changes with fatigue.",
+                figure: (
                   <>
-                    <p>
-                      A single page in four sections: an overview (90-day PMC CTL/ATL/TSB curve, week
-                      volume), the recent-activities list, a per-activity deep dive, and the long-term
-                      power-curve history.
-                    </p>
-                    <p>
-                      The centrepiece is the Cycling Dynamics block: left/right torque effectiveness and
-                      pedal smoothness, with a visual bar per leg, a warning badge as soon as asymmetry
-                      exceeds 5 %, and a lap-by-lap asymmetry chart to see whether it worsens with
-                      fatigue. Alongside it: a log-scale power curve, a power histogram, session heart-rate
-                      variability, and a sensor snapshot (that day's FTP, batteries).
-                    </p>
+                    <TileGrid tiles={dynamicsTiles(false)} />
+                    <FigureNote icon={LayoutDashboard} tone="primary">
+                      Alongside it: a log-scale power curve, a power histogram, session heart-rate variability, and a
+                      sensor snapshot (that day's FTP, batteries).
+                    </FigureNote>
                   </>
                 ),
               },
             ]
       }
-      technical={
+      technicalLead={
+        fr
+          ? "Quatre briques\u00a0: un parseur FIT, une API, un front et un déploiement à part."
+          : "Four parts: a FIT parser, an API, a front end and a deployment of its own."
+      }
+      hood={
         fr
           ? [
               {
-                title: "Extraction des Cycling Dynamics du FIT brut",
-                body: (
-                  <>
-                    <p>
-                      Le cœur du projet est un parseur FIT écrit sur fitdecode. Pour chaque activité, le
-                      backend télécharge le fichier FIT depuis l'API intervals.icu et le parcourt en un
-                      seul passage, en extrayant les champs de Cycling Dynamics (torque effectiveness,
-                      pedal smoothness, PCO, power phase) au niveau record et au niveau lap.
-                    </p>
-                    <p>
-                      L'asymétrie gauche/droite est calculée en pourcentage de la moyenne pour les
-                      métriques positives, et en écart absolu signé pour le PCO — qui traverse zéro et
-                      rendrait un pourcentage aberrant. Tout dégrade proprement : une sortie sans données
-                      bilatérales renvoie un payload valide que le front affiche comme « pas de données »
-                      plutôt que de planter.
-                    </p>
-                  </>
-                ),
+                icon: FileSearch,
+                title: "Les Cycling Dynamics extraites du FIT brut",
+                points: [
+                  "Un parseur écrit sur fitdecode lit en un seul passage le fichier FIT téléchargé depuis l'API intervals.icu.",
+                  "Efficacité du couple, fluidité de pédalage, PCO et power phase, au niveau record et au niveau lap.",
+                  "Asymétrie en pourcentage de la moyenne\u00a0; en écart absolu signé pour le PCO, qui traverse zéro.",
+                ],
               },
               {
+                icon: Server,
                 title: "Backend FastAPI et cache",
-                body: (
-                  <>
-                    <p>
-                      Une dizaine d'endpoints REST typés (Pydantic) exposent PMC, activités, courbes de
-                      puissance, histogramme, dynamics, HRV, position et métadonnées. Un fichier FIT pèse
-                      300 à 700 Ko ; un cache mémoire à TTL évite de le retélécharger et de le reparser à
-                      chaque rafraîchissement. Le client intervals.icu réutilise le pattern éprouvé de
-                      l'app AeroProfile (Basic Auth, retry avec backoff sur 429, décompression gzip).
-                    </p>
-                  </>
-                ),
+                points: [
+                  "Une dizaine d'endpoints REST typés (Pydantic)\u00a0: PMC, activités, courbes de puissance, histogramme, dynamics, HRV, position, métadonnées.",
+                  "Un fichier FIT pèse 300 à 700\u00a0Ko\u00a0: un cache mémoire à TTL évite de le retélécharger et de le reparser.",
+                  "Le client intervals.icu reprend le pattern éprouvé d'AeroProfile\u00a0: Basic Auth, retry avec backoff sur 429, gzip.",
+                ],
               },
               {
+                icon: BarChart3,
                 title: "Front React et visualisations",
-                body: (
-                  <>
-                    <p>
-                      Interface React 18 + TypeScript + Vite, thème sombre cohérent avec le reste
-                      d'AeroProfile, graphes en Recharts (courbe PMC avec zones de forme, courbe de
-                      puissance en échelle log, histogrammes, camembert de position, barres de vitesses).
-                      Chargement paresseux des données lourdes par activité, gestion loading/erreur via un
-                      hook maison, internationalisation français/anglais.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "React 18, TypeScript et Vite, en français et en anglais, thème sombre cohérent avec AeroProfile.",
+                  "Graphes Recharts\u00a0: courbe PMC avec zones de forme, courbe de puissance en échelle log, histogrammes, camembert de position, barres de vitesses.",
+                  "Chargement paresseux par activité, états loading et erreur via un hook maison\u00a0; sans données bilatérales, «\u00a0pas de données\u00a0» plutôt qu'un plantage.",
+                ],
               },
               {
+                icon: Container,
                 title: "Déploiement isolé",
-                body: (
-                  <>
-                    <p>
-                      Container Docker autonome (build multi-stage node → python), servi sur son propre
-                      sous-domaine derrière Traefik avec certificat Let's Encrypt automatique et
-                      authentification BasicAuth. Le service est totalement isolé de l'app AeroProfile : sa
-                      suppression n'impacte rien d'autre. La clé API intervals.icu ne vit que côté serveur,
-                      jamais exposée au navigateur.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "Un conteneur Docker autonome (build multi-stage node → python), sur son propre sous-domaine.",
+                  "Derrière Traefik\u00a0: certificat Let's Encrypt automatique et authentification BasicAuth.",
+                  "Isolé de l'app AeroProfile, que l'on peut supprimer sans rien impacter d'autre. La clé API intervals.icu ne vit que côté serveur.",
+                ],
               },
             ]
           : [
               {
-                title: "Extracting Cycling Dynamics from the raw FIT",
-                body: (
-                  <>
-                    <p>
-                      The heart of the project is a FIT parser built on fitdecode. For each activity, the
-                      backend downloads the FIT file from the intervals.icu API and walks it in a single
-                      pass, pulling the Cycling Dynamics fields (torque effectiveness, pedal smoothness,
-                      PCO, power phase) at both the record and lap level.
-                    </p>
-                    <p>
-                      Left/right asymmetry is computed as a percentage of the mean for positive metrics,
-                      and as a signed absolute gap for PCO — which crosses zero and would make a percentage
-                      meaningless. Everything degrades gracefully: a ride without dual-sided data returns a
-                      valid payload the front renders as "no data" rather than crashing.
-                    </p>
-                  </>
-                ),
+                icon: FileSearch,
+                title: "Cycling Dynamics extracted from the raw FIT",
+                points: [
+                  "A parser built on fitdecode walks, in a single pass, the FIT file downloaded from the intervals.icu API.",
+                  "Torque effectiveness, pedal smoothness, PCO and power phase, at both the record and lap level.",
+                  "Asymmetry as a percentage of the mean; as a signed absolute gap for PCO, which crosses zero.",
+                ],
               },
               {
+                icon: Server,
                 title: "FastAPI backend and caching",
-                body: (
-                  <>
-                    <p>
-                      About ten typed REST endpoints (Pydantic) expose PMC, activities, power curves,
-                      histogram, dynamics, HRV, position and metadata. A FIT file is 300–700 KB; an
-                      in-memory TTL cache avoids re-downloading and re-parsing it on every refresh. The
-                      intervals.icu client reuses the battle-tested pattern from the AeroProfile app (Basic
-                      Auth, retry with backoff on 429, gzip decompression).
-                    </p>
-                  </>
-                ),
+                points: [
+                  "About ten typed REST endpoints (Pydantic): PMC, activities, power curves, histogram, dynamics, HRV, position, metadata.",
+                  "A FIT file is 300 to 700\u00a0KB: an in-memory TTL cache avoids re-downloading and re-parsing it.",
+                  "The intervals.icu client reuses AeroProfile's battle-tested pattern: Basic Auth, retry with backoff on 429, gzip.",
+                ],
               },
               {
+                icon: BarChart3,
                 title: "React front and visualisations",
-                body: (
-                  <>
-                    <p>
-                      React 18 + TypeScript + Vite interface, dark theme consistent with the rest of
-                      AeroProfile, charts in Recharts (PMC curve with form bands, log-scale power curve,
-                      histograms, position pie, gear bars). Lazy loading of heavy per-activity data,
-                      loading/error handling via a custom hook, French/English internationalisation.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "React 18, TypeScript and Vite, in French and English, dark theme consistent with AeroProfile.",
+                  "Recharts charts: PMC curve with form bands, log-scale power curve, histograms, position pie, gear bars.",
+                  "Lazy loading per activity, loading and error states via a custom hook; with no dual-sided data, \"no data\" rather than a crash.",
+                ],
               },
               {
+                icon: Container,
                 title: "Isolated deployment",
-                body: (
-                  <>
-                    <p>
-                      Standalone Docker container (multi-stage node → python build), served on its own
-                      subdomain behind Traefik with an automatic Let's Encrypt certificate and BasicAuth.
-                      The service is fully isolated from the AeroProfile app: removing it affects nothing
-                      else. The intervals.icu API key lives server-side only, never exposed to the browser.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "A standalone Docker container (multi-stage node → python build), on its own subdomain.",
+                  "Behind Traefik: an automatic Let's Encrypt certificate and BasicAuth.",
+                  "Isolated from the AeroProfile app: removing it affects nothing else. The intervals.icu API key lives server-side only.",
+                ],
               },
             ]
       }

@@ -3,11 +3,17 @@ import type { ReactNode } from "react";
 import { FadeIn } from "../ui/FadeIn";
 import { isPlainLeftClick } from "./lang";
 import { WRAP } from "./layout";
+import { PointCards, StatBand, type PointCard, type ProjectStat } from "./ProjectBlocks";
 
 export interface ProjectSection {
   title: string;
-  body: ReactNode;
-  /** Diagram set under the text, across the full width of the page. */
+  /** The section in one or two sentences, set beside its title. A section
+   *  with a lead is laid out as a claim, a line and a visual: no paragraphs. */
+  lead?: ReactNode;
+  /** Prose, for the rare section that needs it: the title sits in a left
+   *  rail and the paragraphs beside it. */
+  body?: ReactNode;
+  /** The visual of the section (diagram, tiles, table), on the full width. */
   figure?: ReactNode;
 }
 
@@ -24,6 +30,9 @@ export interface ProjectShot {
   caption?: string;
 }
 
+/** The fact that says where the project stands: "État", "Status". */
+const STATUS_LABEL = /^(état|statut|status)$/i;
+
 interface Props {
   eyebrow: string;
   title: string;
@@ -31,21 +40,28 @@ interface Props {
   /** Public URL of the product. Empty/undefined → no primary button. */
   appUrl?: string;
   appCtaLabel?: string;
-  /** Shown in place of the primary button when the product is not public. */
+  /** Said in the header's line of facts when the product is not public. */
   accessNote?: string;
   /** Public repo URL. Empty/undefined → no GitHub button (private repo). */
   repoUrl?: string;
   tags: string[];
-  /** Key facts under the header: role, period, context, status. */
+  /** Key facts, listed in the header: role, period, context, and the
+   *  status ("État" / "Status") last. */
   facts?: ProjectFact[];
+  /** Two to four key figures, in a band under the header. */
+  stats?: ProjectStat[];
   /** Product screenshots. Landscape shots stack; portrait (phone) shots sit in a row. */
   shots?: ProjectShot[];
   shotsHeading?: string;
   /** Plain-language sections (problem, what it does, impact). */
   overview: ProjectSection[];
-  /** "Under the hood" technical sections. */
-  technical: ProjectSection[];
+  /** "Under the hood": technical sections, each with its visual. */
+  technical?: ProjectSection[];
   technicalHeading: string;
+  /** One line beside the "under the hood" heading. */
+  technicalLead?: string;
+  /** Technical choices that need no visual, as cards of one-line points. */
+  hood?: PointCard[];
   backLabel: string;
   onBack: () => void;
   /** Fallback visual for the header, used only when there is no screenshot. */
@@ -60,9 +76,12 @@ interface Props {
 }
 
 /**
- * A dedicated project page (aeroprofile.cc/projets/xxx). Two reading levels:
+ * A dedicated project page (loicbouxirot.com/projets/xxx). Two reading levels:
  * a plain-language overview for any visitor, then an "under the hood" block for
  * technical readers. Built for a LinkedIn-grade first impression.
+ *
+ * Little prose: a section states a claim, says it in one line and shows it
+ * (tiles, a diagram, a table, a capture). The blocks are in ProjectBlocks.
  */
 export function ProjectPage({
   eyebrow,
@@ -74,11 +93,14 @@ export function ProjectPage({
   repoUrl,
   tags,
   facts,
+  stats,
   shots,
   shotsHeading,
   overview,
-  technical,
+  technical = [],
   technicalHeading,
+  technicalLead,
+  hood,
   backLabel,
   onBack,
   visual,
@@ -112,11 +134,6 @@ export function ProjectPage({
       {appCtaLabel}
       <ArrowUpRight size={15} aria-hidden />
     </a>
-  ) : accessNote ? (
-    <span className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-border bg-panel text-sm text-muted-strong">
-      <Lock size={14} aria-hidden />
-      {accessNote}
-    </span>
   ) : null;
 
   const tagList = (
@@ -126,6 +143,29 @@ export function ProjectPage({
           {tag}
         </li>
       ))}
+    </ul>
+  );
+
+  // The facts are a quiet line of the header: the status, when there is
+  // one, is marked as live, and a product that is not public says so there.
+  const factLine = (facts?.length || (accessNote && !appUrl)) && (
+    <ul className="mb-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-strong">
+      {facts?.map((f) => (
+        <li key={f.label} className="flex items-center gap-2">
+          <span
+            aria-hidden
+            className={`h-1.5 w-1.5 shrink-0 rounded-full ${STATUS_LABEL.test(f.label) ? "bg-primary" : "bg-border-strong"}`}
+          />
+          <span className="sr-only">{f.label}&nbsp;: </span>
+          {f.value}
+        </li>
+      ))}
+      {accessNote && !appUrl && (
+        <li className="flex items-center gap-2 text-muted">
+          <Lock size={13} aria-hidden className="shrink-0" />
+          {accessNote}
+        </li>
+      )}
     </ul>
   );
 
@@ -140,6 +180,59 @@ export function ProjectPage({
   // text in a column capped at a comfortable measure, so the page uses the
   // screen width without stretching lines of prose across it. A figure, when
   // there is one, takes the whole width under both.
+  const number = (n: number) => <p className="mb-3 font-mono text-xs text-primary">{String(n).padStart(2, "0")}</p>;
+  const claimTitle = "text-balance font-display text-3xl leading-[1.1] tracking-tight text-text md:text-4xl";
+  const claimLead = "max-w-[58ch] text-pretty text-base leading-relaxed text-muted-strong md:text-[17px] lg:col-span-6";
+
+  // A section as a claim: its number and title on the left, one line on the
+  // right, and the visual under both on the full width.
+  const claim = (s: ProjectSection, n: number) => (
+    <section key={s.title} className="border-t border-border/60 py-12 md:py-16">
+      <div className={`grid gap-x-12 gap-y-3 lg:grid-cols-12 lg:items-end ${s.figure ? "mb-8 md:mb-10" : ""}`}>
+        <div className="lg:col-span-6">
+          {number(n)}
+          <h2 className={claimTitle}>{s.title}</h2>
+        </div>
+        <div className={claimLead}>{s.lead}</div>
+      </div>
+      {s.figure}
+    </section>
+  );
+
+  // "Under the hood" in the same manner: one heading and one line for the
+  // block, then each technical point with its visual, then the cards.
+  const claimed = Boolean(hood?.length) || technical.some((s) => s.lead);
+  const hoodBlock = (
+    <section className="border-t border-border/60 py-12 md:py-16">
+      <div className="grid gap-x-12 gap-y-3 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-6">
+          {number(overview.length + 1)}
+          <h2 className={claimTitle}>{technicalHeading}</h2>
+        </div>
+        {technicalLead && <p className={claimLead}>{technicalLead}</p>}
+      </div>
+      {technical.map((s) => (
+        <div key={s.title} className="mt-10 md:mt-12">
+          <h3 className="text-balance text-xl font-semibold leading-snug tracking-tight text-text md:text-2xl">{s.title}</h3>
+          {s.lead && (
+            <div className="mt-2 max-w-[75ch] text-pretty text-base leading-relaxed text-muted-strong md:text-[17px]">{s.lead}</div>
+          )}
+          {s.body && (
+            <div className="mt-3 max-w-[70ch] space-y-4 text-pretty text-base leading-relaxed text-muted-strong md:text-[17px]">
+              {s.body}
+            </div>
+          )}
+          {s.figure && <div className="mt-5 md:mt-6">{s.figure}</div>}
+        </div>
+      ))}
+      {hood && hood.length > 0 && (
+        <div className="mt-10 md:mt-12">
+          <PointCards cards={hood} />
+        </div>
+      )}
+    </section>
+  );
+
   const section = (s: ProjectSection, Heading: "h2" | "h3") => (
     <section key={s.title} className="grid gap-x-12 gap-y-3 border-t border-border/60 py-10 md:py-12 lg:grid-cols-12">
       <Heading className="lg:col-span-4 font-display text-2xl md:text-3xl leading-tight text-text tracking-tight text-balance">
@@ -160,7 +253,10 @@ export function ProjectPage({
         {hero ? (
           <div className="mb-12 md:mb-16">
             {hero}
-            <div className="mt-6">{tagList}</div>
+            <div className="mt-6">
+              {factLine}
+              {tagList}
+            </div>
           </div>
         ) : (
         <header className="grid items-center gap-x-12 gap-y-10 lg:grid-cols-12 mb-12 md:mb-16">
@@ -191,6 +287,7 @@ export function ProjectPage({
                 )}
               </div>
             )}
+            {factLine}
             {tagList}
           </div>
           {aside ? (
@@ -220,15 +317,10 @@ export function ProjectPage({
         </header>
         )}
 
-        {facts && facts.length > 0 && (
-          <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-border bg-border mb-12 md:mb-16">
-            {facts.map((f) => (
-              <div key={f.label} className="bg-panel px-6 py-5 md:py-6">
-                <dt className="text-[11px] uppercase tracking-widest text-muted mb-2">{f.label}</dt>
-                <dd className="text-[15px] text-text leading-snug">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
+        {stats && stats.length > 0 && (
+          <div className={gallery.length > 0 ? "mb-10 md:mb-12" : "mb-4 md:mb-6"}>
+            <StatBand stats={stats} />
+          </div>
         )}
       </FadeIn>
 
@@ -264,14 +356,20 @@ export function ProjectPage({
       )}
 
       <FadeIn delay={80}>
-        <div>{overview.map((s) => section(s, "h2"))}</div>
+        <div>{overview.map((s, i) => (s.lead ? claim(s, i + 1) : section(s, "h2")))}</div>
       </FadeIn>
 
       <FadeIn delay={140}>
-        <div className="mt-10 md:mt-16">
-          <h2 className="text-xs uppercase tracking-widest text-primary font-semibold mb-6">{technicalHeading}</h2>
-          <div>{technical.map((s) => section(s, "h3"))}</div>
-        </div>
+        {claimed ? (
+          hoodBlock
+        ) : (
+          technical.length > 0 && (
+            <div className="mt-10 md:mt-16">
+              <h2 className="text-xs uppercase tracking-widest text-primary font-semibold mb-6">{technicalHeading}</h2>
+              <div>{technical.map((s) => section(s, "h3"))}</div>
+            </div>
+          )
+        )}
       </FadeIn>
 
       <FadeIn delay={200}>

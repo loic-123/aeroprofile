@@ -1,17 +1,116 @@
+import {
+  CircleHelp,
+  CodeXml,
+  Cpu,
+  FileCheck2,
+  Hourglass,
+  Info,
+  ListChecks,
+  Megaphone,
+  MessagesSquare,
+  Presentation,
+  Search,
+  ShieldCheck,
+  ShoppingBag,
+  TriangleAlert,
+  Users,
+  ZoomIn,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
+import { FigureNote, TileGrid, type Tile } from "../components/portfolio/ProjectBlocks";
 import {
   GttrDemoVideo,
   GttrHero,
+  GttrJourney,
   GttrPipeline,
   GttrPlatformShots,
   GttrRetrieval,
   GttrScores,
   GttrStations,
+  GttrVerdictSplit,
 } from "../components/portfolio/GttrFigures";
 
 interface Props {
   onBack: () => void;
+}
+
+/** What the problem is made of, one tile per idea. */
+function problemTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: Megaphone,
+          title: "Ce qui circule sur les réseaux",
+          text: "Une huile qui regarnirait les golfes en trente jours, un lavage quotidien qui ferait tomber les cheveux.",
+        },
+        {
+          icon: Hourglass,
+          title: "Impossible à vérifier",
+          text: "La personne qui regarde la vidéo n'a ni le temps ni les moyens de le faire.",
+        },
+        {
+          icon: ShoppingBag,
+          title: "Les assistants d'achat répondent à une autre question",
+          text: "Ils aident à choisir un produit, pas à comprendre ce qui est vrai.",
+        },
+      ]
+    : [
+        {
+          icon: Megaphone,
+          title: "What goes around on social media",
+          text: "An oil that regrows a hairline in thirty days, daily washing that makes hair fall out.",
+        },
+        {
+          icon: Hourglass,
+          title: "No way to check",
+          text: "The person watching the video has neither the time nor the means to do it.",
+        },
+        {
+          icon: ShoppingBag,
+          title: "Shopping assistants answer a different question",
+          text: "They help you choose a product, not understand what is true.",
+        },
+      ];
+}
+
+/** Who did what, and what the prototype is not. */
+function teamTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: Users,
+          title: "Un travail collectif",
+          text: "Le positionnement, la marque et le pitch.",
+        },
+        {
+          icon: CodeXml,
+          title: "Ma part\u00a0: le prototype",
+          text: "De la première ligne à la mise en ligne\u00a0: l'application, la chaîne de réponse, l'outillage qui vérifie chaque source, l'évaluation et le déploiement.",
+        },
+        {
+          icon: Info,
+          title: "Pas un service officiel de Vichy",
+          text: "Un prototype étudiant, qui donne une information éducative et jamais un diagnostic médical.",
+        },
+      ]
+    : [
+        {
+          icon: Users,
+          title: "Collective work",
+          text: "The positioning, the brand and the pitch.",
+        },
+        {
+          icon: CodeXml,
+          title: "My part: the prototype",
+          text: "From the first line to going live: the app, the answer pipeline, the tooling that verifies every source, the evaluation and the deployment.",
+        },
+        {
+          icon: Info,
+          title: "Not an official Vichy service",
+          text: "A student prototype, which gives educational information and never a medical diagnosis.",
+        },
+      ];
 }
 
 /**
@@ -48,319 +147,144 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
       facts={
         fr
           ? [
-              { label: "Rôle", value: "Conception et développement du prototype\u00a0: application, chaîne de réponse, évaluation, mise en ligne" },
+              { label: "Rôle", value: "Conception et développement du prototype" },
               { label: "Période", value: "Décembre 2026, en équipe de 9" },
               { label: "Contexte", value: "Bootcamp HEC Paris × L'Oréal Dermatological Beauty, marque Vichy Dercos" },
-              { label: "État", value: "Prototype en ligne\u00a0; fiches en attente de relecture par un dermatologue" },
+              { label: "État", value: "Prototype en ligne, fiches en attente de relecture par un dermatologue" },
             ]
           : [
-              { label: "Role", value: "Design and build of the prototype: app, answer pipeline, evaluation, deployment" },
+              { label: "Role", value: "Design and build of the prototype" },
               { label: "Period", value: "December 2026, team of 9" },
               { label: "Context", value: "HEC Paris × L'Oréal Dermatological Beauty bootcamp, brand Vichy Dercos" },
-              { label: "Status", value: "Prototype online; fact-checks awaiting review by a dermatologist" },
+              { label: "Status", value: "Prototype online, fact-checks awaiting review by a dermatologist" },
+            ]
+      }
+      stats={
+        fr
+          ? [
+              { value: "47", label: "fiches dans une bibliothèque fermée" },
+              { value: "160", label: "sources publiées" },
+              { value: "61/61", label: "bons verdicts sur notre jeu de test" },
+              { value: "2,1\u00a0s", label: "temps de réponse médian" },
+            ]
+          : [
+              { value: "47", label: "cards in a closed library" },
+              { value: "160", label: "published sources" },
+              { value: "61/61", label: "right verdicts on our own test set" },
+              { value: "2.1\u00a0s", label: "median response time" },
             ]
       }
       overview={
         fr
           ? [
               {
-                title: "Le problème",
-                body: (
-                  <>
-                    <p>
-                      Sur les réseaux, les affirmations sur la chute de cheveux circulent plus vite que les
-                      études&nbsp;: une huile qui regarnirait les golfes en trente jours, un lavage quotidien qui
-                      ferait tomber les cheveux. La personne qui regarde la vidéo n'a ni le temps ni les moyens
-                      de vérifier.
-                    </p>
-                    <p>
-                      Les assistants d'achat répondent à une autre question&nbsp;: ils aident à choisir un produit.
-                      Get to the Root aide à comprendre ce qui est vrai. C'est notre réponse au défi
-                      «&nbsp;accompagnement et éducation personnalisés&nbsp;» du bootcamp.
-                    </p>
-                  </>
-                ),
+                title: "Les affirmations circulent plus vite que les études",
+                lead: "Get to the Root aide à comprendre ce qui est vrai. C'est notre réponse au défi «\u00a0accompagnement et éducation personnalisés\u00a0» du bootcamp.",
+                figure: <TileGrid tiles={problemTiles(true)} />,
               },
               {
                 title: "Une réponse là où la question se pose",
-                body: (
-                  <>
-                    <p>
-                      Le principe&nbsp;: personne n'installe d'application. Sous la vidéo, on tague @gettotheroot en
-                      commentaire, et un compte répond en quelques secondes avec quatre éléments&nbsp;: un verdict, la
-                      solidité des preuves, une ou deux sources publiées et une étape suivante.
-                    </p>
-                    <p>
-                      La réponse est rédigée par une IA, mais uniquement à partir d'une bibliothèque fermée de
-                      vérifications, construite sur des études publiées. Quatre verdicts sont possibles&nbsp;: fondé
-                      scientifiquement, à nuancer, recherche en cours, infondé.
-                    </p>
-                    <p>
-                      Le prototype rejoue ce parcours dans un fil social simulé, annoncé comme tel, puis ouvre le
-                      capot&nbsp;: on voit ce que le système a lu, la fiche qu'il a retenue et pourquoi.
-                    </p>
-                  </>
+                lead: "La réponse est rédigée par une IA, mais uniquement à partir d'une bibliothèque fermée de vérifications, construite sur des études publiées.",
+                figure: (
+                  <div className="max-w-[1264px] space-y-6">
+                    <GttrDemoVideo fr />
+                    <GttrJourney fr />
+                  </div>
                 ),
-                figure: <GttrDemoVideo fr />,
               },
               {
                 title: "Derrière le commentaire, une plateforme",
-                body: (
+                lead: "Le commentaire est la porte d'entrée. Il mène au Lab et à ses trois postes, en français et en anglais, sur ordinateur comme sur téléphone.",
+                figure: (
                   <>
-                    <p>
-                      Le commentaire est la porte d'entrée. Il mène au Lab, l'accueil de la plateforme&nbsp;: un
-                      laboratoire blanc et rouge, en vue large, avec trois postes. Choisir un poste fait avancer
-                      la vue vers lui, jusqu'au gros plan qui ouvre l'espace.
-                    </p>
-                    <p>
-                      Vérifier est un chatbot sur la même bibliothèque. La science l'expose fiche par fiche.
-                      MyRoots situe un cas personnel en une minute. Le tout en français et en anglais, sur
-                      ordinateur comme sur téléphone.
-                    </p>
+                    <GttrStations fr />
+                    <FigureNote icon={ZoomIn}>
+                      Vérifier est un chatbot sur la même bibliothèque, que La science expose fiche par fiche. Choisir
+                      un poste fait avancer la vue vers lui, jusqu'au gros plan qui ouvre l'espace.
+                    </FigureNote>
                   </>
                 ),
-                figure: <GttrStations fr />,
               },
               {
                 title: "Un travail d'équipe, et ma part",
-                body: (
-                  <>
-                    <p>
-                      Get to the Root est le projet du groupe 10, neuf étudiants, préparé pour le pitch final du
-                      11 décembre 2026. Le positionnement, la marque et le pitch sont un travail collectif.
-                    </p>
-                    <p>
-                      Ma part est le prototype, de la première ligne à la mise en ligne&nbsp;: l'application, la
-                      chaîne de réponse, l'outillage qui vérifie chaque source, l'évaluation et le déploiement.
-                    </p>
-                    <p>
-                      Ce n'est pas un service officiel de Vichy. C'est un prototype étudiant, qui donne une
-                      information éducative et jamais un diagnostic médical.
-                    </p>
-                  </>
-                ),
+                lead: "Get to the Root est le projet du groupe 10, neuf étudiants, préparé pour le pitch final du 11 décembre 2026.",
+                figure: <TileGrid tiles={teamTiles(true)} />,
               },
             ]
           : [
               {
-                title: "The problem",
-                body: (
-                  <>
-                    <p>
-                      On social media, claims about hair loss travel faster than studies: an oil that regrows a
-                      hairline in thirty days, daily washing that makes hair fall out. The person watching the
-                      video has neither the time nor the means to check.
-                    </p>
-                    <p>
-                      Shopping assistants answer a different question: they help you choose a product. Get to
-                      the Root helps you understand what is true. It is our answer to the bootcamp's
-                      "personalized support and education" challenge.
-                    </p>
-                  </>
-                ),
+                title: "Claims travel faster than studies",
+                lead: "Get to the Root helps you understand what is true. It is our answer to the bootcamp's \"personalized support and education\" challenge.",
+                figure: <TileGrid tiles={problemTiles(false)} />,
               },
               {
                 title: "An answer where the question comes up",
-                body: (
-                  <>
-                    <p>
-                      The idea: nobody installs an app. Under the video, you tag @gettotheroot in the comments,
-                      and an account replies in a few seconds with four things: a verdict, how solid the
-                      evidence is, one or two published sources and a next step.
-                    </p>
-                    <p>
-                      The reply is written by an AI, but only from a closed library of fact-checks built on
-                      published studies. There are four possible verdicts: rooted in science, context matters,
-                      still researching, uprooted.
-                    </p>
-                    <p>
-                      The prototype replays this journey in a social feed that is simulated and labelled as
-                      such, then lifts the hood: you see what the system read, the card it used and why.
-                    </p>
-                  </>
+                lead: "The reply is written by an AI, but only from a closed library of fact-checks built on published studies.",
+                figure: (
+                  <div className="max-w-[1264px] space-y-6">
+                    <GttrDemoVideo fr={false} />
+                    <GttrJourney fr={false} />
+                  </div>
                 ),
-                figure: <GttrDemoVideo fr={false} />,
               },
               {
                 title: "Behind the comment, a platform",
-                body: (
+                lead: "The comment is the way in. It leads to the Lab and its three stations, in English and French, on desktop and on a phone.",
+                figure: (
                   <>
-                    <p>
-                      The comment is the way in. It leads to the Lab, the home of the platform: a white and red
-                      laboratory in a wide view, with three stations. Choosing a station moves the view towards
-                      it, up to the close-up that opens the space.
-                    </p>
-                    <p>
-                      Fact-check is a chatbot on the same library. The science lays it out card by card. MyRoots
-                      places a personal situation in one minute. All of it in English and French, on desktop and
-                      on a phone.
-                    </p>
+                    <GttrStations fr={false} />
+                    <FigureNote icon={ZoomIn}>
+                      Fact-check is a chatbot on the same library, which The science lays out card by card. Choosing a
+                      station moves the view towards it, up to the close-up that opens the space.
+                    </FigureNote>
                   </>
                 ),
-                figure: <GttrStations fr={false} />,
               },
               {
                 title: "A team project, and my part",
-                body: (
-                  <>
-                    <p>
-                      Get to the Root is the project of group 10, nine students, prepared for the final pitch of
-                      11 December 2026. The positioning, the brand and the pitch are collective work.
-                    </p>
-                    <p>
-                      My part is the prototype, from the first line to going live: the app, the answer pipeline,
-                      the tooling that verifies every source, the evaluation and the deployment.
-                    </p>
-                    <p>
-                      It is not an official Vichy service. It is a student prototype, which gives educational
-                      information and never a medical diagnosis.
-                    </p>
-                  </>
-                ),
+                lead: "Get to the Root is the project of group 10, nine students, prepared for the final pitch of 11 December 2026.",
+                figure: <TileGrid tiles={teamTiles(false)} />,
               },
             ]
+      }
+      technicalLead={
+        fr
+          ? "Comment une réponse est produite, d'où elle vient et comment elle est mesurée."
+          : "How an answer is produced, where it comes from and how it is measured."
       }
       technical={
         fr
           ? [
               {
                 title: "Un verdict ne peut pas être inventé",
-                body: (
-                  <>
-                    <p>
-                      Le choix d'architecture central&nbsp;: le modèle de langage n'écrit jamais le verdict. Il lit
-                      l'affirmation, choisit la fiche et formule deux phrases. Le verdict, le niveau de preuve,
-                      les sources et l'étape suivante sont copiés depuis la fiche par du code.
-                    </p>
-                    <p>
-                      Deux modèles Claude se partagent le travail&nbsp;: un petit, rapide, pour extraire
-                      l'affirmation, un second pour rédiger. La recherche tourne en local sur le serveur, avec
-                      un modèle d'embeddings compact exécuté en ONNX&nbsp;: l'image Docker pèse environ 0,5 Go au lieu
-                      de 3, ce qui compte sur un serveur partagé.
-                    </p>
-                  </>
-                ),
+                lead: "Le modèle de langage n'écrit jamais le verdict\u00a0: il lit l'affirmation, choisit la fiche et formule deux phrases. Le reste est copié depuis la fiche par du code.",
                 figure: <GttrPipeline fr />,
               },
               {
                 title: "Le RAG, vu de près",
-                body: (
-                  <>
-                    <p>
-                      Chaque fiche est indexée sous plusieurs textes courts&nbsp;: l'affirmation, son explication
-                      et surtout ses alias, c'est-à-dire les façons dont les gens la formulent vraiment. 47 fiches
-                      donnent 454 vecteurs, et la proximité d'une fiche est celle de son meilleur texte.
-                    </p>
-                    <p>
-                      Les vecteurs viennent du modèle all-MiniLM-L6-v2 (384 dimensions) et sont normalisés&nbsp;:
-                      un produit scalaire donne la similarité cosinus. À cette taille, une recherche exacte
-                      suffit, sans base vectorielle ni index approché. La requête n'est pas le commentaire brut
-                      mais l'affirmation extraite à l'étape 1, ce qui retire le bruit du langage des réseaux.
-                    </p>
-                    <p>
-                      Le classement ajoute à la similarité un petit bonus selon le niveau de preuve&nbsp;: à
-                      pertinence égale, la connaissance la mieux étayée passe devant. Le seuil d'abstention, lui,
-                      s'applique à la similarité brute, pas au score bonifié.
-                    </p>
-                    <p>
-                      Les embeddings assurent le rappel, pas la décision. Les trois meilleures fiches sont
-                      transmises au second modèle, qui dit laquelle traite vraiment l'affirmation, ou aucune,
-                      et si l'affirmation va dans le sens de la fiche ou à l'opposé. Dans ce dernier cas, c'est
-                      le code qui inverse le verdict.
-                    </p>
-                    <p>
-                      Le chatbot s'appuie sur un second index&nbsp;: les extraits des 160 sources, découpés en
-                      fenêtres de 110 mots avec 25 mots de recouvrement, soit 501 passages. Le bonus dépend
-                      alors du type d'étude, une même source ne fournit pas plus de deux passages, et seuls
-                      les contenus relus par les pairs ou issus de recommandations sont utilisés.
-                    </p>
-                  </>
-                ),
+                lead: "Chaque fiche est indexée sous plusieurs textes courts\u00a0: l'affirmation, son explication et surtout ses alias. Les embeddings assurent le rappel, pas la décision.",
                 figure: <GttrRetrieval fr />,
               },
               {
-                title: "Savoir dire «\u00a0on ne sait pas\u00a0»",
-                body: (
-                  <>
-                    <p>
-                      Une affirmation qui ne ressemble à aucune fiche ne reçoit pas de réponse improvisée&nbsp;: sous
-                      le seuil de proximité, le système répond qu'il n'a pas encore d'information validée sur le
-                      sujet.
-                    </p>
-                    <p>
-                      Certaines situations ne reçoivent jamais de verdict&nbsp;: chute brutale ou par plaques,
-                      douleur ou cicatrices du cuir chevelu, enfant, chimiothérapie, grossesse. Elles
-                      déclenchent un seul message fixe, «&nbsp;consultez un médecin&nbsp;», repéré à la fois par le modèle
-                      et par des règles de mots-clés indépendantes.
-                    </p>
-                  </>
-                ),
-              },
-              {
                 title: "Une bibliothèque fermée, sourcée, encore en brouillon",
-                body: (
-                  <>
-                    <p>
-                      47 fiches et 160 sources publiées&nbsp;: des résumés PubMed et des pages de l'American Academy
-                      of Dermatology. Pour chaque source, l'extrait réellement téléchargé est conservé, et un
-                      script vérifie que l'identifiant PubMed existe, que le titre et l'année correspondent. Une
-                      source non vérifiée n'est jamais utilisée par le chatbot.
-                    </p>
-                    <p>
-                      La répartition dit quelque chose du sujet&nbsp;: 23 fiches «&nbsp;à nuancer&nbsp;», 16 «&nbsp;recherche en
-                      cours&nbsp;», 5 «&nbsp;fondées&nbsp;», 3 «&nbsp;infondées&nbsp;». La plupart des affirmations ne sont ni vraies ni
-                      fausses.
-                    </p>
-                    <p>
-                      Toutes les fiches gardent le statut de brouillon tant qu'un dermatologue ne les a pas
-                      signées. C'est la principale limite du prototype, et elle est écrite telle quelle.
-                    </p>
-                  </>
+                lead: "47 fiches et 160 sources publiées. Toutes les fiches restent des brouillons tant qu'un dermatologue ne les a pas signées\u00a0: c'est la principale limite du prototype, et elle est écrite telle quelle.",
+                figure: (
+                  <div className="space-y-6">
+                    <GttrVerdictSplit fr />
+                    <GttrPlatformShots fr />
+                  </div>
                 ),
-                figure: <GttrPlatformShots fr />,
               },
               {
                 title: "Une fiabilité mesurée, des limites écrites",
-                body: (
+                lead: "75 affirmations passent dans la vraie chaîne, et le panneau «\u00a0Fiabilité\u00a0» du site n'affiche que le résultat de ce passage.",
+                figure: (
                   <>
-                    <p>
-                      Un jeu de 75 affirmations passe dans la vraie chaîne, et le panneau «&nbsp;Fiabilité&nbsp;» du site
-                      n'affiche que le résultat de ce passage, rien d'autre.
-                    </p>
-                    <p>
-                      Chaque réponse est aussi relue par un modèle séparé, qui vérifie que tout ce qu'elle
-                      affirme figure dans la fiche citée (61 sur 61), et chaque citation est contrôlée&nbsp;: elle
-                      doit appartenir à la fiche et avoir un extrait vérifié (61 sur 61).
-                    </p>
-                    <p>
-                      Le jeu de test couvre cinq familles&nbsp;: 57 affirmations couvertes par la bibliothèque,
-                      écrites comme sur les réseaux, 4 formulées à l'envers pour vérifier l'inversion du verdict,
-                      5 hors bibliothèque, 4 hors sujet et 5 signaux d'alerte. Un score parfait sur un jeu écrit
-                      par les auteurs des fiches est un contrôle de non-régression, pas une preuve de
-                      généralisation&nbsp;: la suite logique est un jeu écrit par des tiers.
-                    </p>
-                  </>
-                ),
-                figure: <GttrScores fr />,
-              },
-              {
-                title: "Tenir pendant une démonstration publique",
-                body: (
-                  <>
-                    <p>
-                      Une démonstration devant un jury ne doit dépendre ni du wifi ni d'une API. Les trois reels
-                      partent toujours en direct&nbsp;; si aucun verdict n'est arrivé au bout de 6 secondes, le
-                      résultat d'un vrai passage précédent est rejoué et signalé comme tel.
-                    </p>
-                    <p>
-                      Un site public qui appelle un modèle se protège&nbsp;: limite de débit par adresse, plafond de
-                      dépense par jour, longueur des questions bornée. Le journal garde l'affirmation
-                      normalisée, l'issue et la latence, jamais l'adresse IP ni le texte brut.
-                    </p>
-                    <p>
-                      Côté exploitation&nbsp;: un conteneur derrière Traefik sur un serveur partagé, une image
-                      construite par GitHub Actions, et 57 tests qui tournent sans appeler de modèle.
-                    </p>
+                    <GttrScores fr />
+                    <FigureNote icon={TriangleAlert}>
+                      Un score parfait sur un jeu écrit par les auteurs des fiches est un contrôle de non-régression,
+                      pas une preuve de généralisation&nbsp;: la suite logique est un jeu écrit par des tiers.
+                    </FigureNote>
                   </>
                 ),
               },
@@ -368,139 +292,187 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
           : [
               {
                 title: "A verdict cannot be made up",
-                body: (
-                  <>
-                    <p>
-                      The central design choice: the language model never writes the verdict. It reads the
-                      claim, picks the card and words two sentences. The verdict, the evidence level, the
-                      sources and the next step are copied from the card by code.
-                    </p>
-                    <p>
-                      Two Claude models share the work: a small, fast one to extract the claim, a second one to
-                      write. Search runs locally on the server, with a compact embedding model executed in ONNX:
-                      the Docker image weighs about 0.5 GB instead of 3, which matters on a shared server.
-                    </p>
-                  </>
-                ),
+                lead: "The language model never writes the verdict: it reads the claim, picks the card and words two sentences. The rest is copied from the card by code.",
                 figure: <GttrPipeline fr={false} />,
               },
               {
                 title: "The RAG, up close",
-                body: (
-                  <>
-                    <p>
-                      Each card is indexed under several short texts: the claim, its explanation and above all
-                      its aliases, the ways people actually phrase it. 47 cards give 454 vectors, and a card's
-                      similarity is that of its best text.
-                    </p>
-                    <p>
-                      The vectors come from the all-MiniLM-L6-v2 model (384 dimensions) and are normalised: a
-                      dot product gives the cosine similarity. At this size an exact search is enough, with no
-                      vector database and no approximate index. The query is not the raw comment but the claim
-                      extracted in step 1, which removes the noise of social-media language.
-                    </p>
-                    <p>
-                      The ranking adds to the similarity a small bonus for the evidence level: at equal
-                      relevance, the better-supported knowledge ranks first. The abstention threshold applies
-                      to the raw similarity, not to the boosted score.
-                    </p>
-                    <p>
-                      Embeddings handle recall, not the decision. The top three cards go to the second model,
-                      which says which one really addresses the claim, or none, and whether the claim agrees
-                      with the card or says the opposite. In that last case, code flips the verdict.
-                    </p>
-                    <p>
-                      The chatbot relies on a second index: the excerpts of the 160 sources, cut into windows
-                      of 110 words with a 25-word overlap, 501 passages in all. The bonus then depends on the
-                      study type, one source gives at most two passages, and only peer-reviewed content or
-                      guidelines are used.
-                    </p>
-                  </>
-                ),
+                lead: "Each card is indexed under several short texts: the claim, its explanation and above all its aliases. Embeddings handle recall, not the decision.",
                 figure: <GttrRetrieval fr={false} />,
               },
               {
-                title: "Knowing how to say \"we don't know\"",
-                body: (
-                  <>
-                    <p>
-                      A claim that matches no card does not get an improvised answer: under the similarity
-                      threshold, the system replies that it has no validated information on the subject yet.
-                    </p>
-                    <p>
-                      Some situations never get a verdict: sudden or patchy loss, scalp pain or scarring, a
-                      child, chemotherapy, pregnancy. They trigger one fixed message, "see a doctor", caught
-                      both by the model and by independent keyword rules.
-                    </p>
-                  </>
-                ),
-              },
-              {
                 title: "A closed, sourced library, still in draft",
-                body: (
-                  <>
-                    <p>
-                      47 cards and 160 published sources: PubMed abstracts and pages of the American Academy of
-                      Dermatology. For each source, the excerpt actually downloaded is kept, and a script checks
-                      that the PubMed identifier resolves and that the title and year match. An unverified
-                      source is never used by the chatbot.
-                    </p>
-                    <p>
-                      The split says something about the subject: 23 cards "context matters", 16 "still
-                      researching", 5 "rooted", 3 "uprooted". Most claims are neither true nor false.
-                    </p>
-                    <p>
-                      Every card keeps the draft status until a dermatologist signs it. That is the main limit
-                      of the prototype, and it is written down as such.
-                    </p>
-                  </>
+                lead: "47 cards and 160 published sources. Every card stays a draft until a dermatologist signs it: that is the main limit of the prototype, and it is written down as such.",
+                figure: (
+                  <div className="space-y-6">
+                    <GttrVerdictSplit fr={false} />
+                    <GttrPlatformShots fr={false} />
+                  </div>
                 ),
-                figure: <GttrPlatformShots fr={false} />,
               },
               {
                 title: "Reliability measured, limits written down",
-                body: (
+                lead: "75 claims go through the real pipeline, and the site's \"Reliability\" panel displays the result of that run and nothing else.",
+                figure: (
                   <>
-                    <p>
-                      A set of 75 claims goes through the real pipeline, and the site's "Reliability" panel
-                      displays the result of that run and nothing else.
-                    </p>
-                    <p>
-                      Each reply is also read by a separate model, which checks that everything it states is in
-                      the cited card (61 of 61), and each citation is checked: it must belong to the card and
-                      have a verified excerpt (61 of 61).
-                    </p>
-                    <p>
-                      The test set covers five families: 57 claims covered by the library, written the way
-                      people post, 4 phrased the other way round to check that the verdict flips, 5 outside the
-                      library, 4 off topic and 5 warning signs. A perfect score on a set written by the authors
-                      of the cards is a regression check, not proof of generalisation: the logical next step is
-                      a set written by third parties.
-                    </p>
+                    <GttrScores fr={false} />
+                    <FigureNote icon={TriangleAlert}>
+                      A perfect score on a set written by the authors of the cards is a regression check, not proof of
+                      generalisation: the logical next step is a set written by third parties.
+                    </FigureNote>
                   </>
                 ),
-                figure: <GttrScores fr={false} />,
+              },
+            ]
+      }
+      hood={
+        fr
+          ? [
+              {
+                icon: Cpu,
+                title: "Deux modèles Claude se partagent le travail",
+                points: [
+                  "Un petit modèle, rapide, extrait l'affirmation\u00a0; un second rédige.",
+                  "Le second reçoit les trois meilleures fiches et dit laquelle traite vraiment l'affirmation, ou aucune.",
+                  "Si l'affirmation dit l'opposé de la fiche, c'est le code qui inverse le verdict.",
+                ],
               },
               {
+                icon: Search,
+                title: "Une recherche locale et exacte",
+                points: [
+                  "Embeddings all-MiniLM-L6-v2 exécutés en ONNX sur le serveur\u00a0: une image Docker d'environ 0,5\u00a0Go au lieu de 3.",
+                  "Vecteurs normalisés, produit scalaire, recherche exacte\u00a0: ni base vectorielle ni index approché à cette taille.",
+                  "La requête est l'affirmation extraite à l'étape 1, pas le commentaire brut et le bruit du langage des réseaux.",
+                ],
+              },
+              {
+                icon: MessagesSquare,
+                title: "Le chatbot, sur un second index",
+                points: [
+                  "Les extraits des 160 sources, en fenêtres de 110 mots avec 25 mots de recouvrement\u00a0: 501 passages.",
+                  "Le bonus dépend du type d'étude, et une même source ne fournit pas plus de deux passages.",
+                  "Seuls les contenus relus par les pairs ou issus de recommandations sont utilisés.",
+                ],
+              },
+              {
+                icon: CircleHelp,
+                title: "Savoir dire «\u00a0on ne sait pas\u00a0»",
+                points: [
+                  "Sous le seuil de proximité, appliqué à la similarité brute\u00a0: «\u00a0pas encore d'information validée\u00a0», jamais de réponse improvisée.",
+                  "Chute brutale ou par plaques, douleur ou cicatrices du cuir chevelu, enfant, chimiothérapie, grossesse\u00a0: jamais de verdict.",
+                  "Un seul message fixe, «\u00a0consultez un médecin\u00a0», repéré à la fois par le modèle et par des règles de mots-clés indépendantes.",
+                ],
+              },
+              {
+                icon: FileCheck2,
+                title: "Chaque source est vérifiée",
+                points: [
+                  "Des résumés PubMed et des pages de l'American Academy of Dermatology, avec l'extrait réellement téléchargé.",
+                  "Un script vérifie que l'identifiant PubMed existe, que le titre et l'année correspondent.",
+                  "Une source non vérifiée n'est jamais utilisée par le chatbot.",
+                ],
+              },
+              {
+                icon: ListChecks,
+                title: "Un jeu de test en cinq familles",
+                points: [
+                  "57 affirmations couvertes par la bibliothèque, écrites comme sur les réseaux, 4 formulées à l'envers, 5 hors bibliothèque, 4 hors sujet, 5 signaux d'alerte.",
+                  "Un modèle séparé vérifie que tout ce qu'une réponse affirme figure dans la fiche citée\u00a0: 61 sur 61.",
+                  "Chaque citation doit appartenir à la fiche et avoir un extrait vérifié\u00a0: 61 sur 61.",
+                ],
+              },
+              {
+                icon: Presentation,
+                title: "Tenir pendant une démonstration publique",
+                points: [
+                  "Devant un jury, rien ne doit dépendre du wifi ni d'une API\u00a0: les trois reels partent toujours en direct.",
+                  "Sans verdict au bout de 6 secondes, le résultat d'un vrai passage précédent est rejoué et signalé comme tel.",
+                  "Un conteneur derrière Traefik sur un serveur partagé, une image construite par GitHub Actions, 57 tests sans appel à un modèle.",
+                ],
+              },
+              {
+                icon: ShieldCheck,
+                title: "Un site public qui se protège",
+                points: [
+                  "Limite de débit par adresse, plafond de dépense par jour, longueur des questions bornée.",
+                  "Le journal garde l'affirmation normalisée, l'issue et la latence.",
+                  "Il ne garde jamais l'adresse IP ni le texte brut.",
+                ],
+              },
+            ]
+          : [
+              {
+                icon: Cpu,
+                title: "Two Claude models share the work",
+                points: [
+                  "A small, fast one extracts the claim; a second one writes.",
+                  "The second gets the top three cards and says which one really addresses the claim, or none.",
+                  "If the claim says the opposite of the card, code flips the verdict.",
+                ],
+              },
+              {
+                icon: Search,
+                title: "A local, exact search",
+                points: [
+                  "all-MiniLM-L6-v2 embeddings run in ONNX on the server: a Docker image of about 0.5\u00a0GB instead of 3.",
+                  "Normalised vectors, a dot product, an exact search: no vector database and no approximate index at this size.",
+                  "The query is the claim extracted in step 1, not the raw comment and the noise of social-media language.",
+                ],
+              },
+              {
+                icon: MessagesSquare,
+                title: "The chatbot, on a second index",
+                points: [
+                  "The excerpts of the 160 sources, in windows of 110 words with a 25-word overlap: 501 passages.",
+                  "The bonus depends on the study type, and one source gives at most two passages.",
+                  "Only peer-reviewed content or guidelines are used.",
+                ],
+              },
+              {
+                icon: CircleHelp,
+                title: "Knowing how to say \"we don't know\"",
+                points: [
+                  "Under the similarity threshold, applied to the raw similarity: \"no validated information yet\", never an improvised answer.",
+                  "Sudden or patchy loss, scalp pain or scarring, a child, chemotherapy, pregnancy: never a verdict.",
+                  "One fixed message, \"see a doctor\", caught both by the model and by independent keyword rules.",
+                ],
+              },
+              {
+                icon: FileCheck2,
+                title: "Every source is verified",
+                points: [
+                  "PubMed abstracts and pages of the American Academy of Dermatology, with the excerpt actually downloaded.",
+                  "A script checks that the PubMed identifier resolves and that the title and year match.",
+                  "An unverified source is never used by the chatbot.",
+                ],
+              },
+              {
+                icon: ListChecks,
+                title: "A test set in five families",
+                points: [
+                  "57 claims covered by the library, written the way people post, 4 phrased the other way round, 5 outside the library, 4 off topic, 5 warning signs.",
+                  "A separate model checks that everything a reply states is in the cited card: 61 of 61.",
+                  "Each citation must belong to the card and have a verified excerpt: 61 of 61.",
+                ],
+              },
+              {
+                icon: Presentation,
                 title: "Holding up during a public demo",
-                body: (
-                  <>
-                    <p>
-                      A demo in front of a jury must depend neither on the wifi nor on an API. The three reels
-                      always run live first; if no verdict has arrived after 6 seconds, the result of an earlier
-                      real run is replayed and labelled as such.
-                    </p>
-                    <p>
-                      A public site that calls a model protects itself: a rate limit per address, a daily
-                      spending cap, a bounded question length. The log keeps the normalised claim, the outcome
-                      and the latency, never the IP address or the raw text.
-                    </p>
-                    <p>
-                      On the operations side: one container behind Traefik on a shared server, an image built by
-                      GitHub Actions, and 57 tests that run without calling a model.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "In front of a jury, nothing may depend on the wifi or on an API: the three reels always run live first.",
+                  "With no verdict after 6 seconds, the result of an earlier real run is replayed and labelled as such.",
+                  "One container behind Traefik on a shared server, an image built by GitHub Actions, 57 tests that call no model.",
+                ],
+              },
+              {
+                icon: ShieldCheck,
+                title: "A public site that protects itself",
+                points: [
+                  "A rate limit per address, a daily spending cap, a bounded question length.",
+                  "The log keeps the normalised claim, the outcome and the latency.",
+                  "It never keeps the IP address or the raw text.",
+                ],
               },
             ]
       }

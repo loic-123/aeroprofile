@@ -1,9 +1,111 @@
+import {
+  Boxes,
+  CalendarCheck,
+  ClipboardList,
+  GitBranch,
+  Hand,
+  LayoutDashboard,
+  Link2,
+  Repeat,
+  Signature,
+  TriangleAlert,
+  Wrench,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
+import { TileGrid, type Tile } from "../components/portfolio/ProjectBlocks";
 import { BackofficeAttendance, BackofficeFlow, BackofficeTimeline } from "../components/portfolio/BackofficeFigures";
 
 interface Props {
   onBack: () => void;
+}
+
+/** What the problem is made of: small tasks, repeated for every student. */
+function problemTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: ClipboardList,
+          title: "À chaque inscription",
+          text: "Vérifier qu'il reste une place, préparer un contrat, envoyer les coordonnées de paiement, suivre le règlement, émettre la facture.",
+        },
+        {
+          icon: CalendarCheck,
+          title: "Chaque semaine",
+          text: "Faire l'appel, puis envoyer l'enregistrement aux absents.",
+        },
+        {
+          icon: Repeat,
+          title: "Pour chaque élève",
+          text: "Aucune de ces tâches n'est difficile. Répétées, elles prennent un temps considérable.",
+        },
+        {
+          icon: TriangleAlert,
+          title: "La moindre erreur se voit",
+          text: "Un contrat au mauvais nom, une place promise deux fois.",
+        },
+      ]
+    : [
+        {
+          icon: ClipboardList,
+          title: "For every enrolment",
+          text: "Check that a seat is left, prepare a contract, send the payment details, follow the payment, issue the invoice.",
+        },
+        {
+          icon: CalendarCheck,
+          title: "Every week",
+          text: "Take the register, then send the recording to those who were absent.",
+        },
+        {
+          icon: Repeat,
+          title: "For every student",
+          text: "None of these tasks is hard. Repeated, they take a considerable amount of time.",
+        },
+        {
+          icon: TriangleAlert,
+          title: "The slightest mistake shows",
+          text: "A contract in the wrong name, a seat promised twice.",
+        },
+      ];
+}
+
+/** What the rule "anything automatic stays doable by hand" gives. */
+function ruleTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: Hand,
+          title: "Les décisions restent humaines",
+          text: "Valider un dossier, pointer un paiement, corriger une présence.",
+        },
+        {
+          icon: LayoutDashboard,
+          title: "Un tableau de bord pour l'équipe",
+          text: "Il montre où en est chaque élève, signale ce qui attend, et embarque une visite guidée pour prendre l'outil en main.",
+        },
+        {
+          icon: Wrench,
+          title: "Facile à faire évoluer en pleine saison",
+          text: "Quand une nouveauté arrive, la saisie manuelle continue de fonctionner à côté.",
+        },
+      ]
+    : [
+        {
+          icon: Hand,
+          title: "The decisions stay human",
+          text: "Approving a file, ticking off a payment, correcting an attendance line.",
+        },
+        {
+          icon: LayoutDashboard,
+          title: "A dashboard for the team",
+          text: "It shows where each student stands, flags what is waiting, and ships with a guided tour to get started.",
+        },
+        {
+          icon: Wrench,
+          title: "Easy to change in the middle of a season",
+          text: "When something new arrives, manual entry keeps working alongside it.",
+        },
+      ];
 }
 
 /**
@@ -32,22 +134,37 @@ export function ProjectBackofficePage({ onBack }: Props) {
       tags={["n8n", "NocoDB", "JavaScript", "Zoom API", "Gmail API", "Google Docs", "Docker", "Traefik"]}
       tagline={
         fr
-          ? "Le système qui fait tourner les cours en direct d'AeroJeune : de l'inscription d'un élève à la vidéo envoyée aux absents, tout ce qui se répète est automatisé, et une personne valide ce qui compte. Les inscriptions sont traitées 97 % plus vite."
-          : "The system that runs AeroJeune's live classes: from a student's enrolment to the recording sent to absentees, everything repetitive is automated, and a person approves what matters. Enrolments are processed 97% faster."
+          ? "Le système qui fait tourner les cours en direct d'AeroJeune, de l'inscription d'un élève à la vidéo envoyée aux absents : ce qui se répète est automatisé, une personne valide ce qui compte."
+          : "The system that runs AeroJeune's live classes, from a student's enrolment to the recording sent to absentees: everything repetitive is automated, and a person approves what matters."
       }
       facts={
         fr
           ? [
               { label: "Rôle", value: "Conception et développement, du besoin à l'exploitation" },
-              { label: "Période", value: "Depuis décembre 2025, amélioré en continu" },
-              { label: "Contexte", value: "AeroJeune, l'entreprise que j'ai co-fondée en 2024, et une structure partenaire" },
-              { label: "État", value: "En production : plus de 150 élèves sur la saison 2026-2027" },
+              { label: "Période", value: "Depuis décembre 2025" },
+              { label: "Contexte", value: "AeroJeune, que j'ai co-fondée en 2024, et une structure partenaire" },
+              { label: "État", value: "En production" },
             ]
           : [
-              { label: "Role", value: "Design and development, from the need to day-to-day operation" },
-              { label: "Period", value: "Since December 2025, improved continuously" },
-              { label: "Context", value: "AeroJeune, the company I co-founded in 2024, and a partner organisation" },
-              { label: "Status", value: "In production: 150+ students in the 2026-2027 season" },
+              { label: "Role", value: "Design and development, from the need to operation" },
+              { label: "Period", value: "Since December 2025" },
+              { label: "Context", value: "AeroJeune, which I co-founded in 2024, and a partner organisation" },
+              { label: "Status", value: "In production" },
+            ]
+      }
+      stats={
+        fr
+          ? [
+              { value: "97 %", label: "plus vite pour traiter une inscription" },
+              { value: "150+", label: "élèves sur la saison 2026-2027" },
+              { value: "20+", label: "workflows n8n, chacun pour une seule tâche" },
+              { value: "220+", label: "commits en un an, pendant que les cours continuaient" },
+            ]
+          : [
+              { value: "97%", label: "faster to process an enrolment" },
+              { value: "150+", label: "students in the 2026-2027 season" },
+              { value: "20+", label: "n8n workflows, each doing one thing" },
+              { value: "220+", label: "commits in one year, while classes kept running" },
             ]
       }
       overview={
@@ -55,307 +172,129 @@ export function ProjectBackofficePage({ onBack }: Props) {
           ? [
               {
                 title: "Le problème",
-                body: (
-                  <>
-                    <p>
-                      AeroJeune prépare des collégiens et lycéens au BIA, le brevet d'initiation aéronautique, avec
-                      des cours en direct en visioconférence. Chaque saison, plus de 150 familles s'inscrivent, sur
-                      plusieurs créneaux par semaine.
-                    </p>
-                    <p>
-                      Une inscription, c'est une suite de petites tâches&nbsp;: vérifier qu'il reste une place,
-                      préparer un contrat, envoyer les coordonnées de paiement, suivre le règlement, émettre la
-                      facture. Puis, chaque semaine, faire l'appel et envoyer l'enregistrement aux absents.
-                    </p>
-                    <p>
-                      Aucune n'est difficile. Répétées pour chaque élève, elles prennent un temps considérable, et la
-                      moindre erreur se voit&nbsp;: un contrat au mauvais nom, une place promise deux fois.
-                    </p>
-                  </>
-                ),
+                lead: "AeroJeune prépare des collégiens et lycéens au BIA, le brevet d'initiation aéronautique, en visioconférence. Chaque saison, plus de 150 familles s'inscrivent, sur plusieurs créneaux par semaine.",
+                figure: <TileGrid tiles={problemTiles(true)} columns={4} />,
               },
               {
                 title: "La vie d'une inscription",
-                body: (
-                  <>
-                    <p>
-                      Le formulaire vérifie les places en temps réel&nbsp;: si le créneau est complet, la famille le
-                      sait tout de suite et passe en liste d'attente. Elle signe le contrat à l'écran.
-                    </p>
-                    <p>
-                      Le dossier est enregistré, numéroté, et un accusé de réception part aussitôt. Une personne le
-                      valide depuis le tableau de bord&nbsp;: c'est la seule étape qui demande un jugement.
-                    </p>
-                    <p>
-                      Le reste suit tout seul&nbsp;: le contrat en PDF, les coordonnées de paiement, une alerte quand
-                      un règlement tarde, la facture dès qu'il est pointé. Les inscriptions sont traitées 97&nbsp;%
-                      plus vite qu'avant.
-                    </p>
-                  </>
-                ),
+                lead: "Cinq temps, du formulaire à la facture. Valider le dossier est la seule étape qui demande un jugement ; le reste suit tout seul.",
                 figure: <BackofficeFlow fr />,
               },
               {
                 title: "Le système propose, une personne décide",
-                body: (
-                  <>
-                    <p>
-                      L'outil est utilisé au quotidien par des personnes dont ce n'est pas le métier d'administrer un
-                      logiciel. J'ai donc posé une règle dès le départ&nbsp;: tout ce qui est automatique doit rester
-                      faisable à la main.
-                    </p>
-                    <p>
-                      Valider un dossier, pointer un paiement, corriger une présence&nbsp;: ces décisions restent
-                      humaines. Le tableau de bord montre où en est chaque élève, signale ce qui attend, et embarque
-                      une visite guidée pour prendre l'outil en main.
-                    </p>
-                    <p>
-                      Cette règle rend aussi le système facile à faire évoluer en pleine saison&nbsp;: quand une
-                      nouveauté arrive, la saisie manuelle continue de fonctionner à côté.
-                    </p>
-                  </>
-                ),
+                lead: "Ceux qui s'en servent chaque jour n'ont pas pour métier d'administrer un logiciel. Ma règle dès le départ : tout ce qui est automatique doit rester faisable à la main.",
+                figure: <TileGrid tiles={ruleTiles(true)} />,
               },
               {
                 title: "Chaque semaine, les présences",
-                body: (
-                  <>
-                    <p>
-                      Les cours ont lieu sur Zoom. Le système lit qui était connecté, relie chaque participant à son
-                      dossier et prépare la feuille de présence.
-                    </p>
-                    <p>
-                      Un élève absent reçoit automatiquement l'enregistrement du cours, et le partage est retiré après
-                      le cours suivant.
-                    </p>
-                  </>
-                ),
+                lead: "Les cours ont lieu sur Zoom. Le système lit qui était connecté, relie chacun à son dossier et prépare la feuille ; l'absent reçoit l'enregistrement.",
                 figure: <BackofficeAttendance fr />,
               },
             ]
           : [
               {
                 title: "The problem",
-                body: (
-                  <>
-                    <p>
-                      AeroJeune prepares secondary-school students for the BIA, the French aviation initiation
-                      certificate, with live classes held by video call. Each season more than 150 families enrol,
-                      across several weekly time slots.
-                    </p>
-                    <p>
-                      An enrolment is a string of small tasks: check that a seat is left, prepare a contract, send the
-                      payment details, follow the payment, issue the invoice. Then, every week, take the register and
-                      send the recording to those who were absent.
-                    </p>
-                    <p>
-                      None of them is hard. Repeated for every student, they take a considerable amount of time, and
-                      the slightest mistake shows: a contract in the wrong name, a seat promised twice.
-                    </p>
-                  </>
-                ),
+                lead: "AeroJeune prepares secondary-school students for the BIA, the French aviation initiation certificate, by video call. Each season more than 150 families enrol, across several weekly time slots.",
+                figure: <TileGrid tiles={problemTiles(false)} columns={4} />,
               },
               {
                 title: "The life of an enrolment",
-                body: (
-                  <>
-                    <p>
-                      The form checks the seats in real time: if the slot is full, the family knows at once and joins
-                      the waiting list. They sign the contract on screen.
-                    </p>
-                    <p>
-                      The file is recorded and numbered, and an acknowledgement leaves immediately. A person approves
-                      it from the dashboard: it is the only step that calls for judgement.
-                    </p>
-                    <p>
-                      The rest follows by itself: the PDF contract, the payment details, an alert when a payment is
-                      late, the invoice as soon as it is ticked off. Enrolments are processed 97% faster than before.
-                    </p>
-                  </>
-                ),
+                lead: "Five beats, from the form to the invoice. Approving the file is the only step that calls for judgement; the rest follows by itself.",
                 figure: <BackofficeFlow fr={false} />,
               },
               {
                 title: "The system suggests, a person decides",
-                body: (
-                  <>
-                    <p>
-                      The tool is used every day by people whose job is not to administer software. So I set one rule
-                      from the start: anything automatic must remain doable by hand.
-                    </p>
-                    <p>
-                      Approving a file, ticking off a payment, correcting an attendance line: these decisions stay
-                      human. The dashboard shows where each student stands, flags what is waiting, and ships with a
-                      guided tour to get started.
-                    </p>
-                    <p>
-                      That rule also makes the system easy to change in the middle of a season: when something new
-                      arrives, manual entry keeps working alongside it.
-                    </p>
-                  </>
-                ),
+                lead: "The people who use it every day do not administer software for a living. My rule from the start: anything automatic must remain doable by hand.",
+                figure: <TileGrid tiles={ruleTiles(false)} />,
               },
               {
                 title: "Every week, attendance",
-                body: (
-                  <>
-                    <p>
-                      Classes take place on Zoom. The system reads who was connected, ties each participant to their
-                      file and prepares the register.
-                    </p>
-                    <p>
-                      A student who was absent automatically receives the recording of the class, and the share is
-                      withdrawn after the next class.
-                    </p>
-                  </>
-                ),
+                lead: "Classes take place on Zoom. The system reads who was connected, ties each participant to their file and prepares the register; absentees get the recording.",
                 figure: <BackofficeAttendance fr={false} />,
               },
             ]
       }
-      technical={
+      technicalLead={
+        fr
+          ? "Quatre choix techniques, des briques aux mises en ligne."
+          : "Four technical choices, from the building blocks to the releases."
+      }
+      hood={
         fr
           ? [
               {
+                icon: Boxes,
                 title: "Trois briques, sur notre propre serveur",
-                body: (
-                  <>
-                    <p>
-                      n8n orchestre plus de vingt workflows. Chacun fait une seule chose (enregistrer une inscription,
-                      générer un contrat, pointer un paiement) et expose une adresse que le formulaire ou le tableau de
-                      bord appelle.
-                    </p>
-                    <p>
-                      La base est NocoDB. Le projet a démarré sur Airtable, puis a été migré vers cette base
-                      auto-hébergée&nbsp;: les dossiers des élèves sont sur notre propre serveur.
-                    </p>
-                    <p>
-                      Le tableau de bord est une page web sans framework, en un seul fichier&nbsp;: simple à
-                      sauvegarder, simple à remettre en place.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "n8n : plus de vingt workflows, chacun pour une seule tâche, appelés par le formulaire ou le tableau de bord.",
+                  "NocoDB : démarré sur Airtable, puis migré vers cette base auto-hébergée. Les dossiers des élèves sont sur notre serveur.",
+                  "Le tableau de bord : une page web sans framework, en un seul fichier, simple à sauvegarder et à remettre en place.",
+                ],
               },
               {
+                icon: Link2,
                 title: "Relier un participant Zoom au bon élève",
-                body: (
-                  <>
-                    <p>
-                      Sur Zoom, le nom affiché est libre&nbsp;: un prénom, un surnom, le compte d'un parent. S'en
-                      servir pour faire l'appel, c'est se tromper d'élève tôt ou tard.
-                    </p>
-                    <p>
-                      Le système n'apparie donc que par adresse mail, celle que Zoom connaît grâce au lien
-                      d'inscription au cours. Chaque adresse est unique&nbsp;: l'appariement est sans ambiguïté.
-                    </p>
-                    <p>
-                      Les entrées et sorties arrivent en direct, signées par Zoom&nbsp;: la signature est vérifiée et
-                      les doublons écartés. Une coupure de moins de deux minutes n'est pas comptée comme un départ.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "Sur Zoom, le nom affiché est libre : un prénom, un surnom, le compte d'un parent.",
+                  "L'appariement se fait donc par adresse mail, unique, connue par le lien d'inscription au cours.",
+                  "Entrées et sorties arrivent en direct, signées par Zoom : signature vérifiée, doublons écartés, coupure de moins de deux minutes non comptée comme un départ.",
+                ],
               },
               {
+                icon: Signature,
                 title: "Une signature qui laisse une trace",
-                body: (
-                  <>
-                    <p>
-                      La famille signe le contrat à l'écran. La signature est conservée avec l'adresse IP et
-                      l'horodatage, pour pouvoir établir qui a signé et quand.
-                    </p>
-                    <p>
-                      Chaque contrat porte un numéro unique, calculé à l'enregistrement à partir de la structure, de
-                      l'année, du rang d'arrivée et du créneau.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "La famille signe le contrat à l'écran.",
+                  "La signature est conservée avec l'adresse IP et l'horodatage, pour établir qui a signé et quand.",
+                  "Chaque contrat porte un numéro unique, calculé à partir de la structure, de l'année, du rang d'arrivée et du créneau.",
+                ],
               },
               {
+                icon: GitBranch,
                 title: "Faire évoluer un système qui tourne",
-                body: (
-                  <>
-                    <p>
-                      En un an&nbsp;: plus de 220 commits et plus de 150 versions du tableau de bord, pendant que les
-                      cours continuaient.
-                    </p>
-                    <p>
-                      Chaque workflow est versionné, et les mises en ligne sont précédées d'une sauvegarde qui permet
-                      de revenir en arrière. Les parties sensibles (relevé Zoom, envoi des vidéos, retrait des
-                      partages) ont leurs tests automatisés.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "En un an : plus de 220 commits et plus de 150 versions du tableau de bord, pendant que les cours continuaient.",
+                  "Chaque workflow est versionné ; une sauvegarde précède chaque mise en ligne et permet de revenir en arrière.",
+                  "Tests automatisés sur les parties sensibles : relevé Zoom, envoi des vidéos, retrait des partages.",
+                ],
               },
             ]
           : [
               {
+                icon: Boxes,
                 title: "Three building blocks, on our own server",
-                body: (
-                  <>
-                    <p>
-                      n8n orchestrates more than twenty workflows. Each does one thing (record an enrolment, generate
-                      a contract, tick off a payment) and exposes an address that the form or the dashboard calls.
-                    </p>
-                    <p>
-                      The database is NocoDB. The project started on Airtable, then moved to this self-hosted
-                      database: the student files sit on our own server.
-                    </p>
-                    <p>
-                      The dashboard is a web page without a framework, in a single file: simple to back up, simple to
-                      put back in place.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "n8n: more than twenty workflows, each doing one thing, called by the form or the dashboard.",
+                  "NocoDB: started on Airtable, then moved to this self-hosted database. The student files sit on our server.",
+                  "The dashboard: a web page without a framework, in a single file, simple to back up and to put back in place.",
+                ],
               },
               {
+                icon: Link2,
                 title: "Tying a Zoom participant to the right student",
-                body: (
-                  <>
-                    <p>
-                      On Zoom, the display name is free text: a first name, a nickname, a parent's account. Using it
-                      to take the register means picking the wrong student sooner or later.
-                    </p>
-                    <p>
-                      So the system only matches by email address, the one Zoom knows through the registration link
-                      of the class. Every address is unique: the match is unambiguous.
-                    </p>
-                    <p>
-                      Joins and leaves arrive live, signed by Zoom: the signature is verified and duplicates are
-                      dropped. A dropout of less than two minutes does not count as leaving.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "On Zoom the display name is free text: a first name, a nickname, a parent's account.",
+                  "So the match is made by email address, unique, known through the registration link of the class.",
+                  "Joins and leaves arrive live, signed by Zoom: signature verified, duplicates dropped, a dropout of less than two minutes not counted as leaving.",
+                ],
               },
               {
+                icon: Signature,
                 title: "A signature that leaves a trace",
-                body: (
-                  <>
-                    <p>
-                      The family signs the contract on screen. The signature is kept with the IP address and the
-                      timestamp, so that who signed and when can be established.
-                    </p>
-                    <p>
-                      Every contract carries a unique number, computed when the file is recorded from the
-                      organisation, the year, the order of arrival and the time slot.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "The family signs the contract on screen.",
+                  "The signature is kept with the IP address and the timestamp, to establish who signed and when.",
+                  "Every contract carries a unique number, computed from the organisation, the year, the order of arrival and the time slot.",
+                ],
               },
               {
+                icon: GitBranch,
                 title: "Changing a system while it runs",
-                body: (
-                  <>
-                    <p>
-                      In one year: more than 220 commits and more than 150 versions of the dashboard, while classes
-                      kept running.
-                    </p>
-                    <p>
-                      Every workflow is versioned, and releases are preceded by a backup that makes it possible to
-                      roll back. The sensitive parts (Zoom attendance, sending recordings, withdrawing shares) have
-                      their automated tests.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "In one year: more than 220 commits and more than 150 versions of the dashboard, while classes kept running.",
+                  "Every workflow is versioned; a backup precedes each release and makes it possible to roll back.",
+                  "Automated tests on the sensitive parts: Zoom attendance, sending recordings, withdrawing shares.",
+                ],
               },
             ]
       }

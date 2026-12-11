@@ -1,13 +1,269 @@
-import { ProjectPage } from "../components/portfolio/ProjectPage";
-import { TaxAccent } from "../components/portfolio/accents";
+import {
+  CalendarClock,
+  Compass,
+  FlaskConical,
+  GitCompareArrows,
+  Languages,
+  LayoutDashboard,
+  Lightbulb,
+  ListChecks,
+  MessagesSquare,
+  MousePointerClick,
+  Plus,
+  Receipt,
+  Signpost,
+  SlidersHorizontal,
+  Smartphone,
+  TestTube,
+  type LucideIcon,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { ProjectPage } from "../components/portfolio/ProjectPage";
+import { Sheet, StepLine, TileGrid, type Tile } from "../components/portfolio/ProjectBlocks";
+import { Block, HArrow, VArrow, Zone } from "../components/portfolio/McpDiagrams";
+import { TaxAccent } from "../components/portfolio/accents";
 
 interface Props {
   onBack: () => void;
 }
 
+// ── The 60% trap ───────────────────────────────────────────────────────────
+
+const TRAP = {
+  fr: {
+    axis: "Revenu",
+    from: "100 000 £",
+    to: "125 140 £",
+    rate: "60 %",
+    rateNote: "taux marginal effectif",
+    why: "L'abattement personnel disparaît progressivement.",
+    also: "S'y ajoutent",
+    others: ["La reprise des allocations familiales", "Le remboursement des prêts étudiants", "Les plafonds de cotisation retraite"],
+    caption: "Autant de seuils qui se cumulent et que la plupart des concernés ne voient pas venir.",
+  },
+  en: {
+    axis: "Income",
+    from: "£100,000",
+    to: "£125,140",
+    rate: "60%",
+    rateNote: "effective marginal rate",
+    why: "The personal allowance tapers away.",
+    also: "On top come",
+    others: ["The Child Benefit clawback", "Student loan repayments", "Pension allowance limits"],
+    caption: "Thresholds that compound and that most of the people affected do not see coming.",
+  },
+};
+
+const BAND = "grid grid-cols-[1fr_4fr_1fr] gap-1.5 sm:grid-cols-[2fr_3fr_2fr]";
+
+/** The band of income where the effective marginal rate reaches 60%. */
+function TaxTrap({ fr }: { fr: boolean }) {
+  const c = TRAP[fr ? "fr" : "en"];
+  return (
+    <Sheet caption={c.caption}>
+      <div className="mx-auto max-w-[980px]">
+        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{c.axis}</p>
+        <div className={`mt-3 ${BAND}`}>
+          <div aria-hidden className="rounded-l-xl border border-border-strong/70 bg-panel" />
+          <div className="rounded-md border border-primary/60 bg-primary/10 px-3 py-5 text-center">
+            <p className="font-display text-4xl tracking-tight text-primary md:text-5xl">{c.rate}</p>
+            <p className="mt-1 text-[13px] leading-snug text-muted-strong">{c.rateNote}</p>
+          </div>
+          <div aria-hidden className="rounded-r-xl border border-border-strong/70 bg-panel" />
+        </div>
+        <div className={`mt-2 ${BAND}`}>
+          <span />
+          <p className="flex justify-between font-mono text-[11px] text-muted-strong sm:text-xs">
+            <span>{c.from}</span>
+            <span>{c.to}</span>
+          </p>
+          <span />
+        </div>
+        <p className="mt-4 text-center text-[15px] font-medium leading-snug text-text">{c.why}</p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border-strong/50 pt-5">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">{c.also}</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {c.others.map((o) => (
+              <li key={o} className="flex items-center gap-2 text-sm text-muted-strong">
+                <Plus size={14} strokeWidth={2.5} aria-hidden className="shrink-0 text-primary" />
+                {o}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
+/** Why a tool: the usual help comes late, and the idea we started from. */
+function ideaTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: Receipt,
+          title: "Un comptable coûte cher",
+          text: "Et il intervient après coup.",
+        },
+        {
+          icon: Lightbulb,
+          title: "L'idée de départ",
+          text: "Un outil qui montre ces seuils à l'avance et permet de simuler une décision (prime, versement retraite, salary sacrifice) avant de la prendre.",
+        },
+      ]
+    : [
+        {
+          icon: Receipt,
+          title: "An accountant is expensive",
+          text: "And works after the fact.",
+        },
+        {
+          icon: Lightbulb,
+          title: "The starting idea",
+          text: "A tool that shows these thresholds ahead of time and lets you simulate a decision (bonus, pension contribution, salary sacrifice) before making it.",
+        },
+      ];
+}
+
+// ── The sprint, and the test that rejected the core assumption ─────────────
+
+const SPRINT = {
+  fr: {
+    steps: [
+      { title: "Sept hypothèses critiques", text: "Listées d'abord, avec trois expériences pour les attaquer." },
+      {
+        title: "L'hypothèse centrale est réfutée",
+        text: "« La fiscalité est la première source de stress financier de cette population. »",
+      },
+      { title: "Le pivot", text: "La fiscalité reste le point d'entrée, mais le produit devient une vue d'ensemble des finances." },
+      {
+        title: "Sept entretiens",
+        text: "Menés selon la méthode du Mom Test. Fonctionnalité la plus attendue : le simulateur de scénarios.",
+      },
+      { title: "Une page d'accueil de test", text: "52 inscriptions, sans acquisition payante." },
+    ],
+    test: "Le test de l'hypothèse centrale",
+    posts: { title: "5 077 posts", note: "Collectés sur deux communautés Reddit." },
+    classified: "classés de deux façons",
+    keywords: { title: "Mots-clés : 28,7 %", note: "Transparent mais rigide." },
+    model: { title: "Modèle de langage : 29,0 %", note: "Plus nuancé." },
+    threshold: "face au seuil de 50 %",
+    verdict: { title: "Hypothèse réfutée", note: "Loin du seuil que nous nous étions fixé." },
+    caption:
+      "Les pourcentages donnent la part des posts dont la fiscalité est la préoccupation principale, sur la communauté la plus ciblée (2 095 posts).",
+  },
+  en: {
+    steps: [
+      { title: "Seven critical assumptions", text: "Listed first, with three experiments set up against them." },
+      {
+        title: "The core assumption is rejected",
+        text: "\"Tax is this population's first source of financial stress.\"",
+      },
+      { title: "The pivot", text: "Tax remains the entry point, but the product becomes a holistic view of one's finances." },
+      {
+        title: "Seven interviews",
+        text: "Run with the Mom Test method. Most wanted feature: the scenario simulator.",
+      },
+      { title: "A test landing page", text: "52 sign-ups, with zero paid acquisition." },
+    ],
+    test: "The test of the core assumption",
+    posts: { title: "5,077 posts", note: "Collected from two Reddit communities." },
+    classified: "classified two ways",
+    keywords: { title: "Keywords: 28.7%", note: "Transparent but rigid." },
+    model: { title: "Language model: 29.0%", note: "More nuanced." },
+    threshold: "against the 50% threshold",
+    verdict: { title: "Assumption rejected", note: "Far from the threshold we had set ourselves." },
+    caption:
+      "The percentages give the share of posts where tax is the primary concern, on the most targeted community (2,095 posts).",
+  },
+};
+
+const SPRINT_ICON: LucideIcon[] = [ListChecks, FlaskConical, Signpost, MessagesSquare, MousePointerClick];
+const SMALL_LABEL = "py-1.5 text-center text-[13px] text-muted-strong lg:hidden";
+
+/** The five beats of the sprint, then the data test behind the second one. */
+function SprintPath({ fr }: { fr: boolean }) {
+  const c = SPRINT[fr ? "fr" : "en"];
+  return (
+    <Sheet caption={c.caption}>
+      <StepLine
+        steps={c.steps.map((s, i) => ({
+          icon: SPRINT_ICON[i],
+          title: s.title,
+          text: s.text,
+        }))}
+      />
+      <Zone label={c.test} className="mt-9 px-4 pb-4 pt-10 sm:px-5 sm:pb-5">
+        <div className="grid lg:grid-cols-[1fr_170px_1fr_170px_1fr] lg:items-center">
+          <Block title={c.posts.title} note={c.posts.note} />
+          <HArrow label={c.classified} className="px-3 max-lg:hidden" />
+          <VArrow className="h-9 lg:hidden" />
+          <p className={SMALL_LABEL}>{c.classified}</p>
+          <div className="grid gap-2.5">
+            <Block title={c.keywords.title} note={c.keywords.note} />
+            <Block title={c.model.title} note={c.model.note} />
+          </div>
+          <HArrow label={c.threshold} className="px-3 max-lg:hidden" />
+          <VArrow className="h-9 lg:hidden" />
+          <p className={SMALL_LABEL}>{c.threshold}</p>
+          <Block tone="claude" title={c.verdict.title} note={c.verdict.note} className="py-5" />
+        </div>
+      </Zone>
+    </Sheet>
+  );
+}
+
+/** The four building blocks of the product. */
+function productTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: Languages,
+          title: "Traducteur de politique fiscale",
+          text: "Taux effectifs personnalisés et seuils franchis.",
+        },
+        {
+          icon: SlidersHorizontal,
+          title: "Simulateur de scénarios",
+          text: "Simuler une décision avant de la prendre.",
+        },
+        {
+          icon: CalendarClock,
+          title: "Calendrier",
+          text: "Les échéances et les zones à risque.",
+        },
+        {
+          icon: LayoutDashboard,
+          title: "Vue d'ensemble",
+          text: "Revenus, retraite, abattements et prestations réunis.",
+        },
+      ]
+    : [
+        {
+          icon: Languages,
+          title: "Policy translator",
+          text: "Personalised effective rates and thresholds crossed.",
+        },
+        {
+          icon: SlidersHorizontal,
+          title: "Scenario simulator",
+          text: "Simulate a decision before making it.",
+        },
+        {
+          icon: CalendarClock,
+          title: "Calendar",
+          text: "Deadlines and danger zones.",
+        },
+        {
+          icon: LayoutDashboard,
+          title: "Holistic view",
+          text: "Income, pension, allowances and benefits brought together.",
+        },
+      ];
+}
+
 /**
- * Dedicated project page for NUMMUS (aeroprofile.cc/projets/nummus).
+ * Dedicated project page for NUMMUS (/projets/nummus).
  * A product sprint at Imperial College London (AI Ventures), team of five.
  * Shown for the product-discovery work: assumptions, a data-driven test that
  * rejected the core one, the pivot, then the MVP. Repo is private; the MVP
@@ -30,22 +286,41 @@ export function ProjectNummusPage({ onBack }: Props) {
       tags={["React", "TypeScript", "Vite", "Python", "Claude (NLP)", "Product discovery", "Mom Test"]}
       tagline={
         fr
-          ? "Une plateforme d'intelligence fiscale pour les salariés britanniques qui gagnent entre 80 000 et 125 000 £, piégés par un taux marginal effectif de 60 %. Un sprint produit complet : hypothèses critiques, validation par la donnée, pivot, puis MVP."
-          : "A tax-intelligence platform for UK professionals earning £80k to £125k, caught in a 60% effective marginal rate. A full product sprint: critical assumptions, data-driven validation, a pivot, then an MVP."
+          ? "Une plateforme d'intelligence fiscale pour les salariés britanniques qui gagnent entre 80 000 et 125 000 £, piégés par un taux marginal effectif de 60 %."
+          : "A tax-intelligence platform for UK professionals earning £80k to £125k, caught in a 60% effective marginal rate."
       }
       facts={
         fr
           ? [
-              { label: "Rôle", value: "Développement du MVP et des analyses de validation, en équipe de 5" },
+              { label: "Rôle", value: "MVP et analyses de validation, en équipe de 5" },
               { label: "Période", value: "Février à avril 2026" },
               { label: "Contexte", value: "AI Ventures Product Sprint, Imperial College London" },
-              { label: "Traction", value: "52 inscrits en liste d'attente, sans acquisition payante" },
             ]
           : [
-              { label: "Role", value: "Built the MVP and the validation analyses, in a team of 5" },
+              { label: "Role", value: "MVP and validation analyses, in a team of 5" },
               { label: "Period", value: "February to April 2026" },
               { label: "Context", value: "AI Ventures Product Sprint, Imperial College London" },
-              { label: "Traction", value: "52 waitlist sign-ups, zero paid acquisition" },
+            ]
+      }
+      stats={
+        fr
+          ? [
+              { value: "5 077", label: "posts Reddit collectés et classés de deux façons" },
+              {
+                value: "29,0 %",
+                label: "des posts où la fiscalité est la préoccupation principale. Seuil fixé\u00a0: 50\u00a0%",
+              },
+              { value: "7", label: "entretiens menés selon la méthode du Mom Test" },
+              { value: "52", label: "inscrits en liste d'attente, sans acquisition payante" },
+            ]
+          : [
+              { value: "5,077", label: "Reddit posts collected and classified two ways" },
+              {
+                value: "29.0%",
+                label: "of posts with tax as the primary concern. Threshold set: 50%",
+              },
+              { value: "7", label: "interviews run with the Mom Test method" },
+              { value: "52", label: "waitlist sign-ups, zero paid acquisition" },
             ]
       }
       shotsHeading={fr ? "Aperçu du MVP" : "MVP preview"}
@@ -66,188 +341,126 @@ export function ProjectNummusPage({ onBack }: Props) {
         fr
           ? [
               {
-                title: "Le problème",
-                body: (
-                  <>
-                    <p>
-                      Au Royaume-Uni, entre 100 000 et 125 140 £ de revenu, l'abattement personnel disparaît
-                      progressivement : le taux marginal effectif atteint 60 %. S'y ajoutent la reprise des
-                      allocations familiales, le remboursement des prêts étudiants et les plafonds de
-                      cotisation retraite, autant de seuils qui se cumulent et que la plupart des concernés
-                      ne voient pas venir.
-                    </p>
-                    <p>
-                      Un comptable coûte cher et intervient après coup. L'idée de départ : un outil qui montre
-                      ces seuils à l'avance et permet de simuler une décision (prime, versement retraite,
-                      salary sacrifice) avant de la prendre.
-                    </p>
-                  </>
+                title: "Le piège fiscal des 60 %",
+                lead: "Au Royaume-Uni, l'abattement personnel disparaît progressivement entre 100 000 et 125 140 £ de revenu : le taux marginal effectif y atteint 60 %.",
+                figure: (
+                  <div className="space-y-3 md:space-y-4">
+                    <TaxTrap fr />
+                    <TileGrid tiles={ideaTiles(true)} columns={2} />
+                  </div>
                 ),
               },
               {
-                title: "La démarche : tester avant de construire",
-                body: (
-                  <>
-                    <p>
-                      Nous avons listé sept hypothèses critiques et monté trois expériences pour les
-                      attaquer. La plus instructive portait sur l'hypothèse centrale : « la fiscalité est la
-                      première source de stress financier de cette population ».
-                    </p>
-                    <p>
-                      Pour la tester, nous avons collecté 5 077 posts sur deux communautés Reddit et classé chacun
-                      de deux façons : par mots-clés, transparent mais rigide, et par un modèle de langage,
-                      plus nuancé. Sur la communauté la plus ciblée (2 095 posts), la fiscalité ressort comme
-                      préoccupation principale dans 28,7 % des cas avec les mots-clés et 29,0 % avec le
-                      modèle, loin du seuil de 50 % que nous nous étions fixé. Hypothèse réfutée.
-                    </p>
-                    <p>
-                      D'où le pivot : la fiscalité reste le point d'entrée, mais le produit devient une vue
-                      d'ensemble des finances. Sept entretiens menés selon la méthode du Mom Test ont ensuite
-                      désigné le simulateur de scénarios comme fonctionnalité la plus attendue, et une page
-                      d'accueil de test a recueilli 52 inscriptions sans acquisition payante.
-                    </p>
-                  </>
-                ),
+                title: "Tester avant de construire",
+                lead: "Sept hypothèses critiques, trois expériences. La plus instructive a réfuté l'hypothèse centrale, d'où le pivot.",
+                figure: <SprintPath fr />,
               },
               {
-                title: "Le produit",
-                body: (
-                  <>
-                    <p>
-                      Quatre briques : un traducteur de politique fiscale (taux effectifs personnalisés et
-                      seuils franchis), un simulateur de scénarios, un calendrier des échéances et des zones
-                      à risque, et une vue d'ensemble qui réunit revenus, retraite, abattements et
-                      prestations.
-                    </p>
-                  </>
-                ),
+                title: "Le produit, en quatre briques",
+                lead: "De la traduction de la politique fiscale à la vue d'ensemble des finances.",
+                figure: <TileGrid tiles={productTiles(true)} columns={4} />,
               },
             ]
           : [
               {
-                title: "The problem",
-                body: (
-                  <>
-                    <p>
-                      In the UK, between £100,000 and £125,140 of income, the personal allowance tapers away:
-                      the effective marginal rate reaches 60%. On top come the Child Benefit clawback, student
-                      loan repayments and pension allowance limits, thresholds that compound and that most of
-                      the people affected do not see coming.
-                    </p>
-                    <p>
-                      An accountant is expensive and works after the fact. The starting idea: a tool that
-                      shows these thresholds ahead of time and lets you simulate a decision (bonus, pension
-                      contribution, salary sacrifice) before making it.
-                    </p>
-                  </>
+                title: "The 60% tax trap",
+                lead: "In the UK, the personal allowance tapers away between £100,000 and £125,140 of income: the effective marginal rate reaches 60% there.",
+                figure: (
+                  <div className="space-y-3 md:space-y-4">
+                    <TaxTrap fr={false} />
+                    <TileGrid tiles={ideaTiles(false)} columns={2} />
+                  </div>
                 ),
               },
               {
-                title: "The approach: test before building",
-                body: (
-                  <>
-                    <p>
-                      We listed seven critical assumptions and set up three experiments against them. The most
-                      instructive one targeted the core assumption: "tax is this population's first source of
-                      financial stress".
-                    </p>
-                    <p>
-                      To test it, we collected 5,077 posts from two Reddit communities and classified each one
-                      two ways: by keywords, transparent but rigid, and with a language model, more nuanced.
-                      On the most targeted community (2,095 posts), tax comes out as the primary concern in
-                      28.7% of cases with keywords and 29.0% with the model, far from the 50% threshold we had
-                      set ourselves. Assumption rejected.
-                    </p>
-                    <p>
-                      Hence the pivot: tax remains the entry point, but the product becomes a holistic view of
-                      one's finances. Seven interviews run with the Mom Test method then singled out the
-                      scenario simulator as the most wanted feature, and a test landing page collected 52
-                      sign-ups with zero paid acquisition.
-                    </p>
-                  </>
-                ),
+                title: "Test before building",
+                lead: "Seven critical assumptions, three experiments. The most instructive one rejected the core assumption, hence the pivot.",
+                figure: <SprintPath fr={false} />,
               },
               {
-                title: "The product",
-                body: (
-                  <>
-                    <p>
-                      Four building blocks: a policy translator (personalised effective rates and thresholds
-                      crossed), a scenario simulator, a calendar of deadlines and danger zones, and a holistic
-                      view that brings together income, pension, allowances and benefits.
-                    </p>
-                  </>
-                ),
+                title: "The product, in four building blocks",
+                lead: "From translating tax policy to a holistic view of one's finances.",
+                figure: <TileGrid tiles={productTiles(false)} columns={4} />,
               },
             ]
       }
-      technical={
+      technicalLead={
+        fr ? "Ce que vaut la preuve, et de quoi le MVP est fait." : "What the evidence is worth, and what the MVP is made of."
+      }
+      hood={
         fr
           ? [
               {
+                icon: GitCompareArrows,
                 title: "Deux classifieurs pour une même question",
-                body: (
-                  <>
-                    <p>
-                      Classer chaque post par deux méthodes indépendantes sert de garde-fou : si les
-                      mots-clés et le modèle de langage divergent fortement, le résultat dépend de l'outil et
-                      ne prouve rien. Ici les deux convergent à 0,3 point près, ce qui rend la conclusion
-                      robuste au choix de la méthode.
-                    </p>
-                    <p>
-                      Elle reste une preuve directionnelle, et le rapport le dit : un échantillon Reddit est
-                      auto-sélectionné et plus engagé financièrement que la moyenne. C'est pourquoi il a été
-                      croisé avec des entretiens plutôt que lu seul.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "Deux méthodes indépendantes servent de garde-fou.",
+                  "Si mots-clés et modèle de langage divergent fortement, le résultat dépend de l'outil et ne prouve rien.",
+                  "Ici, ils convergent à 0,3 point près : la conclusion est robuste au choix de la méthode.",
+                ],
               },
               {
+                icon: Compass,
+                title: "Une preuve directionnelle, et le rapport le dit",
+                points: [
+                  "Un échantillon Reddit est auto-sélectionné.",
+                  "Il est plus engagé financièrement que la moyenne.",
+                  "C'est pourquoi il a été croisé avec des entretiens plutôt que lu seul.",
+                ],
+              },
+              {
+                icon: Smartphone,
                 title: "Un MVP pour apprendre, pas pour impressionner",
-                body: (
-                  <>
-                    <p>
-                      Le MVP est une application React et TypeScript (Vite, Tailwind, Framer Motion) avec un
-                      tableau de bord, un optimiseur fiscal, le calendrier des échéances et un panneau de
-                      discussion, empaquetée dans une coquille iOS avec Capacitor. Cinq variantes de page
-                      d'accueil ont servi au test de marché, à côté de scripts d'analyse pour le sondage, la
-                      comparaison de modèles et un test de prix.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "Une application React et TypeScript (Vite, Tailwind, Framer Motion).",
+                  "Tableau de bord, optimiseur fiscal, calendrier des échéances et panneau de discussion.",
+                  "Empaquetée dans une coquille iOS avec Capacitor.",
+                ],
+              },
+              {
+                icon: TestTube,
+                title: "Autour du MVP, le test de marché",
+                points: [
+                  "Cinq variantes de page d'accueil ont servi au test de marché.",
+                  "Des scripts d'analyse pour le sondage, la comparaison de modèles et un test de prix.",
+                ],
               },
             ]
           : [
               {
+                icon: GitCompareArrows,
                 title: "Two classifiers for one question",
-                body: (
-                  <>
-                    <p>
-                      Classifying every post with two independent methods acts as a safeguard: if keywords and
-                      the language model diverge sharply, the result depends on the tool and proves nothing.
-                      Here the two agree to within 0.3 points, which makes the conclusion robust to the choice
-                      of method.
-                    </p>
-                    <p>
-                      It remains directional evidence, and the report says so: a Reddit sample is
-                      self-selected and more financially engaged than average. That is why it was
-                      cross-checked with interviews rather than read on its own.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "Two independent methods act as a safeguard.",
+                  "If keywords and the language model diverge sharply, the result depends on the tool and proves nothing.",
+                  "Here they agree to within 0.3 points: the conclusion is robust to the choice of method.",
+                ],
               },
               {
+                icon: Compass,
+                title: "Directional evidence, and the report says so",
+                points: [
+                  "A Reddit sample is self-selected.",
+                  "It is more financially engaged than average.",
+                  "That is why it was cross-checked with interviews rather than read on its own.",
+                ],
+              },
+              {
+                icon: Smartphone,
                 title: "An MVP built to learn, not to impress",
-                body: (
-                  <>
-                    <p>
-                      The MVP is a React and TypeScript app (Vite, Tailwind, Framer Motion) with a dashboard,
-                      a tax optimiser, the deadline calendar and a chat panel, wrapped in an iOS shell with
-                      Capacitor. Five landing-page variants served the market test, alongside analysis
-                      scripts for the survey, a model comparison and a pricing test.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "A React and TypeScript app (Vite, Tailwind, Framer Motion).",
+                  "A dashboard, a tax optimiser, the deadline calendar and a chat panel.",
+                  "Wrapped in an iOS shell with Capacitor.",
+                ],
+              },
+              {
+                icon: TestTube,
+                title: "Around the MVP, the market test",
+                points: [
+                  "Five landing-page variants served the market test.",
+                  "Analysis scripts for the survey, a model comparison and a pricing test.",
+                ],
               },
             ]
       }

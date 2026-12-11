@@ -1,15 +1,248 @@
-import { ProjectPage } from "../components/portfolio/ProjectPage";
+import {
+  Activity,
+  AudioWaveform,
+  BadgeCheck,
+  BookOpen,
+  CalendarClock,
+  CircleHelp,
+  Container,
+  EyeOff,
+  Hash,
+  HeartPulse,
+  Layers,
+  Library,
+  ListChecks,
+  MessageSquareText,
+  Send,
+  Stethoscope,
+  Users,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Block, HArrow, VArrow, Zone } from "../components/portfolio/McpDiagrams";
+import { ProjectPage } from "../components/portfolio/ProjectPage";
+import {
+  FigureNote,
+  Sheet,
+  StepLine,
+  TileGrid,
+  type StepItem,
+  type Tile,
+} from "../components/portfolio/ProjectBlocks";
 
 interface Props {
   onBack: () => void;
 }
 
+/** What a wearable's morning status leaves unsaid. */
+function problemTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: CircleHelp,
+          title: "Quelle branche est en cause\u00a0?",
+          text: "Le statut n'explique jamais quelle branche du système nerveux autonome est en cause.",
+        },
+        {
+          icon: EyeOff,
+          title: "Sur quelles données\u00a0?",
+          text: "Il ne dit pas non plus sur quelles données précises le verdict repose\u00a0: c'est une boîte noire.",
+        },
+        {
+          icon: Users,
+          title: "Une formule générique",
+          text: "Souvent, elle n'est pas calibrée sur l'individu.",
+        },
+      ]
+    : [
+        {
+          icon: CircleHelp,
+          title: "Which branch is responsible?",
+          text: "The status never explains which branch of the autonomic nervous system is responsible.",
+        },
+        {
+          icon: EyeOff,
+          title: "On what data?",
+          text: "Nor does it say on what data the verdict rests: it is a black box.",
+        },
+        {
+          icon: Users,
+          title: "A generic formula",
+          text: "Often, it is not calibrated to the individual.",
+        },
+      ];
+}
+
+/** The analysis of one test, from the recording to the explanation. */
+function analysisSteps(fr: boolean): StepItem[] {
+  return fr
+    ? [
+        { icon: HeartPulse, title: "Un enregistrement RR", text: "Polar H10, Garmin, Polar Flow ou HRV4Training." },
+        { icon: AudioWaveform, title: "Le signal décomposé", text: "Domaines temporel, fréquentiel et non-linéaire." },
+        {
+          icon: Stethoscope,
+          title: "Les métriques orthostatiques",
+          text: "Des métriques cliniques qu'aucun outil grand public n'expose.",
+        },
+        { icon: ListChecks, title: "La fatigue classée", text: "Selon la typologie Schmitt, en 4 types." },
+        {
+          icon: MessageSquareText,
+          title: "Le résultat expliqué",
+          text: "En langage clair, par une IA soumise à des garde-fous do-no-harm.",
+        },
+      ]
+    : [
+        { icon: HeartPulse, title: "An RR recording", text: "Polar H10, Garmin, Polar Flow or HRV4Training." },
+        { icon: AudioWaveform, title: "The signal decomposed", text: "Time, frequency and non-linear domains." },
+        {
+          icon: Stethoscope,
+          title: "The orthostatic metrics",
+          text: "Clinical metrics no consumer tool exposes.",
+        },
+        { icon: ListChecks, title: "Fatigue classified", text: "With the 4-type Schmitt typology." },
+        {
+          icon: MessageSquareText,
+          title: "The result explained",
+          text: "In plain language, by an AI bound by do-no-harm guardrails.",
+        },
+      ];
+}
+
+/** The daily push to intervals.icu, with nobody opening the app. */
+function automationSteps(fr: boolean): StepItem[] {
+  return fr
+    ? [
+        {
+          icon: CalendarClock,
+          title: "Lire les données wellness",
+          text: "Un scheduler embarqué (APScheduler) les interroge plusieurs fois par jour.",
+        },
+        {
+          icon: Hash,
+          title: "Comparer les hash",
+          text: "Le score n'est recalculé que lorsque les métriques ont réellement changé.",
+        },
+        {
+          icon: Send,
+          title: "Écrire sur intervals.icu",
+          text: "Dans un champ où le score devient graphable dans les tendances de l'athlète.",
+        },
+      ]
+    : [
+        {
+          icon: CalendarClock,
+          title: "Read the wellness data",
+          text: "An embedded scheduler (APScheduler) polls it several times a day.",
+        },
+        {
+          icon: Hash,
+          title: "Compare the hashes",
+          text: "The score is recomputed only when the metrics actually changed.",
+        },
+        {
+          icon: Send,
+          title: "Write to intervals.icu",
+          text: "In a field where the score becomes graphable in the athlete's trends.",
+        },
+      ];
+}
+
+interface ScoreCopy {
+  zone: string;
+  blocks: { name: string; weight: number; text: string }[];
+  z: string;
+  zNote: string;
+  score: string;
+  scoreNote: string;
+}
+
+const SCORE: Record<"fr" | "en", ScoreCopy> = {
+  fr: {
+    zone: "Un z-score par bloc",
+    blocks: [
+      {
+        name: "Autonome",
+        weight: 35,
+        text: "HRV nocturne (rMSSD) et FC de repos, moyennés en un facteur unique pour éviter le double comptage (corrélation mesurée\u00a0: −0,79). Plafond anti-saturation vagale.",
+      },
+      {
+        name: "Perceptuel",
+        weight: 40,
+        text: "Fatigue et courbatures, en écart à la moyenne 14 jours. Le bloc au poids le plus fort.",
+      },
+      { name: "Sommeil", weight: 15, text: "Durée, score et qualité, en pénalité seule." },
+      { name: "Test ortho", weight: 10, text: "Le readiness du test du matin, quand il existe." },
+    ],
+    z: "Z-score global",
+    zNote: "Standardisé contre la distribution des 90 derniers jours de l'athlète.",
+    score: "Score de 0 à 100",
+    scoreNote: "50 est sa journée médiane.",
+  },
+  en: {
+    zone: "One z-score per block",
+    blocks: [
+      {
+        name: "Autonomic",
+        weight: 35,
+        text: "Nocturnal HRV (rMSSD) and resting HR, averaged into a single factor to avoid double-counting (measured correlation: −0.79). Vagal-saturation cap.",
+      },
+      {
+        name: "Perceptual",
+        weight: 40,
+        text: "Fatigue and soreness, as deviation from the 14-day mean. The highest-weighted block.",
+      },
+      { name: "Sleep", weight: 15, text: "Duration, score and quality, penalty-only." },
+      { name: "Ortho test", weight: 10, text: "The morning test's readiness, when present." },
+    ],
+    z: "Global z-score",
+    zNote: "Standardised against the athlete's last 90 days.",
+    score: "Score from 0 to 100",
+    scoreNote: "50 is their median day.",
+  },
+};
+
+/** The composite score: four weighted blocks, one z-score, one 0-100 scale. */
+function HrvScore({ fr }: { fr: boolean }) {
+  const c = SCORE[fr ? "fr" : "en"];
+  return (
+    <Sheet>
+      <Zone label={c.zone} className="px-4 pb-4 pt-10 sm:px-5 sm:pb-5">
+        {/* The weights at a glance; each card states its own figure. */}
+        <div aria-hidden className="mb-3 flex h-2 gap-1">
+          {c.blocks.map((b) => (
+            <span key={b.name} style={{ flexGrow: b.weight }} className="basis-0 rounded-full bg-primary/70" />
+          ))}
+        </div>
+        <ul className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
+          {c.blocks.map(({ name, weight, text }) => (
+            <li key={name} className="rounded-xl border border-border-strong/70 bg-panel px-4 py-4 shadow-e1">
+              <p className="flex items-baseline justify-between gap-3">
+                <span className="text-[15px] font-semibold leading-snug text-text">{name}</span>
+                <span className="whitespace-nowrap font-display text-2xl tracking-tight text-primary">
+                  {fr ? `${weight}\u00a0%` : `${weight}%`}
+                </span>
+              </p>
+              <p className="mt-2 text-[13px] leading-snug text-muted">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </Zone>
+      <VArrow className="h-9" />
+      <div className="mx-auto grid max-w-[820px] gap-y-0 lg:grid-cols-[1fr_110px_1fr] lg:items-stretch">
+        <Block title={c.z} note={c.zNote} />
+        <HArrow className="px-2 max-lg:hidden" />
+        <VArrow className="h-9 lg:hidden" />
+        <Block tone="claude" title={c.score} note={c.scoreNote} />
+      </div>
+    </Sheet>
+  );
+}
+
 /**
  * Dedicated project page for HRV Analysis (aeroprofile.cc/projets/hrv).
- * The composite availability score is the flagship section — it's the strongest
+ * The composite availability score is the flagship section: the strongest
  * data-science story of the project (literature review, z-score model,
- * validation, automated intervals.icu push).
+ * validation, automated intervals.icu push). Each section is a claim, one
+ * line and a visual: no paragraphs.
  */
 export function ProjectHrvPage({ onBack }: Props) {
   const { t, i18n } = useTranslation();
@@ -66,260 +299,227 @@ export function ProjectHrvPage({ onBack }: Props) {
           ? "Analyser le système nerveux autonome à partir d'un test orthostatique de variabilité cardiaque, et en dériver un score de disponibilité à l'entraînement validé scientifiquement, poussé chaque jour sur intervals.icu."
           : "Analyse the autonomic nervous system from an orthostatic heart-rate-variability test, and derive a scientifically grounded training-availability score, pushed to intervals.icu every day."
       }
+      stats={
+        fr
+          ? [
+              { value: "0,91", label: "d'AUC pour discriminer les jours de fatigue avérée" },
+              { value: "115", label: "jours de données réelles pour valider le score" },
+              { value: "4", label: "blocs dans le score, chacun comparé à la baseline de l'athlète" },
+              { value: "0-100", label: "l'échelle du score\u00a0: 50 est la journée médiane de l'athlète" },
+            ]
+          : [
+              { value: "0.91", label: "AUC for discriminating days of proven fatigue" },
+              { value: "115", label: "days of real data to validate the score" },
+              { value: "4", label: "blocks in the score, each compared with the athlete's baseline" },
+              { value: "0-100", label: "the score's scale: 50 is the athlete's median day" },
+            ]
+      }
       overview={
         fr
           ? [
               {
-                title: "Le problème",
-                body: (
+                title: "Un statut chaque matin, sans explication",
+                lead: (
                   <>
-                    <p>
-                      Les montres connectées affichent un statut « rouge / vert » chaque matin sans
-                      jamais expliquer quelle branche du système nerveux autonome est en cause, ni sur
-                      quelles données précises le verdict repose. C'est une boîte noire, et souvent une
-                      formule générique non calibrée sur l'individu.
-                    </p>
-                    <p>
-                      Pour un athlète d'endurance, savoir « à quel point mon organisme peut encaisser
-                      une séance dure aujourd'hui » a une vraie valeur, à condition que la réponse soit
-                      transparente et adaptée à sa propre physiologie.
-                    </p>
+                    Les montres connectées affichent «&nbsp;rouge / vert&nbsp;». Pour un athlète d'endurance, la réponse
+                    n'a de valeur que si elle est transparente et adaptée à sa propre physiologie.
                   </>
                 ),
+                figure: <TileGrid tiles={problemTiles(true)} />,
               },
               {
-                title: "Ce que fait l'application",
-                body: (
+                title: "D'un enregistrement RR à une explication en clair",
+                lead: "Cinq étapes séparent l'enregistrement des intervalles RR d'un résultat expliqué en langage clair.",
+                figure: (
                   <>
-                    <p>
-                      À partir d'un enregistrement d'intervalles RR (Polar H10, Garmin, Polar Flow,
-                      HRV4Training), l'app décompose le signal (domaines temporel, fréquentiel,
-                      non-linéaire), calcule les métriques orthostatiques cliniques qu'aucun outil grand
-                      public n'expose, classe la fatigue selon la typologie Schmitt en 4 types, et
-                      explique le résultat en langage clair via une IA soumise à des garde-fous
-                      do-no-harm.
-                    </p>
-                    <p>
-                      Chaque seuil cite un article scientifique publié : c'est un choix assumé de
-                      transparence, à l'opposé des scores propriétaires des wearables.
-                    </p>
+                    <Sheet>
+                      <StepLine steps={analysisSteps(true)} />
+                    </Sheet>
+                    <FigureNote icon={BookOpen}>
+                      Chaque seuil cite un article scientifique publié&nbsp;: un choix assumé de transparence, à
+                      l'opposé des scores propriétaires des wearables.
+                    </FigureNote>
                   </>
                 ),
               },
             ]
           : [
               {
-                title: "The problem",
-                body: (
+                title: "A status every morning, with no explanation",
+                lead: (
                   <>
-                    <p>
-                      Wearables show a "red / green" status each morning without ever explaining which
-                      branch of the autonomic nervous system is responsible, nor on what data the
-                      verdict rests. It's a black box, and often a generic formula not calibrated to the
-                      individual.
-                    </p>
-                    <p>
-                      For an endurance athlete, knowing "how much my body can absorb a hard session
-                      today" has real value, provided the answer is transparent and tailored to their
-                      own physiology.
-                    </p>
+                    Wearables show "red / green". For an endurance athlete, the answer only has value if it is
+                    transparent and tailored to their own physiology.
                   </>
                 ),
+                figure: <TileGrid tiles={problemTiles(false)} />,
               },
               {
-                title: "What the app does",
-                body: (
+                title: "From an RR recording to a plain-language explanation",
+                lead: "Five steps lead from the RR-interval recording to a result explained in plain language.",
+                figure: (
                   <>
-                    <p>
-                      From an RR-interval recording (Polar H10, Garmin, Polar Flow, HRV4Training), the
-                      app decomposes the signal (time, frequency and non-linear domains), computes the
-                      clinical orthostatic metrics no consumer tool exposes, classifies fatigue with the
-                      4-type Schmitt typology, and explains the result in plain language through an AI
-                      bound by do-no-harm guardrails.
-                    </p>
-                    <p>
-                      Every threshold cites a published paper: a deliberate transparency choice, the
-                      opposite of wearables' proprietary scores.
-                    </p>
+                    <Sheet>
+                      <StepLine steps={analysisSteps(false)} />
+                    </Sheet>
+                    <FigureNote icon={BookOpen}>
+                      Every threshold cites a published paper: a deliberate transparency choice, the opposite of
+                      wearables' proprietary scores.
+                    </FigureNote>
                   </>
                 ),
               },
             ]
+      }
+      technicalLead={
+        fr
+          ? "Le score quotidien d'abord, puis son automatisation et ce qui porte l'ensemble."
+          : "The daily score first, then its automation and what carries the whole thing."
       }
       technical={
         fr
           ? [
               {
                 title: "★ Score composite de disponibilité (la pièce maîtresse)",
-                body: (
+                lead: (
                   <>
-                    <p>
-                      Au-delà de l'analyse d'un test isolé, l'app calcule un <strong>score quotidien de
-                      disponibilité à l'entraînement</strong> qui répond à « aujourd'hui, mon organisme
-                      peut-il encaisser une séance dure ? ». Sa conception a commencé par une revue de
-                      littérature (Saw 2016 sur la supériorité du subjectif, Plews-Buchheit sur la
-                      moyenne glissante de HRV, Impellizzeri sur le rejet de l'ACWR, Schmitt sur la
-                      typologie de fatigue).
-                    </p>
-                    <p>
-                      Le score combine quatre blocs, chacun converti en z-score contre la baseline
-                      glissante <em>individuelle</em> de l'athlète (jamais des seuils de population) :
-                    </p>
-                    <ul className="list-disc pl-5 space-y-1">
-                      <li>
-                        <strong>Autonome (35%)</strong> : HRV nocturne (rMSSD) + FC de repos, moyennés
-                        en un facteur unique pour éviter le double comptage (leur corrélation mesurée
-                        est de −0,79), avec un plafond anti-saturation vagale.
-                      </li>
-                      <li>
-                        <strong>Perceptuel (40%)</strong> : fatigue et courbatures, encodées en écart à
-                        la moyenne 14 jours, le bloc au poids le plus fort.
-                      </li>
-                      <li>
-                        <strong>Sommeil (15%)</strong> : durée, score et qualité, en pénalité seule.
-                      </li>
-                      <li>
-                        <strong>Test ortho (10%)</strong> : le readiness du test du matin, quand il
-                        existe.
-                      </li>
-                    </ul>
-                    <p>
-                      Le score final standardise le z-score global contre la distribution des 90
-                      derniers jours de l'athlète, ce qui donne une échelle 0-100 où 50 est sa journée
-                      médiane. Sur 115 jours de données réelles, il atteint une AUC de 0,91 pour
-                      discriminer les jours de fatigue avérée, converge avec le score propriétaire du
-                      device tout en restant calculable chaque jour et entièrement auditable ligne à
-                      ligne.
-                    </p>
+                    Un score quotidien répond à «&nbsp;aujourd'hui, mon organisme peut-il encaisser une séance
+                    dure&nbsp;?&nbsp;». Quatre blocs, chacun converti en z-score contre la baseline glissante
+                    individuelle de l'athlète, jamais des seuils de population.
+                  </>
+                ),
+                figure: (
+                  <>
+                    <HrvScore fr />
+                    <FigureNote icon={BadgeCheck} tone="primary">
+                      Sur 115 jours de données réelles, le score atteint une AUC de 0,91 pour discriminer les jours de
+                      fatigue avérée. Il converge avec le score propriétaire du device, tout en restant calculable
+                      chaque jour et entièrement auditable ligne à ligne.
+                    </FigureNote>
                   </>
                 ),
               },
               {
                 title: "Automatisation de bout en bout",
-                body: (
-                  <>
-                    <p>
-                      Le score se calcule et se pousse automatiquement chaque jour sur intervals.icu,
-                      sans ouvrir l'application. Un scheduler embarqué (APScheduler) interroge les
-                      données wellness plusieurs fois par jour, ne recalcule que lorsque les métriques
-                      ont réellement changé (comparaison de hash), et écrit le score dans un champ
-                      intervals.icu où il devient graphable dans les tendances de l'athlète.
-                    </p>
-                  </>
-                ),
-              },
-              {
-                title: "Pipeline de traitement du signal",
-                body: (
-                  <>
-                    <p>
-                      Correction d'artefacts RR (Lipponen-Tarvainen), analyse fréquentielle par Welch,
-                      détection de saturation parasympathique (critique chez les athlètes à FC très
-                      basse dont le rMSSD plafonne), baseline personnelle 60 jours avec bandes de
-                      normalité, et détection de surmenage non-fonctionnel par effondrement du
-                      coefficient de variation.
-                    </p>
-                  </>
-                ),
-              },
-              {
-                title: "Architecture",
-                body: (
-                  <>
-                    <p>
-                      Backend FastAPI + SQLAlchemy async + Postgres, pipeline HRV en NumPy/SciPy,
-                      interprétation IA en streaming via l'API Claude avec budget mensuel et quota
-                      quotidien. Frontend React + Vite. Intégration bidirectionnelle intervals.icu (clé
-                      API chiffrée au repos par Fernet). Déploiement Docker + Traefik, CI/CD GitHub
-                      Actions, multi-utilisateurs avec profils athlète et coach.
-                    </p>
-                  </>
+                lead: "Le score se calcule et se pousse chaque jour sur intervals.icu, sans ouvrir l'application.",
+                figure: (
+                  <Sheet>
+                    <StepLine steps={automationSteps(true)} />
+                  </Sheet>
                 ),
               },
             ]
           : [
               {
                 title: "★ Composite availability score (the centrepiece)",
-                body: (
+                lead: (
                   <>
-                    <p>
-                      Beyond analysing a single test, the app computes a <strong>daily
-                      training-availability score</strong> answering "can my body absorb a hard session
-                      today?". Its design started with a literature review (Saw 2016 on the primacy of
-                      subjective measures, Plews-Buchheit on the rolling HRV average, Impellizzeri on
-                      rejecting ACWR, Schmitt on the fatigue typology).
-                    </p>
-                    <p>
-                      The score combines four blocks, each converted to a z-score against the athlete's
-                      <em> individual</em> rolling baseline (never population thresholds):
-                    </p>
-                    <ul className="list-disc pl-5 space-y-1">
-                      <li>
-                        <strong>Autonomic (35%)</strong>: nocturnal HRV (rMSSD) + resting HR, averaged
-                        into a single factor to avoid double-counting (their measured correlation is
-                        −0.79), with a vagal-saturation cap.
-                      </li>
-                      <li>
-                        <strong>Perceptual (40%)</strong>: fatigue and soreness, encoded as deviation
-                        from the 14-day mean, the highest-weighted block.
-                      </li>
-                      <li>
-                        <strong>Sleep (15%)</strong>: duration, score and quality, penalty-only.
-                      </li>
-                      <li>
-                        <strong>Ortho test (10%)</strong>: the morning test's readiness, when present.
-                      </li>
-                    </ul>
-                    <p>
-                      The final score standardises the global z-score against the athlete's last 90
-                      days, giving a 0-100 scale where 50 is their median day. On 115 days of real data
-                      it reaches an AUC of 0.91 for discriminating days of proven fatigue, converges with
-                      the device's proprietary score while remaining computable every day and auditable
-                      line by line.
-                    </p>
+                    A daily score answers "can my body absorb a hard session today?". Four blocks, each converted to a
+                    z-score against the athlete's individual rolling baseline, never population thresholds.
+                  </>
+                ),
+                figure: (
+                  <>
+                    <HrvScore fr={false} />
+                    <FigureNote icon={BadgeCheck} tone="primary">
+                      On 115 days of real data, the score reaches an AUC of 0.91 for discriminating days of proven
+                      fatigue. It converges with the device's proprietary score while remaining computable every day
+                      and auditable line by line.
+                    </FigureNote>
                   </>
                 ),
               },
               {
                 title: "End-to-end automation",
-                body: (
-                  <>
-                    <p>
-                      The score computes and pushes to intervals.icu automatically every day, without
-                      opening the app. An embedded scheduler (APScheduler) polls the wellness data
-                      several times a day, recomputes only when the metrics actually changed (hash
-                      comparison), and writes the score to an intervals.icu field where it becomes
-                      graphable in the athlete's trends.
-                    </p>
-                  </>
+                lead: "The score computes and pushes to intervals.icu every day, without opening the app.",
+                figure: (
+                  <Sheet>
+                    <StepLine steps={automationSteps(false)} />
+                  </Sheet>
                 ),
               },
+            ]
+      }
+      hood={
+        fr
+          ? [
               {
-                title: "Signal-processing pipeline",
-                body: (
-                  <>
-                    <p>
-                      RR artefact correction (Lipponen-Tarvainen), Welch frequency analysis,
-                      parasympathetic-saturation detection (critical for very-low-HR athletes whose
-                      rMSSD plateaus), a 60-day personal baseline with normality bands, and
-                      non-functional-overreaching detection via CV collapse.
-                    </p>
-                  </>
-                ),
+                icon: Library,
+                title: "Un score parti d'une revue de littérature",
+                points: [
+                  "Saw 2016\u00a0: la supériorité du subjectif.",
+                  "Plews-Buchheit\u00a0: la moyenne glissante de HRV.",
+                  "Impellizzeri\u00a0: le rejet de l'ACWR.",
+                  "Schmitt\u00a0: la typologie de fatigue.",
+                ],
               },
               {
+                icon: Activity,
+                title: "Pipeline de traitement du signal",
+                points: [
+                  "Correction d'artefacts RR (Lipponen-Tarvainen) et analyse fréquentielle par Welch.",
+                  "Détection de saturation parasympathique, critique chez les athlètes à FC très basse dont le rMSSD plafonne.",
+                  "Baseline personnelle 60 jours, avec bandes de normalité.",
+                  "Surmenage non-fonctionnel détecté par effondrement du coefficient de variation.",
+                ],
+              },
+              {
+                icon: Layers,
                 title: "Architecture",
-                body: (
-                  <>
-                    <p>
-                      FastAPI + async SQLAlchemy + Postgres backend, HRV pipeline in NumPy/SciPy,
-                      streaming AI interpretation via the Claude API with a monthly budget and daily
-                      quota. React + Vite frontend. Bidirectional intervals.icu integration (API key
-                      encrypted at rest with Fernet). Docker + Traefik deployment, GitHub Actions CI/CD,
-                      multi-user with athlete and coach profiles.
-                    </p>
-                  </>
-                ),
+                points: [
+                  "Backend FastAPI + SQLAlchemy async + Postgres, pipeline HRV en NumPy/SciPy.",
+                  "Frontend React + Vite.",
+                  "Interprétation IA en streaming via l'API Claude, avec budget mensuel et quota quotidien.",
+                ],
+              },
+              {
+                icon: Container,
+                title: "Intégration et déploiement",
+                points: [
+                  "Intégration bidirectionnelle intervals.icu, clé API chiffrée au repos par Fernet.",
+                  "Déploiement Docker + Traefik, CI/CD GitHub Actions.",
+                  "Multi-utilisateurs, avec profils athlète et coach.",
+                ],
+              },
+            ]
+          : [
+              {
+                icon: Library,
+                title: "A score that started with a literature review",
+                points: [
+                  "Saw 2016: the primacy of subjective measures.",
+                  "Plews-Buchheit: the rolling HRV average.",
+                  "Impellizzeri: rejecting ACWR.",
+                  "Schmitt: the fatigue typology.",
+                ],
+              },
+              {
+                icon: Activity,
+                title: "Signal-processing pipeline",
+                points: [
+                  "RR artefact correction (Lipponen-Tarvainen) and Welch frequency analysis.",
+                  "Parasympathetic-saturation detection, critical for very-low-HR athletes whose rMSSD plateaus.",
+                  "A 60-day personal baseline, with normality bands.",
+                  "Non-functional overreaching detected via CV collapse.",
+                ],
+              },
+              {
+                icon: Layers,
+                title: "Architecture",
+                points: [
+                  "FastAPI + async SQLAlchemy + Postgres backend, HRV pipeline in NumPy/SciPy.",
+                  "React + Vite frontend.",
+                  "Streaming AI interpretation via the Claude API, with a monthly budget and daily quota.",
+                ],
+              },
+              {
+                icon: Container,
+                title: "Integration and deployment",
+                points: [
+                  "Bidirectional intervals.icu integration, API key encrypted at rest with Fernet.",
+                  "Docker + Traefik deployment, GitHub Actions CI/CD.",
+                  "Multi-user, with athlete and coach profiles.",
+                ],
               },
             ]
       }

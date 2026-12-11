@@ -1,6 +1,26 @@
-import { Ban, Check, CircleDashed, Hand, Hourglass, Mic, Minus, Plug, X, type LucideIcon } from "lucide-react";
+import {
+  Ban,
+  Bot,
+  Brain,
+  Check,
+  CircleDashed,
+  Hand,
+  Hourglass,
+  Inbox,
+  KeyRound,
+  MessagesSquare,
+  Mic,
+  Minus,
+  PenLine,
+  Plug,
+  ScrollText,
+  X,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
-import { Canvas, HArrow, VArrow, Zone } from "./McpDiagrams";
+import { Block, HArrow, VArrow, Zone } from "./McpDiagrams";
+import { Sheet, StepLine, type Tone } from "./ProjectBlocks";
 
 /**
  * Visuals of the proactive agent's project page. The agent works on personal
@@ -101,188 +121,182 @@ export function AgentChat({ fr }: { fr: boolean }) {
   );
 }
 
-// ── The loop and the two containers ────────────────────────────────────────
+// ── The path of a request, and the two containers ──────────────────────────
 
 type Who = "orchestrator" | "sandbox" | "me";
 
-interface FlowStep {
-  title: string;
-  text: string;
-  who: Who;
-}
-
-interface FlowCopy {
-  steps: FlowStep[];
+interface LoopCopy {
+  steps: { title: string; text: string; who: Who }[];
   who: Record<Who, string>;
   server: string;
-  orchestrator: { title: string; lines: string[] };
-  sandbox: { title: string; lines: string[] };
+  orchestrator: { title: string; note: string };
+  sandbox: { title: string; note: string };
   task: string;
   proposal: string;
   caption: string;
 }
 
-const FLOW: Record<"fr" | "en", FlowCopy> = {
+const LOOP: Record<"fr" | "en", LoopCopy> = {
   fr: {
     steps: [
-      {
-        title: "Une demande arrive",
-        text: "Un message sur WhatsApp, un mail dans ma boîte ou l'heure d'un rappel. L'agent lit l'archive des messages, en lecture seule.",
-        who: "orchestrator",
-      },
-      {
-        title: "Il prépare",
-        text: "Claude Code prépare le travail sans rien publier\u00a0: une réponse, un brouillon de mail, une branche et sa pull request.",
-        who: "sandbox",
-      },
-      {
-        title: "Il me demande",
-        text: "La proposition arrive dans ma conversation. Je réponds oui, non, ou je la fais changer d'une phrase.",
-        who: "me",
-      },
-      {
-        title: "Il exécute",
-        text: "Du code déterministe fait exactement ce qui a été validé\u00a0: la fusion, l'envoi. Rien de plus.",
-        who: "orchestrator",
-      },
+      { title: "Une demande arrive", text: "Un message WhatsApp, un mail ou l'heure d'un rappel.", who: "orchestrator" },
+      { title: "Il prépare", text: "Une réponse, un brouillon, une pull request. Rien n'est publié.", who: "sandbox" },
+      { title: "Il me demande", text: "Je réponds oui, non, ou je fais changer la proposition.", who: "me" },
+      { title: "Il exécute", text: "Du code déterministe fait exactement ce qui a été validé.", who: "orchestrator" },
     ],
     who: { orchestrator: "Orchestrateur", sandbox: "Bac à sable", me: "Moi" },
-    server: "Serveur · deux conteneurs",
-    orchestrator: {
-      title: "Orchestrateur, de confiance",
-      lines: [
-        "Code Python déterministe\u00a0: liste blanche, tri, demandes d'accord",
-        "Exécuteurs GitHub, Gmail, Agenda et WhatsApp",
-        "Détient les clés capables d'agir",
-      ],
-    },
-    sandbox: {
-      title: "Bac à sable",
-      lines: [
-        "Claude Code sans écran, lancé tâche par tâche",
-        "Un dossier de travail, les connecteurs listés, pas de shell, pas de web",
-        "Ne détient que son propre jeton",
-      ],
-    },
+    server: "Mon serveur · deux conteneurs",
+    orchestrator: { title: "Orchestrateur", note: "Code Python déterministe. Détient les clés capables d'agir." },
+    sandbox: { title: "Bac à sable", note: "Claude Code, tâche par tâche. Ne détient que son propre jeton." },
     task: "tâche",
     proposal: "proposition",
-    caption:
-      "Les quatre temps d'une demande, puis les deux conteneurs qui les portent. Le modèle travaille dans le bac à sable et ne détient aucune clé capable d'agir\u00a0: tout ce qui a un effet passe par l'orchestrateur, après mon accord.",
+    caption: "Tout ce qui a un effet passe par l'orchestrateur, après mon accord.",
   },
   en: {
     steps: [
-      {
-        title: "A request comes in",
-        text: "A WhatsApp message, an email in my inbox or a reminder falling due. The agent reads the message archive, read-only.",
-        who: "orchestrator",
-      },
-      {
-        title: "It prepares",
-        text: "Claude Code prepares the work without publishing anything: a reply, an email draft, a branch and its pull request.",
-        who: "sandbox",
-      },
-      {
-        title: "It asks me",
-        text: "The proposal lands in my own chat. I answer yes, no, or change it with a sentence.",
-        who: "me",
-      },
-      {
-        title: "It acts",
-        text: "Deterministic code does exactly what was approved: the merge, the send. Nothing more.",
-        who: "orchestrator",
-      },
+      { title: "A request comes in", text: "A WhatsApp message, an email or a reminder falling due.", who: "orchestrator" },
+      { title: "It prepares", text: "A reply, a draft, a pull request. Nothing is published.", who: "sandbox" },
+      { title: "It asks me", text: "I answer yes, no, or have the proposal changed.", who: "me" },
+      { title: "It acts", text: "Deterministic code does exactly what was approved.", who: "orchestrator" },
     ],
     who: { orchestrator: "Orchestrator", sandbox: "Sandbox", me: "Me" },
-    server: "Server · two containers",
-    orchestrator: {
-      title: "Orchestrator, trusted",
-      lines: [
-        "Deterministic Python code: allowlist, triage, approval requests",
-        "GitHub, Gmail, Calendar and WhatsApp executors",
-        "Holds the keys that can act",
-      ],
-    },
-    sandbox: {
-      title: "Sandbox",
-      lines: [
-        "Headless Claude Code, started task by task",
-        "One working folder, the listed connectors, no shell, no web",
-        "Holds only its own token",
-      ],
-    },
+    server: "My server · two containers",
+    orchestrator: { title: "Orchestrator", note: "Deterministic Python code. Holds the keys that can act." },
+    sandbox: { title: "Sandbox", note: "Claude Code, task by task. Holds only its own token." },
     task: "task",
     proposal: "proposal",
-    caption:
-      "The four beats of a request, then the two containers that carry them. The model works in the sandbox and holds no key that can act: anything with an effect goes through the orchestrator, after my approval.",
+    caption: "Anything with an effect goes through the orchestrator, after my approval.",
   },
 };
 
-const WHO_CHIP: Record<Who, string> = {
-  orchestrator: "border-primary/40 text-primary",
-  sandbox: "border-border-strong text-muted-strong",
-  me: "border-accent-border text-accent",
-};
+const STEP_ICON: LucideIcon[] = [Inbox, PenLine, Hand, Zap];
+const WHO_TONE: Record<Who, Tone> = { orchestrator: "primary", sandbox: "muted", me: "accent" };
 
-function Lines({ title, lines, inverse }: { title: string; lines: string[]; inverse?: boolean }) {
+export function AgentLoop({ fr }: { fr: boolean }) {
+  const c = LOOP[fr ? "fr" : "en"];
   return (
-    <div
-      className={`h-full rounded-xl border px-5 py-4 ${
-        inverse ? "border-text bg-text" : "border-border-strong/70 bg-panel shadow-e1"
-      }`}
-    >
-      <p className={`text-[15px] font-semibold ${inverse ? "text-bg" : "text-text"}`}>{title}</p>
-      <ul className={`mt-2 space-y-1.5 text-[13px] leading-snug ${inverse ? "text-bg/80" : "text-muted-strong"}`}>
-        {lines.map((l, i) => (
-          <li key={l} className={i === lines.length - 1 ? "font-medium" : ""}>
-            {l}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-export function AgentFlow({ fr }: { fr: boolean }) {
-  const c = FLOW[fr ? "fr" : "en"];
-  return (
-    <Canvas caption={c.caption}>
-      <ol className="grid gap-y-0 xl:grid-cols-[1fr_40px_1fr_40px_1fr_40px_1fr] xl:items-stretch">
-        {c.steps.map((s, i) => (
-          <li key={s.title} className="contents">
-            <div className="flex flex-col rounded-xl border border-border-strong/70 bg-panel px-5 py-4 shadow-e1">
-              <p className="flex items-baseline gap-2.5 text-[15px] font-semibold text-text">
-                <span className="font-mono text-xs font-normal text-primary">0{i + 1}</span>
-                {s.title}
-              </p>
-              <p className="mt-2 flex-1 text-[13px] leading-relaxed text-muted-strong">{s.text}</p>
-              <p
-                className={`mt-3 self-start rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${WHO_CHIP[s.who]}`}
-              >
-                {c.who[s.who]}
-              </p>
-            </div>
-            {i < c.steps.length - 1 && (
-              <>
-                <VArrow className="h-7 xl:hidden" />
-                <HArrow className="hidden self-center px-1 xl:flex" />
-              </>
-            )}
-          </li>
-        ))}
-      </ol>
-
-      <Zone label={c.server} className="mt-6 px-4 pb-4 pt-10 sm:px-5 sm:pb-5 md:mt-8">
-        <div className="grid gap-y-0 lg:grid-cols-[1fr_120px_1fr] lg:items-stretch">
-          <Lines title={c.orchestrator.title} lines={c.orchestrator.lines} />
+    <Sheet caption={c.caption}>
+      <StepLine
+        steps={c.steps.map((s, i) => ({
+          icon: STEP_ICON[i],
+          title: s.title,
+          text: s.text,
+          label: c.who[s.who],
+          tone: WHO_TONE[s.who],
+        }))}
+      />
+      <Zone label={c.server} className="mt-9 px-4 pb-4 pt-10 sm:px-5 sm:pb-5">
+        <div className="grid gap-y-0 lg:grid-cols-[1fr_130px_1fr] lg:items-stretch">
+          <Block title={c.orchestrator.title} note={c.orchestrator.note} />
           <div className="flex flex-col justify-center gap-7 px-2 max-lg:hidden">
             <HArrow label={c.task} />
             <HArrow back label={c.proposal} />
           </div>
           <VArrow both className="h-9 lg:hidden" />
-          <Lines inverse title={c.sandbox.title} lines={c.sandbox.lines} />
+          <Block tone="claude" title={c.sandbox.title} note={c.sandbox.note} />
         </div>
       </Zone>
-    </Canvas>
+    </Sheet>
+  );
+}
+
+// ── What stays on the server ───────────────────────────────────────────────
+
+interface SovereignCopy {
+  server: string;
+  items: { title: string; note?: string }[];
+  out: string;
+  claude: string;
+  direct: string;
+  services: string[];
+  none: string[];
+  caption: string;
+}
+
+const SOVEREIGN: Record<"fr" | "en", SovereignCopy> = {
+  fr: {
+    server: "Mon serveur",
+    items: [
+      { title: "L'agent" },
+      { title: "L'archive de mes messages" },
+      { title: "Sa mémoire" },
+      { title: "Son journal", note: "sans contenu de message" },
+      { title: "Ses clés", note: "état chiffré" },
+      { title: "La transcription des vocaux", note: "modèle local, sans réseau" },
+    ],
+    out: "ce qu'une tâche demande de lire",
+    claude: "Le modèle, par mon abonnement. La seule sortie.",
+    direct: "en direct, sans intermédiaire",
+    services: ["WhatsApp", "Gmail", "Google Agenda", "GitHub"],
+    none: ["Aucune plateforme d'automatisation", "Aucun service de transcription", "Aucune base hébergée ailleurs"],
+    caption: "WhatsApp, Gmail, Google Agenda et GitHub sont les services où mes données se trouvent déjà.",
+  },
+  en: {
+    server: "My server",
+    items: [
+      { title: "The agent" },
+      { title: "The archive of my messages" },
+      { title: "Its memory" },
+      { title: "Its log", note: "no message content" },
+      { title: "Its keys", note: "encrypted state" },
+      { title: "Voice transcription", note: "local model, no network" },
+    ],
+    out: "what a task needs it to read",
+    claude: "The model, through my subscription. The only way out.",
+    direct: "directly, with nothing in between",
+    services: ["WhatsApp", "Gmail", "Google Calendar", "GitHub"],
+    none: ["No automation platform", "No transcription service", "No database hosted elsewhere"],
+    caption: "WhatsApp, Gmail, Google Calendar and GitHub are the services where my data already is.",
+  },
+};
+
+const SOVEREIGN_ICON: LucideIcon[] = [Bot, MessagesSquare, Brain, ScrollText, KeyRound, Mic];
+
+export function AgentSovereign({ fr }: { fr: boolean }) {
+  const c = SOVEREIGN[fr ? "fr" : "en"];
+  return (
+    <Sheet caption={c.caption}>
+      <div className="grid gap-y-0 lg:grid-cols-[1fr_240px_280px] lg:items-center">
+        <Zone label={c.server} className="px-4 pb-4 pt-10 sm:px-5 sm:pb-5">
+          <ul className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+            {c.items.map(({ title, note }, i) => {
+              const Icon = SOVEREIGN_ICON[i];
+              return (
+                <li key={title} className="flex items-start gap-3 rounded-xl border border-border-strong/70 bg-panel px-4 py-3 shadow-e1">
+                  <Icon size={17} aria-hidden className="mt-0.5 shrink-0 text-primary" />
+                  <span>
+                    <span className="block text-[15px] font-semibold leading-snug text-text">{title}</span>
+                    {note && <span className="block text-[13px] leading-snug text-muted">{note}</span>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </Zone>
+        <HArrow label={c.out} className="px-3 max-lg:hidden" />
+        <VArrow className="h-9 lg:hidden" />
+        <p className="py-1.5 text-center text-[13px] text-muted-strong lg:hidden">{c.out}</p>
+        <Block tone="claude" title="Claude" note={c.claude} className="py-6" />
+      </div>
+      <VArrow both className="h-9 lg:hidden" />
+      <p className="py-1.5 text-center text-[13px] text-muted-strong lg:hidden">{c.direct}</p>
+      <VArrow both label={c.direct} className="h-12 max-lg:hidden lg:mx-0 lg:ml-[20%]" />
+      <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4 lg:pr-[520px]">
+        {c.services.map((name) => (
+          <li key={name}>
+            <Block tone="external" title={name} className="py-2.5" />
+          </li>
+        ))}
+      </ul>
+      <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-border-strong/50 pt-5">
+        {c.none.map((n) => (
+          <li key={n} className="flex items-center gap-2 text-sm text-muted-strong">
+            <X size={14} strokeWidth={2.5} aria-hidden className="text-muted" />
+            {n}
+          </li>
+        ))}
+      </ul>
+    </Sheet>
   );
 }
 

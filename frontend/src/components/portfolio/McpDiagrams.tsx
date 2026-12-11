@@ -1,4 +1,4 @@
-import { Brain, Database, Landmark, MessageCircle, Watch, Zap, type LucideIcon } from "lucide-react";
+import { Brain, Check, Database, Landmark, MessageCircle, Watch, Zap, type LucideIcon } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 
 /**
@@ -7,7 +7,9 @@ import type { CSSProperties, ReactNode } from "react";
  *
  *  - DiagramOverview: the five connectors side by side, layer by layer;
  *  - DiagramLoopMap: the shape one connector follows, the question along the
- *    top, the data along the bottom, meeting at the local database.
+ *    top, the data along the bottom, meeting at the local database;
+ *  - DiagramNeed: the questions I wanted answered, where their data sits,
+ *    and what I wanted from a connector.
  *
  * Arrows and their labels are decorative (aria-hidden): each figure carries
  * a caption that states the same flow in words.
@@ -486,6 +488,108 @@ export function DiagramOverview({ fr }: { fr: boolean }) {
             ))}
           </ul>
         </Zone>
+      </div>
+    </Canvas>
+  );
+}
+
+// ───────────────────────────────────────────────────────────────────────────
+// The need: my questions, and where their data sits
+// ───────────────────────────────────────────────────────────────────────────
+
+interface NeedCopy {
+  asked: string;
+  sits: string;
+  rows: { question: string; source: string }[];
+  wanted: string;
+  wants: string[];
+  caption: string;
+}
+
+const NEED: Record<"fr" | "en", NeedCopy> = {
+  fr: {
+    asked: "Les questions qui m'intéressent",
+    sits: "Où dorment ces données",
+    rows: [
+      { question: "Combien ai-je dépensé ce mois-ci, et chez qui ?", source: "Ma banque" },
+      { question: "Comment ai-je dormi la semaine d'une grosse sortie ?", source: "Garmin" },
+      { question: "Qu'est-ce qui a été convenu dans tel groupe ?", source: "WhatsApp" },
+      { question: "À quelles heures est-ce que je consomme le plus d'électricité ?", source: "Mon compteur électrique" },
+      { question: "Où en est tel projet ?", source: "Des dizaines de conversations passées" },
+    ],
+    wanted: "Ce que je voulais",
+    wants: [
+      "Des données qui restent sur mon propre serveur",
+      "Un accès que je peux couper en une commande",
+      "Une IA qui ne peut que lire",
+    ],
+    caption:
+      "Chaque question, et là où ses données dorment. Le premier connecteur Garmin que j'ai essayé, un projet tiers, demandait de coller ma clé dans un formulaire ; pour un compte bancaire ou une messagerie, je voulais l'inverse.",
+  },
+  en: {
+    asked: "The questions I care about",
+    sits: "Where that data sits",
+    rows: [
+      { question: "How much did I spend this month, and where?", source: "My bank" },
+      { question: "How did I sleep the week of a big ride?", source: "Garmin" },
+      { question: "What was agreed in a given group?", source: "WhatsApp" },
+      { question: "At what time of day do I use the most electricity?", source: "My electricity meter" },
+      { question: "Where does a given project stand?", source: "Dozens of past conversations" },
+    ],
+    wanted: "What I wanted",
+    wants: ["Data that stays on my own server", "Access I can cut with one command", "An AI that can only read"],
+    caption:
+      "Each question, and where its data sits. The first Garmin connector I tried, a third-party project, asked me to paste my key into a form; for a bank account or a messaging app, I wanted the opposite.",
+  },
+};
+
+const NEED_ICON: LucideIcon[] = [Landmark, Watch, MessageCircle, Zap, Brain];
+/** A question, a link, the place its data sits; stacked below lg. */
+const NEED_COLS = "lg:grid lg:grid-cols-[minmax(0,1fr)_120px_minmax(0,340px)] lg:items-center";
+
+export function DiagramNeed({ fr }: { fr: boolean }) {
+  const c = NEED[fr ? "fr" : "en"];
+  const heading = "font-mono text-[10px] uppercase leading-none tracking-[0.16em]";
+  return (
+    <Canvas caption={c.caption}>
+      <div className="mx-auto max-w-[1040px]">
+        <div className={`mb-3 hidden ${NEED_COLS}`}>
+          <p className={`${heading} text-muted`}>{c.asked}</p>
+          <span />
+          <p className={`${heading} text-center text-muted`}>{c.sits}</p>
+        </div>
+        <ul className="space-y-5 lg:space-y-3">
+          {c.rows.map((r, i) => {
+            const Icon = NEED_ICON[i];
+            return (
+              <li key={r.source} className={NEED_COLS}>
+                <p
+                  className={`flex items-center gap-3 rounded-xl border px-4 py-3.5 text-[15px] font-semibold leading-snug text-text ${TONE.default}`}
+                >
+                  <Icon size={17} className="shrink-0 text-primary" aria-hidden />
+                  {r.question}
+                </p>
+                <HArrow className="px-3 max-lg:hidden" />
+                <VArrow className="h-6 lg:hidden" />
+                <Block tone="external" title={r.source} className="py-2.5" />
+              </li>
+            );
+          })}
+        </ul>
+        <div className="mt-8 border-t border-border-strong/50 pt-6">
+          <p className={`${heading} text-primary`}>{c.wanted}</p>
+          <ul className="mt-3 grid gap-2.5 md:grid-cols-3">
+            {c.wants.map((w) => (
+              <li
+                key={w}
+                className="flex items-start gap-2.5 rounded-xl border border-primary/40 bg-panel px-4 py-3.5 text-[15px] font-semibold leading-snug text-text shadow-e1"
+              >
+                <Check size={16} strokeWidth={2.5} className="mt-0.5 shrink-0 text-primary" aria-hidden />
+                {w}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </Canvas>
   );

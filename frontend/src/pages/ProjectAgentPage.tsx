@@ -1,6 +1,12 @@
 import { useTranslation } from "react-i18next";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
-import { AgentChat, AgentFlow, AgentLevels, AgentStages } from "../components/portfolio/AgentFigures";
+import {
+  AgentChat,
+  AgentComparison,
+  AgentFlow,
+  AgentLevels,
+  AgentStages,
+} from "../components/portfolio/AgentFigures";
 
 interface Props {
   onBack: () => void;
@@ -62,7 +68,7 @@ export function ProjectAgentPage({ onBack }: Props) {
                       Claude Duet est l'assistant proactif d'Anthropic&nbsp;: il surveille les services qu'on lui
                       connecte, lance des tâches de lui-même et demande l'accord de son utilisateur avant toute
                       action sensible. Il est sorti de preview le 10 décembre 2026, dans plus de 150 pays. Pas
-                      encore dans l'Union européenne.
+                      encore en Europe&nbsp;: l'Espace économique européen, le Royaume-Uni et la Suisse attendent.
                     </p>
                     <p>
                       Cela faisait un moment que je voulais un assistant au quotidien, un Jarvis à mon échelle.
@@ -75,6 +81,28 @@ export function ProjectAgentPage({ onBack }: Props) {
                     </p>
                   </>
                 ),
+              },
+              {
+                title: "Face à Claude Duet et à Meta Muse",
+                body: (
+                  <>
+                    <p>
+                      Deux assistants proactifs grand public existent aujourd'hui&nbsp;: Claude Duet, d'Anthropic, et
+                      Muse, de Meta. Sur le papier, ils vont bien plus loin que le mien&nbsp;: un navigateur, des
+                      milliers de connecteurs, des achats.
+                    </p>
+                    <p>
+                      Dans les faits, depuis la France, le 11 décembre 2026&nbsp;: Duet n'est pas disponible. Muse
+                      l'est depuis le 7 décembre. Je l'ai essayé&nbsp;: il n'a pu ni lire les messages qu'on
+                      m'envoie, ni y répondre, ni accéder à mes données Garmin ou à mon compte bancaire.
+                    </p>
+                    <p>
+                      Mon agent fait moins de choses. Mais il les fait sur mes outils, aujourd'hui, et sur mon
+                      propre serveur.
+                    </p>
+                  </>
+                ),
+                figure: <AgentComparison fr />,
               },
               {
                 title: "Ce qu'il fait au quotidien",
@@ -141,7 +169,8 @@ export function ProjectAgentPage({ onBack }: Props) {
                     <p>
                       Claude Duet is Anthropic's proactive assistant: it watches the services you connect, starts
                       tasks on its own and asks for its user's approval before any sensitive action. It left
-                      preview on 10 December 2026, in more than 150 countries. Not yet in the European Union.
+                      preview on 10 December 2026, in more than 150 countries. Not yet in Europe: the European
+                      Economic Area, the United Kingdom and Switzerland are still waiting.
                     </p>
                     <p>
                       I had wanted a day-to-day assistant for a while, a Jarvis at my own scale. I did not wait:
@@ -153,6 +182,26 @@ export function ProjectAgentPage({ onBack }: Props) {
                     </p>
                   </>
                 ),
+              },
+              {
+                title: "Next to Claude Duet and Meta Muse",
+                body: (
+                  <>
+                    <p>
+                      Two consumer proactive assistants exist today: Claude Duet, from Anthropic, and Muse, from
+                      Meta. On paper they go much further than mine: a browser, thousands of connectors, purchases.
+                    </p>
+                    <p>
+                      In practice, from France, on 11 December 2026: Duet is not available. Muse has been since
+                      7 December. I tried it: it could neither read the messages people send me, nor reply to
+                      them, nor reach my Garmin data or my bank account.
+                    </p>
+                    <p>
+                      My agent does fewer things. But it does them on my own tools, today, and on my own server.
+                    </p>
+                  </>
+                ),
+                figure: <AgentComparison fr={false} />,
               },
               {
                 title: "What it does day to day",

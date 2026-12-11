@@ -1,4 +1,4 @@
-import { Ban, Check, Hand, Mic, type LucideIcon } from "lucide-react";
+import { Ban, Check, CircleDashed, Hand, Hourglass, Mic, Minus, X, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Canvas, HArrow, VArrow, Zone } from "./McpDiagrams";
 
@@ -409,5 +409,355 @@ export function AgentStages({ fr }: { fr: boolean }) {
         );
       })}
     </ol>
+  );
+}
+
+// ── Next to Claude Duet and Meta Muse ──────────────────────────────────────
+
+/**
+ * What each cell claims, and on what grounds:
+ *   yes       in service and checked by the author (his own agent, or his own
+ *             trial of the product);
+ *   announced stated by the publisher or the press, not tested by the author
+ *             (for Claude Duet: not available where he lives);
+ *   planned   being written or planned, for his own agent;
+ *   no        not possible (by choice, or during his trial of Muse);
+ *   unknown   the sources say nothing;
+ *   info      a plain description, no verdict.
+ * State on 11 December 2026. Sources: Anthropic's article of 10 December 2026
+ * (Duet out of preview in 150+ countries, EEA, UK and Switzerland excluded),
+ * TechCrunch of 8 September 2026 and the coverage of the EU launch of
+ * 7 December 2026 for Muse, and the author's trial of Muse in France.
+ */
+type CellState = "yes" | "announced" | "planned" | "no" | "unknown" | "info";
+
+interface Cell {
+  state: CellState;
+  note?: string;
+}
+
+interface ComparisonRow {
+  label: string;
+  agent: Cell;
+  duet: Cell;
+  muse: Cell;
+}
+
+interface ComparisonCopy {
+  columns: { agent: string; duet: string; muse: string };
+  sub: { agent: string; duet: string; muse: string };
+  what: string;
+  legend: Record<Exclude<CellState, "info">, string>;
+  rows: ComparisonRow[];
+  caption: string;
+  sources: string;
+}
+
+const yes = (note?: string): Cell => ({ state: "yes", note });
+const announced = (note?: string): Cell => ({ state: "announced", note });
+const planned = (note?: string): Cell => ({ state: "planned", note });
+const no = (note?: string): Cell => ({ state: "no", note });
+const unknown = (note?: string): Cell => ({ state: "unknown", note });
+const info = (note: string): Cell => ({ state: "info", note });
+
+const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
+  fr: {
+    columns: { agent: "Mon agent", duet: "Claude Duet", muse: "Meta Muse" },
+    sub: { agent: "En service", duet: "Indisponible en France", muse: "Essayé le 11 déc. 2026" },
+    what: "Ce que je peux lui demander",
+    legend: {
+      yes: "En service, vérifié par moi",
+      announced: "Annoncé par l'éditeur, pas testé",
+      planned: "En cours ou prévu",
+      no: "Non",
+      unknown: "Non précisé",
+    },
+    rows: [
+      {
+        label: "Disponible en France",
+        agent: yes("sur mon propre serveur"),
+        duet: no("EEE, Royaume-Uni et Suisse exclus du lancement"),
+        muse: yes("depuis le 7 décembre 2026"),
+      },
+      {
+        label: "Je lui parle dans WhatsApp, à l'écrit ou en vocal",
+        agent: yes(),
+        duet: no("dans son application\u00a0; messageries annoncées pour plus tard"),
+        muse: announced("non confirmé dans l'UE"),
+      },
+      {
+        label: "Lit les messages qu'on m'envoie et prépare ma réponse",
+        agent: yes("dans mon style\u00a0; envoi après mon oui"),
+        duet: unknown("suit «\u00a0les conversations connectées\u00a0», sans détail"),
+        muse: no("pas lors de mon essai"),
+      },
+      {
+        label: "Mails\u00a0: surveille, prépare la réponse, envoie après accord",
+        agent: yes(),
+        duet: announced(),
+        muse: announced("accord avant l'envoi"),
+      },
+      {
+        label: "Agenda\u00a0: lit mes agendas, ajoute un événement",
+        agent: yes(),
+        duet: announced(),
+        muse: announced("«\u00a0calendriers\u00a0», sans détail"),
+      },
+      {
+        label: "Brief du matin et rappels programmés",
+        agent: yes("brief à 7\u00a0h\u00a030"),
+        duet: announced("un brief chaque matin"),
+        muse: unknown(),
+      },
+      {
+        label: "GitHub\u00a0: prépare une pull request, fusionne après accord",
+        agent: yes(),
+        duet: announced("par son catalogue de connecteurs"),
+        muse: announced("GitHub cité parmi les partenaires"),
+      },
+      {
+        label: "Mes données d'entraînement (Garmin, Intervals.icu)",
+        agent: planned("lecture d'Intervals.icu en cours d'écriture"),
+        duet: unknown(),
+        muse: no("pas d'accès à Garmin lors de mon essai"),
+      },
+      {
+        label: "Mon compte bancaire",
+        agent: no("par choix\u00a0: hors de portée de l'agent"),
+        duet: unknown(),
+        muse: no("pas lors de mon essai"),
+      },
+      {
+        label: "Navigateur web et achats",
+        agent: planned("navigateur prévu, en lecture d'abord"),
+        duet: announced("navigateur distant\u00a0; paiements après accord"),
+        muse: announced("navigateur\u00a0; achats après accord"),
+      },
+      {
+        label: "Accord avant d'agir",
+        agent: info("Pour toute action visible de l'extérieur"),
+        duet: info("Pour les actions à risque\u00a0: paiements, suppressions"),
+        muse: info("Avant un mail ou un achat"),
+      },
+      {
+        label: "Où il tourne",
+        agent: info("Mon serveur\u00a0; le modèle ne détient aucun identifiant"),
+        duet: info("Le cloud d'Anthropic"),
+        muse: info("Le cloud de Meta, une machine virtuelle par utilisateur"),
+      },
+    ],
+    caption:
+      "État au 11 décembre 2026, depuis la France. Duet et Muse couvrent sur le papier bien plus de services que mon agent\u00a0; la colonne Muse mêle ce que Meta annonce et ce que j'ai constaté en l'essayant.",
+    sources:
+      "Sources\u00a0: annonce d'Anthropic du 10 décembre 2026\u00a0; TechCrunch du 8 septembre 2026 et la presse du lancement européen de Muse, le 7 décembre 2026\u00a0; mon essai de Muse.",
+  },
+  en: {
+    columns: { agent: "My agent", duet: "Claude Duet", muse: "Meta Muse" },
+    sub: { agent: "In service", duet: "Not available in France", muse: "Tried on 11 Dec. 2026" },
+    what: "What I can ask of it",
+    legend: {
+      yes: "In service, checked by me",
+      announced: "Announced by the publisher, not tested",
+      planned: "In progress or planned",
+      no: "No",
+      unknown: "Not stated",
+    },
+    rows: [
+      {
+        label: "Available in France",
+        agent: yes("on my own server"),
+        duet: no("EEA, United Kingdom and Switzerland left out of the launch"),
+        muse: yes("since 7 December 2026"),
+      },
+      {
+        label: "I talk to it in WhatsApp, in writing or by voice",
+        agent: yes(),
+        duet: no("in its own app; messaging platforms announced for later"),
+        muse: announced("not confirmed in the EU"),
+      },
+      {
+        label: "Reads the messages people send me and drafts my reply",
+        agent: yes("in my style; sent after my yes"),
+        duet: unknown("follows \"connected chats\", no further detail"),
+        muse: no("not during my trial"),
+      },
+      {
+        label: "Email: watches, drafts the reply, sends after approval",
+        agent: yes(),
+        duet: announced(),
+        muse: announced("approval before sending"),
+      },
+      {
+        label: "Calendar: reads my calendars, adds an event",
+        agent: yes(),
+        duet: announced(),
+        muse: announced("\"calendars\", no further detail"),
+      },
+      {
+        label: "Morning brief and scheduled reminders",
+        agent: yes("brief at 7:30"),
+        duet: announced("a brief every morning"),
+        muse: unknown(),
+      },
+      {
+        label: "GitHub: prepares a pull request, merges after approval",
+        agent: yes(),
+        duet: announced("through its catalogue of connectors"),
+        muse: announced("GitHub named among the partners"),
+      },
+      {
+        label: "My training data (Garmin, Intervals.icu)",
+        agent: planned("Intervals.icu reader being written"),
+        duet: unknown(),
+        muse: no("no access to Garmin during my trial"),
+      },
+      {
+        label: "My bank account",
+        agent: no("by choice: out of the agent's reach"),
+        duet: unknown(),
+        muse: no("not during my trial"),
+      },
+      {
+        label: "Web browser and purchases",
+        agent: planned("browser planned, read-only first"),
+        duet: announced("remote browser; payments after approval"),
+        muse: announced("browser; purchases after approval"),
+      },
+      {
+        label: "Approval before acting",
+        agent: info("For any action visible from outside"),
+        duet: info("For higher-risk actions: payments, deletions"),
+        muse: info("Before an email or a purchase"),
+      },
+      {
+        label: "Where it runs",
+        agent: info("My server; the model holds no credential"),
+        duet: info("Anthropic's cloud"),
+        muse: info("Meta's cloud, one virtual machine per user"),
+      },
+    ],
+    caption:
+      "State on 11 December 2026, from France. On paper Duet and Muse cover far more services than my agent; the Muse column mixes what Meta announces and what I observed when trying it.",
+    sources:
+      "Sources: Anthropic's announcement of 10 December 2026; TechCrunch of 8 September 2026 and the coverage of Muse's European launch on 7 December 2026; my own trial of Muse.",
+  },
+};
+
+const STATE_ICON: Record<Exclude<CellState, "info">, { Icon: LucideIcon; tone: string }> = {
+  yes: { Icon: Check, tone: "text-primary" },
+  announced: { Icon: CircleDashed, tone: "text-muted-strong" },
+  planned: { Icon: Hourglass, tone: "text-accent" },
+  no: { Icon: X, tone: "text-muted" },
+  unknown: { Icon: Minus, tone: "text-muted" },
+};
+
+function ComparisonCell({ cell, legend }: { cell: Cell; legend: ComparisonCopy["legend"] }) {
+  if (cell.state === "info") {
+    return <span className="block text-[13px] leading-snug text-muted-strong">{cell.note}</span>;
+  }
+  const { Icon, tone } = STATE_ICON[cell.state];
+  return (
+    <span className="flex items-start gap-2">
+      <Icon size={16} strokeWidth={2.25} aria-hidden className={`mt-0.5 shrink-0 ${tone}`} />
+      <span className="text-[13px] leading-snug">
+        <span className={`font-medium ${cell.state === "yes" ? "text-text" : "text-muted-strong"}`}>
+          {legend[cell.state]}
+        </span>
+        {cell.note && <span className="block text-muted">{cell.note}</span>}
+      </span>
+    </span>
+  );
+}
+
+/** Short verdict used inside the cells; the full wording is in the legend. */
+function shortLegend(fr: boolean): ComparisonCopy["legend"] {
+  return fr
+    ? { yes: "Oui", announced: "Annoncé", planned: "En cours", no: "Non", unknown: "Non précisé" }
+    : { yes: "Yes", announced: "Announced", planned: "In progress", no: "No", unknown: "Not stated" };
+}
+
+export function AgentComparison({ fr }: { fr: boolean }) {
+  const c = COMPARISON[fr ? "fr" : "en"];
+  const short = shortLegend(fr);
+  const keys = ["agent", "duet", "muse"] as const;
+  return (
+    <figure className="m-0">
+      {/* Wide screens: a real table. */}
+      <div className="hidden overflow-hidden rounded-2xl border border-border-strong bg-panel shadow-e1 md:block">
+        <table className="w-full border-collapse text-left">
+          <thead>
+            <tr className="border-b border-border-strong">
+              <th scope="col" className="w-[31%] px-5 py-4 align-bottom text-[11px] font-semibold uppercase tracking-widest text-muted">
+                {c.what}
+              </th>
+              {keys.map((k) => (
+                <th
+                  key={k}
+                  scope="col"
+                  className={`w-[23%] px-5 py-4 align-bottom ${k === "agent" ? "bg-primary/[0.07]" : ""}`}
+                >
+                  <span className={`block text-[15px] font-semibold ${k === "agent" ? "text-primary" : "text-text"}`}>
+                    {c.columns[k]}
+                  </span>
+                  <span className="mt-1 block font-mono text-[10px] font-normal uppercase tracking-[0.12em] text-muted">
+                    {c.sub[k]}
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {c.rows.map((row) => (
+              <tr key={row.label} className="border-b border-border last:border-b-0">
+                <th scope="row" className="px-5 py-3.5 align-top text-sm font-medium leading-snug text-text">
+                  {row.label}
+                </th>
+                {keys.map((k) => (
+                  <td key={k} className={`px-5 py-3.5 align-top ${k === "agent" ? "bg-primary/[0.07]" : ""}`}>
+                    <ComparisonCell cell={row[k]} legend={short} />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Phones: one card per question, the three answers under it. */}
+      <ul className="space-y-3 md:hidden">
+        {c.rows.map((row) => (
+          <li key={row.label} className="rounded-xl border border-border-strong/70 bg-panel px-4 py-4 shadow-e1">
+            <p className="text-sm font-semibold leading-snug text-text">{row.label}</p>
+            <dl className="mt-3 space-y-2.5">
+              {keys.map((k) => (
+                <div key={k} className="grid grid-cols-[92px_1fr] gap-3">
+                  <dt className={`text-[13px] font-medium ${k === "agent" ? "text-primary" : "text-muted-strong"}`}>
+                    {c.columns[k]}
+                  </dt>
+                  <dd className="m-0">
+                    <ComparisonCell cell={row[k]} legend={short} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        {(Object.keys(STATE_ICON) as Exclude<CellState, "info">[]).map((state) => {
+          const { Icon, tone } = STATE_ICON[state];
+          return (
+            <li key={state} className="flex items-center gap-1.5 text-xs text-muted-strong">
+              <Icon size={14} strokeWidth={2.25} aria-hidden className={tone} />
+              {c.legend[state]}
+            </li>
+          );
+        })}
+      </ul>
+      <figcaption className="mt-3 max-w-[100ch] text-[13px] leading-relaxed text-muted">
+        {c.caption} {c.sources}
+      </figcaption>
+    </figure>
   );
 }

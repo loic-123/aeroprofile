@@ -427,6 +427,10 @@ export function AgentStages({ fr }: { fr: boolean }) {
  *   info      a plain description, no verdict.
  * A starred cell is what the author observed himself on the date given under
  * the table (he asked that the table does not speak of his "trial" of Muse).
+ * Muse column, from his own use on 11 December 2026: WhatsApp in writing and
+ * by voice, sending email, reading and changing his calendar, a morning
+ * brief and a browser all work; no pull request yet; no access to his
+ * training data or his bank account.
  * State on 11 December 2026. Sources: Anthropic's article of 10 December 2026
  * (Duet out of preview in 150+ countries, EEA, UK and Switzerland excluded),
  * TechCrunch of 8 September 2026 and the coverage of the EU launch of
@@ -466,7 +470,8 @@ const announced = (note?: string): Cell => ({ state: "announced", note });
 const planned = (note?: string): Cell => ({ state: "planned", note });
 const possible = (note?: string): Cell => ({ state: "possible", note });
 const no = (note?: string): Cell => ({ state: "no", note });
-/** A "no" the author observed himself, dated by the footnote. */
+/** What the author observed himself, dated by the footnote. */
+const observedYes = (note?: string): Cell => ({ state: "yes", note, star: true });
 const observedNo = (note?: string): Cell => ({ state: "no", note, star: true });
 const unknown = (note?: string): Cell => ({ state: "unknown", note });
 const info = (note: string): Cell => ({ state: "info", note });
@@ -477,7 +482,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
     sub: { agent: "En service", duet: "Indisponible en France", muse: "En France depuis le 7 déc." },
     what: "Ce que je peux lui demander",
     legend: {
-      yes: "Oui, en service",
+      yes: "Oui",
       announced: "Annoncé par l'éditeur, pas testé",
       planned: "En cours ou prévu",
       possible: "Possible, pas branché",
@@ -495,7 +500,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
         label: "Je lui parle dans WhatsApp, à l'écrit ou en vocal",
         agent: yes(),
         duet: no("dans son application\u00a0; messageries annoncées pour plus tard"),
-        muse: announced("non confirmé dans l'UE"),
+        muse: observedYes("à l'écrit et en vocal"),
       },
       {
         label: "Lit les messages qu'on m'envoie et prépare ma réponse",
@@ -507,25 +512,25 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
         label: "Mails\u00a0: surveille, prépare la réponse, envoie après accord",
         agent: yes(),
         duet: announced(),
-        muse: announced("accord avant l'envoi"),
+        muse: observedYes("envoie des mails"),
       },
       {
         label: "Agenda\u00a0: lit mes agendas, ajoute un événement",
         agent: yes(),
         duet: announced(),
-        muse: announced("«\u00a0calendriers\u00a0», sans détail"),
+        muse: observedYes("lit et modifie mon agenda"),
       },
       {
         label: "Brief du matin et rappels programmés",
         agent: yes("brief à 7\u00a0h\u00a030"),
         duet: announced("un brief chaque matin"),
-        muse: unknown(),
+        muse: observedYes("propose un brief du matin"),
       },
       {
         label: "GitHub\u00a0: prépare une pull request, fusionne après accord",
         agent: yes(),
         duet: announced("par son catalogue de connecteurs"),
-        muse: announced("GitHub cité parmi les partenaires"),
+        muse: observedNo("pas encore de pull request"),
       },
       {
         label: "Mes données d'entraînement (Garmin, Intervals.icu)",
@@ -543,7 +548,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
         label: "Navigateur web et achats",
         agent: planned("navigateur prévu, en lecture d'abord"),
         duet: announced("navigateur distant\u00a0; paiements après accord"),
-        muse: announced("navigateur\u00a0; achats après accord"),
+        muse: observedYes("navigateur\u00a0; achats annoncés, après accord"),
       },
       {
         label: "Accord avant d'agir",
@@ -569,7 +574,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
     sub: { agent: "In service", duet: "Not available in France", muse: "In France since 7 Dec." },
     what: "What I can ask of it",
     legend: {
-      yes: "Yes, in service",
+      yes: "Yes",
       announced: "Announced by the publisher, not tested",
       planned: "In progress or planned",
       possible: "Possible, not wired",
@@ -587,7 +592,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
         label: "I talk to it in WhatsApp, in writing or by voice",
         agent: yes(),
         duet: no("in its own app; messaging platforms announced for later"),
-        muse: announced("not confirmed in the EU"),
+        muse: observedYes("in writing and by voice"),
       },
       {
         label: "Reads the messages people send me and drafts my reply",
@@ -599,25 +604,25 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
         label: "Email: watches, drafts the reply, sends after approval",
         agent: yes(),
         duet: announced(),
-        muse: announced("approval before sending"),
+        muse: observedYes("sends emails"),
       },
       {
         label: "Calendar: reads my calendars, adds an event",
         agent: yes(),
         duet: announced(),
-        muse: announced("\"calendars\", no further detail"),
+        muse: observedYes("reads and changes my calendar"),
       },
       {
         label: "Morning brief and scheduled reminders",
         agent: yes("brief at 7:30"),
         duet: announced("a brief every morning"),
-        muse: unknown(),
+        muse: observedYes("offers a morning brief"),
       },
       {
         label: "GitHub: prepares a pull request, merges after approval",
         agent: yes(),
         duet: announced("through its catalogue of connectors"),
-        muse: announced("GitHub named among the partners"),
+        muse: observedNo("no pull request yet"),
       },
       {
         label: "My training data (Garmin, Intervals.icu)",
@@ -635,7 +640,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
         label: "Web browser and purchases",
         agent: planned("browser planned, read-only first"),
         duet: announced("remote browser; payments after approval"),
-        muse: announced("browser; purchases after approval"),
+        muse: observedYes("browser; purchases announced, after approval"),
       },
       {
         label: "Approval before acting",
@@ -772,7 +777,7 @@ export function AgentComparison({ fr }: { fr: boolean }) {
           );
         })}
       </ul>
-      <figcaption className="mt-3 max-w-[100ch] text-[13px] leading-relaxed text-muted">
+      <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">
         <span className="block text-muted-strong">* {c.footnote}</span>
         {c.caption} {c.sources}
       </figcaption>

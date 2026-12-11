@@ -99,12 +99,13 @@ export function ProjectAgentPage({ onBack }: Props) {
                     </p>
                     <p>
                       Dans les faits, depuis la France, le 11 décembre 2026&nbsp;: Duet n'est pas disponible. Muse
-                      l'est depuis le 7 décembre. Je l'ai essayé&nbsp;: il n'a pu ni lire les messages qu'on
-                      m'envoie, ni y répondre, ni accéder à mes données Garmin ou à mon compte bancaire.
+                      l'est depuis le 7 décembre. Je l'ai essayé&nbsp;: il me répond dans WhatsApp, envoie des
+                      mails, lit et modifie mon agenda. Mais il n'a pu ni lire les messages qu'on m'envoie, ni
+                      y répondre à ma place, ni accéder à mes données Garmin ou à mon compte bancaire.
                     </p>
                     <p>
-                      Mon agent fait moins de choses. Mais il les fait sur mes outils, aujourd'hui, et sur mon
-                      propre serveur.
+                      Mon agent couvre moins de services. Mais il lit ce qu'on m'écrit, prépare mes réponses,
+                      travaille sur mes dépôts, et tout reste sur mon propre serveur.
                     </p>
                   </>
                 ),
@@ -233,11 +234,13 @@ export function ProjectAgentPage({ onBack }: Props) {
                     </p>
                     <p>
                       In practice, from France, on 11 December 2026: Duet is not available. Muse has been since
-                      7 December. I tried it: it could neither read the messages people send me, nor reply to
-                      them, nor reach my Garmin data or my bank account.
+                      7 December. I tried it: it answers me in WhatsApp, sends emails, reads and changes my
+                      calendar. But it could neither read the messages people send me, nor reply to them for
+                      me, nor reach my Garmin data or my bank account.
                     </p>
                     <p>
-                      My agent does fewer things. But it does them on my own tools, today, and on my own server.
+                      My agent covers fewer services. But it reads what people write to me, drafts my replies,
+                      works on my repositories, and everything stays on my own server.
                     </p>
                   </>
                 ),

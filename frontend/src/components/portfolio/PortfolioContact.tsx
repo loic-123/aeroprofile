@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Activity, Github, Linkedin, Mail } from "lucide-react";
+import { Activity, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { FadeIn } from "../ui/FadeIn";
+import { useLang } from "./lang";
 import { WRAP } from "./layout";
 
 const LINK =
@@ -8,11 +9,12 @@ const LINK =
 
 /**
  * Closing call to action: one wide panel, message on the left, links on the
- * right. The links share one grid so every edge lines up: the e-mail spans
- * the full width, the three profiles sit below in equal columns.
+ * right. The links share one grid so every edge lines up: the e-mail and the
+ * CV each span the full width, the three profiles sit below in equal columns.
  */
 export function PortfolioContact() {
   const { t } = useTranslation();
+  const { pick } = useLang();
   return (
     <section id="contact" aria-labelledby="contact-title" className={`${WRAP} pb-20 md:pb-28 scroll-mt-20`}>
       <FadeIn>
@@ -43,6 +45,11 @@ export function PortfolioContact() {
               >
                 <Mail size={15} aria-hidden />
                 loic.bouxirot@gmail.com
+              </a>
+              {/* The CV is written in English, whatever the page's language. */}
+              <a href="/portfolio/Loic_Bouxirot_CV.pdf" target="_blank" rel="noopener" className={`${LINK} col-span-3 !flex-row !gap-2.5`}>
+                <FileText size={15} aria-hidden />
+                {pick({ fr: "Mon CV (PDF, en anglais)", en: "My CV (PDF)" })}
               </a>
               <a href="https://www.linkedin.com/in/loic-bouxirot" target="_blank" rel="noopener noreferrer" className={LINK}>
                 <Linkedin size={15} aria-hidden />

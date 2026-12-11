@@ -40,6 +40,8 @@ export interface FeaturedProject {
    *  card) in projectShare.json: a project without one does not compile. */
   slug: keyof typeof projectShare;
   title: string;
+  /** English title, when the French one is not a product name. */
+  titleEn?: string;
   /** Short category line above the title. */
   eyebrow: L;
   /** One plain sentence: what it is and who it is for. Details live on the project page. */
@@ -127,10 +129,11 @@ export const FEATURED: FeaturedProject[] = [
   {
     slug: "agent",
     title: "Agent proactif",
+    titleEn: "Proactive agent",
     eyebrow: { fr: "Agent IA · un Claude Duet avant l'heure", en: "AI agent · a Claude Duet ahead of time" },
     pitch: {
-      fr: "Mon assistant façon Jarvis, piloté par WhatsApp et hébergé sur mon propre serveur\u00a0: il tourne en continu, prépare le travail qu'on me demande et attend mon accord avant d'agir. Commencé quand Claude Duet était encore en preview.",
-      en: "My Jarvis-style assistant, driven from WhatsApp and hosted on my own server: it runs around the clock, prepares the work people ask of me and waits for my approval before acting. Started while Claude Duet was still in preview.",
+      fr: "Mon assistant façon Jarvis, piloté par WhatsApp et hébergé sur mon propre serveur\u00a0: il tourne en continu, prépare le travail qu'on me demande et attend mon accord avant d'agir. Commencé quand Claude Duet était encore sur liste d'attente.",
+      en: "My Jarvis-style assistant, driven from WhatsApp and hosted on my own server: it runs around the clock, prepares the work people ask of me and waits for my approval before acting. Started while Claude Duet was still on a waitlist.",
     },
     highlight: {
       fr: "Le modèle ne détient aucune clé capable d'agir\u00a0: tout effet passe par du code, après mon oui.",
@@ -148,6 +151,7 @@ export const FEATURED: FeaturedProject[] = [
   {
     slug: "back-office",
     title: "Back-office AeroJeune",
+    titleEn: "AeroJeune back office",
     eyebrow: { fr: "Automatisation · en production", en: "Automation · in production" },
     pitch: {
       fr: "Le système qui fait tourner les cours en direct\u00a0: inscriptions, contrats, paiements, présences et vidéos pour les absents, automatisés de bout en bout.",
@@ -169,6 +173,7 @@ export const FEATURED: FeaturedProject[] = [
   {
     slug: "mcp",
     title: "Connecteurs MCP",
+    titleEn: "MCP connectors",
     eyebrow: { fr: "IA appliquée · MCP auto-hébergé", en: "Applied AI · self-hosted MCP" },
     pitch: {
       fr: "Cinq connecteurs auto-hébergés qui laissent Claude répondre à partir de mes vraies données : banque, entraînement, messages, consommation électrique et une mémoire partagée entre mes sessions.",
@@ -208,7 +213,7 @@ export const FEATURED: FeaturedProject[] = [
   {
     slug: "hrv",
     title: "HRV Analysis",
-    eyebrow: { fr: "Physiologie · open source", en: "Physiology · open source" },
+    eyebrow: { fr: "Physiologie · traitement du signal", en: "Physiology · signal processing" },
     pitch: {
       fr: "Analyse la variabilité cardiaque du matin pour dire si le corps est prêt à s'entraîner, à partir d'un enregistrement Polar H10.",
       en: "Analyses morning heart-rate variability to tell whether the body is ready to train, from a Polar H10 recording.",
@@ -219,7 +224,6 @@ export const FEATURED: FeaturedProject[] = [
     },
     context: { fr: "Projet personnel · depuis mai 2026 · en production", en: "Personal project · since May 2026 · in production" },
     appHref: "https://hrv.aeroprofile.cc/",
-    repoHref: "https://github.com/loic-123/hrv-analysis",
     cover: "/portfolio/shot-hrv.webp",
     theme: "hrv",
     Accent: HrvAccent,
@@ -285,6 +289,9 @@ export function featuredBySlug(slug: string | null): FeaturedProject | undefined
 }
 
 export const projectPath = (slug: string) => `/projets/${slug}`;
+
+/** A project's title in the displayed language. */
+export const projectTitle = (p: FeaturedProject, fr: boolean) => (fr ? p.title : (p.titleEn ?? p.title));
 
 // ───────────────────────────────────────────────────────────────────────────
 
@@ -354,7 +361,7 @@ export const OTHER: OtherProject[] = [
     category: "ai",
     context: { fr: "Projet personnel · 2026", en: "Personal project · 2026" },
     summary: {
-      fr: "Dépose un cours et obtiens des notes détaillées, un quiz et une fiche de révision.",
+      fr: "On dépose un cours et on obtient des notes détaillées, un quiz et une fiche de révision.",
       en: "Upload a lecture and get detailed notes, a quiz and a study sheet.",
     },
     links: [

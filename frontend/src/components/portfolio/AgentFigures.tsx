@@ -229,7 +229,8 @@ const SOVEREIGN: Record<"fr" | "en", SovereignCopy> = {
     direct: "en direct, sans intermédiaire",
     services: ["WhatsApp", "Gmail", "Google Agenda", "GitHub"],
     none: ["Aucune plateforme d'automatisation", "Aucun service de transcription", "Aucune base hébergée ailleurs"],
-    caption: "WhatsApp, Gmail, Google Agenda et GitHub sont les services où mes données se trouvent déjà.",
+    caption:
+      "WhatsApp, Gmail, Google Agenda et GitHub sont les services où mes données se trouvent déjà ; l'agent s'y connecte en direct, sans intermédiaire.",
   },
   en: {
     server: "My server",
@@ -246,7 +247,8 @@ const SOVEREIGN: Record<"fr" | "en", SovereignCopy> = {
     direct: "directly, with nothing in between",
     services: ["WhatsApp", "Gmail", "Google Calendar", "GitHub"],
     none: ["No automation platform", "No transcription service", "No database hosted elsewhere"],
-    caption: "WhatsApp, Gmail, Google Calendar and GitHub are the services where my data already is.",
+    caption:
+      "WhatsApp, Gmail, Google Calendar and GitHub are the services where my data already is; the agent connects to them directly, with nothing in between.",
   },
 };
 

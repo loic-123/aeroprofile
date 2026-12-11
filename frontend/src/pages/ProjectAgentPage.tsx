@@ -35,7 +35,7 @@ function tiles(fr: boolean): Tile[] {
         {
           icon: MessageCircle,
           title: "Prépare mes réponses WhatsApp",
-          text: "Quelqu'un m'écrit : la réponse arrive rédigée dans mon style. En groupe, seulement si l'on me nomme.",
+          text: "Quand quelqu'un m'écrit, la réponse arrive rédigée dans mon style. En groupe, seulement si l'on me nomme.",
           chip: "envoi après mon oui",
           ...ask,
         },
@@ -49,7 +49,7 @@ function tiles(fr: boolean): Tile[] {
         {
           icon: CalendarDays,
           title: "Tient mon agenda",
-          text: "Tous mes agendas sont lus avant d'accepter un horaire. Il y ajoute mes événements.",
+          text: "Il lit tous mes agendas avant d'accepter un horaire et y ajoute mes événements.",
           chip: "libre",
         },
         {
@@ -76,7 +76,7 @@ function tiles(fr: boolean): Tile[] {
         {
           icon: MessageCircle,
           title: "Drafts my WhatsApp replies",
-          text: "Someone writes to me: the reply arrives drafted in my style. In a group, only when I am named.",
+          text: "When someone writes to me, the reply arrives drafted in my style. In a group, only when I am named.",
           chip: "sent after my yes",
           ...ask,
         },
@@ -90,7 +90,7 @@ function tiles(fr: boolean): Tile[] {
         {
           icon: CalendarDays,
           title: "Keeps my calendar",
-          text: "All my calendars are read before a time is accepted. It adds my events.",
+          text: "It reads all my calendars before accepting a time, and adds my events to them.",
           chip: "free",
         },
         {
@@ -144,7 +144,7 @@ export function ProjectAgentPage({ onBack }: Props) {
       accessNote={fr ? "Données personnelles : pas de démo publique" : "Personal data: no public demo"}
       aside={<AgentChat fr={fr} />}
       eyebrow={fr ? "Projet · mon assistant personnel" : "Project · my personal assistant"}
-      title="Agent proactif"
+      title={fr ? "Agent proactif" : "Proactive agent"}
       tags={["Python", "Claude Code (headless)", "MCP", "WhatsApp", "GitHub API", "Gmail API", "Google Calendar API", "Google Drive API", "Whisper", "Docker", "pytest"]}
       tagline={
         fr
@@ -167,16 +167,12 @@ export function ProjectAgentPage({ onBack }: Props) {
       stats={
         fr
           ? [
-              { value: "24 h/24", label: "sur mon propre serveur" },
               { value: "0", label: "clé capable d'agir entre les mains du modèle" },
               { value: "441", label: "tests de bout en bout, sans réseau" },
-              { value: "63", label: "décisions de conception consignées" },
             ]
           : [
-              { value: "24/7", label: "on my own server" },
               { value: "0", label: "keys that can act in the model's hands" },
               { value: "441", label: "end-to-end tests, with no network" },
-              { value: "63", label: "design decisions on record" },
             ]
       }
       overview={
@@ -184,12 +180,12 @@ export function ProjectAgentPage({ onBack }: Props) {
           ? [
               {
                 title: "Ce qu'il fait au quotidien",
-                lead: "Six tâches qu'il prend en charge. Ce qui sort de chez moi attend mon oui.",
+                lead: "L'envoi d'un message ou d'un mail et la fusion d'une pull request attendent mon oui.",
                 figure: <TileGrid tiles={tiles(true)} />,
               },
               {
                 title: "Le parcours d'une demande",
-                lead: "Quatre temps, deux conteneurs. Le modèle prépare, le code exécute, et je décide entre les deux.",
+                lead: "Claude prépare dans un conteneur, du code Python exécute dans l'autre, et je décide entre les deux.",
                 figure: <AgentLoop fr />,
               },
               {
@@ -207,7 +203,7 @@ export function ProjectAgentPage({ onBack }: Props) {
               },
               {
                 title: "Une solution souveraine",
-                lead: "Tout tourne sur un serveur que j'administre, transcription des vocaux comprise. Une seule chose en sort.",
+                lead: "L'agent stocke et traite tout sur un serveur que j'administre, transcription des vocaux comprise. Seul Claude, par mon abonnement, lit ce qu'une tâche lui demande de lire.",
                 figure: <AgentSovereign fr />,
               },
               {
@@ -217,19 +213,19 @@ export function ProjectAgentPage({ onBack }: Props) {
               },
               {
                 title: "Une mise en service par paliers",
-                lead: "Un agent qui écrit à ma place ne se branche pas d'un coup. Chaque palier a été ma décision, pas un réglage que l'agent peut changer.",
+                lead: "Comme l'agent écrit à ma place, je ne l'ai pas branché d'un coup. J'ai décidé de chaque palier, et l'agent ne peut pas en changer lui-même.",
                 figure: <AgentStages fr />,
               },
             ]
           : [
               {
                 title: "What it does day to day",
-                lead: "Six jobs it takes on. Whatever leaves my hands waits for my yes.",
+                lead: "Sending a message or an email and merging a pull request wait for my yes.",
                 figure: <TileGrid tiles={tiles(false)} />,
               },
               {
                 title: "The path of a request",
-                lead: "Four beats, two containers. The model prepares, code acts, and I decide in between.",
+                lead: "Claude prepares in one container, Python code acts in the other, and I decide in between.",
                 figure: <AgentLoop fr={false} />,
               },
               {
@@ -247,7 +243,7 @@ export function ProjectAgentPage({ onBack }: Props) {
               },
               {
                 title: "A sovereign setup",
-                lead: "Everything runs on a server I administer, voice transcription included. One thing leaves it.",
+                lead: "The agent stores and processes everything on a server I administer, voice transcription included. Only Claude, through my subscription, reads what a task asks it to read.",
                 figure: <AgentSovereign fr={false} />,
               },
               {
@@ -257,13 +253,10 @@ export function ProjectAgentPage({ onBack }: Props) {
               },
               {
                 title: "A rollout in stages",
-                lead: "An agent that writes on my behalf is not switched on in one go. Each stage was my decision, not a setting the agent can change.",
+                lead: "Because the agent writes on my behalf, I did not switch it on in one go. I decided each stage, and the agent cannot change stage by itself.",
                 figure: <AgentStages fr={false} />,
               },
             ]
-      }
-      technicalLead={
-        fr ? "Quatre choix techniques qui rendent l'ensemble sûr." : "Four technical choices that make the whole thing safe."
       }
       hood={
         fr
@@ -272,7 +265,7 @@ export function ProjectAgentPage({ onBack }: Props) {
                 icon: KeyRound,
                 title: "Le modèle ne détient aucune clé capable d'agir",
                 points: [
-                  "Claude tourne dans un bac à sable : ni shell, ni web, son seul jeton.",
+                  "Claude tourne dans un bac à sable, sans shell ni web, avec son seul jeton.",
                   "Tout effet passe par l'orchestrateur, du code Python déterministe.",
                   "Un message qui cherche à le manipuler ne lui donne rien pour agir.",
                 ],
@@ -288,7 +281,7 @@ export function ProjectAgentPage({ onBack }: Props) {
               },
               {
                 icon: RefreshCw,
-                title: "Tenir tout seul, sans rien laisser traîner",
+                title: "Redémarrage, chiffrement et tests",
                 points: [
                   "Il repart seul après un redémarrage et retrouve les demandes en attente.",
                   "État chiffré, journaux sans le contenu des messages.",
@@ -310,7 +303,7 @@ export function ProjectAgentPage({ onBack }: Props) {
                 icon: KeyRound,
                 title: "The model holds no key that can act",
                 points: [
-                  "Claude runs in a sandbox: no shell, no web, only its own token.",
+                  "Claude runs in a sandbox with no shell, no web and only its own token.",
                   "Anything with an effect goes through the orchestrator, deterministic Python code.",
                   "A message that tries to manipulate it gives it nothing to act with.",
                 ],
@@ -326,7 +319,7 @@ export function ProjectAgentPage({ onBack }: Props) {
               },
               {
                 icon: RefreshCw,
-                title: "Running on its own, leaving nothing lying around",
+                title: "Restart, encryption and tests",
                 points: [
                   "It comes back by itself after a restart and finds the pending requests again.",
                   "Encrypted state, logs without the content of messages.",

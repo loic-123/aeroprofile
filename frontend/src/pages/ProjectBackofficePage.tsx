@@ -37,7 +37,7 @@ function problemTiles(fr: boolean): Tile[] {
         {
           icon: Repeat,
           title: "Pour chaque élève",
-          text: "Aucune de ces tâches n'est difficile. Répétées, elles prennent un temps considérable.",
+          text: "Aucune de ces tâches n'est difficile. Répétées, elles prennent beaucoup de temps.",
         },
         {
           icon: TriangleAlert,
@@ -59,7 +59,7 @@ function problemTiles(fr: boolean): Tile[] {
         {
           icon: Repeat,
           title: "For every student",
-          text: "None of these tasks is hard. Repeated, they take a considerable amount of time.",
+          text: "None of these tasks is hard. Repeated, they take a lot of time.",
         },
         {
           icon: TriangleAlert,
@@ -81,11 +81,11 @@ function ruleTiles(fr: boolean): Tile[] {
         {
           icon: LayoutDashboard,
           title: "Un tableau de bord pour l'équipe",
-          text: "Il montre où en est chaque élève, signale ce qui attend, et embarque une visite guidée pour prendre l'outil en main.",
+          text: "Il montre où en est chaque élève, signale ce qui attend, et inclut une visite guidée pour prendre l'outil en main.",
         },
         {
           icon: Wrench,
-          title: "Facile à faire évoluer en pleine saison",
+          title: "Modifiable en pleine saison",
           text: "Quand une nouveauté arrive, la saisie manuelle continue de fonctionner à côté.",
         },
       ]
@@ -98,11 +98,11 @@ function ruleTiles(fr: boolean): Tile[] {
         {
           icon: LayoutDashboard,
           title: "A dashboard for the team",
-          text: "It shows where each student stands, flags what is waiting, and ships with a guided tour to get started.",
+          text: "It shows where each student stands, flags what is waiting, and includes a guided tour to get started.",
         },
         {
           icon: Wrench,
-          title: "Easy to change in the middle of a season",
+          title: "It can change in the middle of a season",
           text: "When something new arrives, manual entry keeps working alongside it.",
         },
       ];
@@ -130,7 +130,7 @@ export function ProjectBackofficePage({ onBack }: Props) {
       accessNote={fr ? "Données d'élèves : pas de démo publique" : "Student data: no public demo"}
       aside={<BackofficeTimeline fr={fr} />}
       eyebrow={fr ? "Projet · automatisation en production" : "Project · automation in production"}
-      title="Back-office AeroJeune"
+      title={fr ? "Back-office AeroJeune" : "AeroJeune back office"}
       tags={["n8n", "NocoDB", "JavaScript", "Zoom API", "Gmail API", "Google Docs", "Docker", "Traefik"]}
       tagline={
         fr
@@ -158,13 +158,11 @@ export function ProjectBackofficePage({ onBack }: Props) {
               { value: "97 %", label: "plus vite pour traiter une inscription" },
               { value: "150+", label: "élèves sur la saison 2026-2027" },
               { value: "20+", label: "workflows n8n, chacun pour une seule tâche" },
-              { value: "220+", label: "commits en un an, pendant que les cours continuaient" },
             ]
           : [
               { value: "97%", label: "faster to process an enrolment" },
               { value: "150+", label: "students in the 2026-2027 season" },
               { value: "20+", label: "n8n workflows, each doing one thing" },
-              { value: "220+", label: "commits in one year, while classes kept running" },
             ]
       }
       overview={
@@ -177,7 +175,7 @@ export function ProjectBackofficePage({ onBack }: Props) {
               },
               {
                 title: "La vie d'une inscription",
-                lead: "Cinq temps, du formulaire à la facture. Valider le dossier est la seule étape qui demande un jugement ; le reste suit tout seul.",
+                lead: "Du formulaire à la facture, valider le dossier est la seule étape qui demande un jugement. Le paiement se pointe d'un clic et le reste suit tout seul.",
                 figure: <BackofficeFlow fr />,
               },
               {
@@ -199,7 +197,7 @@ export function ProjectBackofficePage({ onBack }: Props) {
               },
               {
                 title: "The life of an enrolment",
-                lead: "Five beats, from the form to the invoice. Approving the file is the only step that calls for judgement; the rest follows by itself.",
+                lead: "From the form to the invoice, approving the file is the only step that calls for judgement. The payment is ticked off in one click and the rest follows by itself.",
                 figure: <BackofficeFlow fr={false} />,
               },
               {
@@ -213,11 +211,6 @@ export function ProjectBackofficePage({ onBack }: Props) {
                 figure: <BackofficeAttendance fr={false} />,
               },
             ]
-      }
-      technicalLead={
-        fr
-          ? "Quatre choix techniques, des briques aux mises en ligne."
-          : "Four technical choices, from the building blocks to the releases."
       }
       hood={
         fr

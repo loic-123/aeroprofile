@@ -39,7 +39,7 @@ const TRAP = {
     why: "L'abattement personnel disparaît progressivement.",
     also: "S'y ajoutent",
     others: ["La reprise des allocations familiales", "Le remboursement des prêts étudiants", "Les plafonds de cotisation retraite"],
-    caption: "Autant de seuils qui se cumulent et que la plupart des concernés ne voient pas venir.",
+    caption: "Ces seuils se cumulent, et la plupart des personnes concernées ne les voient pas venir.",
   },
   en: {
     axis: "Income",
@@ -50,7 +50,7 @@ const TRAP = {
     why: "The personal allowance tapers away.",
     also: "On top come",
     others: ["The Child Benefit clawback", "Student loan repayments", "Pension allowance limits"],
-    caption: "Thresholds that compound and that most of the people affected do not see coming.",
+    caption: "These thresholds compound, and most of the people affected do not see them coming.",
   },
 };
 
@@ -120,7 +120,7 @@ function ideaTiles(fr: boolean): Tile[] {
         {
           icon: Lightbulb,
           title: "The starting idea",
-          text: "A tool that shows these thresholds ahead of time and lets you simulate a decision (bonus, pension contribution, salary sacrifice) before making it.",
+          text: "A tool that shows these thresholds ahead of time and makes it possible to simulate a decision (bonus, pension contribution, salary sacrifice) before making it.",
         },
       ];
 }
@@ -130,7 +130,7 @@ function ideaTiles(fr: boolean): Tile[] {
 const SPRINT = {
   fr: {
     steps: [
-      { title: "Sept hypothèses critiques", text: "Listées d'abord, avec trois expériences pour les attaquer." },
+      { title: "Sept hypothèses critiques", text: "Listées d'abord, avec trois expériences pour les tester." },
       {
         title: "L'hypothèse centrale est réfutée",
         text: "« La fiscalité est la première source de stress financier de cette population. »",
@@ -143,18 +143,18 @@ const SPRINT = {
       { title: "Une page d'accueil de test", text: "52 inscriptions, sans acquisition payante." },
     ],
     test: "Le test de l'hypothèse centrale",
-    posts: { title: "5 077 posts", note: "Collectés sur deux communautés Reddit." },
+    posts: { title: "5 077 posts", note: "Collectés sur deux communautés Reddit, dont 2 095 sur la plus ciblée." },
     classified: "classés de deux façons",
     keywords: { title: "Mots-clés : 28,7 %", note: "Transparent mais rigide." },
     model: { title: "Modèle de langage : 29,0 %", note: "Plus nuancé." },
     threshold: "face au seuil de 50 %",
     verdict: { title: "Hypothèse réfutée", note: "Loin du seuil que nous nous étions fixé." },
     caption:
-      "Les pourcentages donnent la part des posts dont la fiscalité est la préoccupation principale, sur la communauté la plus ciblée (2 095 posts).",
+      "Les deux pourcentages sont calculés sur les 2 095 posts de la communauté la plus ciblée : c'est la part de ceux dont la fiscalité est la préoccupation principale.",
   },
   en: {
     steps: [
-      { title: "Seven critical assumptions", text: "Listed first, with three experiments set up against them." },
+      { title: "Seven critical assumptions", text: "Listed first, with three experiments to test them." },
       {
         title: "The core assumption is rejected",
         text: "\"Tax is this population's first source of financial stress.\"",
@@ -164,17 +164,17 @@ const SPRINT = {
         title: "Seven interviews",
         text: "Run with the Mom Test method. Most wanted feature: the scenario simulator.",
       },
-      { title: "A test landing page", text: "52 sign-ups, with zero paid acquisition." },
+      { title: "A test landing page", text: "52 sign-ups, with no paid acquisition." },
     ],
     test: "The test of the core assumption",
-    posts: { title: "5,077 posts", note: "Collected from two Reddit communities." },
+    posts: { title: "5,077 posts", note: "Collected from two Reddit communities, 2,095 of them from the most targeted one." },
     classified: "classified two ways",
     keywords: { title: "Keywords: 28.7%", note: "Transparent but rigid." },
     model: { title: "Language model: 29.0%", note: "More nuanced." },
     threshold: "against the 50% threshold",
     verdict: { title: "Assumption rejected", note: "Far from the threshold we had set ourselves." },
     caption:
-      "The percentages give the share of posts where tax is the primary concern, on the most targeted community (2,095 posts).",
+      "Both percentages are computed on the 2,095 posts of the most targeted community: the share of them where tax is the primary concern.",
   },
 };
 
@@ -305,22 +305,22 @@ export function ProjectNummusPage({ onBack }: Props) {
       stats={
         fr
           ? [
-              { value: "5 077", label: "posts Reddit collectés et classés de deux façons" },
+              { value: "5 077", label: "posts collectés sur deux communautés Reddit et classés de deux façons" },
               {
                 value: "29,0 %",
-                label: "des posts où la fiscalité est la préoccupation principale. Seuil fixé\u00a0: 50\u00a0%",
+                label: "des 2 095 posts de la communauté la plus ciblée ont la fiscalité pour préoccupation principale. Seuil fixé\u00a0: 50\u00a0%",
               },
               { value: "7", label: "entretiens menés selon la méthode du Mom Test" },
               { value: "52", label: "inscrits en liste d'attente, sans acquisition payante" },
             ]
           : [
-              { value: "5,077", label: "Reddit posts collected and classified two ways" },
+              { value: "5,077", label: "posts collected from two Reddit communities and classified two ways" },
               {
                 value: "29.0%",
-                label: "of posts with tax as the primary concern. Threshold set: 50%",
+                label: "of the 2,095 posts in the most targeted community have tax as the primary concern. Threshold set: 50%",
               },
               { value: "7", label: "interviews run with the Mom Test method" },
-              { value: "52", label: "waitlist sign-ups, zero paid acquisition" },
+              { value: "52", label: "waitlist sign-ups, with no paid acquisition" },
             ]
       }
       shotsHeading={fr ? "Aperçu du MVP" : "MVP preview"}
@@ -328,7 +328,7 @@ export function ProjectNummusPage({ onBack }: Props) {
         {
           src: "/portfolio/shot-nummus.webp",
           alt: fr
-            ? "Page d'accueil du MVP NUMMUS : « Stop Losing Money to the 60% Tax Trap »"
+            ? "Page d'accueil du MVP NUMMUS : « Stop Losing Money to the 60% Tax Trap »"
             : "NUMMUS MVP landing page: \"Stop Losing Money to the 60% Tax Trap\"",
           width: 1264,
           height: 790,
@@ -351,13 +351,13 @@ export function ProjectNummusPage({ onBack }: Props) {
                 ),
               },
               {
-                title: "Tester avant de construire",
-                lead: "Sept hypothèses critiques, trois expériences. La plus instructive a réfuté l'hypothèse centrale, d'où le pivot.",
+                title: "Les hypothèses testées avant de construire",
+                lead: "Nous avons listé sept hypothèses critiques et mené trois expériences. La plus instructive a réfuté l'hypothèse centrale, d'où le pivot.",
                 figure: <SprintPath fr />,
               },
               {
-                title: "Le produit, en quatre briques",
-                lead: "De la traduction de la politique fiscale à la vue d'ensemble des finances.",
+                title: "Les quatre fonctionnalités du produit",
+                lead: "Celle que les personnes interrogées attendaient le plus est le simulateur de scénarios.",
                 figure: <TileGrid tiles={productTiles(true)} columns={4} />,
               },
             ]
@@ -373,19 +373,16 @@ export function ProjectNummusPage({ onBack }: Props) {
                 ),
               },
               {
-                title: "Test before building",
-                lead: "Seven critical assumptions, three experiments. The most instructive one rejected the core assumption, hence the pivot.",
+                title: "Assumptions tested before building",
+                lead: "We listed seven critical assumptions and ran three experiments. The most instructive one rejected the core assumption, hence the pivot.",
                 figure: <SprintPath fr={false} />,
               },
               {
-                title: "The product, in four building blocks",
-                lead: "From translating tax policy to a holistic view of one's finances.",
+                title: "The product's four features",
+                lead: "The one the people we interviewed wanted most is the scenario simulator.",
                 figure: <TileGrid tiles={productTiles(false)} columns={4} />,
               },
             ]
-      }
-      technicalLead={
-        fr ? "Ce que vaut la preuve, et de quoi le MVP est fait." : "What the evidence is worth, and what the MVP is made of."
       }
       hood={
         fr
@@ -396,7 +393,7 @@ export function ProjectNummusPage({ onBack }: Props) {
                 points: [
                   "Deux méthodes indépendantes servent de garde-fou.",
                   "Si mots-clés et modèle de langage divergent fortement, le résultat dépend de l'outil et ne prouve rien.",
-                  "Ici, ils convergent à 0,3 point près : la conclusion est robuste au choix de la méthode.",
+                  "Ici, ils convergent à 0,3 point près : la conclusion ne dépend pas de la méthode choisie.",
                 ],
               },
               {
@@ -405,12 +402,12 @@ export function ProjectNummusPage({ onBack }: Props) {
                 points: [
                   "Un échantillon Reddit est auto-sélectionné.",
                   "Il est plus engagé financièrement que la moyenne.",
-                  "C'est pourquoi il a été croisé avec des entretiens plutôt que lu seul.",
+                  "C'est pourquoi il a été croisé avec des entretiens.",
                 ],
               },
               {
                 icon: Smartphone,
-                title: "Un MVP pour apprendre, pas pour impressionner",
+                title: "Le MVP : une application React empaquetée pour iOS",
                 points: [
                   "Une application React et TypeScript (Vite, Tailwind, Framer Motion).",
                   "Tableau de bord, optimiseur fiscal, calendrier des échéances et panneau de discussion.",
@@ -433,7 +430,7 @@ export function ProjectNummusPage({ onBack }: Props) {
                 points: [
                   "Two independent methods act as a safeguard.",
                   "If keywords and the language model diverge sharply, the result depends on the tool and proves nothing.",
-                  "Here they agree to within 0.3 points: the conclusion is robust to the choice of method.",
+                  "Here they agree to within 0.3 points: the conclusion does not depend on the method chosen.",
                 ],
               },
               {
@@ -442,12 +439,12 @@ export function ProjectNummusPage({ onBack }: Props) {
                 points: [
                   "A Reddit sample is self-selected.",
                   "It is more financially engaged than average.",
-                  "That is why it was cross-checked with interviews rather than read on its own.",
+                  "That is why it was cross-checked with interviews.",
                 ],
               },
               {
                 icon: Smartphone,
-                title: "An MVP built to learn, not to impress",
+                title: "The MVP: a React app wrapped for iOS",
                 points: [
                   "A React and TypeScript app (Vite, Tailwind, Framer Motion).",
                   "A dashboard, a tax optimiser, the deadline calendar and a chat panel.",

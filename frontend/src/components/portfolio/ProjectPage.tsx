@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowUpRight, Github, Lock } from "lucide-react";
 import type { ReactNode } from "react";
 import { FadeIn } from "../ui/FadeIn";
-import { isPlainLeftClick } from "./lang";
+import { isPlainLeftClick, useLang } from "./lang";
 import { WRAP } from "./layout";
 import { PointCards, StatBand, type PointCard, type ProjectStat } from "./ProjectBlocks";
 
@@ -107,6 +107,9 @@ export function ProjectPage({
   aside,
   hero,
 }: Props) {
+  const { fr } = useLang();
+  // French sets a space before the colon, English does not.
+  const colon = fr ? "\u00a0: " : ": ";
   // "Back" is navigation, so it is a real link to the landing; plain clicks
   // are routed client-side, modified clicks keep the browser behaviour.
   const backLink = (size: number, className: string) => (
@@ -156,7 +159,10 @@ export function ProjectPage({
             aria-hidden
             className={`h-1.5 w-1.5 shrink-0 rounded-full ${STATUS_LABEL.test(f.label) ? "bg-primary" : "bg-border-strong"}`}
           />
-          <span className="sr-only">{f.label}&nbsp;: </span>
+          <span className="sr-only">
+            {f.label}
+            {colon}
+          </span>
           {f.value}
         </li>
       ))}

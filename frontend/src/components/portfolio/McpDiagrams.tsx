@@ -184,7 +184,7 @@ const COPY: Record<"fr" | "en", Copy> = {
     reads: "lit seulement",
     writes: "écrit la copie",
     pulls: "lit, selon un planning",
-    traefik: "Traefik, le portier",
+    traefik: "Traefik, l'entrée unique",
     traefikNote: "Connexion chiffrée, adresses d'Anthropic uniquement, débit limité.",
     mcp: "Serveur MCP, le seul exposé",
     mcpNote: "Connexion OAuth 2.1, un seul compte autorisé, aucune clé de la source.",
@@ -198,7 +198,7 @@ const COPY: Record<"fr" | "en", Copy> = {
   en: {
     claudeNote: "claude.ai, mobile app, Claude Code",
     vps: "My server",
-    privateNet: "Private network",
+    privateNet: "Private Docker network",
     path1: "The path of a question",
     path2: "Where the copy comes from",
     ask: "asks a question",
@@ -206,7 +206,7 @@ const COPY: Record<"fr" | "en", Copy> = {
     reads: "reads only",
     writes: "writes the copy",
     pulls: "reads, on a schedule",
-    traefik: "Traefik, the gatekeeper",
+    traefik: "Traefik, the single entry",
     traefikNote: "Encrypted connection, Anthropic addresses only, rate limited.",
     mcp: "MCP server, the only one exposed",
     mcpNote: "OAuth 2.1 sign-in, a single authorised account, no source key.",
@@ -231,8 +231,8 @@ export function DiagramLoopMap({ fr }: { fr: boolean }) {
     <Canvas
       caption={
         fr
-          ? "En haut, le chemin d'une question : Claude, Traefik, puis le serveur MCP, qui ne lit qu'une base locale. En bas, le chemin des données : un conteneur de synchronisation, seul à détenir la clé, lit la source et alimente cette base. Les deux se rejoignent sur la base, jamais sur la source. En pointillés, ce que je n'héberge pas."
-          : "Top, the path of a question: Claude, Traefik, then the MCP server, which only reads a local database. Bottom, the path of the data: a sync container, the only holder of the key, reads the source and feeds that database. The two meet at the database, never at the source. Dashed, what I do not host."
+          ? "En haut, le chemin d'une question : Claude, Traefik, puis le serveur MCP, qui ne lit qu'une base locale. En bas, le chemin des données : un conteneur de synchronisation, seul à détenir la clé, lit la source et alimente cette base. Les deux chemins ne se rejoignent que sur la base. En pointillés, ce que je n'héberge pas."
+          : "Top, the path of a question: Claude, Traefik, then the MCP server, which only reads a local database. Bottom, the path of the data: a sync container, the only holder of the key, reads the source and feeds that database. The two paths only meet at the database. Dashed, what I do not host."
       }
     >
       {/* lg and up: one grid. The server zone is a backdrop spanning the
@@ -349,15 +349,15 @@ export function DiagramOverview({ fr }: { fr: boolean }) {
   const list = CONNECTORS[fr ? "fr" : "en"];
   const tools = (n: number) => (fr ? `${n} outils` : `${n} tools`);
   const noSource = fr
-    ? "Pas de source externe : la mémoire écrit dans son propre stockage."
+    ? "Pas de source externe : la mémoire écrit dans son propre stockage."
     : "No outside source: the memory writes to its own storage.";
 
   return (
     <Canvas
       caption={
         fr
-          ? "Les cinq connecteurs, couche par couche. Claude ne parle qu'aux serveurs MCP, à travers Traefik. Chaque serveur lit une copie locale ; cette copie est alimentée par un conteneur de synchronisation, isolé sur un réseau privé, le seul à parler à la source. La mémoire fait exception : elle n'a pas de source externe et écrit dans son propre stockage."
-          : "The five connectors, layer by layer. Claude only talks to the MCP servers, through Traefik. Each server reads a local copy; that copy is fed by a sync container, isolated on a private network, the only one that talks to the source. The memory is the exception: it has no outside source and writes to its own storage."
+          ? "Claude ne parle qu'aux serveurs MCP, à travers Traefik. Chaque serveur lit une copie locale ; cette copie est alimentée par un conteneur de synchronisation, isolé sur un réseau privé, le seul à parler à la source. La mémoire fait exception : elle n'a pas de source externe et écrit dans son propre stockage."
+          : "Claude only talks to the MCP servers, through Traefik. Each server reads a local copy; that copy is fed by a sync container, isolated on a private network, the only one that talks to the source. The memory is the exception: it has no outside source and writes to its own storage."
       }
     >
       {/* xl and up: a grid, one column per connector, one row per layer.
@@ -509,7 +509,7 @@ interface NeedCopy {
 const NEED: Record<"fr" | "en", NeedCopy> = {
   fr: {
     asked: "Les questions qui m'intéressent",
-    sits: "Où dorment ces données",
+    sits: "Où se trouvent ces données",
     rows: [
       { question: "Combien ai-je dépensé ce mois-ci, et chez qui ?", source: "Ma banque" },
       { question: "Comment ai-je dormi la semaine d'une grosse sortie ?", source: "Garmin" },
@@ -524,7 +524,7 @@ const NEED: Record<"fr" | "en", NeedCopy> = {
       "Une IA qui ne peut que lire",
     ],
     caption:
-      "Chaque question, et là où ses données dorment. Le premier connecteur Garmin que j'ai essayé, un projet tiers, demandait de coller ma clé dans un formulaire ; pour un compte bancaire ou une messagerie, je voulais l'inverse.",
+      "Le premier connecteur Garmin que j'ai essayé, un projet tiers, demandait de coller ma clé dans un formulaire ; pour un compte bancaire ou une messagerie, je voulais l'inverse.",
   },
   en: {
     asked: "The questions I care about",
@@ -539,7 +539,7 @@ const NEED: Record<"fr" | "en", NeedCopy> = {
     wanted: "What I wanted",
     wants: ["Data that stays on my own server", "Access I can cut with one command", "An AI that can only read"],
     caption:
-      "Each question, and where its data sits. The first Garmin connector I tried, a third-party project, asked me to paste my key into a form; for a bank account or a messaging app, I wanted the opposite.",
+      "The first Garmin connector I tried, a third-party project, asked me to paste my key into a form; for a bank account or a messaging app, I wanted the opposite.",
   },
 };
 

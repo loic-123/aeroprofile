@@ -45,7 +45,7 @@ function problemTiles(fr: boolean): Tile[] {
         {
           icon: EyeOff,
           title: "Sur quelles données\u00a0?",
-          text: "Il ne dit pas non plus sur quelles données précises le verdict repose\u00a0: c'est une boîte noire.",
+          text: "Il ne dit pas non plus sur quelles données précises le verdict repose.",
         },
         {
           icon: Users,
@@ -62,7 +62,7 @@ function problemTiles(fr: boolean): Tile[] {
         {
           icon: EyeOff,
           title: "On what data?",
-          text: "Nor does it say on what data the verdict rests: it is a black box.",
+          text: "Nor does it say on what data the verdict rests.",
         },
         {
           icon: Users,
@@ -114,17 +114,17 @@ function automationSteps(fr: boolean): StepItem[] {
         {
           icon: CalendarClock,
           title: "Lire les données wellness",
-          text: "Un scheduler embarqué (APScheduler) les interroge plusieurs fois par jour.",
+          text: "Un planificateur embarqué (APScheduler) les interroge plusieurs fois par jour.",
         },
         {
           icon: Hash,
           title: "Comparer les hash",
-          text: "Le score n'est recalculé que lorsque les métriques ont réellement changé.",
+          text: "Le score n'est recalculé que lorsque les métriques ont changé.",
         },
         {
           icon: Send,
           title: "Écrire sur intervals.icu",
-          text: "Dans un champ où le score devient graphable dans les tendances de l'athlète.",
+          text: "Dans un champ que l'on peut tracer dans les tendances de l'athlète.",
         },
       ]
     : [
@@ -136,12 +136,12 @@ function automationSteps(fr: boolean): StepItem[] {
         {
           icon: Hash,
           title: "Compare the hashes",
-          text: "The score is recomputed only when the metrics actually changed.",
+          text: "The score is recomputed only when the metrics have changed.",
         },
         {
           icon: Send,
           title: "Write to intervals.icu",
-          text: "In a field where the score becomes graphable in the athlete's trends.",
+          text: "In a field that can be charted in the athlete's trends.",
         },
       ];
 }
@@ -272,45 +272,51 @@ export function ProjectHrvPage({ onBack }: Props) {
       technicalHeading={t("project.under_the_hood")}
       appCtaLabel={fr ? "Ouvrir l'application" : "Open the app"}
       appUrl="https://hrv.aeroprofile.cc/"
-      repoUrl="https://github.com/loic-123/hrv-analysis"
       visual={visual}
       shotsHeading={fr ? "Aperçu de l'application" : "App preview"}
       shots={[
         {
           src: "/portfolio/shot-hrv.webp",
-          alt: fr ? "Page d'accueil de HRV Analysis avec un exemple de test : score de 78 sur 100, statut prêt" : "HRV Analysis home page with a sample test: score of 78 out of 100, status ready",
+          alt: fr ? "Page d'accueil de HRV Analysis avec un exemple de test\u00a0: score de 78 sur 100, statut prêt" : "HRV Analysis home page with a sample test: score of 78 out of 100, status ready",
           width: 1264,
           height: 790,
         },
       ]}
       eyebrow={fr ? "Projet · physiologie & data science" : "Project · physiology & data science"}
       title="HRV Analysis"
-      tags={[
-        "Python",
-        "FastAPI",
-        "React",
-        "Traitement du signal",
-        "Z-scores",
-        "Claude API",
-        "APScheduler",
-      ]}
+      tags={
+        fr
+          ? ["Python", "FastAPI", "React", "Traitement du signal", "Z-scores", "API Claude", "APScheduler"]
+          : ["Python", "FastAPI", "React", "Signal processing", "Z-scores", "Claude API", "APScheduler"]
+      }
       tagline={
         fr
-          ? "Analyser le système nerveux autonome à partir d'un test orthostatique de variabilité cardiaque, et en dériver un score de disponibilité à l'entraînement validé scientifiquement, poussé chaque jour sur intervals.icu."
-          : "Analyse the autonomic nervous system from an orthostatic heart-rate-variability test, and derive a scientifically grounded training-availability score, pushed to intervals.icu every day."
+          ? "Analyser le système nerveux autonome à partir d'un test orthostatique de variabilité cardiaque, et en dériver un score de disponibilité à l'entraînement, construit à partir d'une revue de littérature, vérifié sur 115 jours de données réelles et envoyé chaque jour sur intervals.icu."
+          : "Analyse the autonomic nervous system from an orthostatic heart-rate-variability test, and derive a training-availability score, built from a literature review, checked on 115 days of real data and sent to intervals.icu every day."
+      }
+      facts={
+        fr
+          ? [
+              { label: "Contexte", value: "Projet personnel" },
+              { label: "Période", value: "Depuis mai 2026" },
+              { label: "État", value: "En production" },
+            ]
+          : [
+              { label: "Context", value: "Personal project" },
+              { label: "Period", value: "Since May 2026" },
+              { label: "Status", value: "In production" },
+            ]
       }
       stats={
         fr
           ? [
               { value: "0,91", label: "d'AUC pour discriminer les jours de fatigue avérée" },
-              { value: "115", label: "jours de données réelles pour valider le score" },
-              { value: "4", label: "blocs dans le score, chacun comparé à la baseline de l'athlète" },
+              { value: "115", label: "jours de données réelles sur lesquels le score a été testé" },
               { value: "0-100", label: "l'échelle du score\u00a0: 50 est la journée médiane de l'athlète" },
             ]
           : [
               { value: "0.91", label: "AUC for discriminating days of proven fatigue" },
-              { value: "115", label: "days of real data to validate the score" },
-              { value: "4", label: "blocks in the score, each compared with the athlete's baseline" },
+              { value: "115", label: "days of real data the score was tested on" },
               { value: "0-100", label: "the score's scale: 50 is the athlete's median day" },
             ]
       }
@@ -321,23 +327,23 @@ export function ProjectHrvPage({ onBack }: Props) {
                 title: "Un statut chaque matin, sans explication",
                 lead: (
                   <>
-                    Les montres connectées affichent «&nbsp;rouge / vert&nbsp;». Pour un athlète d'endurance, la réponse
-                    n'a de valeur que si elle est transparente et adaptée à sa propre physiologie.
+                    Les montres connectées affichent «&nbsp;rouge / vert&nbsp;». Un athlète d'endurance a besoin d'une
+                    réponse transparente et adaptée à sa propre physiologie.
                   </>
                 ),
                 figure: <TileGrid tiles={problemTiles(true)} />,
               },
               {
                 title: "D'un enregistrement RR à une explication en clair",
-                lead: "Cinq étapes séparent l'enregistrement des intervalles RR d'un résultat expliqué en langage clair.",
+                lead: "L'application part d'un enregistrement des intervalles RR et rend un résultat expliqué en langage clair.",
                 figure: (
                   <>
                     <Sheet>
                       <StepLine steps={analysisSteps(true)} />
                     </Sheet>
                     <FigureNote icon={BookOpen}>
-                      Chaque seuil cite un article scientifique publié&nbsp;: un choix assumé de transparence, à
-                      l'opposé des scores propriétaires des wearables.
+                      Chaque seuil cite un article scientifique publié, là où les scores des montres connectées restent
+                      propriétaires.
                     </FigureNote>
                   </>
                 ),
@@ -348,44 +354,38 @@ export function ProjectHrvPage({ onBack }: Props) {
                 title: "A status every morning, with no explanation",
                 lead: (
                   <>
-                    Wearables show "red / green". For an endurance athlete, the answer only has value if it is
-                    transparent and tailored to their own physiology.
+                    Wearables show "red / green". An endurance athlete needs an answer that is transparent and
+                    tailored to their own physiology.
                   </>
                 ),
                 figure: <TileGrid tiles={problemTiles(false)} />,
               },
               {
                 title: "From an RR recording to a plain-language explanation",
-                lead: "Five steps lead from the RR-interval recording to a result explained in plain language.",
+                lead: "The app starts from an RR-interval recording and returns a result explained in plain language.",
                 figure: (
                   <>
                     <Sheet>
                       <StepLine steps={analysisSteps(false)} />
                     </Sheet>
                     <FigureNote icon={BookOpen}>
-                      Every threshold cites a published paper: a deliberate transparency choice, the opposite of
-                      wearables' proprietary scores.
+                      Every threshold cites a published paper, whereas wearables' scores remain proprietary.
                     </FigureNote>
                   </>
                 ),
               },
             ]
       }
-      technicalLead={
-        fr
-          ? "Le score quotidien d'abord, puis son automatisation et ce qui porte l'ensemble."
-          : "The daily score first, then its automation and what carries the whole thing."
-      }
       technical={
         fr
           ? [
               {
-                title: "★ Score composite de disponibilité (la pièce maîtresse)",
+                title: "Score composite de disponibilité",
                 lead: (
                   <>
                     Un score quotidien répond à «&nbsp;aujourd'hui, mon organisme peut-il encaisser une séance
-                    dure&nbsp;?&nbsp;». Quatre blocs, chacun converti en z-score contre la baseline glissante
-                    individuelle de l'athlète, jamais des seuils de population.
+                    dure&nbsp;?&nbsp;». Il réunit quatre blocs, chacun converti en z-score contre la baseline glissante
+                    individuelle de l'athlète et non contre des seuils de population.
                   </>
                 ),
                 figure: (
@@ -393,15 +393,15 @@ export function ProjectHrvPage({ onBack }: Props) {
                     <HrvScore fr />
                     <FigureNote icon={BadgeCheck} tone="primary">
                       Sur 115 jours de données réelles, le score atteint une AUC de 0,91 pour discriminer les jours de
-                      fatigue avérée. Il converge avec le score propriétaire du device, tout en restant calculable
-                      chaque jour et entièrement auditable ligne à ligne.
+                      fatigue avérée. Il converge avec le score propriétaire de l'appareil, et il reste calculable
+                      chaque jour et auditable ligne à ligne.
                     </FigureNote>
                   </>
                 ),
               },
               {
                 title: "Automatisation de bout en bout",
-                lead: "Le score se calcule et se pousse chaque jour sur intervals.icu, sans ouvrir l'application.",
+                lead: "Le score est calculé et envoyé chaque jour sur intervals.icu, sans que personne ouvre l'application.",
                 figure: (
                   <Sheet>
                     <StepLine steps={automationSteps(true)} />
@@ -411,11 +411,12 @@ export function ProjectHrvPage({ onBack }: Props) {
             ]
           : [
               {
-                title: "★ Composite availability score (the centrepiece)",
+                title: "Composite availability score",
                 lead: (
                   <>
-                    A daily score answers "can my body absorb a hard session today?". Four blocks, each converted to a
-                    z-score against the athlete's individual rolling baseline, never population thresholds.
+                    A daily score answers "can my body absorb a hard session today?". It combines four blocks, each
+                    converted to a z-score against the athlete's individual rolling baseline and not against
+                    population thresholds.
                   </>
                 ),
                 figure: (
@@ -423,7 +424,7 @@ export function ProjectHrvPage({ onBack }: Props) {
                     <HrvScore fr={false} />
                     <FigureNote icon={BadgeCheck} tone="primary">
                       On 115 days of real data, the score reaches an AUC of 0.91 for discriminating days of proven
-                      fatigue. It converges with the device's proprietary score while remaining computable every day
+                      fatigue. It converges with the device's proprietary score, and it remains computable every day
                       and auditable line by line.
                     </FigureNote>
                   </>
@@ -431,7 +432,7 @@ export function ProjectHrvPage({ onBack }: Props) {
               },
               {
                 title: "End-to-end automation",
-                lead: "The score computes and pushes to intervals.icu every day, without opening the app.",
+                lead: "The score is computed and sent to intervals.icu every day, with nobody opening the app.",
                 figure: (
                   <Sheet>
                     <StepLine steps={automationSteps(false)} />
@@ -458,7 +459,7 @@ export function ProjectHrvPage({ onBack }: Props) {
                 title: "Pipeline de traitement du signal",
                 points: [
                   "Correction d'artefacts RR (Lipponen-Tarvainen) et analyse fréquentielle par Welch.",
-                  "Détection de saturation parasympathique, critique chez les athlètes à FC très basse dont le rMSSD plafonne.",
+                  "Détection de saturation parasympathique, pour les athlètes à FC très basse dont le rMSSD plafonne.",
                   "Baseline personnelle 60 jours, avec bandes de normalité.",
                   "Surmenage non-fonctionnel détecté par effondrement du coefficient de variation.",
                 ],
@@ -498,7 +499,7 @@ export function ProjectHrvPage({ onBack }: Props) {
                 title: "Signal-processing pipeline",
                 points: [
                   "RR artefact correction (Lipponen-Tarvainen) and Welch frequency analysis.",
-                  "Parasympathetic-saturation detection, critical for very-low-HR athletes whose rMSSD plateaus.",
+                  "Parasympathetic-saturation detection, for very-low-HR athletes whose rMSSD plateaus.",
                   "A 60-day personal baseline, with normality bands.",
                   "Non-functional overreaching detected via CV collapse.",
                 ],

@@ -321,7 +321,7 @@ const ATTENDANCE: Record<"fr" | "en", AttendanceCopy> = {
     ],
     rule: "À partir de la troisième absence, l'envoi n'est plus automatique : une personne décide. Et l'appel à la main reste possible à tout moment.",
     caption:
-      "Le relevé des présences, chaque semaine. Le système prépare la feuille, la personne qui fait cours garde le dernier mot.",
+      "Le système prépare la feuille de présence, et la personne qui fait cours peut corriger chaque ligne.",
   },
   en: {
     steps: [
@@ -348,7 +348,7 @@ const ATTENDANCE: Record<"fr" | "en", AttendanceCopy> = {
     ],
     rule: "From the third absence on, the recording is no longer sent automatically: a person decides. And taking the register by hand stays possible at any time.",
     caption:
-      "The attendance record, every week. The system prepares the register, the person teaching keeps the last word.",
+      "The system prepares the register, and the person teaching can correct every line.",
   },
 };
 

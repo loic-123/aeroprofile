@@ -19,7 +19,10 @@ i18n
     fallbackLng: "en",
     supportedLngs: SUPPORTED_LANGUAGES as unknown as string[],
     detection: {
-      order: ["localStorage", "navigator"],
+      // `?lang=en` (or `?lang=fr`) first, so a link can be shared in a
+      // given language; then the visitor's last choice, then the browser.
+      order: ["querystring", "localStorage", "navigator"],
+      lookupQuerystring: "lang",
       caches: ["localStorage"],
       lookupLocalStorage: "aeroprofile_lang",
     },

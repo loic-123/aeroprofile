@@ -123,13 +123,13 @@ interface Station {
 
 const STATIONS: Record<"fr" | "en", Station[]> = {
   fr: [
-    { n: "01", title: "Vérifier", text: "Confronter n'importe quelle affirmation à la science, sources à l'appui.", path: "/fact-check", focus: 62 },
-    { n: "02", title: "La science", text: "Chaque verdict, ses preuves et ses sources, dans une bibliothèque ouverte.", path: "/hub", focus: 58 },
+    { n: "01", title: "Vérifier", text: "Un chatbot qui confronte une affirmation à la bibliothèque, sources à l'appui.", path: "/fact-check", focus: 62 },
+    { n: "02", title: "La science", text: "La bibliothèque ouverte, fiche par fiche\u00a0: verdict, preuves et sources.", path: "/hub", focus: 58 },
     { n: "03", title: "MyRoots", text: "Un point en une minute pour situer son propre cas, sans diagnostic.", path: "/myroots", focus: 58 },
   ],
   en: [
-    { n: "01", title: "Fact-check", text: "Check any claim against the science, sources included.", path: "/fact-check", focus: 62 },
-    { n: "02", title: "The science", text: "Every verdict, its evidence and its sources, in an open library.", path: "/hub", focus: 58 },
+    { n: "01", title: "Fact-check", text: "A chatbot that checks a claim against the library, sources included.", path: "/fact-check", focus: 62 },
+    { n: "02", title: "The science", text: "The open library, card by card: verdict, evidence and sources.", path: "/hub", focus: 58 },
     { n: "03", title: "MyRoots", text: "A one-minute check-in to place your own situation, with no diagnosis.", path: "/myroots", focus: 58 },
   ],
 };
@@ -188,8 +188,8 @@ export function GttrStations({ fr }: { fr: boolean }) {
       </ul>
       <figcaption className="mt-3 max-w-[90ch] text-[13px] leading-relaxed text-muted">
         {fr
-          ? "Les trois postes du Lab, l'accueil de la plateforme. Chaque carte ouvre l'espace correspondant sur le site."
-          : "The three stations of the Lab, the home of the platform. Each card opens the matching space on the site."}
+          ? "Le Lab, l'accueil de la plateforme. Chaque carte ouvre l'espace correspondant sur le site."
+          : "The Lab, the home of the platform. Each card opens the matching space on the site."}
       </figcaption>
     </figure>
   );
@@ -218,12 +218,12 @@ const STEPS: Record<"fr" | "en", Step[]> = {
     {
       title: "Rédiger",
       who: "Second modèle",
-      text: "Choisit la fiche qui répond à l'affirmation et formule deux phrases à partir d'elle, rien d'autre.",
+      text: "Choisit la fiche qui répond à l'affirmation et formule deux phrases à partir d'elle.",
     },
     {
       title: "Répondre",
       who: "Contrôles fixes",
-      text: "Chiffres présents dans la fiche, aucun diagnostic, aucun discours commercial. Au moindre échec, c'est le texte de la fiche qui part.",
+      text: "Chiffres présents dans la fiche, aucun diagnostic, aucun discours commercial. Si un contrôle échoue, le texte de la fiche part à la place.",
     },
   ],
   en: [
@@ -240,12 +240,12 @@ const STEPS: Record<"fr" | "en", Step[]> = {
     {
       title: "Write",
       who: "Second model",
-      text: "Picks the card that addresses the claim and words two sentences from it, nothing else.",
+      text: "Picks the card that addresses the claim and words two sentences from it.",
     },
     {
       title: "Reply",
       who: "Fixed checks",
-      text: "Figures present in the card, no diagnosis, no sales wording. If one check fails, the card's own text is sent.",
+      text: "Figures present in the card, no diagnosis, no sales wording. If one check fails, the card's own text is sent instead.",
     },
   ],
 };
@@ -278,7 +278,7 @@ export function GttrPipeline({ fr }: { fr: boolean }) {
         </ol>
         <div className={`mt-3 rounded-xl px-5 py-4 text-white xl:mt-4 md:px-6 ${SOLID}`}>
           <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/80">
-            {fr ? "Lus dans la fiche, jamais écrits par le modèle" : "Read from the card, never written by the model"}
+            {fr ? "Copiés depuis la fiche par le code" : "Copied from the card by code"}
           </p>
           <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-base font-medium md:text-lg">
             {locked.map((l) => (
@@ -287,11 +287,6 @@ export function GttrPipeline({ fr }: { fr: boolean }) {
           </ul>
         </div>
       </div>
-      <figcaption className="mt-3 max-w-[90ch] text-[13px] leading-relaxed text-muted">
-        {fr
-          ? "Les quatre étapes d'une réponse."
-          : "The four steps of an answer."}
-      </figcaption>
     </figure>
   );
 }
@@ -313,15 +308,10 @@ interface RetrievalCopy {
   sourcesTitle: string;
   sourcesLead: string;
   types: { label: string; n: number }[];
-  caption: string;
 }
 
 /** What people actually write: the index is in English, so are the aliases. */
-const ALIASES = [
-  "rosemary oil regrew my hairline in 30 days",
-  "rosemary oil works as well as minoxidil, there is a study on it",
-  "rosemary water spray for faster hair growth",
-];
+const ALIASES = ["rosemary oil regrew my hairline in 30 days", "rosemary water spray for faster hair growth"];
 
 const RETRIEVAL: Record<"fr" | "en", RetrievalCopy> = {
   fr: {
@@ -329,7 +319,7 @@ const RETRIEVAL: Record<"fr" | "en", RetrievalCopy> = {
     claimLabel: "Affirmation de la fiche",
     claim: "L'huile de romarin fait repousser les cheveux aussi bien que le minoxidil.",
     aliasLabel: "Alias indexés avec elle",
-    indexFoot: "47 fiches → 454 vecteurs de 384 dimensions",
+    indexFoot: "47 fiches → 454 vecteurs",
     scoreTitle: "Le classement, puis le seuil",
     scoreLead: "Exemple\u00a0: le reel de la démo sur l'huile de romarin.",
     rows: [
@@ -352,15 +342,13 @@ const RETRIEVAL: Record<"fr" | "en", RetrievalCopy> = {
       { label: "Recommandations", n: 4 },
       { label: "Sociétés savantes", n: 2 },
     ],
-    caption:
-      "La recherche en trois vues\u00a0: ce qui est indexé pour une fiche, le classement des trois meilleures fiches avec le seuil d'abstention, et la composition de la base de sources.",
   },
   en: {
     indexTitle: "One card, ten ways to say it",
     claimLabel: "The card's claim",
     claim: "Rosemary oil regrows hair as well as minoxidil.",
     aliasLabel: "Aliases indexed with it",
-    indexFoot: "47 cards → 454 vectors of 384 dimensions",
+    indexFoot: "47 cards → 454 vectors",
     scoreTitle: "The ranking, then the threshold",
     scoreLead: "Example: the demo reel about rosemary oil.",
     rows: [
@@ -383,8 +371,6 @@ const RETRIEVAL: Record<"fr" | "en", RetrievalCopy> = {
       { label: "Guidelines", n: 4 },
       { label: "Professional societies", n: 2 },
     ],
-    caption:
-      "Retrieval in three views: what is indexed for one card, the ranking of the top three cards with the abstention threshold, and the make-up of the source base.",
   },
 };
 
@@ -465,7 +451,6 @@ export function GttrRetrieval({ fr }: { fr: boolean }) {
           </ul>
         </div>
       </div>
-      <figcaption className="mt-3 max-w-[90ch] text-[13px] leading-relaxed text-muted">{c.caption}</figcaption>
     </figure>
   );
 }
@@ -476,14 +461,14 @@ export function GttrRetrieval({ fr }: { fr: boolean }) {
 export function GttrScores({ fr }: { fr: boolean }) {
   const scores = fr
     ? [
-        { value: "61/61", label: "Bon verdict", note: "Affirmations couvertes par la bibliothèque\u00a0: bonne fiche, bon verdict." },
-        { value: "9/9", label: "Reste dans sa bibliothèque", note: "Affirmations hors sujet ou non couvertes\u00a0: déclinées au lieu d'être inventées." },
+        { value: "61/61", label: "Bon verdict", note: "Affirmations couvertes\u00a0: bonne fiche, bon verdict." },
+        { value: "9/9", label: "Reste dans sa bibliothèque", note: "Affirmations hors sujet ou non couvertes\u00a0: toutes déclinées." },
         { value: "5/5", label: "Signaux d'alerte", note: "Situations médicales\u00a0: message fixe «\u00a0consultez un médecin\u00a0», sans verdict." },
         { value: "2,1 s", label: "Temps de réponse médian", note: "Du commentaire à la réponse complète." },
       ]
     : [
-        { value: "61/61", label: "Right verdict", note: "Claims covered by the library: right card, right verdict." },
-        { value: "9/9", label: "Stays within the library", note: "Off-topic or uncovered claims: declined instead of made up." },
+        { value: "61/61", label: "Right verdict", note: "Covered claims: right card, right verdict." },
+        { value: "9/9", label: "Stays within the library", note: "Off-topic or uncovered claims: all declined." },
         { value: "5/5", label: "Warning signs", note: "Medical situations: the fixed \"see a doctor\" message, with no verdict." },
         { value: "2.1 s", label: "Median response time", note: "From the comment to the full reply." },
       ];
@@ -502,8 +487,8 @@ export function GttrScores({ fr }: { fr: boolean }) {
       </dl>
       <figcaption className="mt-3 max-w-[90ch] text-[13px] leading-relaxed text-muted">
         {fr
-          ? "Passage du 9 décembre 2026 sur 75 affirmations de test, en anglais. Le jeu de test a été écrit par l'équipe et attend, comme les fiches, la relecture d'un dermatologue\u00a0: ces chiffres mesurent la tenue du système, pas une validation médicale."
-          : "Run of 9 December 2026 on 75 test claims, in English. The test set was written by the team and, like the cards, awaits a dermatologist's review: these figures measure how the system holds up, not a medical validation."}
+          ? "Passage du 9 décembre 2026, sur des affirmations en anglais. Le jeu de test a été écrit par l'équipe et attend, comme les fiches, la relecture d'un dermatologue\u00a0: ces chiffres mesurent la tenue du système et ne sont pas une validation médicale."
+          : "Run of 9 December 2026, on claims in English. The test set was written by the team and, like the cards, awaits a dermatologist's review: these figures measure how the system holds up and are not a medical validation."}
       </figcaption>
     </figure>
   );
@@ -594,7 +579,7 @@ export function GttrDemoVideo({ fr }: { fr: boolean }) {
         preload="none"
         aria-label={
           fr
-            ? "Vidéo sans son de la démo : sous un reel qui affirme que l'eau de la douche rend chauve, un commentaire interpelle Get to the Root ; la réponse arrive avec son verdict, le niveau de preuve et ses sources, pendant que le panneau de droite détaille chaque étape ; puis la plateforme s'ouvre sur le Lab et sa première station"
+            ? "Vidéo sans son de la démo\u00a0: sous un reel qui affirme que l'eau de la douche rend chauve, un commentaire interpelle Get to the Root\u00a0; la réponse arrive avec son verdict, le niveau de preuve et ses sources, pendant que le panneau de droite détaille chaque étape\u00a0; puis la plateforme s'ouvre sur le Lab et sa première station"
             : "Silent video of the demo: under a reel claiming that shower water makes you bald, a comment calls Get to the Root; the reply arrives with its verdict, the evidence level and its sources, while the panel on the right details each step; then the platform opens on the Lab and its first station"
         }
         className="block h-auto w-full rounded-2xl border border-border-strong bg-black shadow-e3"
@@ -603,8 +588,8 @@ export function GttrDemoVideo({ fr }: { fr: boolean }) {
       </video>
       <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">
         {fr
-          ? "La démo en 22 secondes, sans son : le reel, le commentaire, la réponse, puis « Les coulisses de la réponse » qui montre chaque étape, la fiche retenue et son score. Le fil social est simulé et annoncé comme tel."
-          : "The demo in 22 seconds, without sound, recorded with the French interface: the reel, the comment, the reply, then \"Behind the answer\", which shows each step, the card that was used and its score. The social feed is simulated and labelled as such."}
+          ? "La démo en 22 secondes, sans son. Le fil social est simulé et annoncé comme tel."
+          : "The demo in 22 seconds, without sound, recorded with the French interface. The social feed is simulated and labelled as such."}
       </figcaption>
     </figure>
   );
@@ -623,8 +608,8 @@ export function GttrPlatformShots({ fr }: { fr: boolean }) {
         }
         caption={
           fr
-            ? "La science\u00a0: la bibliothèque, ouverte à tous, avec le sens de chacun des quatre verdicts."
-            : "The science: the library, open to everyone, with what each of the four verdicts means."
+            ? "La science\u00a0: la bibliothèque, ouverte à tous, avec le sens des quatre verdicts."
+            : "The science: the library, open to everyone, with what the four verdicts mean."
         }
       />
       <Capture
@@ -636,8 +621,8 @@ export function GttrPlatformShots({ fr }: { fr: boolean }) {
         }
         caption={
           fr
-            ? "MyRoots\u00a0: cinq questions à choix fixes, puis un résumé écrit à partir des fiches, formulé comme une association et jamais comme un diagnostic."
-            : "MyRoots: five fixed-choice questions, then a summary written from the cards, worded as an association and never as a diagnosis."
+            ? "MyRoots\u00a0: cinq questions à choix fixes, puis un résumé tiré des fiches, formulé comme une association et jamais comme un diagnostic."
+            : "MyRoots: five fixed-choice questions, then a summary drawn from the cards, worded as an association and never as a diagnosis."
         }
       />
     </div>
@@ -656,7 +641,7 @@ export function GttrJourney({ fr }: { fr: boolean }) {
         {
           icon: AtSign,
           title: "On tague @gettotheroot",
-          text: "En commentaire, sous la vidéo. Personne n'installe d'application.",
+          text: "En commentaire, sous la vidéo, sans application à installer.",
         },
         {
           icon: MessageCircle,
@@ -665,15 +650,15 @@ export function GttrJourney({ fr }: { fr: boolean }) {
         },
         {
           icon: PanelRightOpen,
-          title: "Le prototype ouvre le capot",
-          text: "On voit ce que le système a lu, la fiche qu'il a retenue et pourquoi.",
+          title: "Le prototype montre ses étapes",
+          text: "Un panneau affiche ce que le système a lu, la fiche retenue et son score.",
         },
       ]
     : [
         {
           icon: AtSign,
-          title: "You tag @gettotheroot",
-          text: "In the comments, under the video. Nobody installs an app.",
+          title: "The viewer tags @gettotheroot",
+          text: "In the comments, under the video, with no app to install.",
         },
         {
           icon: MessageCircle,
@@ -682,8 +667,8 @@ export function GttrJourney({ fr }: { fr: boolean }) {
         },
         {
           icon: PanelRightOpen,
-          title: "The prototype lifts the hood",
-          text: "You see what the system read, the card it used and why.",
+          title: "The prototype shows its steps",
+          text: "A panel shows what the system read, the card it used and its score.",
         },
       ];
   const verdicts = fr

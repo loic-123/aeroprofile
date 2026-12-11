@@ -263,7 +263,7 @@ export function ProjectAcademyPage({ onBack }: Props) {
               { label: "Rôle", value: "Conception produit et développement, en solo" },
               { label: "Période", value: "Depuis septembre 2026" },
               { label: "Contexte", value: "AeroJeune, l'entreprise que j'ai co-fondée en 2024" },
-              { label: "Statut", value: "En production\u00a0: web, PWA et Google Play (36 pays)" },
+              { label: "État", value: "En production\u00a0: web, PWA et Google Play (36 pays)" },
             ]
           : [
               { label: "Role", value: "Product design and development, solo" },
@@ -289,9 +289,9 @@ export function ProjectAcademyPage({ onBack }: Props) {
       }
       shotsHeading={fr ? "Aperçu de l'application" : "App preview"}
       shots={[
-        shot("academy-seance", "Écran d'accueil : la séance du jour et la progression par matière", "Home screen: today's session and progress per subject"),
+        shot("academy-seance", "Écran d'accueil\u00a0: la séance du jour et la progression par matière", "Home screen: today's session and progress per subject"),
         shot("academy-qcm", "Question de QCM corrigée avec son explication", "A corrected quiz question with its explanation"),
-        shot("academy-simulateur", "Simulateur d'instruments : l'horizon artificiel", "Instrument simulator: the attitude indicator"),
+        shot("academy-simulateur", "Simulateur d'instruments\u00a0: l'horizon artificiel", "Instrument simulator: the attitude indicator"),
         shot("academy-tuteur", "Tuteur IA répondant à une question de cours", "The AI tutor answering a course question"),
       ]}
       overview={
@@ -316,15 +316,10 @@ export function ProjectAcademyPage({ onBack }: Props) {
               },
               {
                 title: "One session a day, about twenty minutes",
-                lead: "Read a short lesson, then practise on real exam questions.",
+                lead: "The student reads a short lesson, then practises on real exam questions.",
                 figure: <TileGrid tiles={appTiles(false)} />,
               },
             ]
-      }
-      technicalLead={
-        fr
-          ? "Le tuteur IA en un schéma, puis quatre choix techniques."
-          : "The AI tutor in one diagram, then four technical choices."
       }
       technical={
         fr
@@ -350,7 +345,7 @@ export function ProjectAcademyPage({ onBack }: Props) {
                 icon: Swords,
                 title: "Un jeu que le serveur arbitre",
                 points: [
-                  "Défis entre élèves et batailles d'équipage\u00a0: le client affiche, il ne décide ni du score ni du vainqueur.",
+                  "Défis entre élèves et batailles d'équipage\u00a0: le serveur calcule le score et désigne le vainqueur, le client les affiche.",
                   "Les batailles se jouent en différé, sans exiger deux adolescents connectés au même instant.",
                   "Les utilisateurs sont mineurs\u00a0: signalement et blocage entre élèves font partie du produit.",
                 ],
@@ -388,7 +383,7 @@ export function ProjectAcademyPage({ onBack }: Props) {
                 icon: Swords,
                 title: "A game refereed by the server",
                 points: [
-                  "Challenges between students and crew battles: the client displays, it decides neither the score nor the winner.",
+                  "Challenges between students and crew battles: the server computes the score and names the winner, the client displays them.",
                   "Battles are asynchronous, with no need for two teenagers online at the same moment.",
                   "The users are minors: reporting and blocking between students are part of the product.",
                 ],

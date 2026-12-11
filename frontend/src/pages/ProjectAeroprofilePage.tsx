@@ -15,11 +15,11 @@ function problemTiles(fr: boolean): Tile[] {
         {
           icon: Wind,
           title: "La traînée domine à vitesse élevée",
-          text: "Elle devient de loin la principale résistance à vaincre en cyclisme.",
+          text: "Elle devient la principale résistance à vaincre en cyclisme.",
         },
         {
           icon: Gauge,
-          title: "La position fait toute la différence",
+          title: "La position change la vitesse",
           text: "À watts égaux, la vitesse finale dépend de la position du cycliste.",
         },
         {
@@ -32,11 +32,11 @@ function problemTiles(fr: boolean): Tile[] {
         {
           icon: Wind,
           title: "Drag dominates at speed",
-          text: "It becomes by far the main resistance to overcome in cycling.",
+          text: "It becomes the main resistance to overcome in cycling.",
         },
         {
           icon: Gauge,
-          title: "Position makes all the difference",
+          title: "Position changes speed",
           text: "At equal watts, final speed depends on the rider's position.",
         },
         {
@@ -51,22 +51,22 @@ function problemTiles(fr: boolean): Tile[] {
 function steps(fr: boolean): StepItem[] {
   return fr
     ? [
-        { icon: FileUp, title: "Tu charges une sortie", text: "Un fichier .fit, .gpx ou .tcx." },
+        { icon: FileUp, title: "Le cycliste charge une sortie", text: "Un fichier .fit, .gpx ou .tcx." },
         {
           icon: Wind,
           title: "L'outil estime le vent et la traînée",
           text: "Les deux en même temps, à partir du bilan énergétique de la sortie.",
         },
-        { icon: Target, title: "Tu reçois ton CdA", text: "Une estimation, avec un intervalle de confiance calibré." },
+        { icon: Target, title: "Il reçoit son CdA", text: "Une estimation, avec un intervalle de confiance calibré." },
       ]
     : [
-        { icon: FileUp, title: "You upload a ride", text: "A .fit, .gpx or .tcx file." },
+        { icon: FileUp, title: "The rider uploads a ride", text: "A .fit, .gpx or .tcx file." },
         {
           icon: Wind,
           title: "The tool estimates wind and drag",
           text: "Both at once, from the ride's energy balance.",
         },
-        { icon: Target, title: "You get your CdA", text: "An estimate, with a calibrated confidence interval." },
+        { icon: Target, title: "The rider gets a CdA", text: "An estimate, with a calibrated confidence interval." },
       ];
 }
 
@@ -134,7 +134,7 @@ const SOLVER: Record<"fr" | "en", SolverCopy> = {
     priors: "Priors gaussiens",
     priorsNote: "Sur le CdA, le Crr et le vent. Un facteur adaptatif règle leur poids face aux données.",
     map: "Maximum a posteriori",
-    mapNote: "Une estimation robuste, même quand la sortie seule laisse plusieurs solutions plausibles.",
+    mapNote: "Il rend une estimation, même quand la sortie seule laisse plusieurs solutions plausibles.",
     caption:
       "La sortie et les prévisions Open-Meteo entrent dans le solveur, qui rend une estimation par maximum a posteriori.",
   },
@@ -148,7 +148,7 @@ const SOLVER: Record<"fr" | "en", SolverCopy> = {
     priors: "Gaussian priors",
     priorsNote: "On CdA, Crr and wind. An adaptive factor tunes how much they weigh against the data.",
     map: "Maximum a posteriori",
-    mapNote: "A robust estimate, even when the ride alone leaves several plausible answers.",
+    mapNote: "It returns an estimate, even when the ride alone leaves several plausible answers.",
     caption: "The ride and the Open-Meteo forecasts go into the solver, which returns a maximum-a-posteriori estimate.",
   },
 };
@@ -224,30 +224,34 @@ export function ProjectAeroprofilePage({ onBack }: Props) {
       shots={[
         {
           src: "/portfolio/shot-aeroprofile.webp",
-          alt: fr ? "Page d'accueil d'AeroProfile avec un exemple d'analyse : CdA de 0,284 m² et son intervalle de confiance" : "AeroProfile home page with a sample analysis: CdA of 0.284 m² and its confidence interval",
+          alt: fr ? "Page d'accueil d'AeroProfile avec un exemple d'analyse\u00a0: CdA de 0,284\u00a0m² et son intervalle de confiance" : "AeroProfile home page with a sample analysis: CdA of 0.284 m² and its confidence interval",
           width: 1264,
           height: 790,
         },
       ]}
       eyebrow={fr ? "Projet · aérodynamique cycliste" : "Project · cycling aerodynamics"}
       title="AeroProfile"
-      tags={["Python", "FastAPI", "React", "SciPy", "Inférence bayésienne", "Problème inverse", "Docker"]}
+      tags={
+        fr
+          ? ["Python", "FastAPI", "React", "SciPy", "Inférence bayésienne", "Problème inverse", "Docker"]
+          : ["Python", "FastAPI", "React", "SciPy", "Bayesian inference", "Inverse problem", "Docker"]
+      }
       tagline={
         fr
-          ? "Estimer le CdA (coefficient de traînée aérodynamique) d'un cycliste à partir de n'importe quelle sortie\u00a0: un simple fichier .fit suffit, sans vélodrome ni capteur dédié."
-          : "Estimate a cyclist's CdA (aerodynamic drag area) from any ride: a single .fit file is enough, with no velodrome and no dedicated sensor."
+          ? "Estimer le CdA (coefficient de traînée aérodynamique) d'un cycliste à partir de n'importe quelle sortie\u00a0: un fichier .fit suffit, sans vélodrome ni capteur dédié."
+          : "Estimate a cyclist's CdA (aerodynamic drag area) from any ride: one .fit file is enough, with no velodrome and no dedicated sensor."
       }
-      stats={
+      facts={
         fr
           ? [
-              { value: "3", label: "formats de fichier acceptés\u00a0: .fit, .gpx, .tcx" },
-              { value: "14", label: "articles documentent toute la méthode" },
-              { value: "0", label: "donnée de sortie stockée côté serveur" },
+              { label: "Contexte", value: "Projet personnel" },
+              { label: "Période", value: "Depuis avril 2026" },
+              { label: "État", value: "En production" },
             ]
           : [
-              { value: "3", label: "file formats accepted: .fit, .gpx, .tcx" },
-              { value: "14", label: "articles document the whole methodology" },
-              { value: "0", label: "ride data stored server-side" },
+              { label: "Context", value: "Personal project" },
+              { label: "Period", value: "Since April 2026" },
+              { label: "Status", value: "In production" },
             ]
       }
       overview={
@@ -255,12 +259,12 @@ export function ProjectAeroprofilePage({ onBack }: Props) {
           ? [
               {
                 title: "Le CdA pèse autant que la puissance",
-                lead: "C'est le paramètre qui résume la traînée aérodynamique. Le mesurer reste inaccessible pour l'immense majorité des cyclistes.",
+                lead: "C'est le paramètre qui résume la traînée aérodynamique. La plupart des cyclistes n'ont aucun moyen de le mesurer.",
                 figure: <TileGrid tiles={problemTiles(true)} />,
               },
               {
                 title: "Un fichier de sortie, un CdA",
-                lead: "Trois temps, sans vélodrome, sans conditions parfaites exigées et sans abonnement.",
+                lead: "L'outil fonctionne sans vélodrome et sans abonnement, et il n'exige pas de conditions parfaites.",
                 figure: (
                   <Sheet>
                     <StepLine steps={steps(true)} />
@@ -269,19 +273,19 @@ export function ProjectAeroprofilePage({ onBack }: Props) {
               },
               {
                 title: "Méthode et code, tout est ouvert",
-                lead: "Tu peux lire comment le CdA est calculé, et le code qui le calcule.",
+                lead: "Chacun peut lire comment le CdA est calculé, et le code qui le calcule.",
                 figure: <TileGrid tiles={openTiles(true)} />,
               },
             ]
           : [
               {
                 title: "CdA weighs as much as power",
-                lead: "It is the single number that captures aerodynamic drag. Measuring it is out of reach for the vast majority of cyclists.",
+                lead: "It is the parameter that sums up aerodynamic drag. Most cyclists have no way to measure it.",
                 figure: <TileGrid tiles={problemTiles(false)} />,
               },
               {
                 title: "One ride file, one CdA",
-                lead: "Three steps, with no velodrome, no perfect conditions required and no subscription.",
+                lead: "The tool works with no velodrome and no subscription, and it does not require perfect conditions.",
                 figure: (
                   <Sheet>
                     <StepLine steps={steps(false)} />
@@ -290,29 +294,24 @@ export function ProjectAeroprofilePage({ onBack }: Props) {
               },
               {
                 title: "Method and code, all in the open",
-                lead: "You can read how the CdA is computed, and the code that computes it.",
+                lead: "Anyone can read how the CdA is computed, and the code that computes it.",
                 figure: <TileGrid tiles={openTiles(false)} />,
               },
             ]
-      }
-      technicalLead={
-        fr
-          ? "Un solveur bayésien au centre, puis les filtres, la méta-analyse et le déploiement autour."
-          : "A Bayesian solver at the centre, then the filters, the meta-analysis and the deployment around it."
       }
       technical={
         fr
           ? [
               {
-                title: "Le cœur\u00a0: un solveur vent + traînée bayésien",
-                lead: "Le vent et la traînée ne se séparent pas proprement dans les données d'une sortie. Le solveur estime donc les deux simultanément, régularisé par des priors gaussiens.",
+                title: "Un solveur bayésien du vent et de la traînée",
+                lead: "Le vent et la traînée ne se séparent pas proprement dans les données d'une sortie. Le solveur estime donc les deux simultanément, et des priors gaussiens le régularisent.",
                 figure: <AeroSolver fr />,
               },
             ]
           : [
               {
-                title: "The core: a Bayesian wind + drag solver",
-                lead: "Wind and drag do not separate cleanly in ride data. So the solver estimates both simultaneously, regularised by Gaussian priors.",
+                title: "A Bayesian wind and drag solver",
+                lead: "Wind and drag do not separate cleanly in ride data. So the solver estimates both simultaneously, and Gaussian priors regularise it.",
                 figure: <AeroSolver fr={false} />,
               },
             ]

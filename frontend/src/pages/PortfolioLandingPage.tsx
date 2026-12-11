@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Activity, ArrowRight, Github, Linkedin } from "lucide-react";
+import { Activity, ArrowRight, Github, Linkedin, Menu, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { LanguageToggle } from "../components/LanguageToggle";
 import { ThemeToggle } from "../components/portfolio/ThemeToggle";
@@ -9,31 +9,34 @@ import { OtherProjects } from "../components/portfolio/OtherProjects";
 import { PortfolioJourney } from "../components/portfolio/PortfolioJourney";
 import { AboutTeaser, PortfolioAbout } from "../components/portfolio/PortfolioAbout";
 import { PortfolioContact } from "../components/portfolio/PortfolioContact";
-import { FEATURED, featuredBySlug, projectPath } from "../components/portfolio/projects";
+import { FEATURED, featuredBySlug, projectPath, projectTitle } from "../components/portfolio/projects";
 import { isPlainLeftClick, useLang, type L } from "../components/portfolio/lang";
-import { BackLink, WRAP } from "../components/portfolio/layout";
+import { BackLink, MoreLink, WRAP } from "../components/portfolio/layout";
 import { HOME, PAGE_BY_PATH, PAGE_PATH, type DetailPage, type Route } from "../components/portfolio/routes";
 
 function routeFromPath(pathname: string): Route {
   const path = pathname.replace(/\/$/, "");
   const m = path.match(/^\/(?:projets|projects)\/([a-z0-9-]+)$/);
   if (m && featuredBySlug(m[1])) return { view: "project", slug: m[1] };
+  if (path === "" || path === "/index.html") return HOME;
   const page = PAGE_BY_PATH[path];
-  return page ? { view: page } : HOME;
+  return page ? { view: page } : { view: "notfound" };
 }
 
 function pathOf(route: Route): string {
   if (route.view === "home") return "/";
   if (route.view === "project") return projectPath(route.slug);
+  if (route.view === "notfound") return window.location.pathname;
   return PAGE_PATH[route.view];
 }
 
 const SITE_TITLE = "Loïc Bouxirot · Portfolio";
 
-const PAGE_TITLE: Record<DetailPage, L> = {
+const PAGE_TITLE: Record<DetailPage | "notfound", L> = {
   projects: { fr: "Projets", en: "Projects" },
   journey: { fr: "Parcours", en: "Background" },
   about: { fr: "À propos", en: "About" },
+  notfound: { fr: "Page introuvable", en: "Page not found" },
 };
 
 /**
@@ -57,6 +60,17 @@ export function PortfolioLandingPage() {
   // from a project page).
   const pendingAnchor = useRef<string | null>(null);
   const firstRender = useRef(true);
+  // Below the md breakpoint the section links live in a panel under the bar.
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   useEffect(() => {
     const onPop = () => setRoute(routeFromPath(window.location.pathname));
@@ -87,11 +101,29 @@ export function PortfolioLandingPage() {
   // Tab title: the project or page name, in the displayed language.
   useEffect(() => {
     const project = route.view === "project" ? featuredBySlug(route.slug) : undefined;
-    const name =
-      project?.title ??
-      (route.view !== "home" && route.view !== "project" ? (fr ? PAGE_TITLE[route.view].fr : PAGE_TITLE[route.view].en) : null);
+    const name = project
+      ? projectTitle(project, fr)
+      : route.view !== "home" && route.view !== "project"
+        ? fr
+          ? PAGE_TITLE[route.view].fr
+          : PAGE_TITLE[route.view].en
+        : null;
     document.title = name ? `${name} · Loïc Bouxirot` : SITE_TITLE;
   }, [route, fr]);
+
+  // An unknown address is answered by this same document: tell search
+  // engines not to index it.
+  useEffect(() => {
+    if (route.view !== "notfound") return;
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex";
+    document.head.appendChild(meta);
+    return () => meta.remove();
+  }, [route]);
+
+  // Any navigation closes the phone menu.
+  useEffect(() => setMenuOpen(false), [route]);
 
   // After a client-side navigation: either scroll to the requested section
   // or move focus to the new view's heading, so keyboard and screen-reader
@@ -170,6 +202,7 @@ export function PortfolioLandingPage() {
     </BackLink>
   );
   const iconLink = "p-2 rounded text-muted hover:text-text hover:bg-border/60 transition-colors";
+  const menuLabel = pick(menuOpen ? { fr: "Fermer le menu", en: "Close the menu" } : { fr: "Ouvrir le menu", en: "Open the menu" });
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -213,7 +246,13 @@ export function PortfolioLandingPage() {
           <div className="flex-1" />
           <LanguageToggle />
           <ThemeToggle />
-          <a href="https://github.com/loic-123" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className={iconLink}>
+          <a
+            href="https://github.com/loic-123"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className={`${iconLink} hidden sm:block`}
+          >
             <Github size={16} aria-hidden />
           </a>
           <a
@@ -221,7 +260,7 @@ export function PortfolioLandingPage() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className={iconLink}
+            className={`${iconLink} hidden sm:block`}
           >
             <Linkedin size={16} aria-hidden />
           </a>
@@ -234,7 +273,57 @@ export function PortfolioLandingPage() {
           >
             <Activity size={16} aria-hidden />
           </a>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="phone-nav"
+            aria-label={menuLabel}
+            className={`${iconLink} md:hidden`}
+          >
+            {menuOpen ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
+          </button>
         </div>
+        {/* Phone menu: the same section links as the bar, one per row, then
+            the profiles the bar has no room for at this width. */}
+        <nav
+          id="phone-nav"
+          aria-label={t("portfolio.nav.label")}
+          hidden={!menuOpen}
+          className="border-t border-border/60 md:hidden"
+        >
+          <ul className={`${WRAP} py-2`}>
+            {sections.map((s) => (
+              <li key={s.id}>
+                <a
+                  href={`/#${s.id}`}
+                  onClick={(e) => {
+                    toSection(s.id)(e);
+                    setMenuOpen(false);
+                  }}
+                  className="block rounded px-1 py-3 text-base text-text hover:text-primary-hover"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+            <li className="mt-1 flex items-center gap-1 border-t border-border/60 pt-2 sm:hidden">
+              <a href="https://github.com/loic-123" target="_blank" rel="noopener noreferrer" className={`${iconLink} inline-flex items-center gap-2 text-sm`}>
+                <Github size={16} aria-hidden />
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/loic-bouxirot"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${iconLink} inline-flex items-center gap-2 text-sm`}
+              >
+                <Linkedin size={16} aria-hidden />
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </nav>
       </header>
 
       <main id="top" className="flex-1">
@@ -259,7 +348,9 @@ export function PortfolioLandingPage() {
                     <span className="block text-[11px] uppercase tracking-widest text-muted mb-2">
                       {pick({ fr: "Projet suivant", en: "Next project" })}
                     </span>
-                    <span className="block font-display text-2xl md:text-3xl text-text tracking-tight">{next.title}</span>
+                    <span className="block font-display text-2xl md:text-3xl text-text tracking-tight">
+                      {projectTitle(next, fr)}
+                    </span>
                     <span className="block text-sm text-muted mt-1">{pick(next.eyebrow)}</span>
                   </span>
                   <ArrowRight
@@ -290,6 +381,25 @@ export function PortfolioLandingPage() {
             <PortfolioAbout />
             <PortfolioContact />
           </>
+        ) : route.view === "notfound" ? (
+          <div className={`${WRAP} py-24 md:py-32`}>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-primary">404</p>
+            <h1
+              tabIndex={-1}
+              className="mb-6 font-display text-3xl leading-[1.08] tracking-tight text-text focus-visible:outline-none md:text-5xl"
+            >
+              {pick({ fr: "Cette page n'existe pas.", en: "This page does not exist." })}
+            </h1>
+            <p className="mb-8 max-w-[60ch] text-base leading-relaxed text-muted-strong md:text-[17px]">
+              {pick({
+                fr: "L'adresse a peut-être changé. Les projets, le parcours et le contact sont à l'accueil.",
+                en: "The address may have changed. The projects, the background and the contact details are on the home page.",
+              })}
+            </p>
+            <MoreLink href="/" onNavigate={goHome}>
+              {pick({ fr: "Retour à l'accueil", en: "Back to the home page" })}
+            </MoreLink>
+          </div>
         ) : (
           <>
             <PortfolioHero />

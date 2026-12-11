@@ -173,7 +173,7 @@ const RULE = {
     rule: "toute règle de calcul",
     deviation: "tout écart volontaire",
     caption:
-      "Ce journal, plus que le code, permet de reprendre le produit des mois plus tard sans redécouvrir pourquoi les choses sont ainsi.",
+      "Ce journal permet de reprendre le produit des mois plus tard sans redécouvrir pourquoi les choses sont ainsi.",
   },
   en: {
     workbook: { title: "The coach's workbook", note: "Documented formula by formula." },
@@ -182,7 +182,7 @@ const RULE = {
     rule: "every calculation rule",
     deviation: "every deliberate deviation",
     caption:
-      "That log, more than the code, is what makes it possible to pick the product up months later without rediscovering why things are the way they are.",
+      "That log makes it possible to pick the product up months later without rediscovering why things are the way they are.",
   },
 };
 
@@ -318,13 +318,11 @@ export function ProjectForceMaxPage({ onBack }: Props) {
               { value: "841 633", label: "valeurs comparées à l'Excel d'origine" },
               { value: "0", label: "écart avec le classeur" },
               { value: "100 %", label: "du moteur de règles couvert par les tests" },
-              { value: "28", label: "décisions écrites, chacune avec sa raison" },
             ]
           : [
               { value: "841,633", label: "values compared with the original Excel" },
               { value: "0", label: "differences with the workbook" },
               { value: "100%", label: "of the rules engine covered by tests" },
-              { value: "28", label: "written decisions, each with its reason" },
             ]
       }
       overview={
@@ -332,7 +330,7 @@ export function ProjectForceMaxPage({ onBack }: Props) {
           ? [
               {
                 title: "Un bon classeur, pénible à utiliser à la salle",
-                lead: "Mon coach m'a transmis son programme de musculation dans un classeur Excel. Deux constats, deux contraintes.",
+                lead: "Mon coach m'a transmis son programme de musculation dans un classeur Excel.",
                 figure: <TileGrid tiles={problemTiles(true)} columns={4} />,
               },
               {
@@ -349,7 +347,7 @@ export function ProjectForceMaxPage({ onBack }: Props) {
           : [
               {
                 title: "A good workbook, painful to use at the gym",
-                lead: "My coach handed me his strength programme as an Excel workbook. Two findings, two constraints.",
+                lead: "My coach handed me his strength programme as an Excel workbook.",
                 figure: <TileGrid tiles={problemTiles(false)} columns={4} />,
               },
               {
@@ -364,24 +362,19 @@ export function ProjectForceMaxPage({ onBack }: Props) {
               },
             ]
       }
-      technicalLead={
-        fr
-          ? "La preuve que l'application calcule comme le classeur, puis trois choix techniques."
-          : "The proof that the app computes like the workbook, then three technical choices."
-      }
       technical={
         fr
           ? [
               {
                 title: "Un seul moteur de règles, prouvé contre l'Excel",
-                lead: "Les règles vivent dans un unique module, importé par l'application et par le serveur. Un harnais de concordance prouve qu'il reproduit le classeur.",
+                lead: "Les règles sont dans un seul module, importé par l'application et par le serveur. Un harnais de concordance prouve qu'il reproduit le classeur.",
                 figure: <ConcordanceProof fr />,
               },
             ]
           : [
               {
                 title: "A single rules engine, proven against the Excel",
-                lead: "The rules live in one module, imported by both the app and the server. A concordance harness proves it reproduces the workbook.",
+                lead: "The rules are in one module, imported by both the app and the server. A concordance harness proves it reproduces the workbook.",
                 figure: <ConcordanceProof fr={false} />,
               },
             ]
@@ -400,7 +393,7 @@ export function ProjectForceMaxPage({ onBack }: Props) {
               },
               {
                 icon: ShieldCheck,
-                title: "Une petite application exploitée sérieusement",
+                title: "Sécurité et contrats d'API",
                 points: [
                   "API Hono sur SQLite, contrats partagés et validés entre l'API et l'interface.",
                   "Mots de passe hachés avec argon2id.",
@@ -429,7 +422,7 @@ export function ProjectForceMaxPage({ onBack }: Props) {
               },
               {
                 icon: ShieldCheck,
-                title: "A small app, run seriously",
+                title: "Security and API contracts",
                 points: [
                   "A Hono API on SQLite, with shared and validated contracts between the API and the interface.",
                   "Passwords hashed with argon2id.",

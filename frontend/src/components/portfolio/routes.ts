@@ -7,7 +7,9 @@ export type DetailPage = "projects" | "journey" | "about";
 export type Route =
   | { view: "home" }
   | { view: "project"; slug: string }
-  | { view: DetailPage };
+  | { view: DetailPage }
+  /** An address that matches no page. */
+  | { view: "notfound" };
 
 export const HOME: Route = { view: "home" };
 

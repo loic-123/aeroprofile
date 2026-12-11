@@ -112,7 +112,7 @@ const JOURNEY: Record<"fr" | "en", JourneyCopy> = {
   fr: {
     steps: [
       { title: "Une photo", text: "L'application identifie l'objet." },
-      { title: "Une seule question", text: "Une précision, en trois boutons. Jamais de clavier." },
+      { title: "Une seule question", text: "Une précision, à donner en trois boutons, sans clavier." },
       {
         title: "Une destination",
         text: "Vendre, donner, réparer ou recycler, avec trois informations que l'on juge mal à l'instinct.",
@@ -123,25 +123,25 @@ const JOURNEY: Record<"fr" | "en", JourneyCopy> = {
       },
     ],
     infoLabel: "Avec la destination, trois informations",
-    info: ["La valeur réaliste", "L'effort, en minutes", "Ce qui existe vraiment à proximité"],
+    info: ["La valeur réaliste", "L'effort, en minutes", "Ce qui existe à proximité"],
     listing:
       "Si la voie retenue est la vente, DropWise rédige l'annonce, défauts visibles compris, puis ouvre le formulaire de la plateforme avec le texte déjà copié.",
   },
   en: {
     steps: [
       { title: "One photo", text: "The app identifies the object." },
-      { title: "A single question", text: "One follow-up, with three buttons. Never a keyboard." },
+      { title: "A single question", text: "One follow-up, answered with three buttons, without a keyboard." },
       {
         title: "A destination",
         text: "Sell, donate, repair or recycle, with three things people judge badly by instinct.",
       },
       {
-        title: "You can argue with it",
-        text: "The photo cannot see a swollen battery or a move on Saturday: say so, and the recommendation is recomputed.",
+        title: "The user can contradict it",
+        text: "The photo cannot see a swollen battery or a move on Saturday: the user says so, and the recommendation is recomputed.",
       },
     ],
     infoLabel: "With the destination, three things",
-    info: ["The realistic value", "The effort, in minutes", "What actually exists nearby"],
+    info: ["The realistic value", "The effort, in minutes", "What exists nearby"],
     listing:
       "If the chosen route is selling, DropWise writes the listing, visible flaws included, then opens the marketplace's own form with the text already copied.",
   },
@@ -284,8 +284,8 @@ export function ProjectDropwisePage({ onBack }: Props) {
       tags={["Next.js 16", "React 19", "Claude (vision)", "ADEME open data", "PostgreSQL", "Docker", "PWA"]}
       tagline={
         fr
-          ? "Photographie un objet que tu allais jeter\u00a0: DropWise l'identifie, estime sa valeur et dit où il devrait vraiment aller, entre vendre, donner, réparer et recycler."
-          : "Photograph something you were about to throw away: DropWise identifies it, estimates its value and says where it should really go, whether to sell, donate, repair or recycle."
+          ? "On photographie un objet qu'on allait jeter, et DropWise l'identifie, estime sa valeur et dit où il devrait aller, entre vendre, donner, réparer et recycler."
+          : "The user photographs something about to be thrown away, and DropWise identifies it, estimates its value and says where it should go: sell, donate, repair or recycle."
       }
       facts={
         fr
@@ -307,14 +307,15 @@ export function ProjectDropwisePage({ onBack }: Props) {
           ? [
               { value: "1er", label: "sur 18 équipes" },
               { value: "4", label: "jours pour livrer" },
-              { value: "387\u00a0590", label: "acteurs de l'économie circulaire dans le registre ouvert de l'ADEME" },
-              { value: "0,41\u00a0s", label: "en moyenne, 90 requêtes simultanées servies sur 90" },
+              { value: "387\u00a0590", label: "acteurs de l'économie circulaire dans le registre ouvert de l'ADEME, d'où viennent les points de collecte" },
             ]
           : [
               { value: "1st", label: "of 18 teams" },
               { value: "4", label: "days to ship" },
-              { value: "387,590", label: "circular-economy actors in ADEME's open register" },
-              { value: "0.41 s", label: "on average, 90 of 90 concurrent requests served" },
+              {
+                value: "387,590",
+                label: "circular-economy actors in ADEME's open register, the source of the collection points",
+              },
             ]
       }
       shotsHeading={fr ? "Aperçu du site" : "Site preview"}
@@ -322,7 +323,7 @@ export function ProjectDropwisePage({ onBack }: Props) {
         {
           src: "/portfolio/shot-dropwise.webp",
           alt: fr
-            ? "Page d'accueil de DropWise : un manteau estimé entre 14 et 62 euros, avec la recommandation de le vendre"
+            ? "Page d'accueil de DropWise\u00a0: un manteau estimé entre 14 et 62 euros, avec la recommandation de le vendre"
             : "DropWise home page: a coat valued between 14 and 62 euros, with the recommendation to sell it",
           width: 1264,
           height: 790,
@@ -332,57 +333,52 @@ export function ProjectDropwisePage({ onBack }: Props) {
         fr
           ? [
               {
-                title: "Le doute tranche toujours de la même façon",
-                lead: "Personne ne sait, en dix secondes, si un objet vaut la peine d'être vendu, donné ou réparé, ou s'il a vraiment sa place dans la benne.",
+                title: "Des objets réutilisables finissent à la benne",
+                lead: "Personne ne sait, en dix secondes, si un objet vaut la peine d'être vendu, donné ou réparé. Dans le doute, il part à la benne.",
                 figure: <TileGrid tiles={problemTiles(true)} columns={2} />,
               },
               {
-                title: "Une photo suffit",
-                lead: "Quatre temps\u00a0: une photo, une question, une destination. Et le droit de la contredire.",
+                title: "De la photo à la destination",
+                lead: "L'utilisateur prend une photo, répond à une question et reçoit une destination, qu'il peut contredire.",
                 figure: <Journey fr />,
               },
               {
-                title: "La valeur est dans la décision, pas dans l'identification",
-                lead: "C'est notre parti pris produit, et nous le disons tel quel.",
+                title: "La valeur est dans la décision de routage",
+                lead: "C'est notre parti pris produit.",
                 figure: <TileGrid tiles={stanceTiles(true)} columns={2} />,
               },
             ]
           : [
               {
-                title: "Doubt always decides the same way",
-                lead: "Nobody knows, in ten seconds, whether an object is worth selling, donating or repairing, or whether it really belongs in the skip.",
+                title: "Reusable objects end up in the skip",
+                lead: "Nobody knows, in ten seconds, whether an object is worth selling, donating or repairing. When in doubt, it goes in the skip.",
                 figure: <TileGrid tiles={problemTiles(false)} columns={2} />,
               },
               {
-                title: "One photo is enough",
-                lead: "Four beats: a photo, a question, a destination. And the right to argue with it.",
+                title: "From the photo to the destination",
+                lead: "The user takes a photo, answers one question and gets a destination, which they can contradict.",
                 figure: <Journey fr={false} />,
               },
               {
-                title: "The value is in the decision, not in the identification",
-                lead: "That is our product stance, and we say it as it is.",
+                title: "The value is in the routing decision",
+                lead: "That is our product stance.",
                 figure: <TileGrid tiles={stanceTiles(false)} columns={2} />,
               },
             ]
-      }
-      technicalLead={
-        fr
-          ? "Le moteur de routage en un schéma, puis quatre choix techniques."
-          : "The routing engine in one diagram, then four technical choices."
       }
       technical={
         fr
           ? [
               {
                 title: "Un moteur de routage déterministe",
-                lead: "La décision est prise par un moteur en TypeScript pur, pas par le modèle.",
+                lead: "Le modèle fournit des faits. Le verdict est calculé par un moteur en TypeScript pur.",
                 figure: <RoutingFlow fr />,
               },
             ]
           : [
               {
                 title: "A deterministic routing engine",
-                lead: "The decision is made by a pure TypeScript engine, not by the model.",
+                lead: "The model supplies facts. The verdict is computed by a pure TypeScript engine.",
                 figure: <RoutingFlow fr={false} />,
               },
             ]
@@ -392,11 +388,11 @@ export function ProjectDropwisePage({ onBack }: Props) {
           ? [
               {
                 icon: MapPin,
-                title: "De vraies adresses, pas des inventions plausibles",
+                title: "Des adresses tirées du registre de l'ADEME",
                 points: [
                   "Les points de collecte viennent du registre ouvert de l'ADEME (387\u00a0590 acteurs), interrogé côté serveur et mis en cache.",
                   "Une limite écrite dans la documentation\u00a0: pour l'instant, les destinations couvrent les environs du campus.",
-                  "Les horaires ne sont affichés que s'ils existent dans le registre, jamais inventés.",
+                  "Les horaires ne sont affichés que s'ils existent dans le registre.",
                 ],
               },
               {
@@ -409,16 +405,16 @@ export function ProjectDropwisePage({ onBack }: Props) {
               },
               {
                 icon: ShieldCheck,
-                title: "Un endpoint qui dépense de l'argent se protège",
+                title: "Protéger un endpoint qui dépense de l'argent",
                 points: [
                   "Limites de débit par endpoint\u00a0: 8 analyses par minute et 80 par jour par adresse.",
                   "Jetons Google vérifiés côté serveur avant toute écriture, points recalculés côté serveur à partir des objets enregistrés.",
-                  "Carte dessinée en SVG plutôt que servie par un fournisseur de tuiles\u00a0: la politique de sécurité du contenu reste fermée.",
+                  "La carte est dessinée en SVG, sans fournisseur de tuiles, donc la politique de sécurité du contenu reste fermée.",
                 ],
               },
               {
                 icon: Gauge,
-                title: "Une charge mesurée, une démo qui tient",
+                title: "Test de charge et mode démo",
                 points: [
                   "Charge mesurée\u00a0: 90 requêtes simultanées servies sur 90, 0,41\u00a0s en moyenne.",
                   "Un mode démo complet\u00a0: la présentation tient même si le wifi de la salle tombe.",
@@ -428,11 +424,11 @@ export function ProjectDropwisePage({ onBack }: Props) {
           : [
               {
                 icon: MapPin,
-                title: "Real addresses, not plausible inventions",
+                title: "Addresses taken from ADEME's register",
                 points: [
                   "Collection points come from ADEME's open register (387,590 actors), queried server-side and cached.",
                   "A limit written down in the documentation: for now, destinations cover the area around the campus.",
-                  "Opening hours are shown only where the register has them, never invented.",
+                  "Opening hours are shown only where the register has them.",
                 ],
               },
               {
@@ -445,16 +441,16 @@ export function ProjectDropwisePage({ onBack }: Props) {
               },
               {
                 icon: ShieldCheck,
-                title: "An endpoint that spends money protects itself",
+                title: "Protecting an endpoint that spends money",
                 points: [
                   "Per-endpoint rate limits: 8 scans a minute and 80 a day per address.",
                   "Google tokens verified server-side before any write, point totals recomputed server-side from stored items.",
-                  "The map is hand-drawn SVG, not served by a tile provider: the content security policy stays closed.",
+                  "The map is hand-drawn SVG, with no tile provider, so the content security policy stays closed.",
                 ],
               },
               {
                 icon: Gauge,
-                title: "A measured load, a demo that holds",
+                title: "Load test and demo mode",
                 points: [
                   "Measured load: 90 of 90 concurrent requests served, 0.41 s on average.",
                   "A complete demo mode: the presentation holds even if the venue wifi fails.",

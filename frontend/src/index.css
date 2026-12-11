@@ -48,7 +48,9 @@ body,
      light. */
   --c-primary: var(--light, 91 77 209) var(--dark, 124 111 222);
   --c-primary-hover: var(--light, 70 56 181) var(--dark, 148 137 229);
-  --c-primary-fg: 255 255 255;
+  /* On the dark palette the primary is a light violet: white on it falls
+     under 4.5:1, so the label turns to a dark ink, as on the project themes. */
+  --c-primary-fg: var(--light, 255 255 255) var(--dark, 16 12 44);
   --c-accent: var(--light, 77 124 15) var(--dark, 163 230 53);
   --c-accent-hover: var(--light, 63 98 18) var(--dark, 190 242 100);
   --c-accent-fg: var(--light, 255 255 255) var(--dark, 10 10 11);

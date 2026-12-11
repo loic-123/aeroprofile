@@ -130,12 +130,13 @@ export function PortfolioAbout() {
                 tourner chez lui, en production, avec de vrais utilisateurs.
               </p>
               <p>
-                La plupart de ces projets partent du besoin de quelqu'un que j'ai pris le temps d'écouter. Des
-                élèves plus nombreux que nos cours en direct ne peuvent en accueillir (AeroJeune Academy). Un
-                coach dont le classeur Excel devait tenir dans un téléphone sans qu'une seule de ses règles
-                change (Force Max). Un client de hackathon engagé contre le gaspillage (DropWise). Et parfois le
-                mien : comprendre pourquoi mon père et moi avons une dizaine de watts d'écart sur les mêmes
-                routes bretonnes (AeroProfile).
+                Sur beaucoup de ces projets, le client, c'est moi. Je les fais parce que je suis curieux, que
+                j'ai envie d'apprendre, et pour me faciliter la vie&nbsp;: un assistant qui tourne sur mon
+                serveur, des connecteurs vers mes propres données, des outils pour mes entraînements. Les autres
+                partent du besoin de quelqu'un que j'ai pris le temps d'écouter. Des élèves plus nombreux que
+                nos cours en direct ne peuvent en accueillir (AeroJeune Academy). Un coach dont le classeur
+                Excel devait tenir dans un téléphone sans qu'une seule de ses règles change (Force Max). Un
+                client de hackathon engagé contre le gaspillage (DropWise).
               </p>
               <p>
                 Je tiens à deux choses dans ce que je livre : des chiffres honnêtes, avec leur incertitude et
@@ -155,11 +156,12 @@ export function PortfolioAbout() {
                 side, in production, with real users.
               </p>
               <p>
-                Most of these projects started from the need of someone I took the time to listen to. More
-                students than our live classes can seat (AeroJeune Academy). A coach whose Excel workbook had
-                to fit in a phone without a single one of his rules changing (Force Max). A hackathon client
-                fighting waste (DropWise). And sometimes my own: understanding why my dad and I are ten-odd
-                watts apart on the same Breton roads (AeroProfile).
+                On many of these projects, the client is me. I build them because I am curious, because I
+                want to learn, and to make my own life easier: an assistant that runs on my server, connectors
+                to my own data, tools for my training. The others started from the need of someone I took the
+                time to listen to. More students than our live classes can seat (AeroJeune Academy). A coach
+                whose Excel workbook had to fit in a phone without a single one of his rules changing (Force
+                Max). A hackathon client fighting waste (DropWise).
               </p>
               <p>
                 Two things matter to me in what I ship: honest numbers, with their uncertainty and their

@@ -61,7 +61,7 @@ function connectorTiles(fr: boolean): Tile[] {
         {
           icon: Sparkles,
           title: "Un seul assistant",
-          text: "Dans claude.ai, l'application mobile et Claude Code. Des réponses tirées des vraies données, pas d'une estimation.",
+          text: "Dans claude.ai, l'application mobile et Claude Code. Il répond à partir de mes propres données.",
           chip: "43 outils",
         },
       ]
@@ -99,7 +99,7 @@ function connectorTiles(fr: boolean): Tile[] {
         {
           icon: Sparkles,
           title: "One assistant",
-          text: "In claude.ai, the mobile app and Claude Code. Answers drawn from the real data, not from an estimate.",
+          text: "In claude.ai, the mobile app and Claude Code. It answers from my own data.",
           chip: "43 tools",
         },
       ];
@@ -121,8 +121,8 @@ function ruleTiles(fr: boolean): Tile[] {
         },
         {
           icon: Power,
-          title: "Chaque connecteur s'arrête seul",
-          text: "Il vit dans son propre projet Docker, sans toucher aux autres services du serveur.",
+          title: "Chaque connecteur s'arrête séparément",
+          text: "Il a son propre projet Docker, et je peux le couper sans toucher aux autres services du serveur.",
         },
       ]
     : [
@@ -138,8 +138,8 @@ function ruleTiles(fr: boolean): Tile[] {
         },
         {
           icon: Power,
-          title: "Each connector stops on its own",
-          text: "It lives in its own Docker project, without touching the other services on the server.",
+          title: "Each connector stops separately",
+          text: "It has its own Docker project, and I can stop it without touching the other services on the server.",
         },
       ];
 }
@@ -220,8 +220,8 @@ export function ProjectMcpPage({ onBack }: Props) {
       tags={["Python", "MCP (FastMCP)", "OAuth 2.1", "Docker", "Traefik", "SQLite (FTS5)", "PSD2", "faster-whisper", "Claude Code"]}
       tagline={
         fr
-          ? "Cinq serveurs MCP auto-hébergés qui laissent Claude répondre à partir de mes vraies données, conçus pour qu'une IA branchée sur des données sensibles ne puisse que lire."
-          : "Five self-hosted MCP servers that let Claude answer from my real data, designed so that an AI plugged into sensitive data can only read."
+          ? "Cinq serveurs MCP auto-hébergés qui laissent Claude répondre à partir de mes propres données, conçus pour qu'une IA branchée sur des données sensibles ne puisse que lire."
+          : "Five self-hosted MCP servers that let Claude answer from my own data, designed so that an AI plugged into sensitive data can only read."
       }
       facts={
         fr
@@ -256,7 +256,7 @@ export function ProjectMcpPage({ onBack }: Props) {
           ? [
               {
                 title: "Le besoin",
-                lead: "Un assistant IA répond avec ce qu'on lui donne. Or les questions qui m'intéressent vraiment portent sur mes propres données, qui dorment ailleurs.",
+                lead: "Un assistant IA répond avec ce qu'on lui donne. Or les questions qui m'intéressent portent sur mes propres données, qui se trouvent ailleurs.",
                 figure: <DiagramNeed fr />,
               },
               {
@@ -272,15 +272,15 @@ export function ProjectMcpPage({ onBack }: Props) {
                 ),
               },
               {
-                title: "La règle du projet : l'IA lit, elle n'agit pas",
-                lead: "Chaque connecteur a été conçu à partir d'une question : que se passe-t-il si quelque chose tourne mal ? Pour quatre d'entre eux, la réponse est la même : rien.",
+                title: "La règle du projet : l'IA ne peut que lire",
+                lead: "J'ai conçu chaque connecteur en me demandant ce qui se passe si quelque chose tourne mal. Pour quatre d'entre eux, la réponse est la même : rien.",
                 figure: <TileGrid tiles={ruleTiles(true)} />,
               },
             ]
           : [
               {
                 title: "The need",
-                lead: "An AI assistant answers with what it is given. Yet the questions I really care about are about my own data, which sits elsewhere.",
+                lead: "An AI assistant answers with what it is given. Yet the questions I care about are about my own data, which sits elsewhere.",
                 figure: <DiagramNeed fr={false} />,
               },
               {
@@ -296,23 +296,18 @@ export function ProjectMcpPage({ onBack }: Props) {
                 ),
               },
               {
-                title: "The project's rule: the AI reads, it does not act",
-                lead: "Each connector was designed from one question: what happens if something goes wrong? For four of them the answer is the same: nothing.",
+                title: "The project's rule: the AI can only read",
+                lead: "I designed each connector by asking what happens if something goes wrong. For four of them the answer is the same: nothing.",
                 figure: <TileGrid tiles={ruleTiles(false)} />,
               },
             ]
-      }
-      technicalLead={
-        fr
-          ? "Comment la lecture seule est construite, qui peut appeler, et les limites que j'assume."
-          : "How read-only is built in, who can call, and the limits I accept."
       }
       technical={
         fr
           ? [
               {
                 title: "Séparer ce qui est exposé de ce qui détient les secrets",
-                lead: "Banque, Garmin, WhatsApp et Linky suivent le même schéma. Les outils interrogent une copie locale, jamais la source : une conversation, même bavarde, ne peut pas épuiser le quota de lectures accordé par la banque.",
+                lead: "Banque, Garmin, WhatsApp et Linky suivent le même schéma. Les outils interrogent une copie locale, jamais la source : une conversation, même très longue, ne peut pas épuiser le quota de lectures accordé par la banque.",
                 figure: <DiagramLoopMap fr />,
               },
               {
@@ -324,7 +319,7 @@ export function ProjectMcpPage({ onBack }: Props) {
           : [
               {
                 title: "Separating what is exposed from what holds the secrets",
-                lead: "The bank, Garmin, WhatsApp and Linky connectors share one shape. The tools query a local copy, never the source: a conversation, however chatty, cannot use up the read quota granted by the bank.",
+                lead: "The bank, Garmin, WhatsApp and Linky connectors share one shape. The tools query a local copy, never the source: a conversation, however long, cannot use up the read quota granted by the bank.",
                 figure: <DiagramLoopMap fr={false} />,
               },
               {
@@ -342,7 +337,7 @@ export function ProjectMcpPage({ onBack }: Props) {
                 title: "Le texte des autres reste une donnée",
                 points: [
                   "Un libellé bancaire ou un message peut contenir une phrase destinée à l'IA.",
-                  "Il est rendu entre deux délimiteurs tirés au hasard\u00a0: des données, jamais des instructions.",
+                  "Il est rendu entre deux délimiteurs tirés au hasard, pour que Claude le traite comme une donnée.",
                   "La mémoire refuse ce qui ressemble à un secret\u00a0: IBAN, numéro de carte, clé d'API.",
                 ],
               },
@@ -357,7 +352,7 @@ export function ProjectMcpPage({ onBack }: Props) {
               },
               {
                 icon: Gauge,
-                title: "Un bon client des API tierces",
+                title: "Des appels limités vers les API tierces",
                 points: [
                   "Banque\u00a0: trois lectures par jour pour un quota de quatre.",
                   "Garmin\u00a0: une requête toutes les deux secondes au plus, pause doublée à chaque refus.",
@@ -366,10 +361,10 @@ export function ProjectMcpPage({ onBack }: Props) {
               },
               {
                 icon: Activity,
-                title: "Exploité comme un vrai service",
+                title: "Exploité comme un service en production",
                 points: [
                   "Mise à jour par script, avec retour à l'image précédente si le contrôle de santé échoue.",
-                  "Journaux\u00a0: la trace de chaque appel, jamais le contenu des réponses.",
+                  "Les journaux gardent la trace de chaque appel, sans le contenu des réponses.",
                   "Archive WhatsApp chiffrée (AES-256-GCM), purgée après 90 jours pour les groupes, six mois pour les conversations privées.",
                   "Plus de 600 tests sur de fausses API\u00a0: aucun n'appelle le réseau.",
                 ],
@@ -390,7 +385,7 @@ export function ProjectMcpPage({ onBack }: Props) {
                 title: "Other people's text stays data",
                 points: [
                   "A bank label or a message can carry a sentence aimed at the AI.",
-                  "It is returned between two delimiters drawn at random: data, never instructions.",
+                  "It is returned between two delimiters drawn at random, so that Claude treats it as data.",
                   "The memory refuses anything that looks like a secret: IBAN, card number, API key.",
                 ],
               },
@@ -405,7 +400,7 @@ export function ProjectMcpPage({ onBack }: Props) {
               },
               {
                 icon: Gauge,
-                title: "A good client of third-party APIs",
+                title: "Capped calls to third-party APIs",
                 points: [
                   "Bank: three reads a day against a quota of four.",
                   "Garmin: at most one request every two seconds, the pause doubled on each refusal.",
@@ -414,10 +409,10 @@ export function ProjectMcpPage({ onBack }: Props) {
               },
               {
                 icon: Activity,
-                title: "Run like a real service",
+                title: "Run as a production service",
                 points: [
                   "Updates by script, returning to the previous image if the health check fails.",
-                  "Logs: a trace of each call, never the content of responses.",
+                  "Logs keep a trace of each call, without the content of responses.",
                   "WhatsApp archive encrypted (AES-256-GCM), purged after 90 days for groups, six months for private conversations.",
                   "More than 600 tests against fake APIs: none calls the network.",
                 ],

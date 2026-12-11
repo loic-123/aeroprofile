@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowRight, ArrowUpRight, Github, Lock } from "lucide-react";
 import type { ReactNode } from "react";
 import { isPlainLeftClick, useLang } from "./lang";
-import { projectPath, type FeaturedProject } from "./projects";
+import { projectPath, projectTitle, type FeaturedProject } from "./projects";
 
 /**
  * Cover area. A full-width band above the text on phones and on the wide
@@ -48,7 +48,8 @@ interface Props {
  */
 export function ProjectCard({ project, onOpen, lead = false, media, heading: Heading = "h3", className = "" }: Props) {
   const { t } = useTranslation();
-  const { pick } = useLang();
+  const { fr, pick } = useLang();
+  const title = projectTitle(project, fr);
   const { Accent } = project;
   const href = projectPath(project.slug);
 
@@ -98,7 +99,7 @@ export function ProjectCard({ project, onOpen, lead = false, media, heading: Hea
                 }}
                 className="card-link inline-flex items-baseline gap-2 focus-visible:outline-none"
               >
-                {project.title}
+                {title}
                 <ArrowRight
                   size={18}
                   className="shrink-0 self-center text-muted transition-all duration-base group-hover:text-primary group-hover:translate-x-0.5"
@@ -128,7 +129,7 @@ export function ProjectCard({ project, onOpen, lead = false, media, heading: Hea
             className="inline-flex items-center gap-1.5 text-sm text-primary-hover hover:text-text transition-colors"
           >
             {t("portfolio.projects.openApp")}
-            <span className="sr-only"> {project.title}</span>
+            <span className="sr-only"> {title}</span>
             <ArrowUpRight size={14} aria-hidden />
           </a>
         ) : (
@@ -148,7 +149,7 @@ export function ProjectCard({ project, onOpen, lead = false, media, heading: Hea
           >
             <Github size={12} aria-hidden />
             {t("portfolio.projects.viewCode")}
-            <span className="sr-only"> {project.title}</span>
+            <span className="sr-only"> {title}</span>
           </a>
         )}
         <span className="ml-auto text-xs text-muted">{pick(project.context)}</span>

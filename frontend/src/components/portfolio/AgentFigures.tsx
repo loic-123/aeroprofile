@@ -75,11 +75,20 @@ function Bubble({
 }
 
 /**
- * Two short questions that take several steps to answer, with invented
- * content: the first crosses his calendar, the web and his memory; the second
- * crosses his messages, his mail, his calendar and GitHub, and ends on the
- * approval the agent waits for before sending anything.
+ * Two exchanges that the agent opens itself, with invented content. In the
+ * morning it tells what is waiting for an answer, after crossing his messages,
+ * his mail, his calendar and GitHub, and waits for his yes before sending. In
+ * the evening a message comes in: it weighs the calendar against the training
+ * plan, drafts a reply, and he has the proposal changed.
  */
+interface Exchange {
+  text: string;
+  question: string;
+  sources: string[];
+  reply: string;
+  done: string;
+}
+
 interface ChatCopy {
   title: string;
   name: string;
@@ -88,8 +97,8 @@ interface ChatCopy {
   field: string;
   tag: string;
   caption: string;
-  first: { ask: string; answer: string; sources: string[] };
-  second: { ask: string; answer: string; question: string; sources: string[]; yes: string; done: string };
+  morning: Exchange;
+  evening: Exchange;
 }
 
 const CHAT: Record<"fr" | "en", ChatCopy> = {
@@ -100,21 +109,20 @@ const CHAT: Record<"fr" | "en", ChatCopy> = {
     today: "Aujourd'hui",
     field: "Message",
     tag: "exemple reconstitué",
-    caption: "Exemple reconstitué, sans donnée réelle. Les étiquettes disent ce que l'agent a consulté pour répondre.",
-    first: {
-      ask: "Je pars à quelle heure samedi pour être à l'heure à la course\u00a0?",
-      answer:
-        "À 6\u00a0h\u00a040. Le départ est à 9\u00a0h\u00a030 d'après ton agenda, il y a 1\u00a0h\u00a020 de route avec le trafic prévu samedi matin, et tu aimes arriver une heure et demie avant. Je t'ai mis un rappel à 6\u00a0h\u00a015.",
-      sources: ["Agenda", "Web", "Mémoire"],
-    },
-    second: {
-      ask: "Quelqu'un attend une réponse de moi\u00a0?",
-      answer:
-        "Trois personnes. Une amie veut décaler le dîner de jeudi\u00a0: tu es libre vendredi soir, la réponse est prête. Un mail te propose trois créneaux de réunion\u00a0: seul mardi à 10\u00a0h tient dans ton agenda, le brouillon est prêt. Une pull request attend ta relecture\u00a0: je l'ai lue, rien de risqué.",
+    caption: "Exemple reconstitué, sans donnée réelle. C'est l'agent qui écrit le premier. Les étiquettes disent ce qu'il a consulté.",
+    morning: {
+      text: "Bonjour. Trois personnes attendent ta réponse. Une amie veut décaler le dîner de jeudi\u00a0: tu es libre vendredi soir, la réponse est prête. Un mail te propose trois créneaux de réunion\u00a0: seul mardi à 10\u00a0h tient dans ton agenda, le brouillon est prêt. Une pull request attend ta relecture\u00a0: je l'ai lue, rien de risqué.",
       question: "J'envoie les deux réponses\u00a0?",
       sources: ["WhatsApp", "Mails", "Agenda", "GitHub"],
-      yes: "oui",
+      reply: "oui",
       done: "C'est envoyé. La pull request attend ton oui pour être fusionnée.",
+    },
+    evening: {
+      text: "Une amie te propose sur WhatsApp la sortie vélo de dimanche, départ à 8\u00a0h. Ton agenda est libre, mais ton plan d'entraînement prévoit du repos le lendemain de ta course. J'ai préparé une réponse\u00a0: tu viens, pour rouler tranquille.",
+      question: "Je l'envoie\u00a0?",
+      sources: ["WhatsApp", "Agenda", "Entraînement"],
+      reply: "Dis plutôt que je passe mon tour.",
+      done: "C'est envoyé\u00a0: tu passes ton tour pour cette fois.",
     },
   },
   en: {
@@ -124,21 +132,20 @@ const CHAT: Record<"fr" | "en", ChatCopy> = {
     today: "Today",
     field: "Message",
     tag: "reconstructed example",
-    caption: "Reconstructed example, with no real data. The labels say what the agent looked at to answer.",
-    first: {
-      ask: "What time do I leave on Saturday to be on time for the race?",
-      answer:
-        "At 6:40. The start is at 9:30 according to your calendar, the drive takes 1 h 20 with the traffic forecast for Saturday morning, and you like to arrive an hour and a half early. I set you a reminder for 6:15.",
-      sources: ["Calendar", "Web", "Memory"],
-    },
-    second: {
-      ask: "Is anyone waiting for a reply from me?",
-      answer:
-        "Three people. A friend wants to move Thursday's dinner: you are free on Friday evening, the reply is ready. An email offers three meeting slots: only Tuesday at 10 fits your calendar, the draft is ready. A pull request is waiting for your review: I read it, nothing risky.",
+    caption: "Reconstructed example, with no real data. The agent writes first. The labels say what it looked at.",
+    morning: {
+      text: "Good morning. Three people are waiting for your reply. A friend wants to move Thursday's dinner: you are free on Friday evening, the reply is ready. An email offers three meeting slots: only Tuesday at 10 fits your calendar, the draft is ready. A pull request is waiting for your review: I read it, nothing risky.",
       question: "Shall I send the two replies?",
       sources: ["WhatsApp", "Email", "Calendar", "GitHub"],
-      yes: "yes",
+      reply: "yes",
       done: "Sent. The pull request waits for your yes to be merged.",
+    },
+    evening: {
+      text: "A friend invites you on WhatsApp to Sunday's ride, leaving at 8. Your calendar is free, but your training plan has a rest day after your race. I drafted a reply: you are coming, for an easy ride.",
+      question: "Shall I send it?",
+      sources: ["WhatsApp", "Calendar", "Training"],
+      reply: "Rather say I'll skip this one.",
+      done: "Sent: you are skipping this one.",
     },
   },
 };
@@ -161,11 +168,30 @@ function JarvisAvatar() {
   );
 }
 
+/** What the agent proposes, the answer it gets, and what it then did. */
+function ExchangeBubbles({ exchange, times }: { exchange: Exchange; times: [string, string, string] }) {
+  return (
+    <>
+      <Bubble time={times[0]} sources={exchange.sources}>
+        {exchange.text}
+        <span className="mt-2 flex items-center gap-1.5 text-[13.5px] font-medium text-[color:var(--wa-ask)]">
+          <Hand size={13} aria-hidden />
+          {exchange.question}
+        </span>
+      </Bubble>
+      <Bubble me time={times[1]}>
+        {exchange.reply}
+      </Bubble>
+      <Bubble time={times[2]}>{exchange.done}</Bubble>
+    </>
+  );
+}
+
 export function AgentChat({ fr }: { fr: boolean }) {
   const c = CHAT[fr ? "fr" : "en"];
   return (
     <figure className="m-0" aria-label={c.title}>
-      <div className="overflow-hidden rounded-2xl wa-chat border border-[color:var(--wa-line)] bg-[var(--wa-bg)] shadow-e3">
+      <div className="wa-chat overflow-hidden rounded-2xl border border-[color:var(--wa-line)] bg-[var(--wa-bg)] shadow-e3">
         <div className="flex items-center gap-3 bg-[var(--wa-bar)] px-4 py-2.5">
           <JarvisAvatar />
           <p className="min-w-0 leading-tight">
@@ -176,28 +202,12 @@ export function AgentChat({ fr }: { fr: boolean }) {
         </div>
         <ul className="space-y-2 px-3 py-4 sm:px-4">
           <li className="flex justify-center pb-1">
-            <span className="rounded-md bg-[var(--wa-pill)] px-3 py-1 text-[11.5px] uppercase tracking-wide text-[color:var(--wa-meta)]">{c.today}</span>
-          </li>
-          <Bubble me time="07:42">
-            {c.first.ask}
-          </Bubble>
-          <Bubble time="07:42" sources={c.first.sources}>
-            {c.first.answer}
-          </Bubble>
-          <Bubble me time="18:05">
-            {c.second.ask}
-          </Bubble>
-          <Bubble time="18:05" sources={c.second.sources}>
-            {c.second.answer}
-            <span className="mt-2 flex items-center gap-1.5 text-[13.5px] font-medium text-[color:var(--wa-ask)]">
-              <Hand size={13} aria-hidden />
-              {c.second.question}
+            <span className="rounded-md bg-[var(--wa-pill)] px-3 py-1 text-[11.5px] uppercase tracking-wide text-[color:var(--wa-meta)]">
+              {c.today}
             </span>
-          </Bubble>
-          <Bubble me time="18:06">
-            {c.second.yes}
-          </Bubble>
-          <Bubble time="18:06">{c.second.done}</Bubble>
+          </li>
+          <ExchangeBubbles exchange={c.morning} times={["07:30", "07:34", "07:34"]} />
+          <ExchangeBubbles exchange={c.evening} times={["18:05", "18:07", "18:07"]} />
         </ul>
         <div aria-hidden className="flex items-center gap-2 bg-[var(--wa-bar)] px-3 py-2">
           <span className="flex-1 rounded-full bg-[var(--wa-field)] px-4 py-2 text-[14.5px] text-[color:var(--wa-meta)]">{c.field}</span>

@@ -12,6 +12,7 @@ import {
   Landmark,
   Mail,
   MessageCircle,
+  Palette,
   Plug,
   RefreshCw,
   Route,
@@ -68,15 +69,8 @@ function tiles(fr: boolean): Tile[] {
         },
         {
           icon: GitPullRequest,
-          title: "Travaille sur mes 56 dépôts",
-          text: "Il trouve le bon dépôt, prépare la branche et sa pull request.",
-          chip: "fusion après mon oui",
-          ...ask,
-        },
-        {
-          icon: GitPullRequestArrow,
-          title: "Relit la pull request d'un autre",
-          text: "Il la retrouve sur GitHub. Claude la lit sans pouvoir lancer de code, puis me donne son avis et les risques.",
+          title: "Travaille sur mes dépôts GitHub",
+          text: "Il trouve le bon dépôt, prépare la branche et sa pull request. Il relit aussi celle de quelqu'un d'autre et me donne son avis.",
           chip: "fusion après mon oui",
           ...ask,
         },
@@ -97,6 +91,13 @@ function tiles(fr: boolean): Tile[] {
           title: "Fabrique des fichiers",
           text: "Un PDF, un tableur ou un graphique, envoyé dans ma seule conversation. Claude en décrit le contenu et du code le dessine.",
           chip: "libre",
+        },
+        {
+          icon: Palette,
+          title: "Travaille dans mon Canva",
+          text: "Il retrouve le design dont je parle, en fait une copie ou le modifie, puis m'envoie le lien et un aperçu.",
+          chip: "original modifié après mon oui",
+          ...ask,
         },
         {
           icon: Landmark,
@@ -146,15 +147,8 @@ function tiles(fr: boolean): Tile[] {
         },
         {
           icon: GitPullRequest,
-          title: "Works on my 56 repositories",
-          text: "It finds the right repository, prepares the branch and its pull request.",
-          chip: "merged after my yes",
-          ...ask,
-        },
-        {
-          icon: GitPullRequestArrow,
-          title: "Reviews someone else's pull request",
-          text: "It finds it on GitHub. Claude reads it with no way to run code, then gives me its opinion and the risks.",
+          title: "Works on my GitHub repositories",
+          text: "It finds the right repository, prepares the branch and its pull request. It also reviews someone else's and gives me its opinion.",
           chip: "merged after my yes",
           ...ask,
         },
@@ -175,6 +169,13 @@ function tiles(fr: boolean): Tile[] {
           title: "Makes files",
           text: "A PDF, a spreadsheet or a chart, sent to my conversation only. Claude describes the content and code draws it.",
           chip: "free",
+        },
+        {
+          icon: Palette,
+          title: "Works in my Canva",
+          text: "It finds the design I mean, copies or changes it, then sends me the link and a preview.",
+          chip: "original changed after my yes",
+          ...ask,
         },
         {
           icon: Landmark,
@@ -203,22 +204,18 @@ function tiles(fr: boolean): Tile[] {
  * Anthropic's Claude Duet was still a waitlisted preview; Duet left preview on
  * 10 December 2026 in 150+ countries, the EEA, the UK and Switzerland excluded.
  *
- * Keep this page in step with the agent's repository (read-only source):
- * what is in service, the executors, the counts of tests and decisions. Last
- * aligned late on 12 December 2026 (AP_PHASE full, 1,766 tests collected by
- * pytest, 91 decisions, numbered up to D94 with D89, D90 and D92 not yet on
- * the main branch). In service since that day: the agent's own WhatsApp
- * account (D79; it only writes to the owner, and the number is never shown),
- * any conversation he points to (D83), the address of a public place for a
- * calendar entry (D84, once the web reading was repaired by D93), a voice
- * note said by a local voice (D85), the review of somebody else's pull
- * request (D86; an unfavourable opinion proposes no merge, D91), blue ticks,
- * typing dots and answers in English (D88). Left out on purpose: Canva (D87),
- * whose account is connected and whose tools are classified, but whose
- * journey is not in the engine yet; D89, D90 and D92. The rule for when a
- * voice note is used was changing that evening, so the page only says that a
- * reply can come as one. The evening recap is gone (D94) and was never on the
- * page. The bank and the owner's home are never named.
+ * Keep this page in step with the agent's repository (read-only source), but
+ * at the level of what the agent can do, not of its latest commits. The owner
+ * asked on 12 December 2026 that the page stays generic enough not to need an
+ * edit after each small change: one tile per field (twelve at most), rounded
+ * counts ("1 700+" tests, "more than 90" decisions), no figure from a single
+ * measurement, no setting that may move (delays, sizes, number of tools). When
+ * in doubt, say a little more than what is in service: he usually ships the
+ * rest within days. Canva is on the page on that basis (account connected and
+ * tools classified on 12 December; the journey in the engine was being built).
+ *
+ * Never on the page: the agent's WhatsApp number, the owner's home, the name
+ * of the bank, the names of his contacts, groups and calendars.
  *
  * Personal data behind everything: no link, no repository, no capture. The
  * page never names the people or groups the agent listens to, and it states
@@ -261,11 +258,11 @@ export function ProjectAgentPage({ onBack }: Props) {
         fr
           ? [
               { value: "0", label: "clé capable d'agir entre les mains du modèle" },
-              { value: "1 766", label: "tests automatisés, rejoués sans réseau" },
+              { value: "1 700+", label: "tests automatisés, rejoués sans réseau" },
             ]
           : [
               { value: "0", label: "keys that can act in the model's hands" },
-              { value: "1,766", label: "automated tests, run with no network" },
+              { value: "1,700+", label: "automated tests, run with no network" },
             ]
       }
       overview={
@@ -387,8 +384,8 @@ export function ProjectAgentPage({ onBack }: Props) {
                 points: [
                   "Une réponse à une question, nourrie par une page web, un fichier ou une conversation, ne peut porter aucune action : le code la retire.",
                   "Quand des personnes hors de ma liste ont écrit dans la conversation que je lui fais lire, la préparation n'a aucun connecteur et ne peut ni modifier ni retirer un événement de mon agenda.",
-                  "Pour l'adresse d'un lieu, le travail qui lit le web ne reçoit que le nom du lieu, et le code ne garde sa réponse que si elle se lit comme une adresse. En rejeu, 14 bonnes adresses sur 14, contre 2 avant.",
-                  "Le navigateur n'a que cinq outils, sans clic ni saisie. Le bac à sable ne sort que par un relais, en HTTPS et vers des adresses publiques.",
+                  "Pour l'adresse d'un lieu, le travail qui lit le web ne reçoit que le nom du lieu, et le code ne garde sa réponse que si elle se lit comme une adresse.",
+                  "Le navigateur ne sait que lire, sans clic ni saisie. Le bac à sable ne sort que par un relais, en HTTPS et vers des adresses publiques.",
                 ],
               },
               {
@@ -396,8 +393,8 @@ export function ProjectAgentPage({ onBack }: Props) {
                 title: "Une consigne courte par métier",
                 points: [
                   "Le code choisit le métier : agenda, messages, questions, dépôts ou documents. Chacun n'a que ses types d'action.",
-                  "La consigne fait 7 900 caractères en moyenne, contre 12 000 avant.",
-                  "50 demandes rejouées, dont 31 réelles : 89 rejeux réussis sur 95, contre 83 avant. Un écart de cette taille peut venir du hasard d'une passe à l'autre.",
+                  "La consigne est un tiers plus courte qu'avant.",
+                  "Un jeu de demandes, réelles pour la plupart, est rejoué pour mesurer l'effet d'un changement de consigne.",
                 ],
               },
               {
@@ -407,15 +404,16 @@ export function ProjectAgentPage({ onBack }: Props) {
                   "L'archive WhatsApp, en lecture seule, et la mémoire partagée.",
                   "Les notes vocales sont transcrites sur le serveur.",
                   "Pour mes comptes, le code lit la base locale de mon connecteur bancaire, ouverte en lecture seule. Claude n'a aucun outil bancaire, et l'agent n'a ni clé ni session auprès de la banque.",
+                  "Canva passe par l'orchestrateur : Claude ne reçoit ni jeton ni outil Canva, et chaque outil du service est classé dans l'un des trois niveaux.",
                 ],
               },
               {
                 icon: Smartphone,
                 title: "Un numéro et une voix à lui",
                 points: [
-                  "Son compte WhatsApp ne sert qu'à m'écrire. S'il ne répond plus pendant deux minutes, ses messages repassent par mon compte.",
+                  "Son compte WhatsApp ne sert qu'à m'écrire. S'il ne répond plus, ses messages repassent par mon compte.",
                   "La voix est un modèle local, Piper : aucun texte ne quitte le serveur pour être dit.",
-                  "La synthèse tourne dans un processus à part, sans aucun secret, limité en mémoire et en temps de calcul. 40 secondes de parole se calculent en 7 secondes.",
+                  "La synthèse tourne dans un processus à part, sans aucun secret, limité en mémoire et en temps de calcul. Un vocal se calcule en quelques secondes.",
                 ],
               },
               {
@@ -424,7 +422,7 @@ export function ProjectAgentPage({ onBack }: Props) {
                 points: [
                   "Il repart seul après un redémarrage et retrouve les demandes en attente.",
                   "État chiffré, journaux sans le contenu des messages.",
-                  "1 766 tests automatisés, sans réseau ; 91 décisions consignées.",
+                  "Plus de 1 700 tests automatisés, sans réseau, et plus de 90 décisions consignées.",
                 ],
               },
             ]
@@ -462,8 +460,8 @@ export function ProjectAgentPage({ onBack }: Props) {
                 points: [
                   "An answer to a question, fed by a web page, a file or a conversation, cannot carry any action: the code strips it.",
                   "When people outside my list have written in the conversation I ask it to read, the preparation has no connector and can neither change nor remove an event in my calendar.",
-                  "For the address of a place, the job that reads the web only receives the name of the place, and the code keeps its answer only if it reads like an address. In replay, 14 right addresses out of 14, against 2 before.",
-                  "The browser has only five tools, with no click and no typing. The sandbox only gets out through a relay, over HTTPS and to public addresses.",
+                  "For the address of a place, the job that reads the web only receives the name of the place, and the code keeps its answer only if it reads like an address.",
+                  "The browser can only read, with no click and no typing. The sandbox only gets out through a relay, over HTTPS and to public addresses.",
                 ],
               },
               {
@@ -471,8 +469,8 @@ export function ProjectAgentPage({ onBack }: Props) {
                 title: "One short brief per trade",
                 points: [
                   "The code picks the trade: calendar, messages, questions, repositories or documents. Each one only has its own action types.",
-                  "The brief is 7,900 characters on average, down from 12,000.",
-                  "50 requests replayed, 31 of them real: 89 replays passed out of 95, against 83 before. A gap of that size can come from run-to-run chance.",
+                  "The brief is a third shorter than before.",
+                  "A set of requests, most of them real, is replayed to measure the effect of a change of brief.",
                 ],
               },
               {
@@ -482,15 +480,16 @@ export function ProjectAgentPage({ onBack }: Props) {
                   "The WhatsApp archive, read-only, and the shared memory.",
                   "Voice notes are transcribed on the server.",
                   "For my accounts, the code reads the local database of my bank connector, opened read-only. Claude has no banking tool, and the agent holds no key and no session with the bank.",
+                  "Canva goes through the orchestrator: Claude receives no Canva token and no Canva tool, and every tool of the service is filed under one of the three levels.",
                 ],
               },
               {
                 icon: Smartphone,
                 title: "A number and a voice of its own",
                 points: [
-                  "Its WhatsApp account only writes to me. If it stops answering for two minutes, its messages go through my account again.",
+                  "Its WhatsApp account only writes to me. If it stops answering, its messages go through my account again.",
                   "The voice is a local model, Piper: no text leaves the server to be spoken.",
-                  "Synthesis runs in a separate process, with no secret, limited in memory and in computing time. 40 seconds of speech take 7 seconds to compute.",
+                  "Synthesis runs in a separate process, with no secret, limited in memory and in computing time. A voice note takes a few seconds to compute.",
                 ],
               },
               {
@@ -499,7 +498,7 @@ export function ProjectAgentPage({ onBack }: Props) {
                 points: [
                   "It comes back by itself after a restart and finds the pending requests again.",
                   "Encrypted state, logs without the content of messages.",
-                  "1,766 automated tests, with no network; 91 decisions on record.",
+                  "More than 1,700 automated tests, with no network, and more than 90 decisions on record.",
                 ],
               },
             ]

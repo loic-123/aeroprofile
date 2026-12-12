@@ -332,7 +332,7 @@ export function AgentLevels({ fr }: { fr: boolean }) {
         {
           name: "Validation",
           rule: "Visible par quelqu'un d'autre, ou difficile à défaire\u00a0: seulement après mon oui.",
-          examples: ["Fusionner une pull request", "Envoyer un mail", "Écrire à quelqu'un sur WhatsApp"],
+          examples: ["Fusionner une pull request", "Envoyer un mail", "Écrire à quelqu'un sur WhatsApp", "Modifier un design original dans Canva"],
           Icon: Hand,
           tone: "text-accent",
         },
@@ -355,7 +355,7 @@ export function AgentLevels({ fr }: { fr: boolean }) {
         {
           name: "Approval",
           rule: "Visible to someone else, or hard to undo: only after my yes.",
-          examples: ["Merge a pull request", "Send an email", "Message someone on WhatsApp"],
+          examples: ["Merge a pull request", "Send an email", "Message someone on WhatsApp", "Change an original design in Canva"],
           Icon: Hand,
           tone: "text-accent",
         },

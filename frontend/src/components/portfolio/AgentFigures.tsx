@@ -3,6 +3,7 @@ import {
   Bot,
   Brain,
   Check,
+  CheckCheck,
   CircleDashed,
   Hand,
   Inbox,
@@ -25,7 +26,9 @@ import { Sheet, StepLine, type Tone } from "./ProjectBlocks";
  * data, so nothing here is a capture: the conversation is a reconstructed
  * example with invented content, and the diagrams are drawn with real text.
  * Colours come from the "agent" project theme (index.css): cyan for what the
- * agent does, amber for what waits for a decision.
+ * agent does, amber for what waits for a decision. The conversation alone
+ * keeps fixed colours: it is drawn like WhatsApp in its dark theme, whatever
+ * the theme of the site.
  */
 
 // ── Reconstructed conversation (header) ────────────────────────────────────
@@ -45,24 +48,27 @@ function Bubble({
   return (
     <li className={`flex ${me ? "justify-end" : "justify-start"}`}>
       <div
-        className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-[15px] leading-snug ${
-          me ? "rounded-br-md bg-primary text-primary-fg" : "rounded-bl-md border border-border bg-panel-2 text-text"
+        className={`max-w-[86%] rounded-lg px-3 pb-1.5 pt-2 text-[14.5px] leading-[1.38] text-[#e9edef] shadow-[0_1px_0.5px_rgba(11,20,26,0.4)] ${
+          me ? "rounded-tr-none bg-[#005c4b]" : "rounded-tl-none bg-[#202c33]"
         }`}
       >
         {children}
         {sources && (
-          <span className="mt-2.5 flex flex-wrap gap-1.5">
+          <span className="mt-2 flex flex-wrap gap-1.5">
             {sources.map((s) => (
               <span
                 key={s}
-                className="rounded-full border border-border-strong px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-strong"
+                className="rounded-full border border-white/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#8696a0]"
               >
                 {s}
               </span>
             ))}
           </span>
         )}
-        <span className={`mt-1 block text-right font-mono text-[10px] ${me ? "text-primary-fg/70" : "text-muted"}`}>{time}</span>
+        <span className={`mt-0.5 flex items-center justify-end gap-1 text-[11px] ${me ? "text-white/60" : "text-[#8696a0]"}`}>
+          {time}
+          {me && <CheckCheck size={15} aria-hidden className="text-[#53bdeb]" />}
+        </span>
       </div>
     </li>
   );
@@ -76,6 +82,10 @@ function Bubble({
  */
 interface ChatCopy {
   title: string;
+  name: string;
+  status: string;
+  today: string;
+  field: string;
   tag: string;
   caption: string;
   first: { ask: string; answer: string; sources: string[] };
@@ -85,6 +95,10 @@ interface ChatCopy {
 const CHAT: Record<"fr" | "en", ChatCopy> = {
   fr: {
     title: "Ma conversation avec l'agent",
+    name: "Assistant",
+    status: "en ligne",
+    today: "Aujourd'hui",
+    field: "Message",
     tag: "exemple reconstitué",
     caption: "Exemple reconstitué, sans donnée réelle. Les étiquettes disent ce que l'agent a consulté pour répondre.",
     first: {
@@ -105,6 +119,10 @@ const CHAT: Record<"fr" | "en", ChatCopy> = {
   },
   en: {
     title: "My conversation with the agent",
+    name: "Assistant",
+    status: "online",
+    today: "Today",
+    field: "Message",
     tag: "reconstructed example",
     caption: "Reconstructed example, with no real data. The labels say what the agent looked at to answer.",
     first: {
@@ -128,17 +146,22 @@ const CHAT: Record<"fr" | "en", ChatCopy> = {
 export function AgentChat({ fr }: { fr: boolean }) {
   const c = CHAT[fr ? "fr" : "en"];
   return (
-    <figure className="m-0">
-      <div className="overflow-hidden rounded-2xl border border-border-strong bg-panel shadow-e3">
-        <div className="flex items-center gap-3 border-b border-border px-5 py-3.5">
-          <span aria-hidden className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
+    <figure className="m-0" aria-label={c.title}>
+      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b141a] shadow-e3">
+        <div className="flex items-center gap-3 bg-[#202c33] px-4 py-2.5">
+          <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#00a884] text-[#0b141a]">
+            <Bot size={21} />
           </span>
-          <p className="text-sm font-semibold text-text">{c.title}</p>
-          <p className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{c.tag}</p>
+          <p className="min-w-0 leading-tight">
+            <span className="block text-[15.5px] font-medium text-[#e9edef]">{c.name}</span>
+            <span className="block text-[12.5px] text-[#8696a0]">{c.status}</span>
+          </p>
+          <p className="ml-auto text-right font-mono text-[10px] uppercase tracking-[0.14em] text-[#8696a0]">{c.tag}</p>
         </div>
-        <ul className="space-y-3 px-4 py-5 sm:px-5">
+        <ul className="space-y-2 px-3 py-4 sm:px-4">
+          <li className="flex justify-center pb-1">
+            <span className="rounded-md bg-[#182229] px-3 py-1 text-[11.5px] uppercase tracking-wide text-[#8696a0]">{c.today}</span>
+          </li>
           <Bubble me time="07:42">
             {c.first.ask}
           </Bubble>
@@ -150,7 +173,7 @@ export function AgentChat({ fr }: { fr: boolean }) {
           </Bubble>
           <Bubble time="18:05" sources={c.second.sources}>
             {c.second.answer}
-            <span className="mt-2 flex items-center gap-1.5 text-[13px] font-medium text-accent">
+            <span className="mt-2 flex items-center gap-1.5 text-[13.5px] font-medium text-[#f7c948]">
               <Hand size={13} aria-hidden />
               {c.second.question}
             </span>
@@ -160,6 +183,12 @@ export function AgentChat({ fr }: { fr: boolean }) {
           </Bubble>
           <Bubble time="18:06">{c.second.done}</Bubble>
         </ul>
+        <div aria-hidden className="flex items-center gap-2 bg-[#202c33] px-3 py-2">
+          <span className="flex-1 rounded-full bg-[#2a3942] px-4 py-2 text-[14.5px] text-[#8696a0]">{c.field}</span>
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#00a884] text-[#0b141a]">
+            <Mic size={19} />
+          </span>
+        </div>
       </div>
       <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">{c.caption}</figcaption>
     </figure>

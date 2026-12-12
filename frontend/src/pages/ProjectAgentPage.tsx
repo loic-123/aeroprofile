@@ -1,5 +1,4 @@
 import {
-  AudioLines,
   CalendarDays,
   FileSpreadsheet,
   FolderSearch,
@@ -10,7 +9,6 @@ import {
   Hand,
   KeyRound,
   Landmark,
-  Mail,
   MessageCircle,
   Palette,
   Plug,
@@ -18,7 +16,6 @@ import {
   Route,
   ShieldCheck,
   Smartphone,
-  Sunrise,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
@@ -36,35 +33,22 @@ interface Props {
   onBack: () => void;
 }
 
-/** What it does day to day, one tile per job, with the rule it follows. */
+/** What it does day to day, one tile per field (nine at most), with the rule it follows. */
 function tiles(fr: boolean): Tile[] {
   const ask = { chipTone: "accent" as const, chipIcon: Hand };
   return fr
     ? [
         {
           icon: MessageCircle,
-          title: "Prépare mes réponses WhatsApp",
-          text: "Quand quelqu'un m'écrit, la réponse arrive rédigée dans mon style. En groupe, seulement si l'on me nomme.",
-          chip: "envoi après mon oui",
-          ...ask,
-        },
-        {
-          icon: Mail,
-          title: "Surveille mes mails",
-          text: "Il signale ce qui compte et prépare le brouillon, avec ma signature.",
+          title: "Prépare mes réponses",
+          text: "Sur WhatsApp comme par mail, il signale ce qui compte et rédige la réponse dans mon style. En groupe, seulement si l'on me nomme.",
           chip: "envoi après mon oui",
           ...ask,
         },
         {
           icon: CalendarDays,
           title: "Tient mon agenda",
-          text: "Il lit tous mes agendas avant d'accepter un horaire. À ma demande, il ajoute, modifie ou retire un événement, et cherche l'adresse d'un lieu public que je nomme.",
-          chip: "libre",
-        },
-        {
-          icon: Sunrise,
-          title: "Brief à 7 h 30",
-          text: "Le programme du jour, les rappels et ce qui attend ma réponse.",
+          text: "Il lit tous mes agendas avant d'accepter un horaire et ajoute, modifie ou retire un événement à ma demande. Chaque matin, il m'envoie le programme du jour.",
           chip: "libre",
         },
         {
@@ -107,42 +91,23 @@ function tiles(fr: boolean): Tile[] {
         },
         {
           icon: Smartphone,
-          title: "M'écrit depuis son propre numéro",
-          text: "Ses messages arrivent d'un compte WhatsApp à lui, et je le vois écrire. Il continue de lire par mon compte, et ce qui part en mon nom part du mien.",
+          title: "A son numéro et sa voix",
+          text: "Il m'écrit depuis un compte WhatsApp à lui et peut répondre en note vocale, dite par une voix de synthèse qui tourne sur mon serveur.",
           chip: "n'écrit qu'à moi",
-        },
-        {
-          icon: AudioLines,
-          title: "Répond en vocal",
-          text: "Une réponse peut m'arriver en note vocale, dite par une voix de synthèse qui tourne sur mon serveur. Ce qui attend mon oui reste écrit.",
-          chip: "pour moi seul",
         },
       ]
     : [
         {
           icon: MessageCircle,
-          title: "Drafts my WhatsApp replies",
-          text: "When someone writes to me, the reply arrives drafted in my style. In a group, only when I am named.",
-          chip: "sent after my yes",
-          ...ask,
-        },
-        {
-          icon: Mail,
-          title: "Watches my inbox",
-          text: "It flags what matters and prepares the draft, with my signature.",
+          title: "Drafts my replies",
+          text: "On WhatsApp as by email, it flags what matters and drafts the reply in my style. In a group, only when I am named.",
           chip: "sent after my yes",
           ...ask,
         },
         {
           icon: CalendarDays,
           title: "Keeps my calendar",
-          text: "It reads all my calendars before accepting a time. At my request it adds, changes or removes an event, and looks up the address of a public place I name.",
-          chip: "free",
-        },
-        {
-          icon: Sunrise,
-          title: "Brief at 7:30",
-          text: "The day's schedule, the reminders and what is waiting for my answer.",
+          text: "It reads all my calendars before accepting a time, and adds, changes or removes an event at my request. Every morning it sends me the day's schedule.",
           chip: "free",
         },
         {
@@ -185,15 +150,9 @@ function tiles(fr: boolean): Tile[] {
         },
         {
           icon: Smartphone,
-          title: "Writes to me from its own number",
-          text: "Its messages come from a WhatsApp account of its own, and I see it typing. It still reads through my account, and anything sent in my name leaves from mine.",
+          title: "Has its own number and voice",
+          text: "It writes to me from a WhatsApp account of its own and can answer with a voice note, spoken by a synthetic voice that runs on my server.",
           chip: "writes to me only",
-        },
-        {
-          icon: AudioLines,
-          title: "Answers with a voice note",
-          text: "A reply can reach me as a voice note, spoken by a synthetic voice that runs on my server. Anything waiting for my yes stays in writing.",
-          chip: "for me alone",
         },
       ];
 }
@@ -207,7 +166,7 @@ function tiles(fr: boolean): Tile[] {
  * Keep this page in step with the agent's repository (read-only source), but
  * at the level of what the agent can do, not of its latest commits. The owner
  * asked on 12 December 2026 that the page stays generic enough not to need an
- * edit after each small change: one tile per field (twelve at most), rounded
+ * edit after each small change: one tile per field (nine at most), rounded
  * counts ("1 700+" tests, "more than 90" decisions), no figure from a single
  * measurement, no setting that may move (delays, sizes, number of tools). When
  * in doubt, say a little more than what is in service: he usually ships the

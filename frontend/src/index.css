@@ -214,6 +214,24 @@ body {
   --c-accent-fg: var(--light, 255 255 255) var(--dark, 26 18 5);
 }
 
+/* The agent's example conversation, drawn like WhatsApp. It has its own
+   palette, light or dark with the page (same --light / --dark switch). */
+.wa-chat {
+  --wa-bg: var(--light, #efeae2) var(--dark, #0b141a);
+  --wa-bar: var(--light, #f0f2f5) var(--dark, #202c33);
+  --wa-in: var(--light, #ffffff) var(--dark, #202c33);
+  --wa-out: var(--light, #d9fdd3) var(--dark, #005c4b);
+  --wa-text: var(--light, #111b21) var(--dark, #e9edef);
+  --wa-meta: var(--light, #54656f) var(--dark, #8696a0);
+  --wa-meta-out: var(--light, #54656f) var(--dark, rgb(255 255 255 / 0.6));
+  --wa-tick: var(--light, #1a9ad6) var(--dark, #53bdeb);
+  --wa-pill: var(--light, #ffffff) var(--dark, #182229);
+  --wa-field: var(--light, #ffffff) var(--dark, #2a3942);
+  --wa-line: var(--light, rgb(17 27 33 / 0.16)) var(--dark, rgb(255 255 255 / 0.13));
+  --wa-ask: var(--light, #a14a00) var(--dark, #f7c948);
+  --wa-on-green: var(--light, #ffffff) var(--dark, #0b141a);
+}
+
 /* Accent-only themes: the page keeps the portfolio's surfaces and takes the
    main colour of the product shown in its screenshots. */
 :root[data-project-theme="academy"] {

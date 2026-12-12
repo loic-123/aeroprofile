@@ -27,8 +27,8 @@ import { Sheet, StepLine, type Tone } from "./ProjectBlocks";
  * example with invented content, and the diagrams are drawn with real text.
  * Colours come from the "agent" project theme (index.css): cyan for what the
  * agent does, amber for what waits for a decision. The conversation alone
- * keeps fixed colours: it is drawn like WhatsApp in its dark theme, whatever
- * the theme of the site.
+ * has its own palette (.wa-chat in index.css): it is drawn like WhatsApp,
+ * light or dark with the page.
  */
 
 // ── Reconstructed conversation (header) ────────────────────────────────────
@@ -48,8 +48,8 @@ function Bubble({
   return (
     <li className={`flex ${me ? "justify-end" : "justify-start"}`}>
       <div
-        className={`max-w-[86%] rounded-lg px-3 pb-1.5 pt-2 text-[14.5px] leading-[1.38] text-[#e9edef] shadow-[0_1px_0.5px_rgba(11,20,26,0.4)] ${
-          me ? "rounded-tr-none bg-[#005c4b]" : "rounded-tl-none bg-[#202c33]"
+        className={`max-w-[86%] rounded-lg px-3 pb-1.5 pt-2 text-[14.5px] leading-[1.38] text-[color:var(--wa-text)] shadow-[0_1px_0.5px_rgba(11,20,26,0.2)] ${
+          me ? "rounded-tr-none bg-[var(--wa-out)]" : "rounded-tl-none bg-[var(--wa-in)]"
         }`}
       >
         {children}
@@ -58,16 +58,16 @@ function Bubble({
             {sources.map((s) => (
               <span
                 key={s}
-                className="rounded-full border border-white/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#8696a0]"
+                className="rounded-full border border-[color:var(--wa-line)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[color:var(--wa-meta)]"
               >
                 {s}
               </span>
             ))}
           </span>
         )}
-        <span className={`mt-0.5 flex items-center justify-end gap-1 text-[11px] ${me ? "text-white/60" : "text-[#8696a0]"}`}>
+        <span className={`mt-0.5 flex items-center justify-end gap-1 text-[11px] ${me ? "text-[color:var(--wa-meta-out)]" : "text-[color:var(--wa-meta)]"}`}>
           {time}
-          {me && <CheckCheck size={15} aria-hidden className="text-[#53bdeb]" />}
+          {me && <CheckCheck size={15} aria-hidden className="text-[color:var(--wa-tick)]" />}
         </span>
       </div>
     </li>
@@ -95,7 +95,7 @@ interface ChatCopy {
 const CHAT: Record<"fr" | "en", ChatCopy> = {
   fr: {
     title: "Ma conversation avec l'agent",
-    name: "Assistant",
+    name: "Jarvis",
     status: "en ligne",
     today: "Aujourd'hui",
     field: "Message",
@@ -119,7 +119,7 @@ const CHAT: Record<"fr" | "en", ChatCopy> = {
   },
   en: {
     title: "My conversation with the agent",
-    name: "Assistant",
+    name: "Jarvis",
     status: "online",
     today: "Today",
     field: "Message",
@@ -147,20 +147,20 @@ export function AgentChat({ fr }: { fr: boolean }) {
   const c = CHAT[fr ? "fr" : "en"];
   return (
     <figure className="m-0" aria-label={c.title}>
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b141a] shadow-e3">
-        <div className="flex items-center gap-3 bg-[#202c33] px-4 py-2.5">
-          <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#00a884] text-[#0b141a]">
+      <div className="overflow-hidden rounded-2xl wa-chat border border-[color:var(--wa-line)] bg-[var(--wa-bg)] shadow-e3">
+        <div className="flex items-center gap-3 bg-[var(--wa-bar)] px-4 py-2.5">
+          <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#d97757] text-white">
             <Bot size={21} />
           </span>
           <p className="min-w-0 leading-tight">
-            <span className="block text-[15.5px] font-medium text-[#e9edef]">{c.name}</span>
-            <span className="block text-[12.5px] text-[#8696a0]">{c.status}</span>
+            <span className="block text-[15.5px] font-medium text-[color:var(--wa-text)]">{c.name}</span>
+            <span className="block text-[12.5px] text-[color:var(--wa-meta)]">{c.status}</span>
           </p>
-          <p className="ml-auto text-right font-mono text-[10px] uppercase tracking-[0.14em] text-[#8696a0]">{c.tag}</p>
+          <p className="ml-auto text-right font-mono text-[10px] uppercase tracking-[0.14em] text-[color:var(--wa-meta)]">{c.tag}</p>
         </div>
         <ul className="space-y-2 px-3 py-4 sm:px-4">
           <li className="flex justify-center pb-1">
-            <span className="rounded-md bg-[#182229] px-3 py-1 text-[11.5px] uppercase tracking-wide text-[#8696a0]">{c.today}</span>
+            <span className="rounded-md bg-[var(--wa-pill)] px-3 py-1 text-[11.5px] uppercase tracking-wide text-[color:var(--wa-meta)]">{c.today}</span>
           </li>
           <Bubble me time="07:42">
             {c.first.ask}
@@ -173,7 +173,7 @@ export function AgentChat({ fr }: { fr: boolean }) {
           </Bubble>
           <Bubble time="18:05" sources={c.second.sources}>
             {c.second.answer}
-            <span className="mt-2 flex items-center gap-1.5 text-[13.5px] font-medium text-[#f7c948]">
+            <span className="mt-2 flex items-center gap-1.5 text-[13.5px] font-medium text-[color:var(--wa-ask)]">
               <Hand size={13} aria-hidden />
               {c.second.question}
             </span>
@@ -183,9 +183,9 @@ export function AgentChat({ fr }: { fr: boolean }) {
           </Bubble>
           <Bubble time="18:06">{c.second.done}</Bubble>
         </ul>
-        <div aria-hidden className="flex items-center gap-2 bg-[#202c33] px-3 py-2">
-          <span className="flex-1 rounded-full bg-[#2a3942] px-4 py-2 text-[14.5px] text-[#8696a0]">{c.field}</span>
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#00a884] text-[#0b141a]">
+        <div aria-hidden className="flex items-center gap-2 bg-[var(--wa-bar)] px-3 py-2">
+          <span className="flex-1 rounded-full bg-[var(--wa-field)] px-4 py-2 text-[14.5px] text-[color:var(--wa-meta)]">{c.field}</span>
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#00a884] text-[color:var(--wa-on-green)]">
             <Mic size={19} />
           </span>
         </div>

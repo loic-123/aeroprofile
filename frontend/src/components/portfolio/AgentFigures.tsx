@@ -143,15 +143,31 @@ const CHAT: Record<"fr" | "en", ChatCopy> = {
   },
 };
 
+/**
+ * The agent's picture on its WhatsApp account, at the owner's request: the
+ * pixel mascot of Claude Code, redrawn here as a few rectangles.
+ */
+function JarvisAvatar() {
+  return (
+    <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f4efe6]">
+      <svg viewBox="0 0 22 17" className="w-[25px]" shapeRendering="crispEdges">
+        <path
+          fill="#d97757"
+          d="M2 0h18v13H2zM0 4h2v4H0zM20 4h2v4h-2zM2 13h2.5v4H2zM6 13h2.5v4H6zM13.5 13H16v4h-2.5zM17.5 13H20v4h-2.5z"
+        />
+        <path fill="#111111" d="M4 4h2v2H4zM16 4h2v2h-2z" />
+      </svg>
+    </span>
+  );
+}
+
 export function AgentChat({ fr }: { fr: boolean }) {
   const c = CHAT[fr ? "fr" : "en"];
   return (
     <figure className="m-0" aria-label={c.title}>
       <div className="overflow-hidden rounded-2xl wa-chat border border-[color:var(--wa-line)] bg-[var(--wa-bg)] shadow-e3">
         <div className="flex items-center gap-3 bg-[var(--wa-bar)] px-4 py-2.5">
-          <span aria-hidden className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#d97757] text-white">
-            <Bot size={21} />
-          </span>
+          <JarvisAvatar />
           <p className="min-w-0 leading-tight">
             <span className="block text-[15.5px] font-medium text-[color:var(--wa-text)]">{c.name}</span>
             <span className="block text-[12.5px] text-[color:var(--wa-meta)]">{c.status}</span>

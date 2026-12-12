@@ -26,6 +26,10 @@ const PORTFOLIO_IMAGE = `${PORTFOLIO_URL}/og-portfolio-card.jpg`;
 const PORTFOLIO_IMAGE_ALT =
   "Loïc Bouxirot, ingénieur IA, profil Forward Deployed Engineer : du besoin client à l'IA en production";
 
+// Browsers keep a tab icon for a long time: the icon links carry this number,
+// to raise when the portfolio's icon files change.
+const PORTFOLIO_ICON_VERSION = 2;
+
 // Kept tiny on purpose: it only exists to prevent a flash of the wrong
 // palette. Anything other than a pinned "light" or "dark" means "follow the
 // system".
@@ -211,12 +215,13 @@ function landingMetaPlugin() {
             /<meta name="apple-mobile-web-app-title"[^>]*\/>/,
             `<meta name="apple-mobile-web-app-title" content="Loïc Bouxirot" />`,
           )
-          // Tab and home-screen icons: the portfolio has its own "LB"
-          // monogram and manifest; the wind logo belongs to the CdA app.
-          .replace('href="/favicon.svg"', 'href="/portfolio-favicon.svg"')
-          .replace('href="/favicon.ico"', 'href="/portfolio-favicon.ico"')
-          .replace('href="/apple-touch-icon.png"', 'href="/portfolio-apple-touch-icon.png"')
-          .replace('href="/android-chrome-512x512.png"', 'href="/portfolio-icon-512.png"')
+          // Tab and home-screen icons: the portfolio has its own mark ("lb."
+          // with a green full stop) and manifest; the wind logo belongs to
+          // the CdA app.
+          .replace('href="/favicon.svg"', `href="/portfolio-favicon.svg?v=${PORTFOLIO_ICON_VERSION}"`)
+          .replace('href="/favicon.ico"', `href="/portfolio-favicon.ico?v=${PORTFOLIO_ICON_VERSION}"`)
+          .replace('href="/apple-touch-icon.png"', `href="/portfolio-apple-touch-icon.png?v=${PORTFOLIO_ICON_VERSION}"`)
+          .replace('href="/android-chrome-512x512.png"', `href="/portfolio-icon-512.png?v=${PORTFOLIO_ICON_VERSION}"`)
           .replace('href="/manifest.webmanifest"', 'href="/portfolio.webmanifest"')
           // The portfolio ships a light and a dark palette (the CdA app is
           // dark only). `light dark` follows the system preference; the

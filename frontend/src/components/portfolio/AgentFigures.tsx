@@ -152,7 +152,7 @@ const LOOP: Record<"fr" | "en", LoopCopy> = {
     exit: "sortie",
     task: "tâche",
     proposal: "proposition",
-    caption: "Tout ce qui a un effet passe par l'orchestrateur, après mon accord. Le bac à sable ne joint Internet que par le relais.",
+    caption: "Tout ce qui a un effet passe par l'orchestrateur, après mon accord. Le bac à sable ne joint Internet que par le relais. Le compte WhatsApp de l'agent tourne à part, dans un quatrième conteneur, et ne sert qu'à m'écrire.",
   },
   en: {
     steps: [
@@ -169,7 +169,7 @@ const LOOP: Record<"fr" | "en", LoopCopy> = {
     exit: "way out",
     task: "task",
     proposal: "proposal",
-    caption: "Anything with an effect goes through the orchestrator, after my approval. The sandbox only reaches the Internet through the relay.",
+    caption: "Anything with an effect goes through the orchestrator, after my approval. The sandbox only reaches the Internet through the relay. The agent's WhatsApp account runs apart, in a fourth container, and only writes to me.",
   },
 };
 
@@ -229,13 +229,13 @@ const SOVEREIGN: Record<"fr" | "en", SovereignCopy> = {
       { title: "Sa mémoire" },
       { title: "Son journal", note: "sans contenu de message" },
       { title: "Ses clés", note: "état chiffré" },
-      { title: "La transcription des vocaux", note: "modèle local, sans réseau" },
+      { title: "La transcription et la voix", note: "modèles locaux" },
     ],
     out: "ce qu'une tâche demande de lire",
     claude: "Le modèle, par mon abonnement.",
     direct: "en direct, sans intermédiaire",
     services: ["WhatsApp", "Gmail", "Google Agenda", "GitHub"],
-    none: ["Aucune plateforme d'automatisation", "Aucun service de transcription", "Aucune base hébergée ailleurs"],
+    none: ["Aucune plateforme d'automatisation", "Aucun service de transcription ni de synthèse vocale", "Aucune base hébergée ailleurs"],
     caption:
       "WhatsApp, Gmail, Google Agenda et GitHub sont les services où mes données se trouvent déjà\u00a0; l'agent s'y connecte en direct, sans intermédiaire. Une recherche sur le web part dans une tâche à part, qui ne reçoit que quelques mots de ma demande.",
   },
@@ -247,13 +247,13 @@ const SOVEREIGN: Record<"fr" | "en", SovereignCopy> = {
       { title: "Its memory" },
       { title: "Its log", note: "no message content" },
       { title: "Its keys", note: "encrypted state" },
-      { title: "Voice transcription", note: "local model, no network" },
+      { title: "Transcription and voice", note: "local models" },
     ],
     out: "what a task needs it to read",
     claude: "The model, through my subscription.",
     direct: "directly, with nothing in between",
     services: ["WhatsApp", "Gmail", "Google Calendar", "GitHub"],
-    none: ["No automation platform", "No transcription service", "No database hosted elsewhere"],
+    none: ["No automation platform", "No transcription or text-to-speech service", "No database hosted elsewhere"],
     caption:
       "WhatsApp, Gmail, Google Calendar and GitHub are the services where my data already is; the agent connects to them directly, with nothing in between. A web search runs in a separate job, which only receives a few words of my request.",
   },
@@ -451,8 +451,10 @@ export function AgentStages({ fr }: { fr: boolean }) {
  * by voice, sending email, reading and changing his calendar, a morning
  * brief and a browser all work; no pull request yet; no access to his
  * training data or his bank account.
- * The agent's column is its state on 12 December 2026 (calendar changes, the
- * read-only browser and the read-only bank database are in service); the Duet
+ * The agent's column is its state on the evening of 12 December 2026 (calendar
+ * changes, the read-only browser, the read-only bank database, its own
+ * WhatsApp number, voice replies and the review of somebody else's pull
+ * request are in service); the Duet
  * and Muse columns are their state on 11 December 2026. Sources: Anthropic's
  * article of 10 December 2026 (Duet out of preview in 150+ countries, EEA, UK
  * and Switzerland excluded), TechCrunch of 8 September 2026 and the coverage
@@ -516,7 +518,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "Je lui parle dans WhatsApp, à l'écrit ou en vocal",
-        agent: yes(),
+        agent: yes("il répond depuis son propre numéro, par écrit ou en vocal"),
         duet: no("dans son application\u00a0; messageries annoncées pour plus tard"),
         muse: observedYes("à l'écrit et en vocal"),
       },
@@ -546,7 +548,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "GitHub\u00a0: prépare une pull request, fusionne après accord",
-        agent: yes(),
+        agent: yes("relit aussi la pull request d'un autre"),
         duet: announced("par son catalogue de connecteurs"),
         muse: observedNo("pas encore de pull request"),
       },
@@ -576,7 +578,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "Où il tourne, où sont mes données",
-        agent: info("Mon serveur, transcription des vocaux comprise\u00a0; seul Claude lit ce qu'une tâche demande"),
+        agent: info("Mon serveur, transcription et voix comprises\u00a0; seul Claude lit ce qu'une tâche demande"),
         duet: info("Le cloud d'Anthropic"),
         muse: info("Le cloud de Meta, une machine virtuelle par utilisateur"),
       },
@@ -606,7 +608,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "I talk to it in WhatsApp, in writing or by voice",
-        agent: yes(),
+        agent: yes("it answers from its own number, in writing or by voice"),
         duet: no("in its own app; messaging platforms announced for later"),
         muse: observedYes("in writing and by voice"),
       },
@@ -636,7 +638,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "GitHub: prepares a pull request, merges after approval",
-        agent: yes(),
+        agent: yes("also reviews someone else's pull request"),
         duet: announced("through its catalogue of connectors"),
         muse: observedNo("no pull request yet"),
       },
@@ -666,7 +668,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "Where it runs, where my data is",
-        agent: info("My server, voice transcription included; only Claude reads what a task requires"),
+        agent: info("My server, transcription and voice included; only Claude reads what a task requires"),
         duet: info("Anthropic's cloud"),
         muse: info("Meta's cloud, one virtual machine per user"),
       },

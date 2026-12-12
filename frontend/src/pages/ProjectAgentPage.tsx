@@ -1,9 +1,11 @@
 import {
+  AudioLines,
   CalendarDays,
   FileSpreadsheet,
   FolderSearch,
   GitMerge,
   GitPullRequest,
+  GitPullRequestArrow,
   Globe,
   Hand,
   KeyRound,
@@ -14,6 +16,7 @@ import {
   RefreshCw,
   Route,
   ShieldCheck,
+  Smartphone,
   Sunrise,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -71,9 +74,16 @@ function tiles(fr: boolean): Tile[] {
           ...ask,
         },
         {
+          icon: GitPullRequestArrow,
+          title: "Relit la pull request d'un autre",
+          text: "Il la retrouve sur GitHub. Claude la lit sans pouvoir lancer de code, puis me donne son avis et les risques.",
+          chip: "fusion après mon oui",
+          ...ask,
+        },
+        {
           icon: FolderSearch,
           title: "Retrouve et lit pour moi",
-          text: "Un fichier de mon Drive, Word et PDF compris, mon entraînement, une note vocale, mes conversations récentes ou un groupe à résumer.",
+          text: "Un fichier de mon Drive, Word et PDF compris, mon entraînement, une note vocale, ou la conversation WhatsApp que je lui désigne, groupe compris.",
           chip: "libre",
         },
         {
@@ -93,6 +103,18 @@ function tiles(fr: boolean): Tile[] {
           title: "Répond sur mes comptes",
           text: "Il répond à mes questions sur mes soldes et mes dépenses. Du code fait les sommes, sur une base ouverte en lecture seule. Aucun paiement n'est possible.",
           chip: "lecture seule",
+        },
+        {
+          icon: Smartphone,
+          title: "M'écrit depuis son propre numéro",
+          text: "Ses messages arrivent d'un compte WhatsApp à lui, et je le vois écrire. Il continue de lire par mon compte, et ce qui part en mon nom part du mien.",
+          chip: "n'écrit qu'à moi",
+        },
+        {
+          icon: AudioLines,
+          title: "Répond en vocal",
+          text: "Une réponse peut m'arriver en note vocale, dite par une voix de synthèse qui tourne sur mon serveur. Ce qui attend mon oui reste écrit.",
+          chip: "pour moi seul",
         },
       ]
     : [
@@ -130,9 +152,16 @@ function tiles(fr: boolean): Tile[] {
           ...ask,
         },
         {
+          icon: GitPullRequestArrow,
+          title: "Reviews someone else's pull request",
+          text: "It finds it on GitHub. Claude reads it with no way to run code, then gives me its opinion and the risks.",
+          chip: "merged after my yes",
+          ...ask,
+        },
+        {
           icon: FolderSearch,
           title: "Finds and reads for me",
-          text: "A file in my Drive, Word and PDF included, my training, a voice note, my recent conversations or a group to summarise.",
+          text: "A file in my Drive, Word and PDF included, my training, a voice note, or the WhatsApp conversation I point it to, groups included.",
           chip: "free",
         },
         {
@@ -153,6 +182,18 @@ function tiles(fr: boolean): Tile[] {
           text: "It answers my questions about my balances and my spending. Code does the sums, on a database opened read-only. No payment is possible.",
           chip: "read-only",
         },
+        {
+          icon: Smartphone,
+          title: "Writes to me from its own number",
+          text: "Its messages come from a WhatsApp account of its own, and I see it typing. It still reads through my account, and anything sent in my name leaves from mine.",
+          chip: "writes to me only",
+        },
+        {
+          icon: AudioLines,
+          title: "Answers with a voice note",
+          text: "A reply can reach me as a voice note, spoken by a synthetic voice that runs on my server. Anything waiting for my yes stays in writing.",
+          chip: "for me alone",
+        },
       ];
 }
 
@@ -164,13 +205,18 @@ function tiles(fr: boolean): Tile[] {
  *
  * Keep this page in step with the agent's repository (read-only source):
  * what is in service, the executors, the counts of tests and decisions. Last
- * aligned on 12 December 2026 (AP_PHASE full, 1,520 tests collected by pytest,
- * 82 decisions, numbered up to D82: Word and PDF in Drive, a read-only browser
- * behind an exit relay, calendar changes and removals at the owner's request,
- * one short brief per trade with its replayed requests in D80, files drawn by
- * code in D81, the bank database opened read-only in D82). The agent's own
- * WhatsApp number (D79) is prepared but not in service: the page says nothing
- * of it. The bank is never named.
+ * aligned on the evening of 12 December 2026 (AP_PHASE full, 1,748 tests
+ * collected by pytest, 88 decisions, numbered up to D88). In service since
+ * that day: the agent's own WhatsApp account (D79, linked at 19:43; it only
+ * writes to the owner, and the number is never shown), any conversation he
+ * points to (D83), a voice note said by a local voice (D85), the review of
+ * somebody else's pull request (D86), blue ticks, typing dots and answers in
+ * English (D88). Left out on purpose: the address lookup of D84, because the
+ * web reading it relies on brought nothing back on the server that evening
+ * (open defect); Canva (D87), whose token guard exists but is wired to
+ * nothing; D89 to D91, decided but not yet on the main branch. The rule for
+ * when a voice note is used was changing that evening, so the page only says
+ * that a reply can come as one. The bank and the owner's home are never named.
  *
  * Personal data behind everything: no link, no repository, no capture. The
  * page never names the people or groups the agent listens to, and it states
@@ -190,7 +236,7 @@ export function ProjectAgentPage({ onBack }: Props) {
       aside={<AgentChat fr={fr} />}
       eyebrow={fr ? "Projet · mon assistant personnel" : "Project · my personal assistant"}
       title={fr ? "Agent proactif" : "Proactive agent"}
-      tags={["Python", "Claude Code (headless)", "MCP", "WhatsApp", "GitHub API", "Gmail API", "Google Calendar API", "Google Drive API", "Playwright MCP", "Whisper", "Docker", "pytest"]}
+      tags={["Python", "Claude Code (headless)", "MCP", "WhatsApp", "GitHub API", "Gmail API", "Google Calendar API", "Google Drive API", "Playwright MCP", "Whisper", "Piper", "Docker", "pytest"]}
       tagline={
         fr
           ? "Mon Jarvis : il tourne en continu sur mon serveur, prépare le travail qu'on me demande sur WhatsApp et n'agit qu'après mon accord."
@@ -213,11 +259,11 @@ export function ProjectAgentPage({ onBack }: Props) {
         fr
           ? [
               { value: "0", label: "clé capable d'agir entre les mains du modèle" },
-              { value: "1 520", label: "tests automatisés, rejoués sans réseau" },
+              { value: "1 748", label: "tests automatisés, rejoués sans réseau" },
             ]
           : [
               { value: "0", label: "keys that can act in the model's hands" },
-              { value: "1,520", label: "automated tests, run with no network" },
+              { value: "1,748", label: "automated tests, run with no network" },
             ]
       }
       overview={
@@ -248,7 +294,7 @@ export function ProjectAgentPage({ onBack }: Props) {
               },
               {
                 title: "Une solution souveraine",
-                lead: "L'agent stocke et traite tout sur un serveur que j'administre, transcription des vocaux comprise. Seul Claude, par mon abonnement, lit ce qu'une tâche lui demande de lire.",
+                lead: "L'agent stocke et traite tout sur un serveur que j'administre, transcription des vocaux et synthèse de sa voix comprises. Seul Claude, par mon abonnement, lit ce qu'une tâche lui demande de lire.",
                 figure: <AgentSovereign fr />,
               },
               {
@@ -288,7 +334,7 @@ export function ProjectAgentPage({ onBack }: Props) {
               },
               {
                 title: "A sovereign setup",
-                lead: "The agent stores and processes everything on a server I administer, voice transcription included. Only Claude, through my subscription, reads what a task asks it to read.",
+                lead: "The agent stores and processes everything on a server I administer, voice transcription and speech synthesis included. Only Claude, through my subscription, reads what a task asks it to read.",
                 figure: <AgentSovereign fr={false} />,
               },
               {
@@ -325,12 +371,21 @@ export function ProjectAgentPage({ onBack }: Props) {
                 ],
               },
               {
+                icon: GitPullRequestArrow,
+                title: "Relire la pull request d'un autre",
+                points: [
+                  "L'orchestrateur la retrouve sur GitHub et copie son dernier commit. Claude le lit avec des outils de lecture seuls, sans connecteur ni commande.",
+                  "Sa réponse ne contient ni dépôt, ni numéro, ni commit : le code construit la proposition, et refuse la fusion si un commit est arrivé depuis la lecture.",
+                  "Un fork, un brouillon ou une cible autre que la branche par défaut sont refusés avant toute lecture. Les tests de la pull request ne sont pas lancés, et l'avis le dit.",
+                ],
+              },
+              {
                 icon: ShieldCheck,
                 title: "Ce qui est lu ailleurs reste une donnée",
                 points: [
-                  "Une réponse nourrie par une page web, un groupe ou un fichier ne peut porter aucune action : le code la retire.",
-                  "Le navigateur n'a que cinq outils : ouvrir, revenir, lire, chercher, attendre. Ni clic ni saisie.",
-                  "Le bac à sable ne sort que par un relais, en HTTPS et vers des adresses publiques.",
+                  "Une réponse à une question, nourrie par une page web, un fichier ou une conversation, ne peut porter aucune action : le code la retire.",
+                  "Quand des personnes hors de ma liste ont écrit dans la conversation que je lui fais lire, la préparation n'a aucun connecteur et ne peut ni modifier ni retirer un événement de mon agenda.",
+                  "Le navigateur n'a que cinq outils, sans clic ni saisie. Le bac à sable ne sort que par un relais, en HTTPS et vers des adresses publiques.",
                 ],
               },
               {
@@ -352,12 +407,21 @@ export function ProjectAgentPage({ onBack }: Props) {
                 ],
               },
               {
+                icon: Smartphone,
+                title: "Un numéro et une voix à lui",
+                points: [
+                  "Son compte WhatsApp ne sert qu'à m'écrire. S'il ne répond plus pendant deux minutes, ses messages repassent par mon compte.",
+                  "La voix est un modèle local, Piper : aucun texte ne quitte le serveur pour être dit.",
+                  "La synthèse tourne dans un processus à part, sans aucun secret, limité en mémoire et en temps de calcul. 40 secondes de parole se calculent en 7 secondes.",
+                ],
+              },
+              {
                 icon: RefreshCw,
                 title: "Redémarrage, chiffrement et tests",
                 points: [
                   "Il repart seul après un redémarrage et retrouve les demandes en attente.",
                   "État chiffré, journaux sans le contenu des messages.",
-                  "1 520 tests automatisés, sans réseau ; 82 décisions consignées.",
+                  "1 748 tests automatisés, sans réseau ; 88 décisions consignées.",
                 ],
               },
             ]
@@ -381,12 +445,21 @@ export function ProjectAgentPage({ onBack }: Props) {
                 ],
               },
               {
+                icon: GitPullRequestArrow,
+                title: "Reviewing someone else's pull request",
+                points: [
+                  "The orchestrator finds it on GitHub and copies its latest commit. Claude reads it with read-only tools, no connector and no command.",
+                  "Its answer holds no repository, no number and no commit: the code builds the proposal, and refuses the merge if a commit has arrived since the reading.",
+                  "A fork, a draft or a target other than the default branch is refused before any reading. The pull request's tests are not run, and the opinion says so.",
+                ],
+              },
+              {
                 icon: ShieldCheck,
                 title: "What is read elsewhere stays data",
                 points: [
-                  "A reply fed by a web page, a group or a file cannot carry any action: the code strips it.",
-                  "The browser has only five tools: open, go back, read, find, wait. No click and no typing.",
-                  "The sandbox only gets out through a relay, over HTTPS and to public addresses.",
+                  "An answer to a question, fed by a web page, a file or a conversation, cannot carry any action: the code strips it.",
+                  "When people outside my list have written in the conversation I ask it to read, the preparation has no connector and can neither change nor remove an event in my calendar.",
+                  "The browser has only five tools, with no click and no typing. The sandbox only gets out through a relay, over HTTPS and to public addresses.",
                 ],
               },
               {
@@ -408,12 +481,21 @@ export function ProjectAgentPage({ onBack }: Props) {
                 ],
               },
               {
+                icon: Smartphone,
+                title: "A number and a voice of its own",
+                points: [
+                  "Its WhatsApp account only writes to me. If it stops answering for two minutes, its messages go through my account again.",
+                  "The voice is a local model, Piper: no text leaves the server to be spoken.",
+                  "Synthesis runs in a separate process, with no secret, limited in memory and in computing time. 40 seconds of speech take 7 seconds to compute.",
+                ],
+              },
+              {
                 icon: RefreshCw,
                 title: "Restart, encryption and tests",
                 points: [
                   "It comes back by itself after a restart and finds the pending requests again.",
                   "Encrypted state, logs without the content of messages.",
-                  "1,520 automated tests, with no network; 82 decisions on record.",
+                  "1,748 automated tests, with no network; 88 decisions on record.",
                 ],
               },
             ]

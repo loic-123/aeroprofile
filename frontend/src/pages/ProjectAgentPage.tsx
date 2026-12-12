@@ -57,7 +57,7 @@ function tiles(fr: boolean): Tile[] {
         {
           icon: CalendarDays,
           title: "Tient mon agenda",
-          text: "Il lit tous mes agendas avant d'accepter un horaire. À ma demande, il ajoute, modifie ou retire un événement.",
+          text: "Il lit tous mes agendas avant d'accepter un horaire. À ma demande, il ajoute, modifie ou retire un événement, et cherche l'adresse d'un lieu public que je nomme.",
           chip: "libre",
         },
         {
@@ -135,7 +135,7 @@ function tiles(fr: boolean): Tile[] {
         {
           icon: CalendarDays,
           title: "Keeps my calendar",
-          text: "It reads all my calendars before accepting a time. At my request it adds, changes or removes an event.",
+          text: "It reads all my calendars before accepting a time. At my request it adds, changes or removes an event, and looks up the address of a public place I name.",
           chip: "free",
         },
         {
@@ -205,18 +205,20 @@ function tiles(fr: boolean): Tile[] {
  *
  * Keep this page in step with the agent's repository (read-only source):
  * what is in service, the executors, the counts of tests and decisions. Last
- * aligned on the evening of 12 December 2026 (AP_PHASE full, 1,748 tests
- * collected by pytest, 88 decisions, numbered up to D88). In service since
- * that day: the agent's own WhatsApp account (D79, linked at 19:43; it only
- * writes to the owner, and the number is never shown), any conversation he
- * points to (D83), a voice note said by a local voice (D85), the review of
- * somebody else's pull request (D86), blue ticks, typing dots and answers in
- * English (D88). Left out on purpose: the address lookup of D84, because the
- * web reading it relies on brought nothing back on the server that evening
- * (open defect); Canva (D87), whose token guard exists but is wired to
- * nothing; D89 to D91, decided but not yet on the main branch. The rule for
- * when a voice note is used was changing that evening, so the page only says
- * that a reply can come as one. The bank and the owner's home are never named.
+ * aligned late on 12 December 2026 (AP_PHASE full, 1,766 tests collected by
+ * pytest, 91 decisions, numbered up to D94 with D89, D90 and D92 not yet on
+ * the main branch). In service since that day: the agent's own WhatsApp
+ * account (D79; it only writes to the owner, and the number is never shown),
+ * any conversation he points to (D83), the address of a public place for a
+ * calendar entry (D84, once the web reading was repaired by D93), a voice
+ * note said by a local voice (D85), the review of somebody else's pull
+ * request (D86; an unfavourable opinion proposes no merge, D91), blue ticks,
+ * typing dots and answers in English (D88). Left out on purpose: Canva (D87),
+ * whose account is connected and whose tools are classified, but whose
+ * journey is not in the engine yet; D89, D90 and D92. The rule for when a
+ * voice note is used was changing that evening, so the page only says that a
+ * reply can come as one. The evening recap is gone (D94) and was never on the
+ * page. The bank and the owner's home are never named.
  *
  * Personal data behind everything: no link, no repository, no capture. The
  * page never names the people or groups the agent listens to, and it states
@@ -259,11 +261,11 @@ export function ProjectAgentPage({ onBack }: Props) {
         fr
           ? [
               { value: "0", label: "clé capable d'agir entre les mains du modèle" },
-              { value: "1 748", label: "tests automatisés, rejoués sans réseau" },
+              { value: "1 766", label: "tests automatisés, rejoués sans réseau" },
             ]
           : [
               { value: "0", label: "keys that can act in the model's hands" },
-              { value: "1,748", label: "automated tests, run with no network" },
+              { value: "1,766", label: "automated tests, run with no network" },
             ]
       }
       overview={
@@ -374,9 +376,9 @@ export function ProjectAgentPage({ onBack }: Props) {
                 icon: GitPullRequestArrow,
                 title: "Relire la pull request d'un autre",
                 points: [
-                  "L'orchestrateur la retrouve sur GitHub et copie son dernier commit. Claude le lit avec des outils de lecture seuls, sans connecteur ni commande.",
+                  "L'orchestrateur la retrouve sur GitHub et copie son dernier commit. Claude le lit avec des outils de lecture seuls, sans connecteur ni commande, et son avis précise que les tests n'ont pas été lancés.",
                   "Sa réponse ne contient ni dépôt, ni numéro, ni commit : le code construit la proposition, et refuse la fusion si un commit est arrivé depuis la lecture.",
-                  "Un fork, un brouillon ou une cible autre que la branche par défaut sont refusés avant toute lecture. Les tests de la pull request ne sont pas lancés, et l'avis le dit.",
+                  "Un avis défavorable retire la proposition : le modèle peut retenir une fusion, jamais en provoquer une. Un fork ou un brouillon sont refusés avant toute lecture.",
                 ],
               },
               {
@@ -385,6 +387,7 @@ export function ProjectAgentPage({ onBack }: Props) {
                 points: [
                   "Une réponse à une question, nourrie par une page web, un fichier ou une conversation, ne peut porter aucune action : le code la retire.",
                   "Quand des personnes hors de ma liste ont écrit dans la conversation que je lui fais lire, la préparation n'a aucun connecteur et ne peut ni modifier ni retirer un événement de mon agenda.",
+                  "Pour l'adresse d'un lieu, le travail qui lit le web ne reçoit que le nom du lieu, et le code ne garde sa réponse que si elle se lit comme une adresse. En rejeu, 14 bonnes adresses sur 14, contre 2 avant.",
                   "Le navigateur n'a que cinq outils, sans clic ni saisie. Le bac à sable ne sort que par un relais, en HTTPS et vers des adresses publiques.",
                 ],
               },
@@ -421,7 +424,7 @@ export function ProjectAgentPage({ onBack }: Props) {
                 points: [
                   "Il repart seul après un redémarrage et retrouve les demandes en attente.",
                   "État chiffré, journaux sans le contenu des messages.",
-                  "1 748 tests automatisés, sans réseau ; 88 décisions consignées.",
+                  "1 766 tests automatisés, sans réseau ; 91 décisions consignées.",
                 ],
               },
             ]
@@ -448,9 +451,9 @@ export function ProjectAgentPage({ onBack }: Props) {
                 icon: GitPullRequestArrow,
                 title: "Reviewing someone else's pull request",
                 points: [
-                  "The orchestrator finds it on GitHub and copies its latest commit. Claude reads it with read-only tools, no connector and no command.",
+                  "The orchestrator finds it on GitHub and copies its latest commit. Claude reads it with read-only tools, no connector and no command, and its opinion states that the tests were not run.",
                   "Its answer holds no repository, no number and no commit: the code builds the proposal, and refuses the merge if a commit has arrived since the reading.",
-                  "A fork, a draft or a target other than the default branch is refused before any reading. The pull request's tests are not run, and the opinion says so.",
+                  "An unfavourable opinion withdraws the proposal: the model can hold a merge back, never cause one. A fork or a draft is refused before any reading.",
                 ],
               },
               {
@@ -459,6 +462,7 @@ export function ProjectAgentPage({ onBack }: Props) {
                 points: [
                   "An answer to a question, fed by a web page, a file or a conversation, cannot carry any action: the code strips it.",
                   "When people outside my list have written in the conversation I ask it to read, the preparation has no connector and can neither change nor remove an event in my calendar.",
+                  "For the address of a place, the job that reads the web only receives the name of the place, and the code keeps its answer only if it reads like an address. In replay, 14 right addresses out of 14, against 2 before.",
                   "The browser has only five tools, with no click and no typing. The sandbox only gets out through a relay, over HTTPS and to public addresses.",
                 ],
               },
@@ -495,7 +499,7 @@ export function ProjectAgentPage({ onBack }: Props) {
                 points: [
                   "It comes back by itself after a restart and finds the pending requests again.",
                   "Encrypted state, logs without the content of messages.",
-                  "1,748 automated tests, with no network; 88 decisions on record.",
+                  "1,766 automated tests, with no network; 91 decisions on record.",
                 ],
               },
             ]

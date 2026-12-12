@@ -1,14 +1,19 @@
 import {
   CalendarDays,
+  FileSpreadsheet,
   FolderSearch,
   GitMerge,
   GitPullRequest,
+  Globe,
   Hand,
   KeyRound,
+  Landmark,
   Mail,
   MessageCircle,
   Plug,
   RefreshCw,
+  Route,
+  ShieldCheck,
   Sunrise,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -49,7 +54,7 @@ function tiles(fr: boolean): Tile[] {
         {
           icon: CalendarDays,
           title: "Tient mon agenda",
-          text: "Il lit tous mes agendas avant d'accepter un horaire et y ajoute mes événements.",
+          text: "Il lit tous mes agendas avant d'accepter un horaire. À ma demande, il ajoute, modifie ou retire un événement.",
           chip: "libre",
         },
         {
@@ -68,8 +73,26 @@ function tiles(fr: boolean): Tile[] {
         {
           icon: FolderSearch,
           title: "Retrouve et lit pour moi",
-          text: "Un fichier de mon Drive, mon entraînement, une note vocale, un groupe à résumer.",
+          text: "Un fichier de mon Drive, Word et PDF compris, mon entraînement, une note vocale, mes conversations récentes ou un groupe à résumer.",
           chip: "libre",
+        },
+        {
+          icon: Globe,
+          title: "Cherche sur le web",
+          text: "Il cherche et lit des pages, sans cliquer ni rien saisir. La recherche ne reçoit que quelques mots de ma demande, rien de privé.",
+          chip: "lecture seule",
+        },
+        {
+          icon: FileSpreadsheet,
+          title: "Fabrique des fichiers",
+          text: "Un PDF, un tableur ou un graphique, envoyé dans ma seule conversation. Claude en décrit le contenu et du code le dessine.",
+          chip: "libre",
+        },
+        {
+          icon: Landmark,
+          title: "Répond sur mes comptes",
+          text: "Il répond à mes questions sur mes soldes et mes dépenses. Du code fait les sommes, sur une base ouverte en lecture seule. Aucun paiement n'est possible.",
+          chip: "lecture seule",
         },
       ]
     : [
@@ -90,7 +113,7 @@ function tiles(fr: boolean): Tile[] {
         {
           icon: CalendarDays,
           title: "Keeps my calendar",
-          text: "It reads all my calendars before accepting a time, and adds my events to them.",
+          text: "It reads all my calendars before accepting a time. At my request it adds, changes or removes an event.",
           chip: "free",
         },
         {
@@ -109,8 +132,26 @@ function tiles(fr: boolean): Tile[] {
         {
           icon: FolderSearch,
           title: "Finds and reads for me",
-          text: "A file in my Drive, my training, a voice note, a group to summarise.",
+          text: "A file in my Drive, Word and PDF included, my training, a voice note, my recent conversations or a group to summarise.",
           chip: "free",
+        },
+        {
+          icon: Globe,
+          title: "Searches the web",
+          text: "It searches and reads pages, without clicking or typing anything. The search only receives a few words of my request, nothing private.",
+          chip: "read-only",
+        },
+        {
+          icon: FileSpreadsheet,
+          title: "Makes files",
+          text: "A PDF, a spreadsheet or a chart, sent to my conversation only. Claude describes the content and code draws it.",
+          chip: "free",
+        },
+        {
+          icon: Landmark,
+          title: "Answers about my accounts",
+          text: "It answers my questions about my balances and my spending. Code does the sums, on a database opened read-only. No payment is possible.",
+          chip: "read-only",
         },
       ];
 }
@@ -123,9 +164,13 @@ function tiles(fr: boolean): Tile[] {
  *
  * Keep this page in step with the agent's repository (read-only source):
  * what is in service, the executors, the counts of tests and decisions. Last
- * aligned on 11 December 2026, in the evening (AP_PHASE full, 441 tests, 63
- * decisions, numbered up to D65; Drive and Intervals.icu readers, D59 and D61;
- * a time-only reply to named contacts leaves after ten silent minutes, D64).
+ * aligned on 12 December 2026 (AP_PHASE full, 1,520 tests collected by pytest,
+ * 82 decisions, numbered up to D82: Word and PDF in Drive, a read-only browser
+ * behind an exit relay, calendar changes and removals at the owner's request,
+ * one short brief per trade with its replayed requests in D80, files drawn by
+ * code in D81, the bank database opened read-only in D82). The agent's own
+ * WhatsApp number (D79) is prepared but not in service: the page says nothing
+ * of it. The bank is never named.
  *
  * Personal data behind everything: no link, no repository, no capture. The
  * page never names the people or groups the agent listens to, and it states
@@ -145,7 +190,7 @@ export function ProjectAgentPage({ onBack }: Props) {
       aside={<AgentChat fr={fr} />}
       eyebrow={fr ? "Projet · mon assistant personnel" : "Project · my personal assistant"}
       title={fr ? "Agent proactif" : "Proactive agent"}
-      tags={["Python", "Claude Code (headless)", "MCP", "WhatsApp", "GitHub API", "Gmail API", "Google Calendar API", "Google Drive API", "Whisper", "Docker", "pytest"]}
+      tags={["Python", "Claude Code (headless)", "MCP", "WhatsApp", "GitHub API", "Gmail API", "Google Calendar API", "Google Drive API", "Playwright MCP", "Whisper", "Docker", "pytest"]}
       tagline={
         fr
           ? "Mon Jarvis : il tourne en continu sur mon serveur, prépare le travail qu'on me demande sur WhatsApp et n'agit qu'après mon accord."
@@ -168,11 +213,11 @@ export function ProjectAgentPage({ onBack }: Props) {
         fr
           ? [
               { value: "0", label: "clé capable d'agir entre les mains du modèle" },
-              { value: "441", label: "tests de bout en bout, sans réseau" },
+              { value: "1 520", label: "tests automatisés, rejoués sans réseau" },
             ]
           : [
               { value: "0", label: "keys that can act in the model's hands" },
-              { value: "441", label: "end-to-end tests, with no network" },
+              { value: "1,520", label: "automated tests, run with no network" },
             ]
       }
       overview={
@@ -185,7 +230,7 @@ export function ProjectAgentPage({ onBack }: Props) {
               },
               {
                 title: "Le parcours d'une demande",
-                lead: "Claude prépare dans un conteneur, du code Python exécute dans l'autre, et je décide entre les deux.",
+                lead: "Claude prépare dans un conteneur, du code Python exécute dans un autre, et je décide entre les deux.",
                 figure: <AgentLoop fr />,
               },
               {
@@ -225,7 +270,7 @@ export function ProjectAgentPage({ onBack }: Props) {
               },
               {
                 title: "The path of a request",
-                lead: "Claude prepares in one container, Python code acts in the other, and I decide in between.",
+                lead: "Claude prepares in one container, Python code acts in another, and I decide in between.",
                 figure: <AgentLoop fr={false} />,
               },
               {
@@ -265,9 +310,9 @@ export function ProjectAgentPage({ onBack }: Props) {
                 icon: KeyRound,
                 title: "Le modèle ne détient aucune clé capable d'agir",
                 points: [
-                  "Claude tourne dans un bac à sable, sans shell ni web, avec son seul jeton.",
+                  "Claude tourne dans un bac à sable, sans shell, avec son seul jeton.",
                   "Tout effet passe par l'orchestrateur, du code Python déterministe.",
-                  "Un message qui cherche à le manipuler ne lui donne rien pour agir.",
+                  "Pour un fichier aussi : Claude en décrit le contenu, et un processus à part le dessine, sans secret ni réseau.",
                 ],
               },
               {
@@ -280,12 +325,21 @@ export function ProjectAgentPage({ onBack }: Props) {
                 ],
               },
               {
-                icon: RefreshCw,
-                title: "Redémarrage, chiffrement et tests",
+                icon: ShieldCheck,
+                title: "Ce qui est lu ailleurs reste une donnée",
                 points: [
-                  "Il repart seul après un redémarrage et retrouve les demandes en attente.",
-                  "État chiffré, journaux sans le contenu des messages.",
-                  "441 tests rejouent des scénarios complets ; 63 décisions consignées.",
+                  "Une réponse nourrie par une page web, un groupe ou un fichier ne peut porter aucune action : le code la retire.",
+                  "Le navigateur n'a que cinq outils : ouvrir, revenir, lire, chercher, attendre. Ni clic ni saisie.",
+                  "Le bac à sable ne sort que par un relais, en HTTPS et vers des adresses publiques.",
+                ],
+              },
+              {
+                icon: Route,
+                title: "Une consigne courte par métier",
+                points: [
+                  "Le code choisit le métier : agenda, messages, questions, dépôts ou documents. Chacun n'a que ses types d'action.",
+                  "La consigne fait 7 900 caractères en moyenne, contre 12 000 avant.",
+                  "50 demandes rejouées, dont 31 réelles : 89 rejeux réussis sur 95, contre 83 avant. Un écart de cette taille peut venir du hasard d'une passe à l'autre.",
                 ],
               },
               {
@@ -294,7 +348,16 @@ export function ProjectAgentPage({ onBack }: Props) {
                 points: [
                   "L'archive WhatsApp, en lecture seule, et la mémoire partagée.",
                   "Les notes vocales sont transcrites sur le serveur.",
-                  "La banque est hors de portée : son connecteur n'est sur aucun réseau que l'agent peut joindre.",
+                  "Pour mes comptes, le code lit la base locale de mon connecteur bancaire, ouverte en lecture seule. Claude n'a aucun outil bancaire, et l'agent n'a ni clé ni session auprès de la banque.",
+                ],
+              },
+              {
+                icon: RefreshCw,
+                title: "Redémarrage, chiffrement et tests",
+                points: [
+                  "Il repart seul après un redémarrage et retrouve les demandes en attente.",
+                  "État chiffré, journaux sans le contenu des messages.",
+                  "1 520 tests automatisés, sans réseau ; 82 décisions consignées.",
                 ],
               },
             ]
@@ -303,9 +366,9 @@ export function ProjectAgentPage({ onBack }: Props) {
                 icon: KeyRound,
                 title: "The model holds no key that can act",
                 points: [
-                  "Claude runs in a sandbox with no shell, no web and only its own token.",
+                  "Claude runs in a sandbox with no shell and only its own token.",
                   "Anything with an effect goes through the orchestrator, deterministic Python code.",
-                  "A message that tries to manipulate it gives it nothing to act with.",
+                  "The same goes for a file: Claude describes its content, and a separate process draws it, with no secret and no network.",
                 ],
               },
               {
@@ -318,12 +381,21 @@ export function ProjectAgentPage({ onBack }: Props) {
                 ],
               },
               {
-                icon: RefreshCw,
-                title: "Restart, encryption and tests",
+                icon: ShieldCheck,
+                title: "What is read elsewhere stays data",
                 points: [
-                  "It comes back by itself after a restart and finds the pending requests again.",
-                  "Encrypted state, logs without the content of messages.",
-                  "441 tests replay full scenarios; 63 decisions on record.",
+                  "A reply fed by a web page, a group or a file cannot carry any action: the code strips it.",
+                  "The browser has only five tools: open, go back, read, find, wait. No click and no typing.",
+                  "The sandbox only gets out through a relay, over HTTPS and to public addresses.",
+                ],
+              },
+              {
+                icon: Route,
+                title: "One short brief per trade",
+                points: [
+                  "The code picks the trade: calendar, messages, questions, repositories or documents. Each one only has its own action types.",
+                  "The brief is 7,900 characters on average, down from 12,000.",
+                  "50 requests replayed, 31 of them real: 89 replays passed out of 95, against 83 before. A gap of that size can come from run-to-run chance.",
                 ],
               },
               {
@@ -332,7 +404,16 @@ export function ProjectAgentPage({ onBack }: Props) {
                 points: [
                   "The WhatsApp archive, read-only, and the shared memory.",
                   "Voice notes are transcribed on the server.",
-                  "The bank is out of reach: its connector sits on no network the agent can join.",
+                  "For my accounts, the code reads the local database of my bank connector, opened read-only. Claude has no banking tool, and the agent holds no key and no session with the bank.",
+                ],
+              },
+              {
+                icon: RefreshCw,
+                title: "Restart, encryption and tests",
+                points: [
+                  "It comes back by itself after a restart and finds the pending requests again.",
+                  "Encrypted state, logs without the content of messages.",
+                  "1,520 automated tests, with no network; 82 decisions on record.",
                 ],
               },
             ]

@@ -5,14 +5,12 @@ import {
   Check,
   CircleDashed,
   Hand,
-  Hourglass,
   Inbox,
   KeyRound,
   MessagesSquare,
   Mic,
   Minus,
   PenLine,
-  Plug,
   ScrollText,
   X,
   Zap,
@@ -121,7 +119,7 @@ export function AgentChat({ fr }: { fr: boolean }) {
   );
 }
 
-// ── The path of a request, and the two containers ──────────────────────────
+// ── The path of a request, and the three containers ─────────────────────────
 
 type Who = "orchestrator" | "sandbox" | "me";
 
@@ -131,6 +129,8 @@ interface LoopCopy {
   server: string;
   orchestrator: { title: string; note: string };
   sandbox: { title: string; note: string };
+  relay: { title: string; note: string };
+  exit: string;
   task: string;
   proposal: string;
   caption: string;
@@ -145,12 +145,14 @@ const LOOP: Record<"fr" | "en", LoopCopy> = {
       { title: "Il exécute", text: "Du code déterministe fait exactement ce qui a été validé.", who: "orchestrator" },
     ],
     who: { orchestrator: "Orchestrateur", sandbox: "Bac à sable", me: "Moi" },
-    server: "Mon serveur · deux conteneurs",
+    server: "Mon serveur · trois conteneurs",
     orchestrator: { title: "Orchestrateur", note: "Code Python déterministe. Détient les clés capables d'agir." },
     sandbox: { title: "Bac à sable", note: "Claude Code, tâche par tâche. Ne détient que son propre jeton." },
+    relay: { title: "Relais de sortie", note: "La seule sortie du bac à sable. HTTPS, vers des adresses publiques uniquement." },
+    exit: "sortie",
     task: "tâche",
     proposal: "proposition",
-    caption: "Tout ce qui a un effet passe par l'orchestrateur, après mon accord.",
+    caption: "Tout ce qui a un effet passe par l'orchestrateur, après mon accord. Le bac à sable ne joint Internet que par le relais.",
   },
   en: {
     steps: [
@@ -160,12 +162,14 @@ const LOOP: Record<"fr" | "en", LoopCopy> = {
       { title: "It acts", text: "Deterministic code does exactly what was approved.", who: "orchestrator" },
     ],
     who: { orchestrator: "Orchestrator", sandbox: "Sandbox", me: "Me" },
-    server: "My server · two containers",
+    server: "My server · three containers",
     orchestrator: { title: "Orchestrator", note: "Deterministic Python code. Holds the keys that can act." },
     sandbox: { title: "Sandbox", note: "Claude Code, task by task. Holds only its own token." },
+    relay: { title: "Exit relay", note: "The sandbox's only way out. HTTPS, to public addresses only." },
+    exit: "way out",
     task: "task",
     proposal: "proposal",
-    caption: "Anything with an effect goes through the orchestrator, after my approval.",
+    caption: "Anything with an effect goes through the orchestrator, after my approval. The sandbox only reaches the Internet through the relay.",
   },
 };
 
@@ -186,7 +190,7 @@ export function AgentLoop({ fr }: { fr: boolean }) {
         }))}
       />
       <Zone label={c.server} className="mt-9 px-4 pb-4 pt-10 sm:px-5 sm:pb-5">
-        <div className="grid gap-y-0 lg:grid-cols-[1fr_130px_1fr] lg:items-stretch">
+        <div className="grid gap-y-0 lg:grid-cols-[minmax(0,1fr)_120px_minmax(0,1fr)_96px_minmax(0,1fr)] lg:items-stretch">
           <Block title={c.orchestrator.title} note={c.orchestrator.note} />
           <div className="flex flex-col justify-center gap-7 px-2 max-lg:hidden">
             <HArrow label={c.task} />
@@ -194,6 +198,9 @@ export function AgentLoop({ fr }: { fr: boolean }) {
           </div>
           <VArrow both className="h-9 lg:hidden" />
           <Block tone="claude" title={c.sandbox.title} note={c.sandbox.note} />
+          <HArrow label={c.exit} className="self-center px-2 max-lg:hidden" />
+          <VArrow className="h-9 lg:hidden" />
+          <Block title={c.relay.title} note={c.relay.note} />
         </div>
       </Zone>
     </Sheet>
@@ -225,12 +232,12 @@ const SOVEREIGN: Record<"fr" | "en", SovereignCopy> = {
       { title: "La transcription des vocaux", note: "modèle local, sans réseau" },
     ],
     out: "ce qu'une tâche demande de lire",
-    claude: "Le modèle, par mon abonnement. La seule sortie.",
+    claude: "Le modèle, par mon abonnement.",
     direct: "en direct, sans intermédiaire",
     services: ["WhatsApp", "Gmail", "Google Agenda", "GitHub"],
     none: ["Aucune plateforme d'automatisation", "Aucun service de transcription", "Aucune base hébergée ailleurs"],
     caption:
-      "WhatsApp, Gmail, Google Agenda et GitHub sont les services où mes données se trouvent déjà ; l'agent s'y connecte en direct, sans intermédiaire.",
+      "WhatsApp, Gmail, Google Agenda et GitHub sont les services où mes données se trouvent déjà\u00a0; l'agent s'y connecte en direct, sans intermédiaire. Une recherche sur le web part dans une tâche à part, qui ne reçoit que quelques mots de ma demande.",
   },
   en: {
     server: "My server",
@@ -243,12 +250,12 @@ const SOVEREIGN: Record<"fr" | "en", SovereignCopy> = {
       { title: "Voice transcription", note: "local model, no network" },
     ],
     out: "what a task needs it to read",
-    claude: "The model, through my subscription. The only way out.",
+    claude: "The model, through my subscription.",
     direct: "directly, with nothing in between",
     services: ["WhatsApp", "Gmail", "Google Calendar", "GitHub"],
     none: ["No automation platform", "No transcription service", "No database hosted elsewhere"],
     caption:
-      "WhatsApp, Gmail, Google Calendar and GitHub are the services where my data already is; the agent connects to them directly, with nothing in between.",
+      "WhatsApp, Gmail, Google Calendar and GitHub are the services where my data already is; the agent connects to them directly, with nothing in between. A web search runs in a separate job, which only receives a few words of my request.",
   },
 };
 
@@ -318,7 +325,7 @@ export function AgentLevels({ fr }: { fr: boolean }) {
         {
           name: "Libre",
           rule: "Sans effet visible par quelqu'un d'autre, et facile à défaire.",
-          examples: ["Lire, chercher, résumer", "Préparer une branche et sa pull request", "Écrire un brouillon de mail", "Ajouter un événement à mon agenda", "Prendre une note en mémoire"],
+          examples: ["Lire, chercher, résumer", "Préparer une branche et sa pull request", "Écrire un brouillon de mail", "Ajouter un événement à mon agenda, le modifier ou le retirer à ma demande", "Fabriquer un fichier, pour moi seul", "Prendre une note en mémoire"],
           Icon: Check,
           tone: "text-primary",
         },
@@ -332,7 +339,7 @@ export function AgentLevels({ fr }: { fr: boolean }) {
         {
           name: "Interdit",
           rule: "Jamais, même si je dis oui.",
-          examples: ["Tout ce qui touche à la banque", "Toute suppression"],
+          examples: ["Payer ou virer de l'argent", "Appeler un outil bancaire, ou un outil qui supprime"],
           Icon: Ban,
           tone: "text-muted",
         },
@@ -341,7 +348,7 @@ export function AgentLevels({ fr }: { fr: boolean }) {
         {
           name: "Free",
           rule: "Nothing anyone else can see, and easy to undo.",
-          examples: ["Read, search, summarise", "Prepare a branch and its pull request", "Write an email draft", "Add an event to my calendar", "Save a note to memory"],
+          examples: ["Read, search, summarise", "Prepare a branch and its pull request", "Write an email draft", "Add an event to my calendar, change or remove it at my request", "Make a file, for me alone", "Save a note to memory"],
           Icon: Check,
           tone: "text-primary",
         },
@@ -355,7 +362,7 @@ export function AgentLevels({ fr }: { fr: boolean }) {
         {
           name: "Forbidden",
           rule: "Never, even if I say yes.",
-          examples: ["Anything that touches the bank", "Any deletion"],
+          examples: ["Pay or transfer money", "Call a banking tool, or a tool that deletes"],
           Icon: Ban,
           tone: "text-muted",
         },
@@ -435,9 +442,6 @@ export function AgentStages({ fr }: { fr: boolean }) {
  *   yes       in service (his own agent), or available;
  *   announced stated by the publisher or the press, not tested by the author
  *             (for Claude Duet: not available where he lives);
- *   planned   being written or planned, for his own agent;
- *   possible  the building block exists on his side, and he chose not to wire
- *             it to the agent (the bank connector);
  *   no        not possible;
  *   unknown   the sources say nothing;
  *   info      a plain description, no verdict.
@@ -447,14 +451,16 @@ export function AgentStages({ fr }: { fr: boolean }) {
  * by voice, sending email, reading and changing his calendar, a morning
  * brief and a browser all work; no pull request yet; no access to his
  * training data or his bank account.
- * State on 11 December 2026. Sources: Anthropic's article of 10 December 2026
- * (Duet out of preview in 150+ countries, EEA, UK and Switzerland excluded),
- * TechCrunch of 8 September 2026 and the coverage of the EU launch of
- * 7 December 2026 for Muse.
+ * The agent's column is its state on 12 December 2026 (calendar changes, the
+ * read-only browser and the read-only bank database are in service); the Duet
+ * and Muse columns are their state on 11 December 2026. Sources: Anthropic's
+ * article of 10 December 2026 (Duet out of preview in 150+ countries, EEA, UK
+ * and Switzerland excluded), TechCrunch of 8 September 2026 and the coverage
+ * of the EU launch of 7 December 2026 for Muse.
  * The agent's training-data cell is "yes" at the owner's request: the reader
  * is in service, and needs his Intervals.icu key on the server to answer.
  */
-type CellState = "yes" | "announced" | "planned" | "possible" | "no" | "unknown" | "info";
+type CellState = "yes" | "announced" | "no" | "unknown" | "info";
 
 interface Cell {
   state: CellState;
@@ -483,8 +489,6 @@ interface ComparisonCopy {
 
 const yes = (note?: string): Cell => ({ state: "yes", note });
 const announced = (note?: string): Cell => ({ state: "announced", note });
-const planned = (note?: string): Cell => ({ state: "planned", note });
-const possible = (note?: string): Cell => ({ state: "possible", note });
 const no = (note?: string): Cell => ({ state: "no", note });
 /** What the author observed himself, dated by the footnote. */
 const observedYes = (note?: string): Cell => ({ state: "yes", note, star: true });
@@ -500,8 +504,6 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
     legend: {
       yes: "Oui",
       announced: "Annoncé par l'éditeur, pas testé",
-      planned: "En cours ou prévu",
-      possible: "Possible, pas branché",
       no: "Non",
       unknown: "Non précisé",
     },
@@ -532,7 +534,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "Agenda\u00a0: lit mes agendas, ajoute un événement",
-        agent: yes(),
+        agent: yes("le modifie ou le retire aussi, à ma demande"),
         duet: announced(),
         muse: observedYes("lit et modifie mon agenda"),
       },
@@ -556,13 +558,13 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "Mon compte bancaire",
-        agent: possible("mon connecteur bancaire existe\u00a0; pas relié à l'agent, par choix"),
+        agent: yes("en lecture\u00a0: soldes et dépenses\u00a0; aucun paiement possible"),
         duet: unknown(),
         muse: observedNo(),
       },
       {
         label: "Navigateur web et achats",
-        agent: planned("navigateur prévu, en lecture d'abord"),
+        agent: yes("en lecture seule\u00a0: cherche et lit, sans clic ni achat"),
         duet: announced("navigateur distant\u00a0; paiements après accord"),
         muse: observedYes("navigateur\u00a0; achats annoncés, après accord"),
       },
@@ -581,7 +583,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
     ],
     footnote: "Constaté le 11 décembre 2026, depuis la France.",
     caption:
-      "État au 11 décembre 2026, depuis la France. Duet et Muse couvrent sur le papier bien plus de services que mon agent.",
+      "Mon agent au 12 décembre 2026\u00a0; Duet et Muse au 11 décembre, depuis la France. Duet et Muse couvrent sur le papier bien plus de services que mon agent.",
     sources:
       "Sources\u00a0: annonce d'Anthropic du 10 décembre 2026\u00a0; TechCrunch du 8 septembre 2026 et la presse du lancement européen de Muse, le 7 décembre 2026\u00a0; la FAQ de WhatsApp sur Muse.",
   },
@@ -592,8 +594,6 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
     legend: {
       yes: "Yes",
       announced: "Announced by the publisher, not tested",
-      planned: "In progress or planned",
-      possible: "Possible, not wired",
       no: "No",
       unknown: "Not stated",
     },
@@ -624,7 +624,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "Calendar: reads my calendars, adds an event",
-        agent: yes(),
+        agent: yes("also changes or removes it, at my request"),
         duet: announced(),
         muse: observedYes("reads and changes my calendar"),
       },
@@ -648,13 +648,13 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
       },
       {
         label: "My bank account",
-        agent: possible("my bank connector exists; not wired to the agent, by choice"),
+        agent: yes("read-only: balances and spending; no payment possible"),
         duet: unknown(),
         muse: observedNo(),
       },
       {
         label: "Web browser and purchases",
-        agent: planned("browser planned, read-only first"),
+        agent: yes("read-only: searches and reads, no click and no purchase"),
         duet: announced("remote browser; payments after approval"),
         muse: observedYes("browser; purchases announced, after approval"),
       },
@@ -673,7 +673,7 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
     ],
     footnote: "Observed on 11 December 2026, from France.",
     caption:
-      "State on 11 December 2026, from France. On paper Duet and Muse cover far more services than my agent.",
+      "My agent on 12 December 2026; Duet and Muse on 11 December, from France. On paper Duet and Muse cover far more services than my agent.",
     sources:
       "Sources: Anthropic's announcement of 10 December 2026; TechCrunch of 8 September 2026 and the coverage of Muse's European launch on 7 December 2026; WhatsApp's FAQ on Muse.",
   },
@@ -682,8 +682,6 @@ const COMPARISON: Record<"fr" | "en", ComparisonCopy> = {
 const STATE_ICON: Record<Exclude<CellState, "info">, { Icon: LucideIcon; tone: string }> = {
   yes: { Icon: Check, tone: "text-primary" },
   announced: { Icon: CircleDashed, tone: "text-muted-strong" },
-  planned: { Icon: Hourglass, tone: "text-accent" },
-  possible: { Icon: Plug, tone: "text-accent" },
   no: { Icon: X, tone: "text-muted" },
   unknown: { Icon: Minus, tone: "text-muted" },
 };
@@ -710,8 +708,8 @@ function ComparisonCell({ cell, legend }: { cell: Cell; legend: ComparisonCopy["
 /** Short verdict used inside the cells; the full wording is in the legend. */
 function shortLegend(fr: boolean): ComparisonCopy["legend"] {
   return fr
-    ? { yes: "Oui", announced: "Annoncé", planned: "En cours", possible: "Possible", no: "Non", unknown: "Non précisé" }
-    : { yes: "Yes", announced: "Announced", planned: "In progress", possible: "Possible", no: "No", unknown: "Not stated" };
+    ? { yes: "Oui", announced: "Annoncé", no: "Non", unknown: "Non précisé" }
+    : { yes: "Yes", announced: "Announced", no: "No", unknown: "Not stated" };
 }
 
 export function AgentComparison({ fr }: { fr: boolean }) {

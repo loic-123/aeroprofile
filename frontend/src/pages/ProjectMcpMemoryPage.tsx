@@ -1,12 +1,16 @@
 import {
   Archive,
   BookOpen,
+  Brush,
+  ClipboardList,
   Clock,
   DoorOpen,
   FileText,
   Fish,
+  FolderTree,
   GitCompare,
   History,
+  Hourglass,
   KeyRound,
   ListChecks,
   LogOut,
@@ -40,7 +44,7 @@ function abilityTiles(fr: boolean): Tile[] {
         {
           icon: BookOpen,
           title: "Un brief en début de conversation",
-          text: "Environ 4 000 caractères : qui je suis, les travaux en cours, les décisions récentes. Claude part de là, je n'ai pas à réexpliquer le contexte.",
+          text: "8 000 caractères au plus : qui je suis, mes règles, les travaux en cours, les décisions récentes. Claude part de là, je n'ai pas à réexpliquer le contexte.",
         },
         {
           icon: FileText,
@@ -72,7 +76,7 @@ function abilityTiles(fr: boolean): Tile[] {
         {
           icon: BookOpen,
           title: "A brief at the start of a conversation",
-          text: "About 4,000 characters: who I am, the work in progress, the recent decisions. Claude starts from there, and I do not explain the context again.",
+          text: "8,000 characters at most: who I am, my rules, the work in progress, the recent decisions. Claude starts from there, and I do not explain the context again.",
         },
         {
           icon: FileText,
@@ -137,6 +141,55 @@ function tierTiles(fr: boolean): Tile[] {
       ];
 }
 
+/** The writing rules of 12 December 2026, and the clean-up that runs alone. */
+function tidyTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: FolderTree,
+          title: "Une liste fermée de projets",
+          text: "Chaque projet a un nom et des alias. Un nom inconnu est refusé à l'écriture, avec la liste et les noms les plus proches.",
+        },
+        {
+          icon: ClipboardList,
+          title: "Des fiches de préférences",
+          text: "Une fiche par thème et une par projet remplacent les préférences éparpillées. Une préférence isolée est refusée quand sa fiche existe.",
+        },
+        {
+          icon: Hourglass,
+          title: "Les projets classés par le temps passé",
+          text: "Le brief range les projets actifs selon les heures mesurées par Goldfish. Ce n'est qu'un ordre de grandeur.",
+        },
+        {
+          icon: Brush,
+          title: "Un ménage mensuel, borné par du code",
+          text: "Une fois par mois, Claude Code tourne sans fenêtre avec les seuls outils mémoire : il fusionne les doublons et oublie les notes périmées. Le relais local limite ce passage à 15 oublis et 8 réécritures, hors entrées épinglées, et une commande l'annule.",
+        },
+      ]
+    : [
+        {
+          icon: FolderTree,
+          title: "A closed list of projects",
+          text: "Each project has a name and aliases. An unknown name is refused at write time, with the list and the closest names.",
+        },
+        {
+          icon: ClipboardList,
+          title: "Preference sheets",
+          text: "One sheet per theme and one per project replace scattered preferences. A lone preference is refused once its sheet exists.",
+        },
+        {
+          icon: Hourglass,
+          title: "Projects ranked by time spent",
+          text: "The brief orders active projects by the hours Goldfish measured. It is only an order of magnitude.",
+        },
+        {
+          icon: Brush,
+          title: "A monthly clean-up, bounded by code",
+          text: "Once a month, Claude Code runs headless with the memory tools only: it merges duplicates and forgets stale notes. The local relay caps the pass at 15 forgets and 8 rewrites, pinned entries excluded, and one command undoes it.",
+        },
+      ];
+}
+
 /** What keeps an observation from being read as a validated fact. */
 function trustTiles(fr: boolean): Tile[] {
   return fr
@@ -194,7 +247,7 @@ function hookSteps(fr: boolean): StepItem[] {
           icon: Play,
           label: "Au démarrage",
           title: "Le brief est injecté",
-          text: "Un hook le place dans le contexte de la session, avec ce que la mémoire sait du projet ouvert.",
+          text: "En deux messages : le brief général, puis mes règles pour Claude Code et ce que la mémoire sait du projet, reconnu à son dossier.",
         },
         {
           icon: Plug,
@@ -212,7 +265,7 @@ function hookSteps(fr: boolean): StepItem[] {
           icon: Clock,
           label: "Chaque heure",
           title: "Une tâche planifiée",
-          text: "Elle synchronise Goldfish, envoie les résumés en attente et rapatrie la sauvegarde du jour.",
+          text: "Elle synchronise Goldfish, envoie les résumés en attente, rapatrie la sauvegarde du jour et lance le ménage du mois.",
           tone: "accent",
         },
       ]
@@ -221,7 +274,7 @@ function hookSteps(fr: boolean): StepItem[] {
           icon: Play,
           label: "At start",
           title: "The brief is injected",
-          text: "A hook puts it in the session's context, with what the memory knows about the open project.",
+          text: "In two messages: the general brief, then my rules for Claude Code and what the memory knows about the project, recognised from its folder.",
         },
         {
           icon: Plug,
@@ -239,7 +292,7 @@ function hookSteps(fr: boolean): StepItem[] {
           icon: Clock,
           label: "Every hour",
           title: "A scheduled task",
-          text: "It syncs Goldfish, sends the summaries still waiting and pulls the day's backup.",
+          text: "It syncs Goldfish, sends the summaries still waiting, pulls the day's backup and starts the monthly clean-up.",
           tone: "accent",
         },
       ];
@@ -325,12 +378,12 @@ export function ProjectMcpMemoryPage({ onBack }: Props) {
           ? [
               { value: "8", label: "outils, les mêmes dans claude.ai et dans Claude Code" },
               { value: "30 j", label: "pour restaurer une entrée oubliée" },
-              { value: "128", label: "tests automatisés, serveur et client" },
+              { value: "171", label: "tests automatisés, serveur et client" },
             ]
           : [
               { value: "8", label: "tools, the same in claude.ai and in Claude Code" },
               { value: "30 d", label: "to restore a forgotten entry" },
-              { value: "128", label: "automated tests, server and client" },
+              { value: "171", label: "automated tests, server and client" },
             ]
       }
       overview={
@@ -354,6 +407,11 @@ export function ProjectMcpMemoryPage({ onBack }: Props) {
                 title: "La mémoire durable et la mémoire de travail",
                 lead: "Une décision doit rester. L'état d'un travail en cours, lui, change tous les jours. Les deux n'ont pas la même durée de vie, alors la mémoire les range à part.",
                 figure: <TileGrid tiles={tierTiles(true)} columns={2} />,
+              },
+              {
+                title: "Garder la mémoire rangée",
+                lead: "Après neuf jours, elle comptait 606 entrées et 66 noms de projet pour une trentaine de projets réels. J'ai changé les règles d'écriture, et le ménage se fait maintenant sans moi.",
+                figure: <TileGrid tiles={tidyTiles(true)} columns={2} />,
               },
               {
                 title: "Ce qui vient d'ailleurs reste une observation",
@@ -382,6 +440,11 @@ export function ProjectMcpMemoryPage({ onBack }: Props) {
                 figure: <TileGrid tiles={tierTiles(false)} columns={2} />,
               },
               {
+                title: "Keeping the memory tidy",
+                lead: "After nine days it held 606 entries and 66 project names for about thirty real projects. I changed the writing rules, and the clean-up now runs without me.",
+                figure: <TileGrid tiles={tidyTiles(false)} columns={2} />,
+              },
+              {
                 title: "What comes from elsewhere stays an observation",
                 lead: "Goldfish summaries and imports can be wrong, or contain text written by someone else. They arrive untrusted and stay so until I have reviewed them.",
                 figure: <TileGrid tiles={trustTiles(false)} columns={2} />,
@@ -393,7 +456,7 @@ export function ProjectMcpMemoryPage({ onBack }: Props) {
           ? [
               {
                 title: "Claude Code y est branché par des hooks",
-                lead: "Claude Code n'a pas le connecteur de claude.ai. Deux hooks, un relais local et une tâche planifiée lui donnent la même mémoire.",
+                lead: "Claude Code n'a pas le connecteur de claude.ai. Trois hooks, un relais local et une tâche planifiée lui donnent la même mémoire.",
                 figure: <StepLine steps={hookSteps(true)} />,
               },
               {
@@ -405,7 +468,7 @@ export function ProjectMcpMemoryPage({ onBack }: Props) {
           : [
               {
                 title: "Claude Code is plugged in through hooks",
-                lead: "Claude Code does not have the claude.ai connector. Two hooks, a local relay and a scheduled task give it the same memory.",
+                lead: "Claude Code does not have the claude.ai connector. Three hooks, a local relay and a scheduled task give it the same memory.",
                 figure: <StepLine steps={hookSteps(false)} />,
               },
               {
@@ -433,14 +496,14 @@ export function ProjectMcpMemoryPage({ onBack }: Props) {
                 points: [
                   "Une note de travail expire 7 jours après sa dernière mise à jour.",
                   "Une entrée oubliée est purgée après 30 jours.",
-                  "Résumés de session et chroniques du jour : 180 jours. Chroniques de la semaine : deux ans.",
+                  "Résumés de session et résumés d'activité du jour : 180 jours.",
                 ],
               },
               {
                 icon: Fish,
                 title: "Goldfish, à sens unique",
                 points: [
-                  "Seuls des résumés entrent : chroniques, pages vues au moins trois fois, promesses, faits datés, temps par projet.",
+                  "Seuls des résumés entrent : l'activité de la journée et le temps passé par projet.",
                   "Ni captures d'écran ni sessions brutes.",
                   "La mémoire n'écrit jamais dans Goldfish, dont les 16 outils MCP ne font que lire.",
                 ],
@@ -467,7 +530,7 @@ export function ProjectMcpMemoryPage({ onBack }: Props) {
                 icon: TriangleAlert,
                 title: "Limites assumées",
                 points: [
-                  "Ni recherche sémantique, ni liens entre entrées, ni consolidation automatique : à revoir au-delà de quelques milliers d'entrées.",
+                  "Ni recherche sémantique ni liens entre entrées : à revoir au-delà de quelques milliers d'entrées.",
                   "Pas de chiffrement au repos sur le serveur, et la sauvegarde hors serveur dépend de mon PC allumé.",
                   "Le résumé d'une session dit ce qui a été demandé et modifié, pas ce qui a été décidé.",
                   "Goldfish est en bêta : si ses outils changent, la synchronisation s'arrête jusqu'à ce que j'adapte le script.",
@@ -490,14 +553,14 @@ export function ProjectMcpMemoryPage({ onBack }: Props) {
                 points: [
                   "A working note expires 7 days after its last update.",
                   "A forgotten entry is purged after 30 days.",
-                  "Session summaries and day chronicles: 180 days. Week chronicles: two years.",
+                  "Session summaries and daily activity summaries: 180 days.",
                 ],
               },
               {
                 icon: Fish,
                 title: "Goldfish, one way only",
                 points: [
-                  "Only summaries come in: chronicles, pages seen at least three times, promises, dated facts, time per project.",
+                  "Only summaries come in: the day's activity and the time spent per project.",
                   "No screenshots and no raw sessions.",
                   "The memory never writes to Goldfish, whose 16 MCP tools only read.",
                 ],
@@ -524,7 +587,7 @@ export function ProjectMcpMemoryPage({ onBack }: Props) {
                 icon: TriangleAlert,
                 title: "Limits I accept",
                 points: [
-                  "No semantic search, no links between entries, no automatic consolidation: to revisit beyond a few thousand entries.",
+                  "No semantic search and no links between entries: to revisit beyond a few thousand entries.",
                   "No encryption at rest on the server, and the off-server backup depends on my PC being on.",
                   "A session summary says what was asked and changed, not what was decided.",
                   "Goldfish is in beta: if its tools change, the sync stops until I adapt the script.",

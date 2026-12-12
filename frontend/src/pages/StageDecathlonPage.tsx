@@ -261,13 +261,13 @@ export function StageDecathlonPage({ onBack }: Props) {
           ? [
               { value: "85 %", label: "de V-measure face à l'étiquetage d'un expert" },
               { value: "+25 pts", label: "par rapport à l'approche lexicale de référence" },
-              { value: "÷2", label: "sur le coût d'enrichissement des tickets" },
+              { value: "−99 %", label: "de temps de traitement par rapport au tri manuel" },
               { value: "1 ct", label: "de dollar environ par ticket traité" },
             ]
           : [
               { value: "85%", label: "V-measure against an expert's labelling" },
               { value: "+25 pts", label: "over the lexical baseline" },
-              { value: "÷2", label: "on the cost of enriching tickets" },
+              { value: "−99%", label: "processing time versus manual triage" },
               { value: "1¢", label: "roughly, per ticket processed" },
             ]
       }
@@ -289,13 +289,13 @@ export function StageDecathlonPage({ onBack }: Props) {
                 ),
               },
               {
-                title: "De 60 % à 85 % d'accord avec un expert",
+                title: "De 60 % à 85 % de V-measure",
                 lead: "Pour mesurer, j'ai demandé à un expert métier d'étiqueter un panel de 259 tickets, puis comparé chaque méthode à son classement.",
                 figure: (
                   <>
                     <TileGrid tiles={scoreTiles(true)} />
                     <FigureNote icon={Info}>
-                      V-measure : moyenne harmonique de l'homogénéité et de la complétude des groupes par rapport à l'étiquetage de l'expert.
+                      V-measure : moyenne harmonique de l'homogénéité et de la complétude des groupes par rapport à l'étiquetage de l'expert. Mesuré plus simplement, le pipeline est d'accord avec le tri humain dans 90 % des cas.
                     </FigureNote>
                   </>
                 ),
@@ -322,13 +322,13 @@ export function StageDecathlonPage({ onBack }: Props) {
                 ),
               },
               {
-                title: "From 60% to 85% agreement with an expert",
+                title: "From 60% to 85% V-measure",
                 lead: "To measure, I asked a domain expert to label a panel of 259 tickets, then compared each method with that labelling.",
                 figure: (
                   <>
                     <TileGrid tiles={scoreTiles(false)} />
                     <FigureNote icon={Info}>
-                      V-measure: the harmonic mean of the homogeneity and the completeness of the groups against the expert's labelling.
+                      V-measure: the harmonic mean of the homogeneity and the completeness of the groups against the expert's labelling. Measured more simply, the pipeline agrees with human triage 90% of the time.
                     </FigureNote>
                   </>
                 ),
@@ -376,7 +376,7 @@ export function StageDecathlonPage({ onBack }: Props) {
                 points: [
                   "Conteneur Docker, configuration Kubernetes et guides de déploiement, conçus avec un ML engineer de l'équipe.",
                   "Un second mode de regroupement en deux phases, avec un arbre de fusion des thèmes.",
-                  "Deux présentations internes pour expliquer la méthode aux équipes qui s'en serviront.",
+                  "Deux présentations internes de la méthode aux équipes qui s'en serviront, et un hackathon LLM interne remporté pendant le stage.",
                 ],
               },
             ]
@@ -414,7 +414,7 @@ export function StageDecathlonPage({ onBack }: Props) {
                 points: [
                   "A Docker container, a Kubernetes configuration and deployment guides, designed with an ML engineer on the team.",
                   "A second, two-phase grouping mode, with a merge tree of the themes.",
-                  "Two in-house talks to explain the method to the teams who will use it.",
+                  "Two in-house talks on the method for the teams who will use it, and an in-house LLM hackathon won during the internship.",
                 ],
               },
             ]

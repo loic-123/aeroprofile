@@ -22,14 +22,7 @@ import {
   type StepItem,
   type Tile,
 } from "../components/portfolio/ProjectBlocks";
-import {
-  DeltaBars,
-  GainRows,
-  StackCard,
-  type DeltaRow,
-  type GainRow,
-  type StackGroup,
-} from "../components/portfolio/StageBlocks";
+import { DeltaBars, StackCard, type DeltaRow, type StackGroup } from "../components/portfolio/StageBlocks";
 import { PAGE_PATH } from "../components/portfolio/routes";
 
 interface Props {
@@ -148,14 +141,13 @@ function groundworkTiles(fr: boolean): Tile[] {
       ];
 }
 
-/** mAP50 on validation, DINO detector: baseline, then distilled. */
-function budgetRows(fr: boolean): GainRow[] {
-  const pts = (n: string) => (fr ? `+${n} pts` : `+${n.replace(",", ".")} pts`);
+/** Gain in mAP50 on validation from distillation, DINO detector, by annotation budget. */
+function budgetRows(fr: boolean): DeltaRow[] {
   return [
-    { label: fr ? "100 images annotées" : "100 annotated images", base: 11.94, value: 13.14, gain: pts("1,2") },
-    { label: fr ? "500 images annotées" : "500 annotated images", base: 44.14, value: 49.4, gain: pts("5,3") },
-    { label: fr ? "1 000 images annotées" : "1,000 annotated images", base: 63.08, value: 69.47, gain: pts("6,4"), strong: true },
-    { label: fr ? "Jeu complet" : "Full dataset", base: 77.88, value: 80.13, gain: pts("2,3") },
+    { label: fr ? "100 images annotées" : "100 annotated images", delta: 1.2 },
+    { label: fr ? "500 images annotées" : "500 annotated images", delta: 5.3 },
+    { label: fr ? "1 000 images annotées" : "1,000 annotated images", delta: 6.4 },
+    { label: fr ? "Jeu complet" : "Full dataset", delta: 2.2 },
   ];
 }
 
@@ -186,14 +178,14 @@ function architectureRows(fr: boolean): DeltaRow[] {
  * the page leaves out what the C1 note itself says is withheld: what the
  * datasets show and their class names, any image count or resolution of an
  * in-house dataset, the names of in-house tools and platforms, the people,
- * and the score of the team's existing solution. The scores quoted are those
- * of a published method on detectors that are all public. Do not add a
- * figure that is not in the C1 report.
+ * and the score of the team's existing solution. On in-house data the page
+ * gives what the work brought, in percentage points, never an absolute
+ * score (owner's instruction, 12 Dec. 2026). Do not add a figure that is not
+ * in the C1 report.
  */
 export function StageSafranPage({ onBack }: Props) {
   const { t, i18n } = useTranslation();
   const fr = i18n.language.startsWith("fr");
-  const pct = (n: number) => `${n.toFixed(1).replace(".", fr ? "," : ".")}${fr ? " %" : "%"}`;
   const pts = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toFixed(1).replace(".", fr ? "," : ".")}`;
 
   return (
@@ -262,14 +254,9 @@ export function StageSafranPage({ onBack }: Props) {
                 lead: "Le gain culmine autour de 1 000 images annotées, puis il se réduit quand le détecteur a déjà beaucoup d'exemples. C'est une technique d'économie de données, pas un amplificateur universel.",
                 figure: (
                   <>
-                    <GainRows
-                      rows={budgetRows(true)}
-                      baseLabel="Sans distillation"
-                      valueLabel="Avec distillation"
-                      format={pct}
-                    />
+                    <DeltaBars rows={budgetRows(true)} format={pts} />
                     <FigureNote icon={Info}>
-                      mAP50 en validation, détecteur DINO. Même tendance avec la durée d'entraînement : +2,8 points à 50 époques, +0,6 à 150, puis −1,1 à 300.
+                      Gain de mAP50 en validation, en points, détecteur DINO. Même tendance avec la durée d'entraînement : +2,8 points à 50 époques, +0,6 à 150, puis −1,1 à 300.
                     </FigureNote>
                   </>
                 ),
@@ -281,7 +268,7 @@ export function StageSafranPage({ onBack }: Props) {
                   <>
                     <DeltaBars rows={architectureRows(true)} format={pts} />
                     <FigureNote icon={Info}>
-                      Écart de mAP50 en validation, en points, avec le même enseignant. Le meilleur détecteur au final est pourtant RF-DETR Large sans distillation, à 85,4 % d'AP50 en test : une méthode qui améliore un détecteur n'est pas celle qui donne le meilleur détecteur.
+                      Écart de mAP50 en validation, en points, avec le même enseignant. Le meilleur détecteur au final est pourtant RF-DETR Large sans distillation : sur le jeu de test, il apporte 2,8 points d'AP50 de plus que le détecteur de départ, et 2,0 de plus que sa meilleure version distillée. Une méthode qui améliore un détecteur n'est pas celle qui donne le meilleur détecteur.
                     </FigureNote>
                   </>
                 ),
@@ -307,14 +294,9 @@ export function StageSafranPage({ onBack }: Props) {
                 lead: "The gain peaks around 1,000 annotated images, then shrinks once the detector already has plenty of examples. It is a data-efficiency technique, not a universal amplifier.",
                 figure: (
                   <>
-                    <GainRows
-                      rows={budgetRows(false)}
-                      baseLabel="Without distillation"
-                      valueLabel="With distillation"
-                      format={pct}
-                    />
+                    <DeltaBars rows={budgetRows(false)} format={pts} />
                     <FigureNote icon={Info}>
-                      mAP50 on validation, DINO detector. Same trend with training length: +2.8 points at 50 epochs, +0.6 at 150, then −1.1 at 300.
+                      Gain in mAP50 on validation, in points, DINO detector. Same trend with training length: +2.8 points at 50 epochs, +0.6 at 150, then −1.1 at 300.
                     </FigureNote>
                   </>
                 ),
@@ -326,7 +308,7 @@ export function StageSafranPage({ onBack }: Props) {
                   <>
                     <DeltaBars rows={architectureRows(false)} format={pts} />
                     <FigureNote icon={Info}>
-                      Change in mAP50 on validation, in points, with the same teacher. Yet the best detector in the end is RF-DETR Large without distillation, at 85.4% AP50 on the test set: a method that improves a detector is not the one that gives the best detector.
+                      Change in mAP50 on validation, in points, with the same teacher. Yet the best detector in the end is RF-DETR Large without distillation: on the test set it brings 2.8 points of AP50 over the starting detector, and 2.0 over its best distilled version. A method that improves a detector is not the one that gives the best detector.
                     </FigureNote>
                   </>
                 ),

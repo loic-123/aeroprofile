@@ -41,67 +41,6 @@ export function StackCard({ title, groups }: { title: string; groups: StackGroup
   );
 }
 
-export interface GainRow {
-  /** The condition: "1 000 images annotées". */
-  label: string;
-  /** Score without the method, then with it, in percent. */
-  base: number;
-  value: number;
-  /** The gain as written: "+6,4 pts". */
-  gain: string;
-  /** The row the section is about. */
-  strong?: boolean;
-}
-
-/**
- * Before and after, one row per condition: two bars on the same 0-100 scale
- * and the gain at the end of the row.
- */
-export function GainRows({ rows, baseLabel, valueLabel, format }: {
-  rows: GainRow[];
-  baseLabel: string;
-  valueLabel: string;
-  format: (n: number) => string;
-}) {
-  return (
-    <div className="rounded-2xl border border-border bg-panel px-6 py-6 shadow-e1 md:px-8 md:py-8">
-      <p className="mb-6 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
-        <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-2 w-4 rounded-sm bg-border-strong" />
-          {baseLabel}
-        </span>
-        <span className="inline-flex items-center gap-2">
-          <span aria-hidden className="h-2 w-4 rounded-sm bg-primary" />
-          {valueLabel}
-        </span>
-      </p>
-      <ul className="space-y-6">
-        {rows.map((r) => (
-          <li key={r.label} className="grid items-center gap-x-6 gap-y-2 md:grid-cols-[13rem_1fr_6.5rem]">
-            <p className={`text-[15px] ${r.strong ? "font-semibold text-text" : "text-muted-strong"}`}>{r.label}</p>
-            <div className="space-y-1.5">
-              {[
-                { n: r.base, bar: "bg-border-strong", text: "text-muted" },
-                { n: r.value, bar: "bg-primary", text: "text-text" },
-              ].map(({ n, bar, text }, i) => (
-                <div key={i} className="flex items-center gap-3">
-                  <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-bg-elev">
-                    <div className={`h-full rounded-full ${bar}`} style={{ width: `${n}%` }} />
-                  </div>
-                  <span className={`w-16 shrink-0 text-right font-mono text-xs tabular-nums ${text}`}>{format(n)}</span>
-                </div>
-              ))}
-            </div>
-            <p className={`font-display text-2xl tracking-tight md:text-right ${r.strong ? "text-primary" : "text-text"}`}>
-              {r.gain}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
 export interface DeltaRow {
   label: string;
   /** What kind of model it is, under its name. */
@@ -111,11 +50,13 @@ export interface DeltaRow {
 }
 
 /**
- * A change per item around a zero line: bars to the right for a gain, to the
- * left for a loss, all on the same scale.
+ * A change per item, all on the same scale. With gains and losses, the bars
+ * sit around a zero line: to the right for a gain, to the left for a loss.
+ * With gains only, they take the whole width.
  */
 export function DeltaBars({ rows, format }: { rows: DeltaRow[]; format: (n: number) => string }) {
   const max = Math.max(...rows.map((r) => Math.abs(r.delta)));
+  const twoSided = rows.some((r) => r.delta < 0);
   return (
     <ul className="divide-y divide-border/60 rounded-2xl border border-border bg-panel px-6 py-2 shadow-e1 md:px-8">
       {rows.map((r) => {
@@ -127,14 +68,20 @@ export function DeltaBars({ rows, format }: { rows: DeltaRow[]; format: (n: numb
               {r.label}
               {r.note && <span className="block text-[13px] font-normal text-muted">{r.note}</span>}
             </p>
-            <div aria-hidden className="grid grid-cols-2">
-              <div className="flex justify-end border-r border-border-strong pr-px">
-                {r.delta < 0 && <div className={`h-2.5 rounded-l-full ${tone}`} style={{ width }} />}
+            {twoSided ? (
+              <div aria-hidden className="grid grid-cols-2">
+                <div className="flex justify-end border-r border-border-strong pr-px">
+                  {r.delta < 0 && <div className={`h-2.5 rounded-l-full ${tone}`} style={{ width }} />}
+                </div>
+                <div className="flex pl-px">
+                  {r.delta > 0 && <div className={`h-2.5 rounded-r-full ${tone}`} style={{ width }} />}
+                </div>
               </div>
-              <div className="flex pl-px">
-                {r.delta > 0 && <div className={`h-2.5 rounded-r-full ${tone}`} style={{ width }} />}
+            ) : (
+              <div aria-hidden className="h-2.5 overflow-hidden rounded-full bg-bg-elev">
+                <div className={`h-full rounded-full ${tone}`} style={{ width }} />
               </div>
-            </div>
+            )}
             <p className={`font-mono text-sm tabular-nums sm:text-right ${r.delta > 0 ? "text-primary" : "text-muted-strong"}`}>
               {format(r.delta)}
             </p>

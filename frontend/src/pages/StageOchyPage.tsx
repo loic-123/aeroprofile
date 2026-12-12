@@ -181,11 +181,13 @@ export function StageOchyPage({ onBack }: Props) {
       stats={
         fr
           ? [
+              { value: "92 %", label: "de mAP, 15 points au-dessus de la méthode en place" },
               { value: "95 %+", label: "de précision pour les meilleurs modèles" },
               { value: "14 500", label: "images annotées à la fin du stage" },
               { value: "×40", label: "sur l'inférence, du CPU seul au GPU serverless" },
             ]
           : [
+              { value: "92%", label: "mAP, 15 points above the method in place" },
               { value: "95%+", label: "accuracy for the best models" },
               { value: "14,500", label: "frames annotated by the end" },
               { value: "×40", label: "on inference, from a single CPU to a serverless GPU" },
@@ -263,7 +265,7 @@ export function StageOchyPage({ onBack }: Props) {
                 points: [
                   "Chaque modèle est testé sur des vidéos choisies : précision et temps d'inférence sont enregistrés puis tracés l'un contre l'autre.",
                   "Les erreurs guidaient les données à ajouter. Sur tapis, par exemple, la phase de vol était détectée trop tôt.",
-                  "Sur un seul CPU, l'inférence prenait environ une seconde par image. Sur GPU serverless, une cinquantaine d'images passent dans la même seconde.",
+                  "Sur un seul CPU, l'inférence prenait environ une seconde par image. Sur GPU serverless, une cinquantaine d'images passent dans la même seconde : assez pour suivre en temps réel une vidéo à 30 images par seconde.",
                 ],
               },
               {
@@ -301,7 +303,7 @@ export function StageOchyPage({ onBack }: Props) {
                 points: [
                   "Every model is tested on chosen videos: accuracy and inference time are recorded, then plotted against each other.",
                   "The errors said which data to add. On a treadmill, for instance, the flight phase was detected too early.",
-                  "On a single CPU, inference took about a second per frame. On a serverless GPU, about fifty frames go through in that same second.",
+                  "On a single CPU, inference took about a second per frame. On a serverless GPU, about fifty frames go through in that same second: enough to follow a 30 FPS video in real time.",
                 ],
               },
               {

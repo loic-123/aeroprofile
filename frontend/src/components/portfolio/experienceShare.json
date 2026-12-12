@@ -1,0 +1,14 @@
+{
+  "safran": {
+    "title": "Stage chez Safran Aircraft Engines",
+    "description": "Stage de fin d'études au Datalab de Safran Aircraft Engines : distiller des modèles de fondation (DINOv2, DINOv3) vers des détecteurs d'inspection. Neuf détecteurs comparés, la méthode et la stack technique, d'après la version publique du rapport."
+  },
+  "decathlon": {
+    "title": "Stage chez Decathlon Digital",
+    "description": "Stage chez Decathlon Digital : un pipeline qui regroupe les tickets d'incident par cause probable, avec un LLM qui décide et justifie chaque rattachement. 85 % de V-measure face à l'étiquetage d'un expert, la méthode et la stack technique."
+  },
+  "ochy": {
+    "title": "Stage chez Ochy",
+    "description": "Stage chez Ochy, startup d'analyse de la foulée : un modèle YOLOv10 qui reconnaît, image par image, si le pied du coureur est au sol ou en l'air, et le pipeline d'entraînement qui va avec. La méthode et la stack technique."
+  }
+}

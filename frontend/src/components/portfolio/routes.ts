@@ -9,6 +9,8 @@ export type Route =
   /** A project page, or one of its sub-pages (`sub`, its French segment). */
   | { view: "project"; slug: string; sub?: string }
   | { view: DetailPage }
+  /** The page of one internship, under the journey page. */
+  | { view: "experience"; slug: string }
   /** An address that matches no page. */
   | { view: "notfound" };
 
@@ -33,6 +35,9 @@ export const PAGE_BY_PATH: Record<string, DetailPage> = {
 
 /** Canonical path of a project page, or of one of its sub-pages. */
 export const projectPath = (slug: string, sub?: string) => `/projets/${slug}${sub ? `/${sub}` : ""}`;
+
+/** Canonical path of an internship page: /parcours/<slug>. */
+export const experiencePath = (slug: string) => `${PAGE_PATH.journey}/${slug}`;
 
 /**
  * Client-side navigation from anywhere in the page tree: the router of

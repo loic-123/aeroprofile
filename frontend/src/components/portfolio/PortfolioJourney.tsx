@@ -1,8 +1,9 @@
+import { ArrowRight } from "lucide-react";
 import { FadeIn } from "../ui/FadeIn";
-import { useLang, type L } from "./lang";
+import { isPlainLeftClick, useLang, type L } from "./lang";
 import { OrgLogo } from "./logos";
 import { MoreLink, PAGE_Y, SECTION_Y, SectionHeader, WRAP } from "./layout";
-import { PAGE_PATH } from "./routes";
+import { PAGE_PATH, experiencePath } from "./routes";
 
 interface Entry {
   period: L;
@@ -10,6 +11,14 @@ interface Entry {
   place: L;
   role: L;
   detail?: L;
+  /** The internship has its own page: /parcours/<slug> (see experiences.tsx). */
+  slug?: string;
+}
+
+interface ListProps {
+  entries: Entry[];
+  /** Opens the page of an internship. */
+  onOpen: (slug: string) => void;
 }
 
 const EXPERIENCE: Entry[] = [
@@ -29,6 +38,7 @@ const EXPERIENCE: Entry[] = [
   {
     period: { fr: "Mai à août 2026", en: "May to Aug. 2026" },
     org: "Safran Aircraft Engines",
+    slug: "safran",
     place: { fr: "Villaroche", en: "Villaroche, France" },
     role: {
       fr: "Data Scientist stagiaire · IA et vision par ordinateur",
@@ -42,6 +52,7 @@ const EXPERIENCE: Entry[] = [
   {
     period: { fr: "Avr. à août 2025", en: "Apr. to Aug. 2025" },
     org: "Decathlon Digital",
+    slug: "decathlon",
     place: { fr: "Lille", en: "Lille, France" },
     role: {
       fr: "Data Scientist stagiaire · NLP et applications LLM",
@@ -55,6 +66,7 @@ const EXPERIENCE: Entry[] = [
   {
     period: { fr: "Mai à août 2024", en: "May to Aug. 2024" },
     org: "Ochy",
+    slug: "ochy",
     place: { fr: "Rennes", en: "Rennes, France" },
     role: {
       fr: "Data Scientist stagiaire · vision par ordinateur",
@@ -109,7 +121,7 @@ const EDUCATION: Entry[] = [
 const SUBHEAD = "text-xs uppercase tracking-widest text-muted font-semibold mb-7";
 
 /** Full timeline of the journey page: dates, logo, role and what was done. */
-function Timeline({ entries }: { entries: Entry[] }) {
+function Timeline({ entries, onOpen }: ListProps) {
   const { pick } = useLang();
   return (
     <ol>
@@ -133,6 +145,20 @@ function Timeline({ entries }: { entries: Entry[] }) {
             {e.detail && (
               <p className="text-[15px] text-muted leading-relaxed mt-3 max-w-[68ch] text-pretty">{pick(e.detail)}</p>
             )}
+            {e.slug && (
+              <a
+                href={experiencePath(e.slug)}
+                onClick={(ev) => {
+                  if (!isPlainLeftClick(ev)) return;
+                  ev.preventDefault();
+                  onOpen(e.slug!);
+                }}
+                className="group mt-3 inline-flex items-center gap-1.5 text-[15px] text-primary hover:underline underline-offset-4"
+              >
+                {pick({ fr: "Le stage en détail et sa stack technique", en: "The internship in detail, with its tech stack" })}
+                <ArrowRight size={14} className="transition-transform duration-base group-hover:translate-x-0.5" aria-hidden />
+              </a>
+            )}
           </div>
         </li>
       ))}
@@ -141,7 +167,7 @@ function Timeline({ entries }: { entries: Entry[] }) {
 }
 
 /** Landing version: one short row per entry, logo first, no description. */
-function Summary({ entries }: { entries: Entry[] }) {
+function Summary({ entries, onOpen }: ListProps) {
   const { pick } = useLang();
   return (
     <ol>
@@ -157,6 +183,20 @@ function Summary({ entries }: { entries: Entry[] }) {
               <span className="font-normal text-muted text-[15px]"> · {pick(e.period)}</span>
             </h4>
             <p className="text-[15px] text-muted-strong mt-0.5 text-pretty">{pick(e.role)}</p>
+            {e.slug && (
+              <a
+                href={experiencePath(e.slug)}
+                onClick={(ev) => {
+                  if (!isPlainLeftClick(ev)) return;
+                  ev.preventDefault();
+                  onOpen(e.slug!);
+                }}
+                className="group mt-1 inline-flex items-center gap-1.5 text-sm text-primary hover:underline underline-offset-4"
+              >
+                {pick({ fr: "Voir le stage", en: "See the internship" })}
+                <ArrowRight size={13} className="transition-transform duration-base group-hover:translate-x-0.5" aria-hidden />
+              </a>
+            )}
           </div>
         </li>
       ))}
@@ -182,6 +222,8 @@ interface Props {
   /** Landing only: go to the detailed journey page. Leave it out on that
    *  page, which then shows the full timeline and the skills under an h1. */
   onMore?: () => void;
+  /** Opens the page of an internship. */
+  onOpenExperience: (slug: string) => void;
 }
 
 /**
@@ -189,7 +231,7 @@ interface Props {
  * a summary (who, when, what role); the journey page adds what was done in
  * each role, the skills and the languages.
  */
-export function PortfolioJourney({ onMore }: Props) {
+export function PortfolioJourney({ onMore, onOpenExperience }: Props) {
   const { pick } = useLang();
   const page = !onMore;
   const title = pick({
@@ -215,11 +257,11 @@ export function PortfolioJourney({ onMore }: Props) {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12">
               <div>
                 <h3 className={SUBHEAD}>{experience}</h3>
-                <Summary entries={EXPERIENCE} />
+                <Summary entries={EXPERIENCE} onOpen={onOpenExperience} />
               </div>
               <div>
                 <h3 className={SUBHEAD}>{education}</h3>
-                <Summary entries={EDUCATION} />
+                <Summary entries={EDUCATION} onOpen={onOpenExperience} />
               </div>
             </div>
             <div className="mt-10 md:mt-12">
@@ -242,11 +284,11 @@ export function PortfolioJourney({ onMore }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-16 gap-y-14">
           <div className="lg:col-span-7">
             <h2 className={SUBHEAD}>{experience}</h2>
-            <Timeline entries={EXPERIENCE} />
+            <Timeline entries={EXPERIENCE} onOpen={onOpenExperience} />
           </div>
           <div className="lg:col-span-5">
             <h2 className={SUBHEAD}>{education}</h2>
-            <Timeline entries={EDUCATION} />
+            <Timeline entries={EDUCATION} onOpen={onOpenExperience} />
             <h2 className={`${SUBHEAD} mt-14`}>{pick({ fr: "Compétences", en: "Skills" })}</h2>
             <ul className="flex flex-wrap gap-2">
               {SKILLS.map((s) => (

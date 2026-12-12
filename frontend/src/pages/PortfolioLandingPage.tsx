@@ -10,9 +10,17 @@ import { PortfolioJourney } from "../components/portfolio/PortfolioJourney";
 import { AboutTeaser, PortfolioAbout } from "../components/portfolio/PortfolioAbout";
 import { PortfolioContact } from "../components/portfolio/PortfolioContact";
 import { FEATURED, featuredBySlug, projectPath, projectTitle, subPageOf } from "../components/portfolio/projects";
+import { EXPERIENCES, experienceBySlug } from "../components/portfolio/experiences";
 import { isPlainLeftClick, useLang, type L } from "../components/portfolio/lang";
 import { BackLink, MoreLink, WRAP } from "../components/portfolio/layout";
-import { HOME, PAGE_BY_PATH, PAGE_PATH, type DetailPage, type Route } from "../components/portfolio/routes";
+import {
+  HOME,
+  PAGE_BY_PATH,
+  PAGE_PATH,
+  experiencePath,
+  type DetailPage,
+  type Route,
+} from "../components/portfolio/routes";
 
 function routeFromPath(pathname: string): Route {
   const path = pathname.replace(/\/$/, "");
@@ -23,6 +31,8 @@ function routeFromPath(pathname: string): Route {
     if (project && !m[2]) return { view: "project", slug: m[1] };
     if (sub) return { view: "project", slug: m[1], sub: sub.slug };
   }
+  const x = path.match(/^\/(?:parcours|journey)\/([a-z0-9-]+)$/);
+  if (x && experienceBySlug(x[1])) return { view: "experience", slug: x[1] };
   if (path === "" || path === "/index.html") return HOME;
   const page = PAGE_BY_PATH[path];
   return page ? { view: page } : { view: "notfound" };
@@ -31,6 +41,7 @@ function routeFromPath(pathname: string): Route {
 function pathOf(route: Route): string {
   if (route.view === "home") return "/";
   if (route.view === "project") return projectPath(route.slug, route.sub);
+  if (route.view === "experience") return experiencePath(route.slug);
   if (route.view === "notfound") return window.location.pathname;
   return PAGE_PATH[route.view];
 }
@@ -52,8 +63,9 @@ const PAGE_TITLE: Record<DetailPage | "notfound", L> = {
  * page: every project (/projets), the detailed journey (/parcours), the
  * about page (/a-propos), plus one page per featured project at
  * /projets/<slug>, and under it the sub-pages some projects have
- * (/projets/mcp/memoire). English aliases (/projects, /journey, /about)
- * answer too.
+ * (/projets/mcp/memoire), and one page per internship under the journey
+ * (/parcours/<slug>). English aliases (/projects, /journey, /about) answer
+ * too.
  * A tiny pathname-based router (no react-router dependency in this build)
  * drives navigation; the project list itself lives in
  * components/portfolio/projects.tsx.
@@ -115,11 +127,13 @@ export function PortfolioLandingPage() {
         : subPage.title.en
       : project
       ? projectTitle(project, fr)
-      : route.view !== "home" && route.view !== "project"
-        ? fr
-          ? PAGE_TITLE[route.view].fr
-          : PAGE_TITLE[route.view].en
-        : null;
+      : route.view === "experience"
+        ? (experienceBySlug(route.slug)?.title[fr ? "fr" : "en"] ?? null)
+        : route.view !== "home" && route.view !== "project"
+          ? fr
+            ? PAGE_TITLE[route.view].fr
+            : PAGE_TITLE[route.view].en
+          : null;
     document.title = name ? `${name} · Loïc Bouxirot` : SITE_TITLE;
   }, [route, fr]);
 
@@ -162,6 +176,7 @@ export function PortfolioLandingPage() {
   };
   const goHome = () => go(HOME);
   const openProject = (slug: string) => go({ view: "project", slug });
+  const openExperience = (slug: string) => go({ view: "experience", slug });
 
   /** Click handler for the links to a landing section (header nav). */
   const toSection = (id: string) => (e: MouseEvent) => {
@@ -187,6 +202,12 @@ export function PortfolioLandingPage() {
   // A sub-page takes the place of its project's page; "back" leads to it.
   const subPage = route.view === "project" ? subPageOf(current, route.sub) : undefined;
   const Page = subPage?.Page ?? current?.Page;
+  // An internship page, and the one that follows it (the previous one in
+  // time, then back to the latest).
+  const experience = route.view === "experience" ? experienceBySlug(route.slug) : undefined;
+  const nextExperience = experience
+    ? EXPERIENCES[(EXPERIENCES.indexOf(experience) + 1) % EXPERIENCES.length]
+    : undefined;
 
   // A project page can wear the colours of its product (see "Project themes"
   // in index.css). Set on <html>, before paint, so the page background and
@@ -379,6 +400,41 @@ export function PortfolioLandingPage() {
               </nav>
             )}
           </>
+        ) : experience ? (
+          <>
+            <experience.Page key={experience.slug} onBack={() => go({ view: "journey" })} />
+            {nextExperience && (
+              <nav
+                aria-label={pick({ fr: "Stage suivant", en: "Next internship" })}
+                className={`${WRAP} pb-20 md:pb-28`}
+              >
+                <a
+                  href={experiencePath(nextExperience.slug)}
+                  onClick={(e) => {
+                    if (!isPlainLeftClick(e)) return;
+                    e.preventDefault();
+                    openExperience(nextExperience.slug);
+                  }}
+                  className="group flex items-center justify-between gap-6 rounded-2xl border border-border bg-panel px-6 py-6 md:px-10 md:py-8 transition-colors hover:border-primary-border hover:bg-panel-2"
+                >
+                  <span>
+                    <span className="block text-[11px] uppercase tracking-widest text-muted mb-2">
+                      {pick({ fr: "Stage suivant", en: "Next internship" })}
+                    </span>
+                    <span className="block font-display text-2xl md:text-3xl text-text tracking-tight">
+                      {nextExperience.org}
+                    </span>
+                    <span className="block text-sm text-muted mt-1">{pick(nextExperience.eyebrow)}</span>
+                  </span>
+                  <ArrowRight
+                    size={24}
+                    className="shrink-0 text-muted transition-all duration-base group-hover:text-primary group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                </a>
+              </nav>
+            )}
+          </>
         ) : route.view === "projects" ? (
           <>
             <div className={`${WRAP} pt-10 md:pt-14`}>{back}</div>
@@ -389,7 +445,7 @@ export function PortfolioLandingPage() {
         ) : route.view === "journey" ? (
           <>
             <div className={`${WRAP} pt-10 md:pt-14`}>{back}</div>
-            <PortfolioJourney />
+            <PortfolioJourney onOpenExperience={openExperience} />
             <PortfolioContact />
           </>
         ) : route.view === "about" ? (
@@ -421,7 +477,7 @@ export function PortfolioLandingPage() {
           <>
             <PortfolioHero />
             <ProjectsShowcase onOpen={openProject} onSeeAll={() => go({ view: "projects" })} />
-            <PortfolioJourney onMore={() => go({ view: "journey" })} />
+            <PortfolioJourney onMore={() => go({ view: "journey" })} onOpenExperience={openExperience} />
             <AboutTeaser onMore={() => go({ view: "about" })} />
             <PortfolioContact />
           </>

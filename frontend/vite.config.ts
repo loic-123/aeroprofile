@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import projectShare from "./src/components/portfolio/projectShare.json";
+import experienceShare from "./src/components/portfolio/experienceShare.json";
 
 // When building the landing (VITE_LANDING_MODE=1), rewrite the head metadata so
 // the shared index.html advertises the PORTFOLIO (title, description, OG/Twitter
@@ -131,6 +132,22 @@ function landingMetaPlugin() {
             mkdirSync(dir, { recursive: true });
             writeFileSync(resolve(dir, "index.html"), html);
           }
+        }
+      }
+      // Internship pages (/parcours/<slug>, English alias /journey/<slug>):
+      // their own title and text, the share card of the portfolio.
+      for (const [slug, share] of Object.entries(experienceShare)) {
+        const html = withShareMeta(index, {
+          title: `${share.title} · Loïc Bouxirot`,
+          description: share.description,
+          url: `${PORTFOLIO_URL}/parcours/${slug}`,
+          image: PORTFOLIO_IMAGE,
+          imageAlt: PORTFOLIO_IMAGE_ALT,
+        });
+        for (const section of ["parcours", "journey"]) {
+          const dir = resolve(outDir, section, slug);
+          mkdirSync(dir, { recursive: true });
+          writeFileSync(resolve(dir, "index.html"), html);
         }
       }
     },

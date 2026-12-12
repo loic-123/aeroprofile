@@ -3,7 +3,7 @@ import { FadeIn } from "../ui/FadeIn";
 import { isPlainLeftClick, useLang, type L } from "./lang";
 import { OrgLogo } from "./logos";
 import { MoreLink, PAGE_Y, SECTION_Y, SectionHeader, WRAP } from "./layout";
-import { PAGE_PATH, experiencePath } from "./routes";
+import { PAGE_PATH, experiencePath, navigate, projectPath } from "./routes";
 
 interface Entry {
   period: L;
@@ -13,6 +13,12 @@ interface Entry {
   detail?: L;
   /** The internship has its own page: /parcours/<slug> (see experiences.tsx). */
   slug?: string;
+  /** A project page that tells this entry in detail, and the words of its link. */
+  project?: { slug: string; label: L };
+  /** One short line: the third line of the entry in the landing summary, so
+   *  that every row there has the same three lines; on the journey page, what
+   *  is said of an entry that has no `detail`. */
+  brief?: L;
 }
 
 interface ListProps {
@@ -25,6 +31,7 @@ const EXPERIENCE: Entry[] = [
   {
     period: { fr: "2024 à aujourd'hui", en: "2024 to present" },
     org: "AeroJeune",
+    project: { slug: "academy", label: { fr: "Voir AeroJeune Academy", en: "See AeroJeune Academy" } },
     place: { fr: "Rennes", en: "Rennes, France" },
     role: {
       fr: "Co-fondateur · préparation en ligne au BIA (brevet d'initiation aéronautique)",
@@ -88,6 +95,10 @@ const EDUCATION: Entry[] = [
       fr: "MSc Marketing · parcours Product Management & Tech",
       en: "MSc in Marketing · Product Management & Tech track",
     },
+    brief: {
+      fr: "1er master en marketing au monde (QS 2027) · membre du Board of Representatives",
+      en: "#1 Master in Marketing worldwide (QS 2027) · member of the Board of Representatives",
+    },
   },
   {
     period: { fr: "2025 à 2026", en: "2025 to 2026" },
@@ -96,6 +107,10 @@ const EDUCATION: Entry[] = [
     role: {
       fr: "MSc Artificial Intelligence Applications and Innovation · obtenu avec Distinction",
       en: "MSc Artificial Intelligence Applications and Innovation · awarded with Distinction",
+    },
+    brief: {
+      fr: "Cours : AI Venture, Responsible AI, Deep Learning · membre du Claude Builder Club",
+      en: "Courses: AI Venture, Responsible AI, Deep Learning · Claude Builder Club member",
     },
   },
   {
@@ -106,6 +121,10 @@ const EDUCATION: Entry[] = [
       fr: "Diplôme d'ingénieur, spécialité IA · double diplôme avec Imperial",
       en: "Master of Engineering, AI · double degree with Imperial",
     },
+    brief: {
+      fr: "GPA 3,8/4 · président du club de course à pied IMTrail (2024-2025)",
+      en: "GPA 3.8/4.0 · president of the IMTrail running club (2024-2025)",
+    },
   },
   {
     period: { fr: "2021 à 2023", en: "2021 to 2023" },
@@ -114,6 +133,10 @@ const EDUCATION: Entry[] = [
     role: {
       fr: "Classe préparatoire PCSI/PSI (mathématiques, physique)",
       en: "Classe préparatoire PCSI/PSI (mathematics, physics)",
+    },
+    brief: {
+      fr: "Deux ans de préparation aux concours des écoles d'ingénieurs",
+      en: "Two years preparing the entrance exams of French engineering schools",
     },
   },
 ];
@@ -142,8 +165,10 @@ function Timeline({ entries, onOpen }: ListProps) {
               <span className="font-normal text-muted text-base"> · {pick(e.place)}</span>
             </h3>
             <p className="text-[15px] text-muted-strong mt-1">{pick(e.role)}</p>
-            {e.detail && (
-              <p className="text-[15px] text-muted leading-relaxed mt-3 max-w-[68ch] text-pretty">{pick(e.detail)}</p>
+            {(e.detail ?? e.brief) && (
+              <p className="text-[15px] text-muted leading-relaxed mt-3 max-w-[68ch] text-pretty">
+                {pick((e.detail ?? e.brief)!)}
+              </p>
             )}
             {e.slug && (
               <a
@@ -166,23 +191,51 @@ function Timeline({ entries, onOpen }: ListProps) {
   );
 }
 
-/** Landing version: one short row per entry, logo first, no description. */
+// On wide screens the two lists of the landing share their rows, so that an
+// entry of one sits exactly beside an entry of the other whatever the length
+// of their texts: each column takes the rows of the grid around it (heading
+// + four entries), and its list takes the four below the heading.
+const SHARED_COLUMN = "lg:grid lg:[grid-template-rows:subgrid] lg:[grid-row:span_5]";
+const SHARED_LIST = "lg:grid lg:[grid-template-rows:subgrid] lg:[grid-row:span_4]";
+
+/**
+ * Landing version: one short row per entry, logo first, no description. Every
+ * entry has three lines: its name and dates, its role, then a link to its
+ * page or one short line (`brief`).
+ */
 function Summary({ entries, onOpen }: ListProps) {
   const { pick } = useLang();
   return (
-    <ol>
+    <ol className={SHARED_LIST}>
       {entries.map((e) => (
         <li
           key={e.org}
-          className="grid items-center gap-x-6 border-t border-border/60 py-4 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[7.5rem_1fr]"
+          className="grid items-start gap-x-6 border-t border-border/60 py-4 first:border-t-0 first:pt-0 last:pb-0 sm:grid-cols-[7.5rem_1fr]"
         >
-          <OrgLogo org={e.org} base={18} decorative className="mb-2 text-muted sm:mb-0" />
+          {/* Rows are as tall as the taller of the two entries side by side: text and
+              logo start at the top, so that the names line up across the columns. */}
+          <OrgLogo org={e.org} base={18} decorative className="mb-2 text-muted sm:mb-0 sm:mt-1" />
           <div>
             <h4 className="text-[17px] font-semibold text-text tracking-tight">
               {e.org}
               <span className="font-normal text-muted text-[15px]"> · {pick(e.period)}</span>
             </h4>
             <p className="text-[15px] text-muted-strong mt-0.5 text-pretty">{pick(e.role)}</p>
+            {e.project && (
+              <a
+                href={projectPath(e.project.slug)}
+                onClick={(ev) => {
+                  if (!isPlainLeftClick(ev)) return;
+                  ev.preventDefault();
+                  navigate(projectPath(e.project!.slug));
+                }}
+                className="group mt-1 inline-flex items-center gap-1.5 text-sm text-primary hover:underline underline-offset-4"
+              >
+                {pick(e.project.label)}
+                <ArrowRight size={13} className="transition-transform duration-base group-hover:translate-x-0.5" aria-hidden />
+              </a>
+            )}
+            {e.brief && <p className="mt-1 text-sm leading-5 text-muted text-pretty">{pick(e.brief)}</p>}
             {e.slug && (
               <a
                 href={experiencePath(e.slug)}
@@ -254,12 +307,12 @@ export function PortfolioJourney({ onMore, onOpenExperience }: Props) {
             <SectionHeader id="journey-title" eyebrow={eyebrow} title={title} />
           </FadeIn>
           <FadeIn delay={100}>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12">
-              <div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12 lg:gap-y-0">
+              <div className={SHARED_COLUMN}>
                 <h3 className={SUBHEAD}>{experience}</h3>
                 <Summary entries={EXPERIENCE} onOpen={onOpenExperience} />
               </div>
-              <div>
+              <div className={SHARED_COLUMN}>
                 <h3 className={SUBHEAD}>{education}</h3>
                 <Summary entries={EDUCATION} onOpen={onOpenExperience} />
               </div>

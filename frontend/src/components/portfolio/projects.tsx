@@ -115,7 +115,7 @@ export const FEATURED: FeaturedProject[] = [
       fr: "Le modèle ne détient aucune clé capable d'agir\u00a0: tout effet passe par du code, après mon oui.",
       en: "The model holds no key that can act: every effect goes through code, after my yes.",
     },
-    context: { fr: "Projet personnel · déc. 2026 · en service", en: "Personal project · Dec. 2026 · in service" },
+    context: { fr: "Projet personnel · depuis nov. 2026 · en service", en: "Personal project · since Nov. 2026 · in service" },
     // Personal data behind everything: no link, no repository, no screenshot:
     // the cover is a generated illustration, not the product.
     privateNote: { fr: "Données personnelles, accès privé", en: "Personal data, private access" },

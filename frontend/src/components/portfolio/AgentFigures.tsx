@@ -30,24 +30,103 @@ import { Sheet, StepLine, type Tone } from "./ProjectBlocks";
 
 // ── Reconstructed conversation (header) ────────────────────────────────────
 
-function Bubble({ me, children, time }: { me?: boolean; children: ReactNode; time: string }) {
+function Bubble({
+  me,
+  children,
+  time,
+  sources,
+}: {
+  me?: boolean;
+  children: ReactNode;
+  time: string;
+  /** What the agent looked at to answer, shown as small labels. */
+  sources?: string[];
+}) {
   return (
     <li className={`flex ${me ? "justify-end" : "justify-start"}`}>
       <div
-        className={`max-w-[86%] rounded-2xl px-4 py-2.5 text-[15px] leading-snug ${
+        className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-[15px] leading-snug ${
           me ? "rounded-br-md bg-primary text-primary-fg" : "rounded-bl-md border border-border bg-panel-2 text-text"
         }`}
       >
         {children}
+        {sources && (
+          <span className="mt-2.5 flex flex-wrap gap-1.5">
+            {sources.map((s) => (
+              <span
+                key={s}
+                className="rounded-full border border-border-strong px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-muted-strong"
+              >
+                {s}
+              </span>
+            ))}
+          </span>
+        )}
         <span className={`mt-1 block text-right font-mono text-[10px] ${me ? "text-primary-fg/70" : "text-muted"}`}>{time}</span>
       </div>
     </li>
   );
 }
 
-const WAVE = [5, 9, 14, 8, 12, 16, 7, 11, 15, 9, 6, 12, 8, 13, 6, 10, 5];
+/**
+ * Two short questions that take several steps to answer, with invented
+ * content: the first crosses his calendar, the web and his memory; the second
+ * crosses his messages, his mail, his calendar and GitHub, and ends on the
+ * approval the agent waits for before sending anything.
+ */
+interface ChatCopy {
+  title: string;
+  tag: string;
+  caption: string;
+  first: { ask: string; answer: string; sources: string[] };
+  second: { ask: string; answer: string; question: string; sources: string[]; yes: string; done: string };
+}
+
+const CHAT: Record<"fr" | "en", ChatCopy> = {
+  fr: {
+    title: "Ma conversation avec l'agent",
+    tag: "exemple reconstitué",
+    caption: "Exemple reconstitué, sans donnée réelle. Les étiquettes disent ce que l'agent a consulté pour répondre.",
+    first: {
+      ask: "Je pars à quelle heure samedi pour être à l'heure à la course\u00a0?",
+      answer:
+        "À 6\u00a0h\u00a040. Le départ est à 9\u00a0h\u00a030 d'après ton agenda, il y a 1\u00a0h\u00a020 de route avec le trafic prévu samedi matin, et tu aimes arriver une heure et demie avant. Je t'ai mis un rappel à 6\u00a0h\u00a015.",
+      sources: ["Agenda", "Web", "Mémoire"],
+    },
+    second: {
+      ask: "Quelqu'un attend une réponse de moi\u00a0?",
+      answer:
+        "Trois personnes. Une amie veut décaler le dîner de jeudi\u00a0: tu es libre vendredi soir, la réponse est prête. Un mail te propose trois créneaux de réunion\u00a0: seul mardi à 10\u00a0h tient dans ton agenda, le brouillon est prêt. Une pull request attend ta relecture\u00a0: je l'ai lue, rien de risqué.",
+      question: "J'envoie les deux réponses\u00a0?",
+      sources: ["WhatsApp", "Mails", "Agenda", "GitHub"],
+      yes: "oui",
+      done: "C'est envoyé. La pull request attend ton oui pour être fusionnée.",
+    },
+  },
+  en: {
+    title: "My conversation with the agent",
+    tag: "reconstructed example",
+    caption: "Reconstructed example, with no real data. The labels say what the agent looked at to answer.",
+    first: {
+      ask: "What time do I leave on Saturday to be on time for the race?",
+      answer:
+        "At 6:40. The start is at 9:30 according to your calendar, the drive takes 1 h 20 with the traffic forecast for Saturday morning, and you like to arrive an hour and a half early. I set you a reminder for 6:15.",
+      sources: ["Calendar", "Web", "Memory"],
+    },
+    second: {
+      ask: "Is anyone waiting for a reply from me?",
+      answer:
+        "Three people. A friend wants to move Thursday's dinner: you are free on Friday evening, the reply is ready. An email offers three meeting slots: only Tuesday at 10 fits your calendar, the draft is ready. A pull request is waiting for your review: I read it, nothing risky.",
+      question: "Shall I send the two replies?",
+      sources: ["WhatsApp", "Email", "Calendar", "GitHub"],
+      yes: "yes",
+      done: "Sent. The pull request waits for your yes to be merged.",
+    },
+  },
+};
 
 export function AgentChat({ fr }: { fr: boolean }) {
+  const c = CHAT[fr ? "fr" : "en"];
   return (
     <figure className="m-0">
       <div className="overflow-hidden rounded-2xl border border-border-strong bg-panel shadow-e3">
@@ -56,65 +135,33 @@ export function AgentChat({ fr }: { fr: boolean }) {
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary" />
           </span>
-          <p className="text-sm font-semibold text-text">{fr ? "Ma conversation avec l'agent" : "My conversation with the agent"}</p>
-          <p className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            {fr ? "exemple reconstitué" : "reconstructed example"}
-          </p>
+          <p className="text-sm font-semibold text-text">{c.title}</p>
+          <p className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{c.tag}</p>
         </div>
         <ul className="space-y-3 px-4 py-5 sm:px-5">
-          <Bubble time="09:12">
-            {fr ? (
-              <>
-                Une personne autorisée demande de corriger une faute sur la page d'accueil du site. J'ai préparé la
-                correction dans une pull request&nbsp;: 1 fichier, 2 lignes.
-                <span className="mt-2 flex items-center gap-1.5 text-[13px] font-medium text-accent">
-                  <Hand size={13} aria-hidden />
-                  Je la fusionne&nbsp;?
-                </span>
-              </>
-            ) : (
-              <>
-                An authorised person asks to fix a typo on the site's home page. I prepared the fix in a pull request:
-                1 file, 2 lines.
-                <span className="mt-2 flex items-center gap-1.5 text-[13px] font-medium text-accent">
-                  <Hand size={13} aria-hidden />
-                  Shall I merge it?
-                </span>
-              </>
-            )}
+          <Bubble me time="07:42">
+            {c.first.ask}
           </Bubble>
-          <Bubble me time="09:14">
-            {fr ? "oui" : "yes"}
+          <Bubble time="07:42" sources={c.first.sources}>
+            {c.first.answer}
           </Bubble>
-          <Bubble time="09:14">
-            {fr
-              ? "C'est fusionné, sur la version exacte que tu as validée."
-              : "Merged, on the exact version you approved."}
+          <Bubble me time="18:05">
+            {c.second.ask}
           </Bubble>
-          <Bubble me time="18:40">
-            <span className="flex items-center gap-2.5">
-              <Mic size={15} aria-hidden className="shrink-0" />
-              <span aria-hidden className="flex items-center gap-[3px]">
-                {WAVE.map((h, i) => (
-                  <span key={i} style={{ height: h }} className="w-[2px] rounded-full bg-current opacity-80" />
-                ))}
-              </span>
-              <span className="font-mono text-xs">0:14</span>
-              <span className="sr-only">{fr ? "Note vocale de 14 secondes" : "14-second voice note"}</span>
+          <Bubble time="18:05" sources={c.second.sources}>
+            {c.second.answer}
+            <span className="mt-2 flex items-center gap-1.5 text-[13px] font-medium text-accent">
+              <Hand size={13} aria-hidden />
+              {c.second.question}
             </span>
           </Bubble>
-          <Bubble time="18:40">
-            {fr
-              ? "Noté dans ta mémoire\u00a0: réserver le train pour samedi."
-              : "Saved to your memory: book the train for Saturday."}
+          <Bubble me time="18:06">
+            {c.second.yes}
           </Bubble>
+          <Bubble time="18:06">{c.second.done}</Bubble>
         </ul>
       </div>
-      <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">
-        {fr
-          ? "Exemple reconstitué, sans donnée réelle."
-          : "Reconstructed example, with no real data."}
-      </figcaption>
+      <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">{c.caption}</figcaption>
     </figure>
   );
 }

@@ -245,12 +245,12 @@ export function ProjectAgentPage({ onBack }: Props) {
         fr
           ? [
               { label: "Rôle", value: "Conçu et développé en solo, avec Claude Code" },
-              { label: "Période", value: "Depuis décembre 2026" },
+              { label: "Période", value: "Depuis novembre 2026" },
               { label: "État", value: "En service" },
             ]
           : [
               { label: "Role", value: "Designed and built solo, with Claude Code" },
-              { label: "Period", value: "Since December 2026" },
+              { label: "Period", value: "Since November 2026" },
               { label: "Status", value: "In service" },
             ]
       }

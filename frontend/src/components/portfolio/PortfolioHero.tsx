@@ -104,7 +104,15 @@ export function PortfolioHero() {
               </h1>
             </FadeIn>
             <FadeIn delay={160}>
-              <p className="mt-7 text-lg md:text-xl text-muted-strong leading-relaxed max-w-2xl mx-auto lg:mx-0 text-pretty">
+              {/* His own words, in English in both languages. The bar only
+                  shows where the text is left-aligned. */}
+              <blockquote
+                lang="en"
+                className="m-0 mt-6 text-lg md:text-xl leading-snug text-text text-balance lg:border-l-2 lg:border-primary lg:pl-5"
+              >
+                <p>“We can always try. I'd rather show it live than on a slide.”</p>
+              </blockquote>
+              <p className="mt-6 text-base md:text-lg text-muted-strong leading-relaxed max-w-2xl mx-auto lg:mx-0 text-pretty">
                 {t("portfolio.hero.tagline")}
               </p>
             </FadeIn>

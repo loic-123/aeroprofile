@@ -637,10 +637,10 @@
     "hero": {
       "eyebrow": "Ingénieur IA · profil Forward Deployed Engineer · HEC Paris · Imperial College London",
       "title": "Du besoin client à l'IA en production.",
-      "tagline": "J'écoute ceux qui vont s'en servir, je construis, je déploie. Exemple : AeroJeune Academy, conçue seul, plus de 250 apprenants actifs chaque semaine.",
+      "tagline": "J'écoute ceux qui vont s'en servir, je construis, je déploie.",
       "ctaProjects": "Voir les projets",
       "ctaJourney": "Mon parcours",
-      "availability": "Disponible pour un CDI à partir de juillet 2027 · Forward Deployed Engineer, déploiement IA chez le client"
+      "availability": "Disponible pour un CDI à partir de juillet 2027"
     },
     "proof": {
       "rank": {

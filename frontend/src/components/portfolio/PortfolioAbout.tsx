@@ -64,6 +64,38 @@ export function AboutTeaser({ onMore }: { onMore: () => void }) {
   );
 }
 
+/** The bio in short titled notes, side by side, so that it can be skimmed. */
+const NOTES = [
+  {
+    label: { fr: "À HEC", en: "At HEC" },
+    text: {
+      fr: "Le «\u00a0monsieur IA\u00a0», c'est moi\u00a0: mes amis me croisent rarement sans Claude ouvert, et j'ai toujours un nouvel agent ou un nouveau service en chantier. J'ai même instauré un couvre-feu, pour que Claude refuse de coder avec moi tard le soir.",
+      en: "I'm the AI guy: my friends rarely see me without Claude open, and I'm always building a new agent or service. I even set up a curfew so Claude stops coding with me late at night.",
+    },
+  },
+  {
+    label: { fr: "Ce qui me fait avancer", en: "What drives me" },
+    text: {
+      fr: "La curiosité, le goût du travail bien fait, et ce moment où des gens se servent pour de bon de quelque chose que j'ai construit.",
+      en: "Curiosity, wanting to do things well, and the moment people actually use something I built.",
+    },
+  },
+  {
+    label: { fr: "Mes projets", en: "My projects" },
+    text: {
+      fr: "Souvent, le client, c'est moi\u00a0: un assistant sur mon serveur, des outils pour mes entraînements. Les autres partent du besoin de quelqu'un que j'ai pris le temps d'écouter, comme un coach et son classeur Excel.",
+      en: "Often the client is me: an assistant on my server, tools for my training. The others started from the need of someone I took the time to listen to, like a coach and his Excel workbook.",
+    },
+  },
+  {
+    label: { fr: "Ce à quoi je tiens", en: "What I care about" },
+    text: {
+      fr: "Des chiffres honnêtes, avec leurs limites écrites noir sur blanc, et des garde-fous placés dans le code plutôt que dans la bonne volonté d'un modèle.",
+      en: "Honest numbers, with their limits written down, and guardrails that live in code rather than in a model's goodwill.",
+    },
+  },
+];
+
 /**
  * About page of the portfolio (/a-propos): a short first-person bio, opened
  * by a full-bleed cycling photo and set beside a three-photo mosaic. The
@@ -75,8 +107,7 @@ export function AboutTeaser({ onMore }: { onMore: () => void }) {
  * when they arrive.
  */
 export function PortfolioAbout() {
-  const { fr } = useLang();
-  const name = <span className="text-text font-medium">Loïc</span>;
+  const { fr, pick } = useLang();
   return (
     <section id="about" aria-labelledby="about-title" className="scroll-mt-14">
       {/* Full-bleed opening photo, faded into the page at both ends. */}
@@ -124,72 +155,11 @@ export function PortfolioAbout() {
               </blockquote>
             </FadeIn>
             <FadeIn delay={100}>
-              <div className="space-y-5 text-base md:text-[17px] leading-relaxed text-muted-strong text-pretty">
-          {fr ? (
-            <>
-              <p>
-                {name}. Ingénieur IA de formation (IMT Nord Europe, Imperial College London), aujourd'hui à HEC
-                Paris en product management. Je cherche un poste de Forward Deployed Engineer : l'ingénieur qui
-                travaille directement avec le client, comprend son besoin, construit la solution et la fait
-                tourner chez lui, en production, avec de vrais utilisateurs.
+              <p className="text-base md:text-[17px] leading-relaxed text-text text-pretty">
+                {fr
+                  ? "Ingénieur IA de formation (IMT Nord Europe, Imperial College London), aujourd'hui à HEC Paris en product management. Je cherche un poste de Forward Deployed Engineer, au plus près du client, du besoin jusqu'à la mise en production."
+                  : "An AI engineer by training (IMT Nord Europe, Imperial College London), now at HEC Paris in product management. I am looking for a Forward Deployed Engineer role, close to the client, from the need to production."}
               </p>
-              <p>
-                À HEC, le «&nbsp;monsieur IA&nbsp;», c'est moi&nbsp;: mes amis me croisent rarement sans Claude
-                ouvert, et j'ai toujours un nouvel agent ou un nouveau service en chantier. J'ai même instauré un
-                couvre-feu, pour que Claude refuse de coder avec moi tard le soir. Ce qui me fait avancer, c'est la
-                curiosité, le goût du travail bien fait, et ce moment où des gens se servent pour de bon de quelque
-                chose que j'ai construit.
-              </p>
-              <p>
-                Sur beaucoup de ces projets, le client, c'est moi. Je les fais parce que je suis curieux, que
-                j'ai envie d'apprendre, et pour me faciliter la vie&nbsp;: un assistant qui tourne sur mon
-                serveur, des connecteurs vers mes propres données, des outils pour mes entraînements. Les autres
-                partent du besoin de quelqu'un que j'ai pris le temps d'écouter. Des élèves plus nombreux que
-                nos cours en direct ne peuvent en accueillir (AeroJeune Academy). Un coach dont le classeur
-                Excel devait tenir dans un téléphone sans qu'une seule de ses règles change (Force Max). Un
-                client de hackathon engagé contre le gaspillage (DropWise).
-              </p>
-              <p>
-                Je tiens à deux choses dans ce que je livre : des chiffres honnêtes, avec leur incertitude et
-                leurs limites écrites noir sur blanc, et des garde-fous placés dans le code plutôt que dans la
-                bonne volonté d'un modèle.
-              </p>
-              <p className="text-muted">
-                En dehors du code : triathlon, vélo et course à pied, judo, danse à deux (rock, salsa, bachata), et tout ce qui vole.
-              </p>
-            </>
-          ) : (
-            <>
-              <p>
-                {name}. An AI engineer by training (IMT Nord Europe, Imperial College London), now at HEC Paris
-                in product management. I am looking for a Forward Deployed Engineer role: the engineer who
-                works directly with the client, understands the need, builds the solution and runs it on their
-                side, in production, with real users.
-              </p>
-              <p>
-                At HEC, I'm the AI guy: my friends rarely see me without Claude open, and I'm always building a
-                new agent or service. I even set up a curfew so Claude stops coding with me late at night. What
-                drives me is curiosity, wanting to do things well, and the moment people actually use something
-                I built.
-              </p>
-              <p>
-                On many of these projects, the client is me. I build them because I am curious, because I
-                want to learn, and to make my own life easier: an assistant that runs on my server, connectors
-                to my own data, tools for my training. The others started from the need of someone I took the
-                time to listen to. More students than our live classes can seat (AeroJeune Academy). A coach
-                whose Excel workbook had to fit in a phone without a single one of his rules changing (Force
-                Max). A hackathon client fighting waste (DropWise).
-              </p>
-              <p>
-                Two things matter to me in what I ship: honest numbers, with their uncertainty and their
-                limits written down, and guardrails that live in code rather than in a model's goodwill.
-              </p>
-              <p className="text-muted">
-                Away from code: triathlon, cycling and running, judo, partner dancing (rock, salsa, bachata), and anything that flies.
-              </p>
-            </>
-          )}
-              </div>
             </FadeIn>
           </div>
 
@@ -242,8 +212,25 @@ export function PortfolioAbout() {
                   : "GFNY Grand Ballon, Vosges mountains, July 2026."}
               </figcaption>
             </figure>
+            <p className="mt-5 text-[15px] md:text-base leading-relaxed text-muted-strong text-pretty">
+              <span className="font-semibold text-text">{fr ? "En dehors du code" : "Away from code"}</span>
+              {fr
+                ? "\u00a0: triathlon, vélo et course à pied, judo, danse à deux (rock, salsa, bachata), et tout ce qui vole."
+                : ": triathlon, cycling and running, judo, partner dancing (rock, salsa, bachata), and anything that flies."}
+            </p>
           </FadeIn>
         </div>
+
+        <FadeIn>
+          <dl className="mt-14 md:mt-20 grid gap-x-10 gap-y-9 border-t border-border pt-10 md:grid-cols-2 xl:grid-cols-4">
+            {NOTES.map(({ label, text }) => (
+              <div key={label.en}>
+                <dt className="mb-2 text-base font-semibold text-text">{pick(label)}</dt>
+                <dd className="m-0 text-[15px] leading-relaxed text-muted-strong text-pretty">{pick(text)}</dd>
+              </div>
+            ))}
+          </dl>
+        </FadeIn>
       </div>
     </section>
   );

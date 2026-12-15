@@ -51,7 +51,7 @@ export function SectionHeader({ id, eyebrow, title, intro, introBelow, as: Headi
       </div>
       {intro && (
         <p
-          className={`${introBelow ? "max-w-[68ch] lg:col-span-12" : "lg:col-span-5"} text-base md:text-[17px] text-muted-strong leading-relaxed text-pretty`}
+          className={`${introBelow ? "lg:col-span-12" : "lg:col-span-5"} text-base md:text-[17px] text-muted-strong leading-relaxed text-pretty`}
         >
           {intro}
         </p>

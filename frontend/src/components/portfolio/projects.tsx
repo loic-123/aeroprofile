@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import type { L } from "./lang";
 import projectShare from "./projectShare.json";
+import { subSegment } from "./routes";
 export { projectPath } from "./routes";
 import {
   AgentAccent,
@@ -32,17 +33,16 @@ import { ProjectNummusPage } from "../../pages/ProjectNummusPage";
  * Single source of truth for the portfolio's projects.
  *
  * FEATURED projects get a large card on the landing and a dedicated page at
- * /projets/<slug> (also reachable as /projects/<slug>). OTHER projects get a
+ * /projets/<slug> (in English, /en/projects/<slug>). OTHER projects get a
  * compact card only. Adding a project = adding one entry here (plus its page
  * component for a featured one); the router, the cards and the "next project"
  * link all read from these arrays.
  */
 /** A page under a project's own page: one part of it, told in detail. */
 export interface SubPage {
-  /** Last segment of its address: /projets/<project>/<slug>. */
+  /** Last segment of its address: /projets/<project>/<slug>. Its English
+   *  form is in routes.ts. */
   slug: string;
-  /** English alias of that segment. */
-  slugEn?: string;
   title: L;
   Page: ComponentType<{ onBack: () => void }>;
 }
@@ -78,7 +78,7 @@ export interface FeaturedProject {
   theme?: string;
   Accent: ComponentType;
   Page: ComponentType<{ onBack: () => void }>;
-  /** Pages under this one. Their link previews are in vite.config.ts. */
+  /** Pages under this one. Their descriptions are in pageMeta.ts. */
   subpages?: SubPage[];
 }
 
@@ -207,7 +207,6 @@ export const FEATURED: FeaturedProject[] = [
     subpages: [
       {
         slug: "memoire",
-        slugEn: "memory",
         title: { fr: "Mémoire unifiée", en: "Unified memory" },
         Page: ProjectMcpMemoryPage,
       },
@@ -313,7 +312,7 @@ export function featuredBySlug(slug: string | null): FeaturedProject | undefined
 /** The sub-page of a project that answers to this address segment. */
 export function subPageOf(project: FeaturedProject | undefined, segment: string | undefined): SubPage | undefined {
   if (!segment) return undefined;
-  return project?.subpages?.find((s) => s.slug === segment || s.slugEn === segment);
+  return project?.subpages?.find((s) => s.slug === segment || subSegment(s.slug, "en") === segment);
 }
 
 /** A project's title in the displayed language. */

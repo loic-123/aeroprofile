@@ -10,7 +10,7 @@ import { useSyncExternalStore } from "react";
  *
  * This module only owns the override: it rewrites the <meta>, persists the
  * choice and tells React which scheme is currently rendered, for the few
- * things CSS cannot switch (the hero portrait, the browser theme colour).
+ * things CSS cannot switch (the toggle's icon, the browser theme colour).
  * The pinned value is restored before first paint by the inline script that
  * vite.config.ts injects in the portfolio build.
  */
@@ -20,7 +20,8 @@ const KEY = "color-scheme";
 /** Page background of each palette, mirrored in the browser UI on mobile. */
 const THEME_COLOR: Record<Scheme, string> = { light: "#FAFAF9", dark: "#0A0A0B" };
 
-const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+// Absent when the pages are rendered at build time (entry-server.tsx).
+const systemDark = typeof window === "undefined" ? null : window.matchMedia("(prefers-color-scheme: dark)");
 const listeners = new Set<() => void>();
 
 function readStored(): Scheme | null {
@@ -35,7 +36,7 @@ function readStored(): Scheme | null {
 let override: Scheme | null = readStored();
 let wired = false;
 
-const system = (): Scheme => (systemDark.matches ? "dark" : "light");
+const system = (): Scheme => (systemDark?.matches ? "dark" : "light");
 const rendered = (): Scheme => override ?? system();
 
 function apply() {
@@ -51,7 +52,7 @@ function subscribe(notify: () => void) {
     wired = true;
     // The system preference can change at any time (many systems switch at
     // sunset), and the override can be changed from another tab.
-    systemDark.addEventListener("change", apply);
+    systemDark?.addEventListener("change", apply);
     window.addEventListener("storage", (e) => {
       if (e.key !== null && e.key !== KEY) return;
       override = readStored();
@@ -67,7 +68,9 @@ function subscribe(notify: () => void) {
 
 /** The scheme currently on screen. Re-renders when it changes. */
 export function useColorScheme(): Scheme {
-  return useSyncExternalStore(subscribe, rendered);
+  // The prerendered HTML cannot know the scheme: it says "dark", and React
+  // corrects it right after hydration.
+  return useSyncExternalStore(subscribe, rendered, () => "dark");
 }
 
 /**

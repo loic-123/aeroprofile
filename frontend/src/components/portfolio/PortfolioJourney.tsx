@@ -3,7 +3,7 @@ import { FadeIn } from "../ui/FadeIn";
 import { isPlainLeftClick, useLang, type L } from "./lang";
 import { OrgLogo } from "./logos";
 import { MoreLink, PAGE_Y, SECTION_Y, SectionHeader, WRAP } from "./layout";
-import { PAGE_PATH, experiencePath, navigate, projectPath } from "./routes";
+import { pagePath, experiencePath, navigate, projectPath } from "./routes";
 
 interface Entry {
   period: L;
@@ -327,7 +327,7 @@ export function PortfolioJourney({ onMore, onOpenExperience }: Props) {
               </div>
             </div>
             <div className="mt-10 md:mt-12">
-              <MoreLink href={PAGE_PATH.journey} onNavigate={onMore}>
+              <MoreLink href={pagePath("journey")} onNavigate={onMore}>
                 {pick({ fr: "Parcours détaillé et compétences", en: "Detailed background and skills" })}
               </MoreLink>
             </div>

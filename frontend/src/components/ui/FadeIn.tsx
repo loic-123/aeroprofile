@@ -8,7 +8,22 @@ interface Props {
   className?: string;
 }
 
+const IS_LANDING = import.meta.env.VITE_LANDING_MODE === "1";
+
 export function FadeIn({ children, delay = 0, className }: Props) {
+  // The portfolio's HTML is complete before any script runs, so its entrance
+  // is the same animation written in CSS (.fade-in in index.css): the text
+  // shows with or without JavaScript.
+  if (IS_LANDING) {
+    return (
+      <div
+        className={className ? `fade-in ${className}` : "fade-in"}
+        style={delay ? { animationDelay: `${delay}ms` } : undefined}
+      >
+        {children}
+      </div>
+    );
+  }
   return (
     <motion.div
       className={className}

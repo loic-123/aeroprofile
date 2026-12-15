@@ -18,7 +18,7 @@ import { useTranslation } from "react-i18next";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
 import { Sheet, StepLine, TileGrid, type StepItem, type Tile } from "../components/portfolio/ProjectBlocks";
 import { StackCard, type StackGroup } from "../components/portfolio/StageBlocks";
-import { PAGE_PATH } from "../components/portfolio/routes";
+import { pagePath } from "../components/portfolio/routes";
 
 interface Props {
   onBack: () => void;
@@ -151,7 +151,7 @@ export function StageOchyPage({ onBack }: Props) {
   return (
     <ProjectPage
       onBack={onBack}
-      backHref={PAGE_PATH.journey}
+      backHref={pagePath("journey")}
       backLabel={fr ? "Retour au parcours" : "Back to background"}
       technicalHeading={t("project.under_the_hood")}
       aside={<StackCard title={fr ? "Stack technique" : "Tech stack"} groups={stack(fr)} />}

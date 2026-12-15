@@ -4,7 +4,6 @@ import { FadeIn } from "../ui/FadeIn";
 import { WRAP } from "./layout";
 import { useLang } from "./lang";
 import { OrgLogo } from "./logos";
-import { useColorScheme } from "./theme";
 
 /** Four proof points under the hero. Every figure is sourced: hackathon
  *  ranking, AeroJeune usage and exam results, degree classification. */
@@ -75,13 +74,53 @@ function References() {
  * a frame and its edges are masked to melt into the page (.portfolio-portrait
  * in index.css). On the light page a bright office shot takes its place, in
  * a rounded frame. Below lg the same <picture> serves a small square crop
- * shown as a round avatar. It is the LCP element, hence the high fetch
- * priority.
+ * shown as a round avatar.
+ */
+function Portrait({ light }: { light: boolean }) {
+  const portrait = light ? "/portfolio/portrait-light" : "/portfolio/portrait";
+  return (
+    <div
+      className={`order-1 lg:order-2 lg:col-span-5 pt-12 pb-8 ${
+        light ? "light-only lg:self-center lg:py-14" : "dark-only lg:self-end lg:p-0"
+      }`}
+    >
+      <FadeIn>
+        <picture>
+          <source
+            media="(min-width: 1024px)"
+            srcSet={`${portrait}-640.webp 640w, ${portrait}-960.webp 960w, ${portrait}-1280.webp 1280w`}
+            sizes={light ? "(min-width: 1400px) 520px, 36vw" : "(min-width: 1600px) 600px, 38vw"}
+            width={960}
+            height={1200}
+          />
+          {/* Lazy, so that the portrait of the other palette, which is not
+              displayed, is never downloaded. */}
+          <img
+            src={`${portrait}-avatar.webp`}
+            alt="Loïc Bouxirot"
+            width={320}
+            height={320}
+            loading="lazy"
+            {...({ fetchpriority: "high" } as Record<string, string>)}
+            className={`mx-auto block h-32 w-32 rounded-full border border-border-strong object-cover shadow-e2 lg:ml-auto lg:mr-0 lg:h-auto lg:w-full ${
+              light
+                ? "lg:max-w-[520px] lg:rounded-3xl lg:border-border lg:shadow-e4"
+                : "portfolio-portrait lg:max-w-[620px] lg:rounded-none lg:border-0 lg:shadow-none"
+            }`}
+          />
+        </picture>
+      </FadeIn>
+    </div>
+  );
+}
+
+/**
+ * The HTML is rendered before the visitor's palette is known, so it holds the
+ * two portraits and the CSS displays one (.light-only and .dark-only in
+ * index.css).
  */
 export function PortfolioHero() {
   const { t } = useTranslation();
-  const light = useColorScheme() === "light";
-  const portrait = light ? "/portfolio/portrait-light" : "/portfolio/portrait";
   return (
     <section className="relative overflow-hidden">
       {/* Soft iris glow behind the statement. Decorative. */}
@@ -135,33 +174,8 @@ export function PortfolioHero() {
             </FadeIn>
           </div>
 
-          <div
-            className={`order-1 lg:order-2 lg:col-span-5 pt-12 pb-8 ${light ? "lg:self-center lg:py-14" : "lg:self-end lg:p-0"}`}
-          >
-            <FadeIn>
-              <picture>
-                <source
-                  media="(min-width: 1024px)"
-                  srcSet={`${portrait}-640.webp 640w, ${portrait}-960.webp 960w, ${portrait}-1280.webp 1280w`}
-                  sizes={light ? "(min-width: 1400px) 520px, 36vw" : "(min-width: 1600px) 600px, 38vw"}
-                  width={960}
-                  height={1200}
-                />
-                <img
-                  src={`${portrait}-avatar.webp`}
-                  alt="Loïc Bouxirot"
-                  width={320}
-                  height={320}
-                  {...({ fetchpriority: "high" } as Record<string, string>)}
-                  className={`mx-auto block h-32 w-32 rounded-full border border-border-strong object-cover shadow-e2 lg:ml-auto lg:mr-0 lg:h-auto lg:w-full ${
-                    light
-                      ? "lg:max-w-[520px] lg:rounded-3xl lg:border-border lg:shadow-e4"
-                      : "portfolio-portrait lg:max-w-[620px] lg:rounded-none lg:border-0 lg:shadow-none"
-                  }`}
-                />
-              </picture>
-            </FadeIn>
-          </div>
+          <Portrait light={false} />
+          <Portrait light />
         </div>
 
         <FadeIn delay={320}>

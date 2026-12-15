@@ -2,7 +2,7 @@
 
 import pytest
 
-from aeroprofile.api.spa import resolve_frontend_file
+from aeroprofile.api.spa import is_portfolio, resolve_frontend_file, resolve_portfolio_page
 
 
 @pytest.fixture
@@ -43,3 +43,38 @@ def test_paths_never_leave_the_build_directory(dist, path):
 
 def test_an_absolute_path_is_not_followed(dist, tmp_path):
     assert resolve_frontend_file(dist, str(tmp_path / "secret.txt")).read_text() == "home"
+
+
+def test_the_app_build_is_not_taken_for_the_portfolio(dist):
+    assert not is_portfolio(dist)
+
+
+@pytest.fixture
+def portfolio(dist):
+    (dist / "404.html").write_text("introuvable")
+    (dist / "en" / "projects" / "agent").mkdir(parents=True)
+    (dist / "en" / "index.html").write_text("home in English")
+    (dist / "en" / "404.html").write_text("not found")
+    (dist / "en" / "projects" / "agent" / "index.html").write_text("agent in English")
+    return dist
+
+
+@pytest.mark.parametrize(
+    ("path", "text", "status"),
+    [
+        ("", "home", 200),
+        ("en", "home in English", 200),
+        ("projets/agent", "agent", 200),
+        ("en/projects/agent", "agent in English", 200),
+        ("robots.txt", "robots", 200),
+        ("nimporte", "introuvable", 404),
+        ("llms.txt", "introuvable", 404),
+        ("portfolio/missing.webp", "introuvable", 404),
+        ("en/projects/unknown", "not found", 404),
+        ("../secret.txt", "introuvable", 404),
+    ],
+)
+def test_the_portfolio_answers_unknown_addresses_with_a_404(portfolio, path, text, status):
+    assert is_portfolio(portfolio)
+    file, code = resolve_portfolio_page(portfolio, path)
+    assert (file.read_text(), code) == (text, status)

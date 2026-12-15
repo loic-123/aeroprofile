@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { Activity, ArrowRight, Github, Linkedin, Menu, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
-import { LanguageToggle } from "../components/LanguageToggle";
+import i18n from "../i18n";
+import { PortfolioLanguageLink } from "../components/portfolio/PortfolioLanguageLink";
 import { ThemeToggle } from "../components/portfolio/ThemeToggle";
 import { PortfolioHero } from "../components/portfolio/PortfolioHero";
 import { ProjectsShowcase } from "../components/portfolio/ProjectsShowcase";
@@ -9,21 +10,24 @@ import { OtherProjects } from "../components/portfolio/OtherProjects";
 import { PortfolioJourney } from "../components/portfolio/PortfolioJourney";
 import { AboutTeaser, PortfolioAbout } from "../components/portfolio/PortfolioAbout";
 import { PortfolioContact } from "../components/portfolio/PortfolioContact";
+import { currentPath, langFromPath, type Lang } from "../components/portfolio/pathLang";
 import { FEATURED, featuredBySlug, projectPath, projectTitle, subPageOf } from "../components/portfolio/projects";
 import { EXPERIENCES, experienceBySlug } from "../components/portfolio/experiences";
 import { isPlainLeftClick, useLang, type L } from "../components/portfolio/lang";
 import { BackLink, MoreLink, WRAP } from "../components/portfolio/layout";
 import {
   HOME,
-  PAGE_BY_PATH,
-  PAGE_PATH,
+  SITE_URL,
   experiencePath,
+  homePath,
+  pageBySegment,
+  pagePath,
   type DetailPage,
   type Route,
 } from "../components/portfolio/routes";
 
 function routeFromPath(pathname: string): Route {
-  const path = pathname.replace(/\/$/, "");
+  const path = pathname.replace(/\/$/, "").replace(/^\/en(?=\/|$)/, "");
   const m = path.match(/^\/(?:projets|projects)\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/);
   if (m) {
     const project = featuredBySlug(m[1]);
@@ -34,16 +38,17 @@ function routeFromPath(pathname: string): Route {
   const x = path.match(/^\/(?:parcours|journey)\/([a-z0-9-]+)$/);
   if (x && experienceBySlug(x[1])) return { view: "experience", slug: x[1] };
   if (path === "" || path === "/index.html") return HOME;
-  const page = PAGE_BY_PATH[path];
+  const page = pageBySegment(path.slice(1));
   return page ? { view: page } : { view: "notfound" };
 }
 
-function pathOf(route: Route): string {
-  if (route.view === "home") return "/";
-  if (route.view === "project") return projectPath(route.slug, route.sub);
-  if (route.view === "experience") return experiencePath(route.slug);
-  if (route.view === "notfound") return window.location.pathname;
-  return PAGE_PATH[route.view];
+/** Address of a view in a language (the displayed one by default). A view
+ *  without an address, "not found", leads to the landing. */
+export function pathOf(route: Route, lang?: Lang): string {
+  if (route.view === "home" || route.view === "notfound") return homePath(lang);
+  if (route.view === "project") return projectPath(route.slug, route.sub, lang);
+  if (route.view === "experience") return experiencePath(route.slug, lang);
+  return pagePath(route.view, lang);
 }
 
 const SITE_TITLE = "Loïc Bouxirot · Portfolio";
@@ -55,6 +60,32 @@ const PAGE_TITLE: Record<DetailPage | "notfound", L> = {
   notfound: { fr: "Page introuvable", en: "Page not found" },
 };
 
+/** Name of the project or page on screen; null on the landing. */
+export function pageName(route: Route, fr: boolean): string | null {
+  const inLang = (l: L) => (fr ? l.fr : l.en);
+  if (route.view === "home") return null;
+  if (route.view === "project") {
+    const project = featuredBySlug(route.slug);
+    const subPage = subPageOf(project, route.sub);
+    if (subPage) return inLang(subPage.title);
+    return project ? projectTitle(project, fr) : null;
+  }
+  if (route.view === "experience") {
+    const experience = experienceBySlug(route.slug);
+    return experience ? inLang(experience.title) : null;
+  }
+  return inLang(PAGE_TITLE[route.view]);
+}
+
+export function pageTitle(route: Route, fr: boolean): string {
+  const name = pageName(route, fr);
+  return name ? `${name} · Loïc Bouxirot` : SITE_TITLE;
+}
+
+// React warns about layout effects when the page is rendered at build time,
+// where they never run.
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
 /**
  * Root page served at loicbouxirot.com/ when `VITE_LANDING_MODE=1`.
  *
@@ -64,8 +95,9 @@ const PAGE_TITLE: Record<DetailPage | "notfound", L> = {
  * about page (/a-propos), plus one page per featured project at
  * /projets/<slug>, and under it the sub-pages some projects have
  * (/projets/mcp/memoire), and one page per internship under the journey
- * (/parcours/<slug>). English aliases (/projects, /journey, /about) answer
- * too.
+ * (/parcours/<slug>). The English pages live under /en (/en/projects,
+ * /en/journey, /en/about).
+ * Every page is also rendered to HTML at build time (entry-server.tsx).
  * A tiny pathname-based router (no react-router dependency in this build)
  * drives navigation; the project list itself lives in
  * components/portfolio/projects.tsx.
@@ -74,7 +106,7 @@ export function PortfolioLandingPage() {
   const { t } = useTranslation();
   const { fr, pick } = useLang();
   const year = new Date().getFullYear();
-  const [route, setRoute] = useState<Route>(() => routeFromPath(window.location.pathname));
+  const [route, setRoute] = useState<Route>(() => routeFromPath(currentPath()));
   // Section to scroll to once the landing has rendered (header links used
   // from a project page).
   const pendingAnchor = useRef<string | null>(null);
@@ -92,7 +124,12 @@ export function PortfolioLandingPage() {
   }, [menuOpen]);
 
   useEffect(() => {
-    const onPop = () => setRoute(routeFromPath(window.location.pathname));
+    const onPop = () => {
+      // Back and forward can cross from one language to the other.
+      const lang = langFromPath();
+      if (i18n.language !== lang) i18n.changeLanguage(lang);
+      setRoute(routeFromPath(window.location.pathname));
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
@@ -103,8 +140,8 @@ export function PortfolioLandingPage() {
   // projects page: its old anchor is sent there.
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (window.location.pathname === "/" && id === "more") {
-      window.history.replaceState({}, "", PAGE_PATH.projects);
+    if (window.location.pathname === homePath() && id === "more") {
+      window.history.replaceState({}, "", pagePath("projects"));
       setRoute({ view: "projects" });
     } else if (id) {
       document.getElementById(id)?.scrollIntoView();
@@ -117,30 +154,24 @@ export function PortfolioLandingPage() {
     document.documentElement.lang = fr ? "fr" : "en";
   }, [fr]);
 
-  // Tab title: the project or page name, in the displayed language.
+  // Tab title, canonical address and language versions: the HTML holds those
+  // of the page first opened, a client-side navigation brings the others.
   useEffect(() => {
-    const project = route.view === "project" ? featuredBySlug(route.slug) : undefined;
-    const subPage = route.view === "project" ? subPageOf(project, route.sub) : undefined;
-    const name = subPage
-      ? fr
-        ? subPage.title.fr
-        : subPage.title.en
-      : project
-      ? projectTitle(project, fr)
-      : route.view === "experience"
-        ? (experienceBySlug(route.slug)?.title[fr ? "fr" : "en"] ?? null)
-        : route.view !== "home" && route.view !== "project"
-          ? fr
-            ? PAGE_TITLE[route.view].fr
-            : PAGE_TITLE[route.view].en
-          : null;
-    document.title = name ? `${name} · Loïc Bouxirot` : SITE_TITLE;
+    document.title = pageTitle(route, fr);
+    const point = (selector: string, lang?: Lang) => {
+      const link = document.head.querySelector<HTMLLinkElement>(selector);
+      if (link) link.href = `${SITE_URL}${pathOf(route, lang)}`;
+    };
+    point('link[rel="canonical"]');
+    point('link[hreflang="fr"]', "fr");
+    point('link[hreflang="en"]', "en");
+    point('link[hreflang="x-default"]', "fr");
   }, [route, fr]);
 
-  // An unknown address is answered by this same document: tell search
-  // engines not to index it.
+  // The server answers an unknown address with a 404 whose HTML already says
+  // "noindex"; this covers one reached by a client-side navigation.
   useEffect(() => {
-    if (route.view !== "notfound") return;
+    if (route.view !== "notfound" || document.head.querySelector('meta[name="robots"]')) return;
     const meta = document.createElement("meta");
     meta.name = "robots";
     meta.content = "noindex";
@@ -175,6 +206,13 @@ export function PortfolioLandingPage() {
     setRoute(next);
   };
   const goHome = () => go(HOME);
+  const other: Lang = fr ? "en" : "fr";
+  /** Same page, other language: the view and the scroll position stay. */
+  const switchLanguage = () => {
+    window.history.pushState({}, "", pathOf(route, other));
+    i18n.changeLanguage(other);
+    if (route.view === "notfound") setRoute(HOME);
+  };
   const openProject = (slug: string) => go({ view: "project", slug });
   const openExperience = (slug: string) => go({ view: "experience", slug });
 
@@ -185,14 +223,14 @@ export function PortfolioLandingPage() {
     const here = document.getElementById(id);
     if (route.view === "home") {
       here?.scrollIntoView({ behavior: "smooth" });
-      window.history.replaceState({}, "", `/#${id}`);
+      window.history.replaceState({}, "", `${homePath()}#${id}`);
     } else if (here) {
       // The section also exists on this page (its own subject, or the
       // contact panel that closes every detail page): scroll and stay here.
       here.scrollIntoView({ behavior: "smooth" });
     } else {
       pendingAnchor.current = id;
-      window.history.pushState({}, "", `/#${id}`);
+      window.history.pushState({}, "", `${homePath()}#${id}`);
       setRoute(HOME);
     }
   };
@@ -213,7 +251,7 @@ export function PortfolioLandingPage() {
   // in index.css). Set on <html>, before paint, so the page background and
   // the header follow as well.
   const theme = current?.theme;
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     const root = document.documentElement;
     if (theme) root.dataset.projectTheme = theme;
     else delete root.dataset.projectTheme;
@@ -232,7 +270,7 @@ export function PortfolioLandingPage() {
     { id: "contact", label: t("portfolio.nav.contact") },
   ];
   const back = (
-    <BackLink href="/" onNavigate={goHome}>
+    <BackLink href={homePath()} onNavigate={goHome}>
       {t("project.back")}
     </BackLink>
   );
@@ -253,7 +291,7 @@ export function PortfolioLandingPage() {
       <header className="sticky top-0 z-30 border-b border-border bg-header/90 shadow-e2 backdrop-blur-md [&_button:hover]:bg-border/60">
         <div className={`${WRAP} h-14 flex items-center gap-2 sm:gap-4`}>
           <a
-            href="/"
+            href={homePath()}
             onClick={(e) => {
               if (!isPlainLeftClick(e)) return;
               e.preventDefault();
@@ -268,7 +306,7 @@ export function PortfolioLandingPage() {
               {sections.map((s) => (
                 <li key={s.id}>
                   <a
-                    href={`/#${s.id}`}
+                    href={`${homePath()}#${s.id}`}
                     onClick={toSection(s.id)}
                     className="px-2.5 py-1.5 rounded whitespace-nowrap text-sm text-muted-strong hover:text-text hover:bg-border/60 transition-colors"
                   >
@@ -279,7 +317,7 @@ export function PortfolioLandingPage() {
             </ul>
           </nav>
           <div className="flex-1" />
-          <LanguageToggle />
+          <PortfolioLanguageLink current={fr ? "fr" : "en"} href={pathOf(route, other)} onNavigate={switchLanguage} />
           <ThemeToggle />
           <a
             href="https://github.com/loic-123"
@@ -331,7 +369,7 @@ export function PortfolioLandingPage() {
             {sections.map((s) => (
               <li key={s.id}>
                 <a
-                  href={`/#${s.id}`}
+                  href={`${homePath()}#${s.id}`}
                   onClick={(e) => {
                     toSection(s.id)(e);
                     setMenuOpen(false);
@@ -469,7 +507,7 @@ export function PortfolioLandingPage() {
                 en: "The address may have changed. The projects, the background and the contact details are on the home page.",
               })}
             </p>
-            <MoreLink href="/" onNavigate={goHome}>
+            <MoreLink href={homePath()} onNavigate={goHome}>
               {pick({ fr: "Retour à l'accueil", en: "Back to the home page" })}
             </MoreLink>
           </div>
@@ -485,7 +523,8 @@ export function PortfolioLandingPage() {
       </main>
 
       <footer className="border-t border-border/60 py-8 px-4 text-center text-xs text-muted space-y-1">
-        <div>
+        {/* The year of the build, in the HTML, can be the past one. */}
+        <div suppressHydrationWarning>
           © {year} Loïc Bouxirot · {t("portfolio.footer.tagline")}
         </div>
         <div>{t("portfolio.footer.selfhosted")}</div>

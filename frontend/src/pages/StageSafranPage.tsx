@@ -23,7 +23,7 @@ import {
   type Tile,
 } from "../components/portfolio/ProjectBlocks";
 import { DeltaBars, StackCard, type DeltaRow, type StackGroup } from "../components/portfolio/StageBlocks";
-import { PAGE_PATH } from "../components/portfolio/routes";
+import { pagePath } from "../components/portfolio/routes";
 
 interface Props {
   onBack: () => void;
@@ -191,7 +191,7 @@ export function StageSafranPage({ onBack }: Props) {
   return (
     <ProjectPage
       onBack={onBack}
-      backHref={PAGE_PATH.journey}
+      backHref={pagePath("journey")}
       backLabel={fr ? "Retour au parcours" : "Back to background"}
       technicalHeading={t("project.under_the_hood")}
       accessNote={fr ? "D'après la version publique du rapport, classée C1" : "From the public version of the report, classified C1"}

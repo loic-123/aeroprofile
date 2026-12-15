@@ -125,7 +125,9 @@ if not _ap_logger.handlers:
     _ap_logger.info("Logging initialised (console + %s)", _session_file)
 
 from aeroprofile.api.canonical_host import redirect_target
-from aeroprofile.api.spa import resolve_frontend_file
+from aeroprofile.api.portfolio_routes import portfolio_redirect
+from aeroprofile.api.spa import is_portfolio, resolve_frontend_file, resolve_portfolio_page
+from aeroprofile.api.text_gzip import TextGZipMiddleware
 from aeroprofile.api.routes import router
 from aeroprofile.api.intervals_routes import router as intervals_router
 
@@ -165,12 +167,27 @@ if _FRONTEND_DIST.is_dir():
     if assets.is_dir():
         app.mount("/assets", StaticFiles(directory=assets), name="assets")
 
-    @app.get("/")
-    async def _index():
-        return FileResponse(_FRONTEND_DIST / "index.html")
+    if is_portfolio(_FRONTEND_DIST):
+        app.add_middleware(TextGZipMiddleware)
 
-    @app.get("/{full_path:path}")
-    async def _spa_fallback(full_path: str):
-        # A real file is sent as is, a project page gets its own document
-        # (its link preview), anything else is the SPA's index.html.
-        return FileResponse(resolve_frontend_file(_FRONTEND_DIST, full_path))
+        # Some link checkers and crawlers ask with HEAD first.
+        @app.api_route("/{full_path:path}", methods=["GET", "HEAD"])
+        async def _portfolio(full_path: str, request: Request):
+            target = portfolio_redirect(request.url.path, request.url.query)
+            if target is not None:
+                return RedirectResponse(target, status_code=301)
+            file, status = resolve_portfolio_page(_FRONTEND_DIST, full_path)
+            # The CV stays one click away on the site, out of search results.
+            headers = {"X-Robots-Tag": "noindex"} if file.suffix == ".pdf" else None
+            return FileResponse(file, status_code=status, headers=headers)
+
+    else:
+
+        @app.get("/")
+        async def _index():
+            return FileResponse(_FRONTEND_DIST / "index.html")
+
+        @app.get("/{full_path:path}")
+        async def _spa_fallback(full_path: str):
+            # A real file is sent as is, anything else is the SPA's index.html.
+            return FileResponse(resolve_frontend_file(_FRONTEND_DIST, full_path))

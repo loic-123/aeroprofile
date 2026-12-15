@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { FadeIn } from "../ui/FadeIn";
 import { isPlainLeftClick, useLang } from "./lang";
 import { WRAP } from "./layout";
+import { homePath } from "./routes";
 import { PointCards, StatBand, type PointCard, type ProjectStat } from "./ProjectBlocks";
 
 export interface ProjectSection {
@@ -104,7 +105,7 @@ export function ProjectPage({
   technicalLead,
   hood,
   backLabel,
-  backHref = "/",
+  backHref = homePath(),
   onBack,
   visual,
   aside,

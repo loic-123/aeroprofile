@@ -1,9 +1,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
-import { defineConfig } from "vite";
+import { dirname, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { build, defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import projectShare from "./src/components/portfolio/projectShare.json";
-import experienceShare from "./src/components/portfolio/experienceShare.json";
+import type { RenderedPage } from "./src/entry-server";
 
 // When building the landing (VITE_LANDING_MODE=1), rewrite the head metadata so
 // the shared index.html advertises the PORTFOLIO (title, description, OG/Twitter
@@ -37,54 +37,72 @@ const PORTFOLIO_ICON_VERSION = 2;
 const COLOR_SCHEME_BOOT =
   `try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s}catch(e){}`;
 
-// Pages under a project's page (see `subpages` in
-// src/components/portfolio/projects.tsx): French segment first, then its
-// English alias.
-const SUB_PAGES: { project: keyof typeof projectShare; segments: string[]; title: string; line: string; description: string }[] = [
-  {
-    project: "mcp",
-    segments: ["memoire", "memory"],
-    title: "Mémoire unifiée",
-    line: "La même mémoire pour claude.ai, l'application mobile et Claude Code.",
-    description:
-      "Une mémoire durable, auto-hébergée, que claude.ai, l'application mobile et Claude Code lisent et alimentent : brief en début de conversation, notes de travail, oubli restaurable, garde-fous sur ce qui s'y écrit.",
-  },
-];
-
-interface ShareMeta {
-  title: string;
-  description: string;
-  url: string;
-  image: string;
-  imageAlt: string;
-}
-
 const attr = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 
-/** Rewrites what a link preview reads: title, description, address and image. */
-function withShareMeta(html: string, meta: ShareMeta): string {
-  const title = attr(meta.title);
-  const description = attr(meta.description);
-  const alt = attr(meta.imageAlt);
-  return html
-    .replace(/<title>[^<]*<\/title>/, () => `<title>${title}</title>`)
-    .replace(/<meta name="description"[^>]*\/>/, () => `<meta name="description" content="${description}" />`)
-    .replace(/<meta property="og:title"[^>]*\/>/, () => `<meta property="og:title" content="${title}" />`)
-    .replace(
-      /<meta property="og:description"[^>]*\/>/,
-      () => `<meta property="og:description" content="${description}" />`,
-    )
-    .replace(/<meta property="og:url"[^>]*\/>/, () => `<meta property="og:url" content="${meta.url}" />`)
-    .replace(/<link rel="canonical"[^>]*\/>/, () => `<link rel="canonical" href="${meta.url}" />`)
-    .replace(/<meta property="og:image"[^>]*\/>/, () => `<meta property="og:image" content="${meta.image}" />`)
-    .replace(/<meta property="og:image:alt"[^>]*\/>/, () => `<meta property="og:image:alt" content="${alt}" />`)
-    .replace(/<meta name="twitter:title"[^>]*\/>/, () => `<meta name="twitter:title" content="${title}" />`)
-    .replace(
-      /<meta name="twitter:description"[^>]*\/>/,
-      () => `<meta name="twitter:description" content="${description}" />`,
-    )
-    .replace(/<meta name="twitter:image"[^>]*\/>/, () => `<meta name="twitter:image" content="${meta.image}" />`)
-    .replace(/<meta name="twitter:image:alt"[^>]*\/>/, () => `<meta name="twitter:image:alt" content="${alt}" />`);
+/** The document of one page: the built index.html with the page's own head
+ *  (title, description, addresses, share card, JSON-LD) and its content. */
+function pageDocument(index: string, page: RenderedPage): string {
+  const title = attr(page.title);
+  const description = attr(page.description);
+  const alt = attr(page.imageAlt);
+  const image = `${PORTFOLIO_URL}${page.image}`;
+  const [locale, otherLocale] = page.lang === "fr" ? ["fr_FR", "en_US"] : ["en_US", "fr_FR"];
+  const addresses = page.alternates
+    ? [
+        `<link rel="canonical" href="${page.url}" />`,
+        `<link rel="alternate" hreflang="fr" href="${page.alternates.fr}" />`,
+        `<link rel="alternate" hreflang="en" href="${page.alternates.en}" />`,
+        `<link rel="alternate" hreflang="x-default" href="${page.alternates.fr}" />`,
+      ].join("\n    ")
+    : `<meta name="robots" content="noindex" />`;
+  // "<" is escaped so that no text can close the script element.
+  const jsonLd = page.jsonLd
+    ? `    <script type="application/ld+json">${JSON.stringify(page.jsonLd).replace(/</g, "\\u003c")}</script>\n`
+    : "";
+  const theme = page.theme ? ` data-project-theme="${page.theme}"` : "";
+
+  const replacements: [RegExp, string][] = [
+    [/<html lang="fr"/, `<html lang="${page.lang}"${theme}`],
+    [/<title>[^<]*<\/title>/, `<title>${title}</title>`],
+    [/<meta name="description"[^>]*\/>/, `<meta name="description" content="${description}" />`],
+    [/<meta property="og:title"[^>]*\/>/, `<meta property="og:title" content="${title}" />`],
+    [/<meta property="og:description"[^>]*\/>/, `<meta property="og:description" content="${description}" />`],
+    [/<meta property="og:url"[^>]*\/>/, `<meta property="og:url" content="${page.url}" />`],
+    [/<meta property="og:locale"[^>]*\/>/, `<meta property="og:locale" content="${locale}" />`],
+    [/<meta property="og:locale:alternate"[^>]*\/>/, `<meta property="og:locale:alternate" content="${otherLocale}" />`],
+    [/<link rel="canonical"[^>]*\/>/, addresses],
+    [/<meta property="og:image"[^>]*\/>/, `<meta property="og:image" content="${image}" />`],
+    [/<meta property="og:image:alt"[^>]*\/>/, `<meta property="og:image:alt" content="${alt}" />`],
+    [/<meta name="twitter:title"[^>]*\/>/, `<meta name="twitter:title" content="${title}" />`],
+    [/<meta name="twitter:description"[^>]*\/>/, `<meta name="twitter:description" content="${description}" />`],
+    [/<meta name="twitter:image"[^>]*\/>/, `<meta name="twitter:image" content="${image}" />`],
+    [/<meta name="twitter:image:alt"[^>]*\/>/, `<meta name="twitter:image:alt" content="${alt}" />`],
+    [/ *<\/head>/, `${jsonLd}  </head>`],
+    [/<div id="root"><\/div>/, `<div id="root">${page.html}</div>`],
+  ];
+  return replacements.reduce((html, [pattern, value]) => {
+    if (!pattern.test(html)) throw new Error(`index.html no longer matches ${pattern}`);
+    return html.replace(pattern, () => value);
+  }, index);
+}
+
+/** Every indexable page with its language versions. No <lastmod>: the build
+ *  does not know when a page's text last changed, and a wrong date is worse
+ *  than none. */
+function sitemap(pages: RenderedPage[]): string {
+  const urls = pages.flatMap(({ url, alternates }) => {
+    if (!alternates) return [];
+    const links = [["fr", alternates.fr], ["en", alternates.en], ["x-default", alternates.fr]].map(
+      ([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`,
+    );
+    return [`  <url>\n    <loc>${url}</loc>\n${links.join("\n")}\n  </url>`];
+  });
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...urls,
+    "</urlset>\n",
+  ].join("\n");
 }
 
 function landingMetaPlugin() {
@@ -94,62 +112,39 @@ function landingMetaPlugin() {
     configResolved(config: { root: string; build: { outDir: string } }) {
       outDir = resolve(config.root, config.build.outDir);
     },
-    // A shared link is read by a crawler that does not run the page's code, so
-    // every project needs its own document: the same page as index.html, with
-    // the project's title, description, address and share card. Written to
-    // projets/<slug>/index.html (and the English alias), which the server
-    // serves for /projets/<slug> (aeroprofile/api/spa.py). Texts and cards
-    // come from src/components/portfolio/projectShare.json.
-    closeBundle() {
+    // Search engines, AI assistants and link previews mostly read the HTML
+    // without running the page's code. So once the portfolio is built, its
+    // pages are rendered to HTML (src/entry-server.tsx, compiled here for
+    // Node) and written one document per address, which the server picks by
+    // path (aeroprofile/api/spa.py). 404.html tells it that this build knows
+    // all its addresses, and that any other one is an error.
+    async closeBundle() {
       if (!LANDING) return;
+      const serverDir = resolve("node_modules/.portfolio-ssr");
+      await build({
+        configFile: false,
+        logLevel: "warn",
+        plugins: [react()],
+        publicDir: false,
+        ssr: { noExternal: true },
+        build: {
+          ssr: "src/entry-server.tsx",
+          outDir: serverDir,
+          emptyOutDir: true,
+          rollupOptions: { output: { entryFileNames: "entry-server.mjs" } },
+        },
+      });
+      const entry = pathToFileURL(resolve(serverDir, "entry-server.mjs")).href;
+      const { renderPages } = (await import(entry)) as typeof import("./src/entry-server");
+      const pages = await renderPages();
       const index = readFileSync(resolve(outDir, "index.html"), "utf8");
-      for (const [slug, share] of Object.entries(projectShare)) {
-        const html = withShareMeta(index, {
-          title: `${share.title} · Loïc Bouxirot`,
-          description: share.description,
-          url: `${PORTFOLIO_URL}/projets/${slug}`,
-          image: `${PORTFOLIO_URL}${share.image}`,
-          imageAlt: `${share.title} : ${share.line}`,
-        });
-        for (const section of ["projets", "projects"]) {
-          const dir = resolve(outDir, section, slug);
-          mkdirSync(dir, { recursive: true });
-          writeFileSync(resolve(dir, "index.html"), html);
-        }
+      for (const page of pages) {
+        const file = resolve(outDir, page.file);
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, pageDocument(index, page));
       }
-      // Sub-pages: their own title and text, the share card of their project.
-      for (const sub of SUB_PAGES) {
-        const html = withShareMeta(index, {
-          title: `${sub.title} · Loïc Bouxirot`,
-          description: sub.description,
-          url: `${PORTFOLIO_URL}/projets/${sub.project}/${sub.segments[0]}`,
-          image: `${PORTFOLIO_URL}${projectShare[sub.project].image}`,
-          imageAlt: `${sub.title} : ${sub.line}`,
-        });
-        for (const section of ["projets", "projects"]) {
-          for (const segment of sub.segments) {
-            const dir = resolve(outDir, section, sub.project, segment);
-            mkdirSync(dir, { recursive: true });
-            writeFileSync(resolve(dir, "index.html"), html);
-          }
-        }
-      }
-      // Internship pages (/parcours/<slug>, English alias /journey/<slug>):
-      // their own title and text, the share card of the portfolio.
-      for (const [slug, share] of Object.entries(experienceShare)) {
-        const html = withShareMeta(index, {
-          title: `${share.title} · Loïc Bouxirot`,
-          description: share.description,
-          url: `${PORTFOLIO_URL}/parcours/${slug}`,
-          image: PORTFOLIO_IMAGE,
-          imageAlt: PORTFOLIO_IMAGE_ALT,
-        });
-        for (const section of ["parcours", "journey"]) {
-          const dir = resolve(outDir, section, slug);
-          mkdirSync(dir, { recursive: true });
-          writeFileSync(resolve(dir, "index.html"), html);
-        }
-      }
+      writeFileSync(resolve(outDir, "sitemap.xml"), sitemap(pages));
+      writeFileSync(resolve(outDir, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${PORTFOLIO_URL}/sitemap.xml\n`);
     },
     transformIndexHtml(html: string) {
       if (!LANDING) return html;

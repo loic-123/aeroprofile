@@ -1,7 +1,7 @@
 import { FadeIn } from "../ui/FadeIn";
 import { useLang } from "./lang";
 import { MoreLink, SECTION_Y, WRAP } from "./layout";
-import { PAGE_PATH } from "./routes";
+import { pagePath } from "./routes";
 
 const PHOTO = "block w-full rounded-2xl border border-border/60 object-cover";
 
@@ -54,7 +54,7 @@ export function AboutTeaser({ onMore }: { onMore: () => void }) {
                 ? "Triathlon, vélo et course à pied, judo, danse à deux (rock, salsa, bachata), et tout ce qui vole. Le sport nourrit aussi ce que je construis : AeroProfile est né d'une question de cycliste, comprendre pourquoi mon père et moi avons une dizaine de watts d'écart sur les mêmes routes bretonnes."
                 : "Triathlon, cycling and running, judo, partner dancing (rock, salsa, bachata), and anything that flies. Sport also feeds what I build: AeroProfile started as a cyclist's question, understanding why my dad and I are ten-odd watts apart on the same Breton roads."}
             </p>
-            <MoreLink href={PAGE_PATH.about} onNavigate={onMore}>
+            <MoreLink href={pagePath("about")} onNavigate={onMore}>
               {pick({ fr: "À propos de moi", en: "About me" })}
             </MoreLink>
           </div>

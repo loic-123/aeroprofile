@@ -4,7 +4,7 @@ import { ProjectCard } from "./ProjectCard";
 import { FEATURED, OTHER } from "./projects";
 import { useLang } from "./lang";
 import { MoreLink, PAGE_Y, SECTION_Y, SectionHeader, WRAP } from "./layout";
-import { PAGE_PATH } from "./routes";
+import { pagePath } from "./routes";
 
 /**
  * Product screenshots shown beside the lead card (AeroJeune Academy): two
@@ -114,7 +114,7 @@ export function ProjectsShowcase({ onOpen, onSeeAll }: Props) {
         </div>
         {onSeeAll && (
           <div className="mt-10 md:mt-12">
-            <MoreLink href={PAGE_PATH.projects} onNavigate={onSeeAll}>
+            <MoreLink href={pagePath("projects")} onNavigate={onSeeAll}>
               {pick({
                 fr: `Voir les ${FEATURED.length + OTHER.length} projets`,
                 en: `See all ${FEATURED.length + OTHER.length} projects`,

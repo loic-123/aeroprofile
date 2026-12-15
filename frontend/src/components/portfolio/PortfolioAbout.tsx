@@ -145,14 +145,10 @@ export function PortfolioAbout() {
               <h1
                 id="about-title"
                 tabIndex={-1}
-                className="font-display text-3xl md:text-5xl leading-[1.08] text-text tracking-tight mb-4 text-balance focus-visible:outline-none"
+                className="font-display text-3xl md:text-5xl leading-[1.08] text-text tracking-tight mb-9 text-balance focus-visible:outline-none"
               >
                 {fr ? "Un besoin bien compris finit souvent en produit." : "A need well understood tends to end up as a product."}
               </h1>
-              {/* His own words: kept in English on the French page too. */}
-              <blockquote lang="en" className="m-0 mb-9 border-l-2 border-primary pl-5 text-lg md:text-xl leading-snug text-text text-pretty">
-                <p>“We can always try. I'd rather show it live than on a slide.”</p>
-              </blockquote>
             </FadeIn>
             <FadeIn delay={100}>
               <p className="text-base md:text-[17px] leading-relaxed text-text text-pretty">

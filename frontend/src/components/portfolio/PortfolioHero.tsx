@@ -104,17 +104,10 @@ export function PortfolioHero() {
               </h1>
             </FadeIn>
             <FadeIn delay={160}>
-              {/* His own words, in English in both languages. The bar only
-                  shows where the text is left-aligned. */}
-              <blockquote
-                lang="en"
-                className="m-0 mt-6 text-lg md:text-xl leading-snug text-text text-balance lg:border-l-2 lg:border-primary lg:pl-5"
-              >
+              {/* His own words, in English in both languages. */}
+              <blockquote lang="en" className="m-0 mt-7 text-lg md:text-2xl leading-snug text-muted-strong text-balance">
                 <p>“We can always try. I'd rather show it live than on a slide.”</p>
               </blockquote>
-              <p className="mt-6 text-base md:text-lg text-muted-strong leading-relaxed max-w-2xl mx-auto lg:mx-0 text-pretty">
-                {t("portfolio.hero.tagline")}
-              </p>
             </FadeIn>
             <FadeIn delay={240}>
               <div className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-3">
@@ -132,15 +125,9 @@ export function PortfolioHero() {
                   {t("portfolio.hero.ctaJourney")}
                 </a>
               </div>
-              {/* Availability: a plain line with a status dot, no pill, so it
-                  reads as a note under the buttons and not as a third button. */}
-              <p className="mt-8 text-sm text-muted leading-relaxed text-pretty">
-                <span
-                  className="mr-2.5 inline-block h-2 w-2 rounded-full bg-accent align-middle ring-4 ring-accent/20 -translate-y-px"
-                  aria-hidden
-                />
-                {t("portfolio.hero.availability")}
-              </p>
+              {/* Availability: a plain line, so it reads as a note under the
+                  buttons and not as a third button. */}
+              <p className="mt-6 text-sm text-muted leading-relaxed text-pretty">{t("portfolio.hero.availability")}</p>
             </FadeIn>
           </div>
 

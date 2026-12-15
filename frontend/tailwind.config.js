@@ -95,6 +95,7 @@ export default {
         sans: ['"Inter"', "ui-sans-serif", "system-ui"],
         display: ['"Inter"', "ui-sans-serif", "system-ui"], // same stack, used with tracking-tight
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+        quote: ['"Newsreader Quote"', "Georgia", "serif"], // the hero quote only
       },
       boxShadow: {
         // Elevation scale. The values live in src/index.css next to the

@@ -104,13 +104,17 @@ export function PortfolioHero() {
               </h1>
             </FadeIn>
             <FadeIn delay={160}>
-              {/* His own words, in English in both languages. */}
-              <blockquote lang="en" className="m-0 mt-7 text-lg md:text-2xl leading-snug text-muted-strong text-balance">
-                <p>“If it's worth a slide, it's worth a demo.”</p>
+              {/* His own words, in English in both languages. The one serif
+                  of the page, with room around it, so that it stands out. */}
+              <blockquote
+                lang="en"
+                className="m-0 mt-9 md:mt-11 font-quote italic text-[1.75rem] md:text-[2.5rem] leading-[1.2] text-text text-balance"
+              >
+                <p>“If it’s worth a slide, it’s worth a demo.”</p>
               </blockquote>
             </FadeIn>
             <FadeIn delay={240}>
-              <div className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <div className="mt-10 md:mt-[3.25rem] flex flex-wrap items-center justify-center lg:justify-start gap-3">
                 <a
                   href="#projects"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-primary text-primary-fg text-[15px] font-medium transition-colors duration-base hover:bg-primary-hover"

@@ -161,6 +161,17 @@ body {
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Newsreader italic (SIL OFL), self-hosted: only for the quote in the
+   portfolio hero. Cut down to one weight, one optical size (40) and the
+   basic Latin characters, so the file stays small. */
+@font-face {
+  font-family: "Newsreader Quote";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url("/fonts/newsreader-quote-italic.woff2") format("woff2");
+}
+
 /* Get to the Root: deep red on white and blush, Jost everywhere. The dark
    palette keeps the red and moves the surfaces to a red-tinted black. */
 :root[data-project-theme="gttr"] {

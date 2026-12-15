@@ -106,7 +106,7 @@ export function PortfolioHero() {
             <FadeIn delay={160}>
               {/* His own words, in English in both languages. */}
               <blockquote lang="en" className="m-0 mt-7 text-lg md:text-2xl leading-snug text-muted-strong text-balance">
-                <p>“We can always try. I'd rather show it live than on a slide.”</p>
+                <p>“If it's worth a slide, it's worth a demo.”</p>
               </blockquote>
             </FadeIn>
             <FadeIn delay={240}>

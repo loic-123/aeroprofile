@@ -6,12 +6,16 @@ export { projectPath } from "./routes";
 import {
   AgentAccent,
   BackofficeAccent,
+  CycloneAccent,
   DashboardAccent,
+  DriftAccent,
   FlightAccent,
   HrvAccent,
   McpAccent,
+  MicrorobotAccent,
   RootAccent,
   RoutingAccent,
+  SailAccent,
   StrengthAccent,
   TaxAccent,
   WindAccent,
@@ -19,7 +23,9 @@ import {
 import { ProjectAcademyPage } from "../../pages/ProjectAcademyPage";
 import { ProjectAeroprofilePage } from "../../pages/ProjectAeroprofilePage";
 import { ProjectAgentPage } from "../../pages/ProjectAgentPage";
+import { ProjectAprilPage } from "../../pages/ProjectAprilPage";
 import { ProjectBackofficePage } from "../../pages/ProjectBackofficePage";
+import { ProjectCyclonesPage } from "../../pages/ProjectCyclonesPage";
 import { ProjectDashboardPage } from "../../pages/ProjectDashboardPage";
 import { ProjectDropwisePage } from "../../pages/ProjectDropwisePage";
 import { ProjectForceMaxPage } from "../../pages/ProjectForceMaxPage";
@@ -27,6 +33,8 @@ import { ProjectGetToTheRootPage } from "../../pages/ProjectGetToTheRootPage";
 import { ProjectHrvPage } from "../../pages/ProjectHrvPage";
 import { ProjectMcpMemoryPage } from "../../pages/ProjectMcpMemoryPage";
 import { ProjectMcpPage } from "../../pages/ProjectMcpPage";
+import { ProjectMicrorobotPage } from "../../pages/ProjectMicrorobotPage";
+import { ProjectMssdPage } from "../../pages/ProjectMssdPage";
 import { ProjectNummusPage } from "../../pages/ProjectNummusPage";
 
 /**
@@ -163,6 +171,42 @@ export const FEATURED: FeaturedProject[] = [
     Page: ProjectDropwisePage,
   },
   {
+    slug: "mssd",
+    title: "MSSD",
+    eyebrow: { fr: "Recherche · sûreté de l'IA", en: "Research · AI safety" },
+    pitch: {
+      fr: "Une alarme pour les agents d'IA déployés\u00a0: elle prévient quand le monde ne ressemble plus à celui de leur entraînement.",
+      en: "An alarm for deployed AI agents: it warns when the world no longer looks like the one they were trained in.",
+    },
+    highlight: {
+      fr: "23\u00a0100 essais simulés, 0 à 2\u00a0% de fausses alarmes, et une idée de départ réfutée.",
+      en: "23,100 simulated runs, 0 to 2% false alarms, and a founding idea proved wrong.",
+    },
+    context: { fr: "Imperial College London · févr. et mars 2026 · équipe de 3", en: "Imperial College London · Feb. and Mar. 2026 · team of 3" },
+    Accent: DriftAccent,
+    Page: ProjectMssdPage,
+  },
+  {
+    slug: "april-bain",
+    title: "48 heures chez APRIL",
+    titleEn: "48 hours at APRIL",
+    eyebrow: { fr: "Hackathon HEC IA × APRIL × Bain · 3e prix", en: "HEC IA × APRIL × Bain hackathon · 3rd prize" },
+    pitch: {
+      fr: "Un week-end au siège d'APRIL pour accélérer avec l'IA la tarification des bateaux de plaisance, de la rencontre de l'équipe à la démonstration devant le jury.",
+      en: "A weekend at APRIL's headquarters, using AI to speed up the pricing of pleasure boats, from meeting the team to the demo in front of the jury.",
+    },
+    highlight: {
+      fr: "3e prix, avec un prototype codé dans la nuit et défendu en parlant de rentabilité.",
+      en: "3rd prize, with a prototype coded overnight and defended in terms of profitability.",
+    },
+    context: { fr: "HEC Paris · nov. 2026 · équipe de 4", en: "HEC Paris · Nov. 2026 · team of 4" },
+    // Confidentiality agreement with APRIL: public facts only, on the card
+    // as on the page. No screenshot, figure, code or description of the tool.
+    privateNote: { fr: "Travaux confidentiels", en: "Confidential work" },
+    Accent: SailAccent,
+    Page: ProjectAprilPage,
+  },
+  {
     slug: "back-office",
     title: "Back-office AeroJeune",
     titleEn: "AeroJeune back office",
@@ -213,6 +257,23 @@ export const FEATURED: FeaturedProject[] = [
     ],
   },
   {
+    slug: "microrobot",
+    title: "Pose d'un microrobot",
+    titleEn: "Microrobot pose",
+    eyebrow: { fr: "Recherche · vision par ordinateur", en: "Research · computer vision" },
+    pitch: {
+      fr: "Retrouver l'inclinaison et la profondeur d'un robot de quelques micromètres à partir d'une seule image de microscope.",
+      en: "Recovering the tilt and depth of a robot a few micrometres wide from a single microscope image.",
+    },
+    highlight: {
+      fr: "99,75\u00a0% de réussite, 74\u00a0% une fois les données découpées dans l'ordre de la vidéo.",
+      en: "99.75% accuracy, 74% once the data is split in the order of the video.",
+    },
+    context: { fr: "Imperial College London · automne 2025 · solo", en: "Imperial College London · autumn 2025 · solo" },
+    Accent: MicrorobotAccent,
+    Page: ProjectMicrorobotPage,
+  },
+  {
     slug: "aeroprofile",
     title: "AeroProfile",
     eyebrow: { fr: "Aérodynamique · open source", en: "Aerodynamics · open source" },
@@ -230,6 +291,23 @@ export const FEATURED: FeaturedProject[] = [
     cover: "/portfolio/shot-aeroprofile.webp",
     Accent: WindAccent,
     Page: ProjectAeroprofilePage,
+  },
+  {
+    slug: "cyclones",
+    title: "Cyclones d'un océan à l'autre",
+    titleEn: "Cyclones across oceans",
+    eyebrow: { fr: "Recherche · climat", en: "Research · climate" },
+    pitch: {
+      fr: "Un modèle entraîné sur les cyclones du Pacifique Ouest peut-il servir dans le Pacifique Sud, où les données manquent\u00a0?",
+      en: "Can a model trained on Western Pacific cyclones be used in the South Pacific, where data is scarce?",
+    },
+    highlight: {
+      fr: "8 modèles comparés\u00a0: le transfert coûte 13 à 24 points sur la direction.",
+      en: "8 models compared: the transfer costs 13 to 24 points on direction.",
+    },
+    context: { fr: "Imperial College London · mars 2026 · équipe de 3", en: "Imperial College London · Mar. 2026 · team of 3" },
+    Accent: CycloneAccent,
+    Page: ProjectCyclonesPage,
   },
   {
     slug: "hrv",
@@ -320,11 +398,12 @@ export const projectTitle = (p: FeaturedProject, fr: boolean) => (fr ? p.title :
 
 // ───────────────────────────────────────────────────────────────────────────
 
-export type OtherCategory = "ai" | "automation" | "research";
+export type OtherCategory = "ai" | "automation" | "marketing" | "research";
 
 export const CATEGORY_LABEL: Record<OtherCategory, L> = {
   ai: { fr: "IA & produit", en: "AI & product" },
   automation: { fr: "Automatisation", en: "Automation" },
+  marketing: { fr: "Marketing", en: "Marketing" },
   research: { fr: "Recherche & ML", en: "Research & ML" },
 };
 
@@ -332,6 +411,8 @@ export const CATEGORY_LABEL: Record<OtherCategory, L> = {
  *  deliberately light so the list can be scanned in a few seconds. */
 export interface OtherProject {
   title: string;
+  /** English title, when the French one is not a product name. */
+  titleEn?: string;
   category: OtherCategory;
   context: L;
   summary: L;
@@ -404,21 +485,42 @@ export const OTHER: OtherProject[] = [
     },
   },
   {
-    title: "MSSD",
+    title: "Simuler un fluide par réseau de neurones",
+    titleEn: "Simulating a fluid with a neural network",
     category: "research",
     context: { fr: "Imperial College London · 2026", en: "Imperial College London · 2026" },
     summary: {
-      fr: "Un moniteur de sécurité qui détecte quand un agent de reinforcement learning sort de ses conditions d'entraînement.",
-      en: "A safety monitor that detects when a reinforcement-learning agent leaves its training conditions.",
+      fr: "Prédire l'écoulement autour d'un cylindre sans lancer le simulateur, avec trois approches\u00a0: U-Net sur grille, réseau sur maillage et opérateur de Fourier.",
+      en: "Predicting the flow around a cylinder without running the simulator, with three approaches: a U-Net on a grid, a network on a mesh and a Fourier operator.",
     },
   },
   {
-    title: "Pose et profondeur d'un microrobot",
+    title: "Un seuil d'alerte en livres sterling",
+    titleEn: "An alert threshold in pounds",
     category: "research",
     context: { fr: "Imperial College London · 2025", en: "Imperial College London · 2025" },
     summary: {
-      fr: "Estimer l'orientation et la profondeur d'un microrobot à partir d'images de microscope.",
-      en: "Estimating a microrobot's orientation and depth from microscope images.",
+      fr: "Choisir les capteurs d'un moniteur de pollution et son seuil d'alerte d'après le coût des erreurs, car une alerte manquée coûte cinq fois plus qu'une fausse alarme.",
+      en: "Choosing a pollution monitor's sensors and alert threshold from the cost of errors, since a missed alert costs five times more than a false alarm.",
+    },
+  },
+  {
+    title: "Un chatbot qui avoue ses limites",
+    titleEn: "A chatbot that admits its limits",
+    category: "marketing",
+    context: { fr: "HEC Paris · 2026 · équipe de 6", en: "HEC Paris · 2026 · team of 6" },
+    summary: {
+      fr: "Une expérience préenregistrée sur un service client fictif. Les 12 participants ont moins bien noté le bot honnête, là où les répondants simulés par IA l'ont mieux noté. L'échantillon est petit, mais l'écart invite à la prudence.",
+      en: "A pre-registered experiment on a fictional customer service. The 12 participants rated the honest bot lower, while AI-simulated respondents rated it higher. The sample is small, but the gap calls for caution.",
+    },
+  },
+  {
+    title: "VYTA3",
+    category: "marketing",
+    context: { fr: "HEC Paris × Danone · 2026 · projet étudiant", en: "HEC Paris × Danone · 2026 · student project" },
+    summary: {
+      fr: "Un concept de bouchées de yaourt lyophilisé, de l'idée au test auprès de 41 personnes. J'y ai travaillé le prix, les formats et les visuels, créés par IA.",
+      en: "A concept for freeze-dried yogurt bites, from the idea to a test with 41 people. I worked on the price, the pack sizes and the visuals, made with AI.",
     },
   },
 ];

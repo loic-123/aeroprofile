@@ -369,3 +369,87 @@ export function FlightAccent() {
     </svg>
   );
 }
+
+/** MSSD: evidence going down, then climbing over the alarm threshold. */
+export function DriftAccent() {
+  return (
+    <svg {...SVG_PROPS}>
+      <defs>
+        <linearGradient id="drift-grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor={IRIS} stopOpacity="0.25" />
+          <stop offset="60%" stopColor={IRIS} stopOpacity="0.9" />
+          <stop offset="100%" stopColor={LIME} stopOpacity="0.95" />
+        </linearGradient>
+      </defs>
+      <line x1={0} y1={34} x2={400} y2={34} stroke={LIME} strokeWidth="1.25" strokeDasharray="6 5" opacity={0.7} />
+      <line x1={232} y1={10} x2={232} y2={132} stroke={IRIS} strokeWidth="1" strokeDasharray="2 5" opacity={0.5} />
+      <path
+        d="M10 62 L40 68 L70 74 L100 84 L130 90 L160 99 L190 106 L220 114 L240 112 L262 96 L284 92 L306 70 L328 58 L350 34 L366 22"
+        stroke="url(#drift-grad)"
+        strokeWidth="2.25"
+        fill="none"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10 64 L70 82 L130 100 L190 117 L240 126 L284 112 L328 104 L366 86"
+        stroke={IRIS}
+        strokeWidth="1.25"
+        fill="none"
+        opacity={0.35}
+      />
+      <circle cx={366} cy={22} r={4.5} fill={LIME} />
+    </svg>
+  );
+}
+
+/** Microrobot: a tilted body with two spheres, inside its diffraction rings. */
+export function MicrorobotAccent() {
+  return (
+    <svg {...SVG_PROPS} preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="microrobot-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor={IRIS} stopOpacity="0.9" />
+          <stop offset="100%" stopColor={LIME} stopOpacity="0.8" />
+        </linearGradient>
+      </defs>
+      {[34, 48, 63, 79, 96, 114].map((r, i) => (
+        <circle key={r} cx={200} cy={70} r={r} stroke={IRIS} strokeWidth="1.25" fill="none" opacity={0.5 - i * 0.075} />
+      ))}
+      <g transform="rotate(-24 200 70)">
+        <ellipse cx={200} cy={70} rx={25} ry={10} stroke="url(#microrobot-grad)" strokeWidth="2" fill="rgb(var(--c-bg-elev))" />
+        <circle cx={189} cy={70} r={4.5} fill={LIME} opacity={0.9} />
+        <circle cx={211} cy={70} r={4.5} fill={LIME} opacity={0.9} />
+      </g>
+    </svg>
+  );
+}
+
+/** Cyclones: the same spiral on both sides of the equator, mirrored. */
+export function CycloneAccent() {
+  const spiral = "M0 0 C6 -8 20 -4 18 10 C15 28 -14 28 -24 10 C-36 -14 -10 -40 22 -32";
+  return (
+    <svg {...SVG_PROPS} preserveAspectRatio="xMidYMid slice">
+      <line x1={0} y1={70} x2={400} y2={70} stroke={IRIS} strokeWidth="1" strokeDasharray="3 6" opacity={0.6} />
+      <g transform="translate(128 40) scale(0.85)">
+        <path d={spiral} stroke={IRIS} strokeWidth="2.25" strokeLinecap="round" fill="none" opacity={0.95} />
+      </g>
+      <g transform="translate(272 100) scale(0.85 -0.85)">
+        <path d={spiral} stroke={LIME} strokeWidth="2.25" strokeLinecap="round" fill="none" opacity={0.85} />
+      </g>
+      <path d="M160 44 C196 52 214 66 240 88" stroke={IRIS} strokeWidth="1.25" strokeDasharray="1 6" strokeLinecap="round" fill="none" opacity={0.8} />
+    </svg>
+  );
+}
+
+/** 48 hours at APRIL: a sailing boat on two lines of water. */
+export function SailAccent() {
+  return (
+    <svg {...SVG_PROPS} preserveAspectRatio="xMidYMid slice">
+      <path d="M206 18 L206 92 L162 92 Z" stroke={IRIS} strokeWidth="1.75" strokeLinejoin="round" fill={IRIS} fillOpacity={0.14} />
+      <path d="M213 34 L213 92 L242 92 Z" stroke={LIME} strokeWidth="1.75" strokeLinejoin="round" fill={LIME} fillOpacity={0.12} />
+      <path d="M154 99 L250 99 L238 112 L170 112 Z" stroke={IRIS} strokeWidth="1.75" strokeLinejoin="round" fill="none" />
+      <path d="M0 119 Q25 112 50 119 T100 119 T150 119 T200 119 T250 119 T300 119 T350 119 T400 119" stroke={IRIS} strokeWidth="1.5" fill="none" opacity={0.6} />
+      <path d="M0 130 Q25 124 50 130 T100 130 T150 130 T200 130 T250 130 T300 130 T350 130 T400 130" stroke={LIME} strokeWidth="1.25" fill="none" opacity={0.4} />
+    </svg>
+  );
+}

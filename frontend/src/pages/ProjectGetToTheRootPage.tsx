@@ -1,20 +1,26 @@
 import {
+  BadgeCheck,
   CircleHelp,
   CodeXml,
   Cpu,
+  Eye,
   FileCheck2,
+  Flag,
+  HeartHandshake,
   Hourglass,
   Info,
   ListChecks,
   Megaphone,
   Presentation,
+  Search,
   ShoppingBag,
+  Stethoscope,
   TriangleAlert,
   Users,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
-import { FigureNote, TileGrid, type Tile } from "../components/portfolio/ProjectBlocks";
+import { FigureNote, Sheet, StepLine, TileGrid, type StepItem, type Tile } from "../components/portfolio/ProjectBlocks";
 import {
   GttrDemoVideo,
   GttrHero,
@@ -29,6 +35,72 @@ import {
 
 interface Props {
   onBack: () => void;
+}
+
+/** The path of the person the product is for, before it exists. */
+function insightSteps(fr: boolean): StepItem[] {
+  return fr
+    ? [
+        { icon: Eye, title: "Je remarque une chute", text: "Plus de cheveux que d'habitude, et une inquiétude qui monte." },
+        { icon: Search, title: "Je cherche sur les réseaux", text: "Les réponses sont rapides, nombreuses et contradictoires." },
+        { icon: Stethoscope, title: "Je me diagnostique seul", text: "Sans savoir quelles informations croire." },
+        {
+          icon: ShoppingBag,
+          title: "J'achète au hasard",
+          text: "Un produit qui peut ne rien faire. Get to the Root intervient avant cette étape.",
+          tone: "accent",
+        },
+      ]
+    : [
+        { icon: Eye, title: "I notice hair loss", text: "More hair than usual, and a growing worry." },
+        { icon: Search, title: "I search social media", text: "Answers are quick, plentiful and contradictory." },
+        { icon: Stethoscope, title: "I diagnose myself", text: "Without knowing which information to trust." },
+        {
+          icon: ShoppingBag,
+          title: "I buy at random",
+          text: "A product that may do nothing. Get to the Root steps in before this point.",
+          tone: "accent",
+        },
+      ];
+}
+
+/** What the brand gains by telling the truth. */
+function brandTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: HeartHandshake,
+          title: "La confiance",
+          text: "L'outil dit quand quelque chose ne marche pas, et ne pousse pas de produit.",
+        },
+        {
+          icon: BadgeCheck,
+          title: "L'autorité",
+          text: "La marque devient la voix scientifique là où circulent les fausses informations.",
+        },
+        {
+          icon: Flag,
+          title: "Une place à prendre",
+          text: "Les outils IA de beauté recommandent ou diagnostiquent. Celui-ci explique.",
+        },
+      ]
+    : [
+        {
+          icon: HeartHandshake,
+          title: "Trust",
+          text: "The tool says when something does not work, and does not push a product.",
+        },
+        {
+          icon: BadgeCheck,
+          title: "Authority",
+          text: "The brand becomes the scientific voice where false information spreads.",
+        },
+        {
+          icon: Flag,
+          title: "An open position",
+          text: "Beauty AI tools recommend or diagnose. This one explains.",
+        },
+      ];
 }
 
 /** What the problem is made of, one tile per idea. */
@@ -194,6 +266,18 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
                 figure: <GttrStations fr />,
               },
               {
+                title: "Le pari marketing\u00a0: gagner la confiance avant la vente",
+                lead: "L'inquiétude naît sur les réseaux sociaux, et c'est là que la marque répond. Elle y gagne en crédibilité, pas en ventes immédiates.",
+                figure: (
+                  <div className="space-y-4">
+                    <Sheet>
+                      <StepLine steps={insightSteps(true)} />
+                    </Sheet>
+                    <TileGrid tiles={brandTiles(true)} />
+                  </div>
+                ),
+              },
+              {
                 title: "Un travail d'équipe, et ma part",
                 lead: "Get to the Root est le projet du groupe 10, neuf étudiants, préparé pour le pitch final du 11 décembre 2026.",
                 figure: <TileGrid tiles={teamTiles(true)} />,
@@ -219,6 +303,18 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
                 title: "Behind the comment, a platform",
                 lead: "The comment leads to the Lab and its three stations, in English and French, on desktop and on a phone.",
                 figure: <GttrStations fr={false} />,
+              },
+              {
+                title: "The marketing bet: earn trust before the sale",
+                lead: "The worry starts on social media, so that is where the brand answers. What it gains there is credibility, not immediate sales.",
+                figure: (
+                  <div className="space-y-4">
+                    <Sheet>
+                      <StepLine steps={insightSteps(false)} />
+                    </Sheet>
+                    <TileGrid tiles={brandTiles(false)} />
+                  </div>
+                ),
               },
               {
                 title: "A team project, and my part",

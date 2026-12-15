@@ -31,8 +31,8 @@ const DESCRIPTION: Record<"home" | "projects" | "journey" | "about" | "notfound"
     en: "AI engineer, Forward Deployed Engineer profile (HEC Paris, Imperial College London). Portfolio of my projects: AeroJeune Academy (e-learning), DropWise (1st at the HEC Paris AI-ckathon), Get to the Root (HEC Paris × L'Oréal bootcamp), a personal agent and self-hosted MCP connectors for Claude, AeroProfile, HRV Analysis, Force Max, NUMMUS. Solutions taken end to end, from client need to production.",
   },
   projects: {
-    fr: "Les projets de Loïc Bouxirot, ingénieur IA : agent IA personnel, connecteurs MCP, e-learning, automatisation, aérodynamique du cyclisme. Pour chacun, le besoin, la solution et les résultats.",
-    en: "The projects of Loïc Bouxirot, AI engineer: a personal AI agent, MCP connectors, e-learning, automation, cycling aerodynamics. For each one, the need, the solution and the results.",
+    fr: "Les projets de Loïc Bouxirot, ingénieur IA : agent IA personnel, connecteurs MCP, recherche en IA (sûreté, vision, climat), e-learning, automatisation, aérodynamique du cyclisme. Pour chacun, le besoin, la solution et les résultats.",
+    en: "The projects of Loïc Bouxirot, AI engineer: a personal AI agent, MCP connectors, AI research (safety, vision, climate), e-learning, automation, cycling aerodynamics. For each one, the need, the solution and the results.",
   },
   journey: {
     fr: "Le parcours de Loïc Bouxirot : HEC Paris, Imperial College London, IMT Nord Europe ; stages en IA chez Safran Aircraft Engines, Decathlon Digital et Ochy ; cofondateur d'AeroJeune.",

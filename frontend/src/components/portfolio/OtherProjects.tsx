@@ -22,8 +22,8 @@ export function OtherProjects() {
           id="more-title"
           eyebrow={pick({ fr: "Autres projets", en: "More projects" })}
           title={pick({
-            fr: "Et aussi : prototypes, recherche, outils internes.",
-            en: "Also: prototypes, research, internal tools.",
+            fr: "Et aussi : prototypes, recherche, marketing, outils internes.",
+            en: "Also: prototypes, research, marketing, internal tools.",
           })}
         />
       </FadeIn>
@@ -37,7 +37,7 @@ export function OtherProjects() {
                   <span aria-hidden> · </span>
                   {pick(p.context)}
                 </p>
-                <h3 className="font-display text-xl text-text tracking-tight">{p.title}</h3>
+                <h3 className="font-display text-xl text-text tracking-tight">{pick({ fr: p.title, en: p.titleEn ?? p.title })}</h3>
                 <p className="mt-2 text-[15px] text-muted-strong leading-relaxed text-pretty">{pick(p.summary)}</p>
                 {p.links && (
                   <p className="mt-3 flex flex-wrap items-center gap-5">

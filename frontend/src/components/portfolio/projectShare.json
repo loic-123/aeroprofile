@@ -105,5 +105,57 @@
       "Tour par tour"
     ],
     "image": "/og/dashboard-1.jpg"
+  },
+  "mssd": {
+    "title": "MSSD",
+    "eyebrow": "Recherche · sûreté de l'IA",
+    "line": "Prévenir quand un agent d'IA a quitté les conditions de son entraînement.",
+    "description": "MSSD, une alarme pour les agents d'IA déployés : elle surveille ce que l'agent observe et prévient quand le monde ne ressemble plus à celui de son entraînement. 23 100 essais simulés, 0 à 2 % de fausses alarmes. Projet d'équipe à Imperial College London.",
+    "accent": "#9489e5",
+    "points": [
+      "Trois sondes, une seule alarme",
+      "23 100 essais simulés",
+      "0 à 2 % de fausses alarmes"
+    ],
+    "image": "/og/mssd-1.jpg"
+  },
+  "april-bain": {
+    "title": "48 heures chez APRIL",
+    "eyebrow": "Hackathon HEC IA × APRIL × Bain · 3e prix",
+    "line": "Accélérer avec l'IA la tarification des bateaux de plaisance.",
+    "description": "Hackathon HEC IA × APRIL × Bain & Company : un week-end au siège d'APRIL, à Lyon, pour accélérer avec l'IA la tarification des bateaux de plaisance. 3e prix, avec un prototype codé dans la nuit et montré en direct au jury.",
+    "accent": "#60a5fa",
+    "points": [
+      "3e prix du défi APRIL Marine",
+      "48 heures, une équipe de 4",
+      "Un prototype montré en direct"
+    ],
+    "image": "/og/april-bain-1.jpg"
+  },
+  "microrobot": {
+    "title": "Pose d'un microrobot",
+    "eyebrow": "Recherche · vision par ordinateur",
+    "line": "99,75 % de réussite, et pourquoi ce chiffre est trop beau.",
+    "description": "Retrouver l'inclinaison et la profondeur d'un microrobot à partir d'une seule image de microscope. 99,75 % de réussite avec un découpage aléatoire, 74 % dans l'ordre de la vidéo : une leçon sur la fuite de données. Projet individuel à Imperial College London.",
+    "accent": "#4ade80",
+    "points": [
+      "40 orientations à distinguer",
+      "99,75 % en découpage aléatoire",
+      "74 % en découpage chronologique"
+    ],
+    "image": "/og/microrobot-1.jpg"
+  },
+  "cyclones": {
+    "title": "Cyclones d'un océan à l'autre",
+    "eyebrow": "Recherche · climat",
+    "line": "Apprendre dans le Pacifique Ouest, prévoir dans le Pacifique Sud.",
+    "description": "Un modèle entraîné sur les cyclones du Pacifique Ouest peut-il prévoir ceux du Pacifique Sud, où les données manquent ? 8 modèles comparés, 13 à 24 points perdus en changeant d'hémisphère. Projet d'équipe à Imperial College London.",
+    "accent": "#22d3ee",
+    "points": [
+      "6 bassins océaniques comparés",
+      "8 modèles, deux hémisphères",
+      "13 à 24 points perdus au transfert"
+    ],
+    "image": "/og/cyclones-1.jpg"
   }
 }

@@ -27,6 +27,10 @@ const PORTFOLIO_IMAGE = `${PORTFOLIO_URL}/og-portfolio-card.jpg`;
 const PORTFOLIO_IMAGE_ALT =
   "Loïc Bouxirot, ingénieur IA, profil Forward Deployed Engineer : du besoin client à l'IA en production";
 
+// Proves to Google Search Console that the site is his. Public by nature; to
+// keep as long as the property is used, Google checks it again now and then.
+const GOOGLE_SITE_VERIFICATION = "bUgHv6d4A8pCUR1CHwOPORKYiIZZenee7AelDmdeVY8";
+
 // Browsers keep a tab icon for a long time: the icon links carry this number,
 // to raise when the portfolio's icon files change.
 const PORTFOLIO_ICON_VERSION = 2;
@@ -215,6 +219,10 @@ function landingMetaPlugin() {
           .replace(
             /<meta name="twitter:image:alt"[^>]*\/>/,
             `<meta name="twitter:image:alt" content="${PORTFOLIO_IMAGE_ALT}" />`,
+          )
+          .replace(
+            /<meta name="author"[^>]*\/>/,
+            (author) => `${author}\n    <meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION}" />`,
           )
           // The portfolio has no map: drop the render-blocking MapLibre
           // stylesheet that only the CdA app needs.

@@ -292,7 +292,16 @@ export function EvidenceCharts({ fr }: { fr: boolean }) {
 // ── One measure per row ────────────────────────────────────────────────────
 
 /** A share out of 100 per row, with the zeros said as loudly as the rest. */
-export function ShareBars({ rows, format }: { rows: { label: string; note?: string; value: number }[]; format: (n: number) => string }) {
+export function ShareBars({
+  rows,
+  format,
+  max = 100,
+}: {
+  rows: { label: string; note?: string; value: number }[];
+  format: (n: number) => string;
+  /** The value that fills the bar. */
+  max?: number;
+}) {
   return (
     <ul className={`${FRAME} divide-y divide-border/60 px-6 py-2 md:px-8`}>
       {rows.map((r) => (
@@ -302,7 +311,7 @@ export function ShareBars({ rows, format }: { rows: { label: string; note?: stri
             {r.note && <span className="block text-[13px] font-normal text-muted">{r.note}</span>}
           </p>
           <div aria-hidden className="h-2.5 rounded-full bg-bg-elev">
-            <div className="h-full rounded-full bg-primary" style={{ width: `${r.value}%` }} />
+            <div className="h-full rounded-full bg-primary" style={{ width: `${(100 * r.value) / max}%` }} />
           </div>
           <p className="text-right font-mono text-sm tabular-nums text-text">{format(r.value)}</p>
         </li>

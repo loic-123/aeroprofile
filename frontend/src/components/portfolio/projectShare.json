@@ -133,5 +133,14 @@
     "accent": "#22d3ee",
     "cover": "/portfolio/shot-cyclones.webp",
     "image": "/og/cyclones-2.jpg"
+  },
+  "fluide": {
+    "title": "Simuler un fluide par réseau de neurones",
+    "eyebrow": "Recherche · simulation physique",
+    "line": "Prédire la suite d'un écoulement sans lancer le simulateur.",
+    "description": "Trois réseaux de neurones apprennent à prédire la suite d'un écoulement autour d'un cylindre : sur une grille, sur un maillage et avec des ondes (FNO). 20 essais pour passer de 0,90 à 0,31 % d'erreur relative, et les limites de ce score. Travail individuel à Imperial College London.",
+    "accent": "#22d3ee",
+    "cover": "/portfolio/shot-fluide.webp",
+    "image": "/og/fluide-1.jpg"
   }
 }

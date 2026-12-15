@@ -28,6 +28,7 @@ import { ProjectBackofficePage } from "../../pages/ProjectBackofficePage";
 import { ProjectCyclonesPage } from "../../pages/ProjectCyclonesPage";
 import { ProjectDashboardPage } from "../../pages/ProjectDashboardPage";
 import { ProjectDropwisePage } from "../../pages/ProjectDropwisePage";
+import { ProjectFluidPage } from "../../pages/ProjectFluidPage";
 import { ProjectForceMaxPage } from "../../pages/ProjectForceMaxPage";
 import { ProjectGetToTheRootPage } from "../../pages/ProjectGetToTheRootPage";
 import { ProjectHrvPage } from "../../pages/ProjectHrvPage";
@@ -318,6 +319,25 @@ export const FEATURED: FeaturedProject[] = [
     Page: ProjectCyclonesPage,
   },
   {
+    slug: "fluide",
+    title: "Simuler un fluide par réseau de neurones",
+    titleEn: "Simulating a fluid with a neural network",
+    eyebrow: { fr: "Recherche · simulation physique", en: "Research · physical simulation" },
+    pitch: {
+      fr: "Prédire la suite d'un écoulement autour d'un cylindre sans lancer le simulateur, avec trois réseaux\u00a0: sur une grille, sur un maillage et avec des ondes.",
+      en: "Predicting how a flow around a cylinder continues without running the simulator, with three networks: on a grid, on a mesh and with waves.",
+    },
+    highlight: {
+      fr: "20 essais pour passer de 0,90 à 0,31\u00a0% d'erreur, et ce que ce score ne prouve pas.",
+      en: "20 runs to go from a 0.90% to a 0.31% error, and what that score does not prove.",
+    },
+    context: { fr: "Imperial College London · janv. à mars 2026 · solo", en: "Imperial College London · Jan. to Mar. 2026 · solo" },
+    // the cover is drawn from the simulation itself, mesh included.
+    cover: "/portfolio/shot-fluide.webp",
+    Accent: WindAccent,
+    Page: ProjectFluidPage,
+  },
+  {
     slug: "hrv",
     title: "HRV Analysis",
     eyebrow: { fr: "Physiologie · traitement du signal", en: "Physiology · signal processing" },
@@ -494,16 +514,6 @@ export const OTHER: OtherProject[] = [
     summary: {
       fr: "Un pipeline qui transforme le PDF d'un examen du BIA en corrigé complet, avec relecture humaine.",
       en: "A pipeline that turns a BIA exam PDF into a full answer key, with human review.",
-    },
-  },
-  {
-    title: "Simuler un fluide par réseau de neurones",
-    titleEn: "Simulating a fluid with a neural network",
-    category: "research",
-    context: { fr: "Imperial College London · 2026", en: "Imperial College London · 2026" },
-    summary: {
-      fr: "Prédire l'écoulement autour d'un cylindre sans lancer le simulateur, avec trois approches\u00a0: U-Net sur grille, réseau sur maillage et opérateur de Fourier.",
-      en: "Predicting the flow around a cylinder without running the simulator, with three approaches: a U-Net on a grid, a network on a mesh and a Fourier operator.",
     },
   },
   {

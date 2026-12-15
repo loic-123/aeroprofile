@@ -147,7 +147,7 @@ export function PortfolioHero() {
                   of the page, with room around it, so that it stands out. */}
               <blockquote
                 lang="en"
-                className="m-0 mt-9 md:mt-11 font-quote italic text-[1.75rem] md:text-[2.5rem] leading-[1.2] text-text text-balance"
+                className="m-0 mt-9 md:mt-11 font-quote italic text-[1.625rem] md:text-[2.125rem] leading-[1.2] text-text text-balance"
               >
                 <p>“If it’s worth a slide, it’s worth a demo.”</p>
               </blockquote>

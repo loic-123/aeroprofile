@@ -34,8 +34,8 @@ const EXPERIENCE: Entry[] = [
     project: { slug: "academy", label: { fr: "Voir AeroJeune Academy", en: "See AeroJeune Academy" } },
     place: { fr: "Rennes", en: "Rennes, France" },
     role: {
-      fr: "Co-fondateur · préparation en ligne au BIA (brevet d'initiation aéronautique)",
-      en: "Co-founder · online prep for the BIA (French aviation initiation certificate)",
+      fr: "Co-fondateur, avec mon frère jumeau · préparation en ligne au BIA (brevet d'initiation aéronautique)",
+      en: "Co-founder, with my twin brother · online prep for the BIA (French aviation initiation certificate)",
     },
     detail: {
       fr: "Programme conçu et enseigné en direct, en équipe de 3 : 163 élèves payants, 99 % de réussite à l'examen sur 300 élèves, en deux promotions. Rentable dès la première année, sans financement externe. Quand la demande a dépassé la capacité (262 candidatures pour 163 places), j'ai défini et développé seul l'application AeroJeune Academy.",
@@ -304,7 +304,16 @@ export function PortfolioJourney({ onMore, onOpenExperience }: Props) {
       >
         <div className={`${WRAP} ${SECTION_Y}`}>
           <FadeIn>
-            <SectionHeader id="journey-title" eyebrow={eyebrow} title={title} />
+            <SectionHeader
+              id="journey-title"
+              eyebrow={eyebrow}
+              title={title}
+              introBelow
+              intro={pick({
+                fr: "Je fais le lien entre le business et la tech. Je peux m'asseoir avec une équipe le matin et lui montrer un prototype qui marche l'après-midi, pour qu'on discute de quelque chose de concret. Je connais assez bien l'IA pour dire ce qui est réaliste et ce qui prendrait des mois.",
+                en: "I make the link between business and tech. I can sit with a team in the morning and show them a working prototype in the afternoon, so we discuss something real. I know AI well enough to tell what is realistic and what would take months.",
+              })}
+            />
           </FadeIn>
           <FadeIn delay={100}>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-12 lg:gap-y-0">

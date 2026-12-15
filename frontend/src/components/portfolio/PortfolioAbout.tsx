@@ -51,8 +51,8 @@ export function AboutTeaser({ onMore }: { onMore: () => void }) {
             </h2>
             <p className="max-w-[62ch] text-base md:text-[17px] leading-relaxed text-muted-strong text-pretty mb-8">
               {fr
-                ? "Triathlon, vélo et course à pied, judo, danse à deux, et tout ce qui vole. Le sport nourrit aussi ce que je construis : AeroProfile est né d'une question de cycliste, comprendre pourquoi mon père et moi avons une dizaine de watts d'écart sur les mêmes routes bretonnes."
-                : "Triathlon, cycling and running, judo, partner dancing, and anything that flies. Sport also feeds what I build: AeroProfile started as a cyclist's question, understanding why my dad and I are ten-odd watts apart on the same Breton roads."}
+                ? "Triathlon, vélo et course à pied, judo, danse à deux (rock, salsa, bachata), et tout ce qui vole. Le sport nourrit aussi ce que je construis : AeroProfile est né d'une question de cycliste, comprendre pourquoi mon père et moi avons une dizaine de watts d'écart sur les mêmes routes bretonnes."
+                : "Triathlon, cycling and running, judo, partner dancing (rock, salsa, bachata), and anything that flies. Sport also feeds what I build: AeroProfile started as a cyclist's question, understanding why my dad and I are ten-odd watts apart on the same Breton roads."}
             </p>
             <MoreLink href={PAGE_PATH.about} onNavigate={onMore}>
               {pick({ fr: "À propos de moi", en: "About me" })}
@@ -118,6 +118,15 @@ export function PortfolioAbout() {
               >
                 {fr ? "Un besoin bien compris finit souvent en produit." : "A need well understood tends to end up as a product."}
               </h1>
+              <blockquote className="m-0 mb-9 border-l-2 border-primary pl-5 text-lg md:text-xl leading-snug text-text text-pretty">
+                <p>
+                  {fr ? (
+                    <>«&nbsp;On peut toujours essayer. Je préfère le montrer en vrai que sur une slide.&nbsp;»</>
+                  ) : (
+                    <>“We can always try. I'd rather show it live than on a slide.”</>
+                  )}
+                </p>
+              </blockquote>
             </FadeIn>
             <FadeIn delay={100}>
               <div className="space-y-5 text-base md:text-[17px] leading-relaxed text-muted-strong text-pretty">
@@ -128,6 +137,13 @@ export function PortfolioAbout() {
                 Paris en product management. Je cherche un poste de Forward Deployed Engineer : l'ingénieur qui
                 travaille directement avec le client, comprend son besoin, construit la solution et la fait
                 tourner chez lui, en production, avec de vrais utilisateurs.
+              </p>
+              <p>
+                À HEC, je suis le gars de l'IA&nbsp;: mes amis me voient rarement sans Claude ouvert, et je suis
+                toujours en train de construire un nouvel agent ou un nouveau service. J'ai même mis en place un
+                couvre-feu pour que Claude arrête de coder avec moi tard le soir. Ce qui me motive, c'est la
+                curiosité, l'envie de bien faire les choses, et le moment où des gens utilisent vraiment ce que
+                j'ai construit.
               </p>
               <p>
                 Sur beaucoup de ces projets, le client, c'est moi. Je les fais parce que je suis curieux, que
@@ -144,7 +160,7 @@ export function PortfolioAbout() {
                 bonne volonté d'un modèle.
               </p>
               <p className="text-muted">
-                En dehors du code : triathlon, vélo et course à pied, judo, danse à deux, et tout ce qui vole.
+                En dehors du code : triathlon, vélo et course à pied, judo, danse à deux (rock, salsa, bachata), et tout ce qui vole.
               </p>
             </>
           ) : (
@@ -154,6 +170,12 @@ export function PortfolioAbout() {
                 in product management. I am looking for a Forward Deployed Engineer role: the engineer who
                 works directly with the client, understands the need, builds the solution and runs it on their
                 side, in production, with real users.
+              </p>
+              <p>
+                At HEC, I'm the AI guy: my friends rarely see me without Claude open, and I'm always building a
+                new agent or service. I even set up a curfew so Claude stops coding with me late at night. What
+                drives me is curiosity, wanting to do things well, and the moment people actually use something
+                I built.
               </p>
               <p>
                 On many of these projects, the client is me. I build them because I am curious, because I
@@ -168,7 +190,7 @@ export function PortfolioAbout() {
                 limits written down, and guardrails that live in code rather than in a model's goodwill.
               </p>
               <p className="text-muted">
-                Away from code: triathlon, cycling and running, judo, partner dancing, and anything that flies.
+                Away from code: triathlon, cycling and running, judo, partner dancing (rock, salsa, bachata), and anything that flies.
               </p>
             </>
           )}

@@ -23,6 +23,8 @@ interface SectionHeaderProps {
   title: ReactNode;
   /** Short introduction, set beside the title on wide screens. */
   intro?: ReactNode;
+  /** Keeps the introduction under the title on wide screens too. */
+  introBelow?: boolean;
   /** "h1" when the header opens a page of its own. */
   as?: "h1" | "h2";
 }
@@ -33,10 +35,10 @@ interface SectionHeaderProps {
  * stacking three blocks. Without an introduction the title takes the full
  * width and sets on one or two lines.
  */
-export function SectionHeader({ id, eyebrow, title, intro, as: Heading = "h2" }: SectionHeaderProps) {
+export function SectionHeader({ id, eyebrow, title, intro, introBelow, as: Heading = "h2" }: SectionHeaderProps) {
   return (
     <div className="grid gap-x-12 gap-y-5 lg:grid-cols-12 lg:items-end mb-12 md:mb-16">
-      <div className={intro ? "lg:col-span-7" : "lg:col-span-12"}>
+      <div className={intro && !introBelow ? "lg:col-span-7" : "lg:col-span-12"}>
         <p className="text-xs uppercase tracking-widest text-primary font-semibold mb-4">{eyebrow}</p>
         <Heading
           id={id}
@@ -48,7 +50,9 @@ export function SectionHeader({ id, eyebrow, title, intro, as: Heading = "h2" }:
         </Heading>
       </div>
       {intro && (
-        <p className="lg:col-span-5 text-base md:text-[17px] text-muted-strong leading-relaxed text-pretty">
+        <p
+          className={`${introBelow ? "max-w-[68ch] lg:col-span-12" : "lg:col-span-5"} text-base md:text-[17px] text-muted-strong leading-relaxed text-pretty`}
+        >
           {intro}
         </p>
       )}

@@ -51,7 +51,11 @@ export function pathOf(route: Route, lang?: Lang): string {
   return pagePath(route.view, lang);
 }
 
-const SITE_TITLE = "Loïc Bouxirot · Portfolio";
+/** Title of the landing: the name, then what a recruiter searches for. */
+const SITE_TITLE: L = {
+  fr: "Loïc Bouxirot · Ingénieur IA, profil Forward Deployed Engineer",
+  en: "Loïc Bouxirot · AI Engineer, Forward Deployed Engineer profile",
+};
 
 const PAGE_TITLE: Record<DetailPage | "notfound", L> = {
   projects: { fr: "Projets", en: "Projects" },
@@ -79,7 +83,7 @@ export function pageName(route: Route, fr: boolean): string | null {
 
 export function pageTitle(route: Route, fr: boolean): string {
   const name = pageName(route, fr);
-  return name ? `${name} · Loïc Bouxirot` : SITE_TITLE;
+  return name ? `${name} · Loïc Bouxirot` : fr ? SITE_TITLE.fr : SITE_TITLE.en;
 }
 
 // React warns about layout effects when the page is rendered at build time,

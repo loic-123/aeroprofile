@@ -11,7 +11,7 @@ import type { RenderedPage } from "./src/entry-server";
 // original CdA metadata untouched.
 const LANDING = process.env.VITE_LANDING_MODE === "1";
 
-const PORTFOLIO_TITLE = "Loïc Bouxirot · Portfolio";
+const PORTFOLIO_TITLE = "Loïc Bouxirot · Ingénieur IA, profil Forward Deployed Engineer";
 const PORTFOLIO_DESC =
   "Ingénieur IA, profil Forward Deployed Engineer (HEC Paris, Imperial College London). Portfolio de mes projets : AeroJeune Academy (e-learning), DropWise (1er à l'AI-ckathon HEC Paris), Get to the Root (bootcamp HEC Paris × L'Oréal), un agent personnel et des connecteurs MCP auto-hébergés pour Claude, AeroProfile, HRV Analysis, Force Max, NUMMUS. Des solutions menées de bout en bout, du besoin du client à la production.";
 // The portfolio's own domain. aeroprofile.cc, its former address, redirects

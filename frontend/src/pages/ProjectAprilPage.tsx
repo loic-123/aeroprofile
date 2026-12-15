@@ -1,4 +1,24 @@
-import { CodeXml, Handshake, Lock, Megaphone, MessagesSquare, Moon, Presentation, TrendingUp, Trophy, Users } from "lucide-react";
+import {
+  CaseSensitive,
+  CodeXml,
+  Gauge,
+  Globe,
+  Handshake,
+  Lock,
+  Megaphone,
+  MessagesSquare,
+  Moon,
+  Presentation,
+  Ruler,
+  Scale,
+  ScanSearch,
+  Sparkles,
+  TrendingUp,
+  Trophy,
+  UserCheck,
+  Users,
+  Vote,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { FigureNote, Sheet, StepLine, TileGrid, type StepItem, type Tile } from "../components/portfolio/ProjectBlocks";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
@@ -65,6 +85,94 @@ function weekend(fr: boolean): StepItem[] {
       ];
 }
 
+function opinionTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: CaseSensitive,
+          title: "Celui qui lit le nom",
+          text: "Les noms de bateaux suivent des habitudes de constructeur. Ce modèle apprend quels morceaux de mots reviennent dans quelle catégorie.",
+          chip: "modèle linéaire",
+        },
+        {
+          icon: ScanSearch,
+          title: "Celui qui cherche un cousin",
+          text: "Il retrouve les bateaux déjà connus dont le nom est le plus proche, et regarde où ils sont rangés.",
+          chip: "plus proches voisins",
+        },
+        {
+          icon: Ruler,
+          title: "Celui qui regarde le bateau",
+          text: "Il enchaîne des questions simples sur ses caractéristiques, comme la longueur ou le type, jusqu'à une réponse.",
+          chip: "arbres de décision, LightGBM",
+        },
+      ]
+    : [
+        {
+          icon: CaseSensitive,
+          title: "The one that reads the name",
+          text: "Boat names follow their builders' habits. This model learns which pieces of words come up in which category.",
+          chip: "linear model",
+        },
+        {
+          icon: ScanSearch,
+          title: "The one that looks for a cousin",
+          text: "It finds the known boats with the closest names, and looks at how they are classified.",
+          chip: "nearest neighbours",
+        },
+        {
+          icon: Ruler,
+          title: "The one that looks at the boat",
+          text: "It asks a chain of simple questions about its features, such as length or type, until it reaches an answer.",
+          chip: "decision trees, LightGBM",
+        },
+      ];
+}
+
+function decisionSteps(fr: boolean): StepItem[] {
+  return fr
+    ? [
+        { icon: Vote, title: "Trois avis", text: "Chaque modèle propose une catégorie, avec sa propre façon de regarder le bateau." },
+        { icon: Scale, title: "Un arbitre", text: "Un quatrième modèle a appris à qui faire confiance selon les cas, et tranche. C'est le stacking." },
+        { icon: Sparkles, title: "Une relecture par IA", text: "Une IA générative relit les cas où le moteur hésite, et seulement ceux-là." },
+        { icon: UserCheck, title: "Une personne", text: "Elle valide ou corrige. Rien n'est enregistré sans elle.", tone: "accent" },
+      ]
+    : [
+        { icon: Vote, title: "Three opinions", text: "Each model suggests a category, with its own way of looking at the boat." },
+        { icon: Scale, title: "A referee", text: "A fourth model has learned whom to trust in which case, and decides. This is called stacking." },
+        { icon: Sparkles, title: "A second read by AI", text: "A generative AI reviews the cases where the engine hesitates, and only those." },
+        { icon: UserCheck, title: "A person", text: "They approve or correct. Nothing is recorded without them.", tone: "accent" },
+      ];
+}
+
+function lessonTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: Gauge,
+          title: "Croire l'IA quand elle se dit sûre",
+          text: "L'IA générative annonçait une confiance bien plus haute que son taux réel de bonnes réponses. Quand elle et le moteur ne sont pas d'accord, c'est donc une personne qui décide.",
+        },
+        {
+          icon: Globe,
+          title: "Lui donner du contexte trouvé sur le web",
+          text: "Nous pensions l'aider. Dans nos essais, ses réponses n'ont pas changé, alors nous avons abandonné l'idée.",
+        },
+      ]
+    : [
+        {
+          icon: Gauge,
+          title: "Believing the AI when it says it is sure",
+          text: "The generative AI claimed a confidence well above its real rate of right answers. So when it disagrees with the engine, a person decides.",
+        },
+        {
+          icon: Globe,
+          title: "Giving it context found on the web",
+          text: "We thought it would help. In our tests its answers did not change, so we dropped the idea.",
+        },
+      ];
+}
+
 function pitchTiles(fr: boolean): Tile[] {
   return fr
     ? [
@@ -109,7 +217,7 @@ function partTiles(fr: boolean): Tile[] {
         {
           icon: CodeXml,
           title: "Ma part\u00a0: le moteur d'IA",
-          text: "J'ai construit les modèles sur lesquels l'outil s'appuie, puis défendu le projet en parlant de rentabilité plutôt que d'algorithmes.",
+          text: "J'ai construit les modèles qui classent les bateaux, puis défendu le projet en parlant de rentabilité plutôt que d'algorithmes.",
         },
         {
           icon: Handshake,
@@ -121,7 +229,7 @@ function partTiles(fr: boolean): Tile[] {
         {
           icon: CodeXml,
           title: "My part: the AI engine",
-          text: "I built the models the tool relies on, then defended the project by talking about profitability rather than algorithms.",
+          text: "I built the models that classify the boats, then defended the project by talking about profitability rather than algorithms.",
         },
         {
           icon: Handshake,
@@ -133,9 +241,10 @@ function partTiles(fr: boolean): Tile[] {
 
 /**
  * The HEC IA x APRIL x Bain & Company hackathon (/projets/april-bain). The
- * participants signed a confidentiality agreement: this page only repeats what
- * the public posts say. No screenshot, no figure, no code, no description of
- * how the tool works may be added without APRIL's written permission.
+ * participants signed a confidentiality agreement. The team's own method is
+ * told in general terms (decided by Loïc on 16 December 2026). Never here:
+ * code, screenshots, figures or scores, APRIL's data, prices, processes and
+ * systems, nor what the work revealed about them.
  */
 export function ProjectAprilPage({ onBack }: Props) {
   const { t, i18n } = useTranslation();
@@ -147,13 +256,13 @@ export function ProjectAprilPage({ onBack }: Props) {
       backLabel={t("project.back")}
       technicalHeading={t("project.under_the_hood")}
       cover="/portfolio/shot-april-bain.webp"
-      accessNote={fr ? "Travaux confidentiels" : "Confidential work"}
+      accessNote={fr ? "Données et code confidentiels" : "Confidential data and code"}
       eyebrow={fr ? "Hackathon HEC IA × APRIL × Bain & Company" : "HEC IA × APRIL × Bain & Company hackathon"}
       title={fr ? "48 heures chez APRIL" : "48 hours at APRIL"}
       tags={
         fr
-          ? ["IA appliquée", "Assurance", "Prototype", "Démonstration en direct", "Pitch"]
-          : ["Applied AI", "Insurance", "Prototype", "Live demo", "Pitch"]
+          ? ["IA appliquée", "Stacking", "LightGBM", "LLM", "Assurance", "Démonstration en direct"]
+          : ["Applied AI", "Stacking", "LightGBM", "LLM", "Insurance", "Live demo"]
       }
       tagline={
         fr
@@ -201,6 +310,29 @@ export function ProjectAprilPage({ onBack }: Props) {
           ),
         },
         {
+          title: fr ? "Trois avis, un arbitre, puis une personne" : "Three opinions, a referee, then a person",
+          lead: fr
+            ? "Pour donner un prix, il faut d'abord savoir à quel genre de bateau on a affaire. Mon moteur lit la fiche d'un bateau et propose sa catégorie. Plutôt que de miser sur un seul modèle, j'en ai fait travailler trois, qui ne regardent pas la même chose et ne se trompent donc pas toujours aux mêmes endroits."
+            : "To give a price, you first need to know what kind of boat you are dealing with. My engine reads a boat's description and suggests its category. Rather than betting on a single model, I put three to work. They do not look at the same things, so they do not always fail in the same places.",
+          figure: (
+            <>
+              <TileGrid tiles={opinionTiles(fr)} />
+              <div className="mt-4">
+                <Sheet>
+                  <StepLine steps={decisionSteps(fr)} />
+                </Sheet>
+              </div>
+            </>
+          ),
+        },
+        {
+          title: fr ? "Deux idées qui n'ont pas marché" : "Two ideas that did not work",
+          lead: fr
+            ? "L'IA générative arrive en second, pour les cas difficiles. C'est en la testant que nous avons compris où elle aidait, et où il ne fallait pas la suivre."
+            : "Generative AI comes second, for the hard cases. Testing it is how we learned where it helped, and where not to follow it.",
+          figure: <TileGrid tiles={lessonTiles(fr)} columns={2} />,
+        },
+        {
           title: fr ? "Notre parti pris\u00a0: ce que l'outil change pour l'entreprise" : "Our choice: what the tool changes for the company",
           lead: fr
             ? "Devant un assureur, un bon modèle ne suffit pas. Nous avons construit la présentation autour de son métier, avec la technique en soutien."
@@ -217,8 +349,8 @@ export function ProjectAprilPage({ onBack }: Props) {
               <TileGrid tiles={partTiles(fr)} columns={2} />
               <FigureNote icon={Lock}>
                 {fr
-                  ? "Les données d'APRIL et le détail de notre solution sont confidentiels. Cette page s'en tient donc à ce qui est déjà public."
-                  : "APRIL's data and the details of our solution are confidential. This page therefore keeps to what is already public."}
+                  ? "Cette page raconte notre démarche. Les données d'APRIL, les résultats chiffrés et le code restent confidentiels."
+                  : "This page describes our approach. APRIL's data, the measured results and the code remain confidential."}
               </FigureNote>
             </>
           ),

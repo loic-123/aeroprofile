@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { CycloneAccent } from "../components/portfolio/accents";
 import { FigureNote, TileGrid, type Tile } from "../components/portfolio/ProjectBlocks";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
-import { BasinMatrix, PairBars, type PairRow } from "../components/portfolio/ResearchFigures";
+import { BasinMatrix, LearningCurve, PairBars, WaveFigure, type PairRow } from "../components/portfolio/ResearchFigures";
 
 interface Props {
   onBack: () => void;
@@ -58,12 +58,12 @@ function preparationTiles(fr: boolean): Tile[] {
         {
           icon: EyeOff,
           title: "Cacher les raccourcis",
-          text: "54 variables sur 94 sont retirées, parce qu'elles révélaient le bassin au modèle.",
+          text: "54 variables sur 94 sont retirées, par exemple la latitude, parce qu'elles trahissaient l'océan.",
         },
         {
           icon: Split,
           title: "Séparer par tempête",
-          text: "Jamais par instant\u00a0: deux relevés espacés de six heures se ressemblent trop.",
+          text: "Une tempête sert à l'entraînement ou au test, jamais aux deux\u00a0: ses relevés, espacés de six heures, se ressemblent trop.",
         },
       ]
     : [
@@ -75,12 +75,12 @@ function preparationTiles(fr: boolean): Tile[] {
         {
           icon: EyeOff,
           title: "Hide the shortcuts",
-          text: "54 of 94 variables are removed, because they gave the basin away to the model.",
+          text: "54 of 94 variables are removed, latitude for example, because they gave the ocean away.",
         },
         {
           icon: Split,
           title: "Split by storm",
-          text: "Never by time step: two readings six hours apart are too much alike.",
+          text: "A storm is used for training or for testing, never both: its readings, six hours apart, are too much alike.",
         },
       ];
 }
@@ -99,8 +99,8 @@ const TRANSFER: PairRow[] = [
 
 /**
  * Cross-basin cyclone forecasting (/projets/cyclones), a team project at
- * Imperial. My part is the analysis of the basins and the FNO baseline, and
- * the page says so. Data: TropiCycloneNet, CC BY 4.0, credited on the page.
+ * Imperial. My part is the analysis of the basins and the FNO, and the page
+ * says so. Data: TropiCycloneNet, CC BY 4.0, credited on the page.
  */
 export function ProjectCyclonesPage({ onBack }: Props) {
   const { t, i18n } = useTranslation();
@@ -128,13 +128,13 @@ export function ProjectCyclonesPage({ onBack }: Props) {
       facts={
         fr
           ? [
-              { label: "Rôle", value: "Analyse des bassins et modèle FNO de référence, en équipe de 3" },
+              { label: "Rôle", value: "Analyse des bassins et modèle FNO, en équipe de 3" },
               { label: "Contexte", value: "Cours de ML pour le climat, Imperial College London" },
               { label: "Période", value: "Mars 2026" },
               { label: "État", value: "Terminé" },
             ]
           : [
-              { label: "Role", value: "Basin analysis and FNO baseline, in a team of 3" },
+              { label: "Role", value: "Basin analysis and FNO model, in a team of 3" },
               { label: "Context", value: "ML for climate course, Imperial College London" },
               { label: "Period", value: "March 2026" },
               { label: "Status", value: "Completed" },
@@ -157,29 +157,74 @@ export function ProjectCyclonesPage({ onBack }: Props) {
         {
           title: fr ? "Prévoir là où les données manquent" : "Predicting where data is scarce",
           lead: fr
-            ? "Un modèle entraîné sur le seul Pacifique Sud aurait trop peu d'exemples. D'où l'idée d'apprendre ailleurs, puis de transférer."
-            : "A model trained on the South Pacific alone would have too few examples. Hence the idea of learning elsewhere, then transferring.",
+            ? "Un modèle apprend à partir d'exemples, et le Pacifique Sud en offre trop peu. Nous avons donc entraîné nos modèles sur les cyclones du Pacifique Ouest, plus nombreux, puis nous les avons testés tels quels sur ceux du Sud. C'est ce qu'on appelle un transfert."
+            : "A model learns from examples, and the South Pacific offers too few of them. So we trained our models on Western Pacific cyclones, which are more numerous, then tested them as they were on the southern ones. This is called a transfer.",
           figure: <TileGrid tiles={problemTiles(fr)} />,
         },
         {
           title: fr ? "Choisir le bon océan de départ" : "Choosing the right ocean to learn from",
           lead: fr
-            ? "J'ai comparé les six bassins deux à deux. Parmi les quinze paires, le Pacifique Ouest et le Pacifique Sud sont les plus proches, ce qui justifie de transférer de l'un à l'autre."
-            : "I compared the six basins in pairs. Of the fifteen pairs, the Western and South Pacific are the closest, which supports transferring from one to the other.",
+            ? "Un transfert a plus de chances de marcher entre deux océans qui se ressemblent. Nos données couvrent six grandes zones de cyclones, appelées bassins. Je les ai comparées deux à deux, sur cinq critères comme le vent ou la température de la mer. Le Pacifique Ouest et le Pacifique Sud forment la paire la plus proche."
+            : "A transfer is more likely to work between two oceans that look alike. Our data covers six large cyclone areas, called basins. I compared them in pairs, on five criteria such as wind and sea temperature. The Western and South Pacific are the closest pair.",
           figure: <BasinMatrix fr={fr} />,
         },
         {
           title: fr ? "Rendre les deux hémisphères comparables" : "Making the two hemispheres comparable",
           lead: fr
-            ? "Avant tout entraînement, les données sont préparées pour que le test de transfert ait un sens."
-            : "Before any training, the data is prepared so that the transfer test means something.",
+            ? "Deux pièges menaçaient le test. Au sud de l'équateur, les cyclones tournent dans l'autre sens, ce qui peut dérouter un modèle formé au nord. Et un modèle qui devine de quel océan vient une tempête peut répondre par habitude, sans regarder la tempête elle-même."
+            : "Two things could spoil the test. South of the equator, cyclones spin the other way, which can confuse a model trained in the north. And a model that guesses which ocean a storm comes from can answer out of habit, without looking at the storm itself.",
           figure: <TileGrid tiles={preparationTiles(fr)} />,
+        },
+        {
+          title: fr ? "Mon modèle lit la carte comme une somme d'ondes" : "My model reads the map as a sum of waves",
+          lead: fr ? (
+            <>
+              <p>
+                Un réseau de neurones classique regarde une carte par petits morceaux, puis élargit peu à peu. Le mien, un FNO
+                (Fourier Neural Operator), commence par décomposer toute la carte en ondes, des plus larges aux plus fines, un peu
+                comme on sépare les graves et les aigus d'un son. Il apprend ensuite sur les plus larges.
+              </p>
+              <p className="mt-4">
+                L'intérêt pour un cyclone, c'est que sa route dépend beaucoup des vents qui l'entourent, loin de son centre. Les
+                ondes larges décrivent toute la carte d'un coup, sans attendre d'avoir assemblé les morceaux.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                A standard neural network looks at a map in small patches, then widens its view step by step. Mine, an FNO (Fourier
+                Neural Operator), starts by breaking the whole map into waves, from the broadest to the finest, a little like
+                separating the bass and the treble of a sound. It then learns from the broadest ones.
+              </p>
+              <p className="mt-4">
+                This is useful for a cyclone because its path depends a lot on the winds around it, far from its centre. Broad waves
+                describe the whole map at once, without having to piece the patches together.
+              </p>
+            </>
+          ),
+          figure: <WaveFigure fr={fr} />,
+        },
+        {
+          title: fr ? "Au début, il apprenait par cœur" : "At first, it learned by heart",
+          lead: fr
+            ? "Ce premier FNO avait 10,3 millions de paramètres à régler, pour 3\u00a0252 exemples. Après trois passages sur les données, son erreur baissait encore sur les tempêtes qu'il connaissait, mais elle remontait sur les autres. Il commençait à retenir ses exemples au lieu d'apprendre une règle générale. J'ai donc gardé la version du troisième passage."
+            : "This first FNO had 10.3 million parameters to set, for 3,252 examples. After three passes over the data, its error was still falling on the storms it knew, but rising on the others. It was starting to memorise its examples instead of learning a general rule. So I kept the version from the third pass.",
+          figure: (
+            <>
+              <LearningCurve fr={fr} />
+              <FigureNote icon={Info}>
+                {fr
+                  ? "Deux modèles de l'équipe sont partis de ce constat. Le FNO v2, plus profond, résiste moins bien au changement d'océan. Le U-FNO, qui réunit les ondes et les petits morceaux, obtient avant réentraînement des scores proches de ceux du FNO, pour dix fois moins de paramètres."
+                  : "Two of the team's models started from this observation. FNO v2, which is deeper, copes less well with the change of ocean. U-FNO, which combines waves and small patches, scores close to the FNO before retraining, with ten times fewer parameters."}
+              </FigureNote>
+            </>
+          ),
         },
         {
           title: fr ? "Une partie du savoir passe l'équateur" : "Part of the knowledge crosses the equator",
           lead: fr
-            ? "Sans réentraînement, les huit modèles font mieux que la réponse la plus fréquente, parfois de très peu. Tous perdent entre 13 et 24 points sur la direction."
-            : "Without retraining, all eight models beat the most frequent answer, some of them barely. They all lose between 13 and 24 points on direction.",
+            ? "Chaque modèle doit choisir entre huit directions. Dans le Pacifique Sud, répondre toujours la plus fréquente donnerait 24,8\u00a0% de bonnes réponses. Les huit modèles font mieux, certains de très peu, et tous perdent entre 13 et 24 points en changeant d'océan. Mon FNO arrive quatrième, avec une perte parmi les deux plus faibles."
+            : "Each model has to choose between eight directions. In the South Pacific, always giving the most frequent one would be right 24.8% of the time. All eight models do better, some of them barely, and they all lose between 13 and 24 points when they change ocean. My FNO comes fourth, with one of the two smallest losses.",
           figure: (
             <>
               <PairBars
@@ -196,8 +241,8 @@ export function ProjectCyclonesPage({ onBack }: Props) {
               />
               <FigureNote icon={Info}>
                 {fr
-                  ? "Direction à 24 heures, parmi huit secteurs. Un seul entraînement par modèle\u00a0: l'ordre entre modèles proches n'est pas établi."
-                  : "Direction at 24 hours, among eight sectors. One training run per model: the order between close models is not established."}
+                  ? "Part de directions justes à 24 heures, au dernier entraînement de chaque modèle. Entre deux scores proches, un nouvel entraînement pourrait changer l'ordre."
+                  : "Share of directions right at 24 hours, for the last training run of each model. Between two close scores, another run could change the order."}
               </FigureNote>
             </>
           ),
@@ -210,9 +255,9 @@ export function ProjectCyclonesPage({ onBack }: Props) {
                 icon: Boxes,
                 title: "Les modèles",
                 points: [
-                  "Trois familles\u00a0: convolutions (U-Net, ResNet-152), opérateurs de Fourier (FNO, U-FNO) et modèles avec contrainte physique (PI-GAN, SCANet).",
+                  "Trois familles\u00a0: ceux qui lisent par morceaux (U-Net, ResNet-152), ceux qui passent par les ondes (FNO, U-FNO) et ceux à qui l'on impose des lois physiques (PI-GAN, SCANet).",
                   "Le plus gros, ResNet-152, est le moins bon sur la direction après transfert.",
-                  "Entrées\u00a0: une grille de vent, d'altitude de pression et de température de mer centrée sur la tempête, et sa trajectoire.",
+                  "En entrée\u00a0: une carte de 20 degrés de côté centrée sur la tempête (vent, pression, température de la mer) et sa trajectoire.",
                 ],
               },
               {
@@ -227,6 +272,7 @@ export function ProjectCyclonesPage({ onBack }: Props) {
                 icon: Scale,
                 title: "Limites",
                 points: [
+                  "Supposer que la tempête garde son cap donne 37,9\u00a0% de directions justes dans le Pacifique Sud, sur les relevés où ce calcul est possible. Seul SCANet fait mieux.",
                   "Sur l'intensité, un seul modèle fait mieux, après transfert, qu'une réponse constante, et de peu.",
                   "Plusieurs modèles savent à quel stade de sa vie se trouve la tempête, ce qu'un vrai prévisionniste ignore.",
                   "Aucune comparaison avec une prévision opérationnelle.",
@@ -236,7 +282,7 @@ export function ProjectCyclonesPage({ onBack }: Props) {
                 icon: Users,
                 title: "Ma part et les données",
                 points: [
-                  "L'analyse comparée des bassins et le modèle FNO de référence. Les autres modèles sont le travail de l'équipe.",
+                  "L'analyse comparée des bassins et le modèle FNO. Les autres modèles sont le travail de l'équipe.",
                   "Données\u00a0: TropiCycloneNet (Huang et al., Nature Communications, 2025), licence CC BY 4.0.",
                 ],
               },
@@ -246,9 +292,9 @@ export function ProjectCyclonesPage({ onBack }: Props) {
                 icon: Boxes,
                 title: "The models",
                 points: [
-                  "Three families: convolutions (U-Net, ResNet-152), Fourier operators (FNO, U-FNO) and models with a physics constraint (PI-GAN, SCANet).",
+                  "Three families: those that read in patches (U-Net, ResNet-152), those that go through waves (FNO, U-FNO) and those held to physical laws (PI-GAN, SCANet).",
                   "The largest, ResNet-152, is the weakest on direction after transfer.",
-                  "Inputs: a grid of wind, pressure height and sea temperature centred on the storm, and its track.",
+                  "Inputs: a map 20 degrees wide centred on the storm (wind, pressure, sea temperature) and its track.",
                 ],
               },
               {
@@ -263,6 +309,7 @@ export function ProjectCyclonesPage({ onBack }: Props) {
                 icon: Scale,
                 title: "Limits",
                 points: [
+                  "Assuming that the storm keeps its heading gives 37.9% of directions right in the South Pacific, on the readings where this can be computed. Only SCANet does better.",
                   "On intensity, only one model beats a constant answer after transfer, and not by much.",
                   "Several models know how far into its life the storm is, which a real forecaster does not.",
                   "No comparison with an operational forecast.",
@@ -272,7 +319,7 @@ export function ProjectCyclonesPage({ onBack }: Props) {
                 icon: Users,
                 title: "My part, and the data",
                 points: [
-                  "The comparative analysis of the basins and the FNO baseline. The other models are the team's work.",
+                  "The comparative analysis of the basins and the FNO model. The other models are the team's work.",
                   "Data: TropiCycloneNet (Huang et al., Nature Communications, 2025), CC BY 4.0 licence.",
                 ],
               },

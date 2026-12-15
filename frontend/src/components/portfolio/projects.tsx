@@ -183,6 +183,8 @@ export const FEATURED: FeaturedProject[] = [
       en: "23,100 simulated runs, 0 to 2% false alarms, and a founding idea proved wrong.",
     },
     context: { fr: "Imperial College London · févr. et mars 2026 · équipe de 3", en: "Imperial College London · Feb. and Mar. 2026 · team of 3" },
+    // the cover is a generated illustration, not the product.
+    cover: "/portfolio/shot-mssd.webp",
     Accent: DriftAccent,
     Page: ProjectMssdPage,
   },
@@ -203,6 +205,8 @@ export const FEATURED: FeaturedProject[] = [
     // Confidentiality agreement with APRIL: public facts only, on the card
     // as on the page. No screenshot, figure, code or description of the tool.
     privateNote: { fr: "Travaux confidentiels", en: "Confidential work" },
+    // the cover is a generated illustration, not the product.
+    cover: "/portfolio/shot-april-bain.webp",
     Accent: SailAccent,
     Page: ProjectAprilPage,
   },
@@ -266,10 +270,12 @@ export const FEATURED: FeaturedProject[] = [
       en: "Recovering the tilt and depth of a robot a few micrometres wide from a single microscope image.",
     },
     highlight: {
-      fr: "99,75\u00a0% de réussite, 74\u00a0% une fois les données découpées dans l'ordre de la vidéo.",
-      en: "99.75% accuracy, 74% once the data is split in the order of the video.",
+      fr: "99,75\u00a0% de réussite, 74\u00a0% quand le test porte sur la fin des vidéos.",
+      en: "99.75% accuracy, 74% when the test uses the end of the videos.",
     },
     context: { fr: "Imperial College London · automne 2025 · solo", en: "Imperial College London · autumn 2025 · solo" },
+    // the cover is a generated illustration, not the product.
+    cover: "/portfolio/shot-microrobot.webp",
     Accent: MicrorobotAccent,
     Page: ProjectMicrorobotPage,
   },
@@ -302,10 +308,12 @@ export const FEATURED: FeaturedProject[] = [
       en: "Can a model trained on Western Pacific cyclones be used in the South Pacific, where data is scarce?",
     },
     highlight: {
-      fr: "8 modèles comparés\u00a0: le transfert coûte 13 à 24 points sur la direction.",
-      en: "8 models compared: the transfer costs 13 to 24 points on direction.",
+      fr: "8 modèles comparés, dont mon FNO. En changeant d'océan, tous perdent de 13 à 24 points.",
+      en: "8 models compared, my FNO among them. They all lose 13 to 24 points when they change ocean.",
     },
     context: { fr: "Imperial College London · mars 2026 · équipe de 3", en: "Imperial College London · Mar. 2026 · team of 3" },
+    // the cover is a generated illustration, not the product.
+    cover: "/portfolio/shot-cyclones.webp",
     Accent: CycloneAccent,
     Page: ProjectCyclonesPage,
   },
@@ -342,6 +350,8 @@ export const FEATURED: FeaturedProject[] = [
     },
     context: { fr: "Projet personnel · oct. 2026 · en production", en: "Personal project · Oct. 2026 · in production" },
     privateNote: { fr: "Accès sur invitation", en: "Invitation only" },
+    // the cover is a generated illustration, not the product.
+    cover: "/portfolio/shot-force-max.webp",
     Accent: StrengthAccent,
     Page: ProjectForceMaxPage,
   },
@@ -378,6 +388,8 @@ export const FEATURED: FeaturedProject[] = [
     },
     context: { fr: "Projet personnel · août 2026 · en production", en: "Personal project · Aug. 2026 · in production" },
     privateNote: { fr: "Application privée", en: "Private application" },
+    // the cover is a generated illustration, not the product.
+    cover: "/portfolio/shot-dashboard.webp",
     Accent: DashboardAccent,
     Page: ProjectDashboardPage,
   },

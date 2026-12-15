@@ -137,13 +137,13 @@ export function ProjectMicrorobotPage({ onBack }: Props) {
       stats={
         fr
           ? [
-              { value: "99,75\u00a0%", label: "de poses justes avec un découpage aléatoire, soit une erreur sur 400" },
-              { value: "74\u00a0%", label: "avec un découpage chronologique, pour la même architecture" },
+              { value: "99,75\u00a0%", label: "de poses justes quand les images de test sont tirées au hasard, soit une erreur sur 400" },
+              { value: "74\u00a0%", label: "quand le test porte sur la fin des vidéos, pour la même architecture" },
               { value: "2 000", label: "images, pour 40 orientations" },
             ]
           : [
-              { value: "99.75%", label: "of poses right with a random split, one error in 400" },
-              { value: "74%", label: "with a chronological split, for the same architecture" },
+              { value: "99.75%", label: "of poses right when test images are drawn at random, one error in 400" },
+              { value: "74%", label: "when the test uses the end of the videos, for the same architecture" },
               { value: "2,000", label: "images, for 40 orientations" },
             ]
       }
@@ -158,15 +158,15 @@ export function ProjectMicrorobotPage({ onBack }: Props) {
         {
           title: fr ? "Un score trop beau vient souvent des données" : "A score that good often comes from the data",
           lead: fr
-            ? "Chaque pose a été filmée en une seule vidéo. Si l'on tire les images au hasard, le modèle est testé sur des images qu'il a presque déjà vues."
-            : "Each pose was filmed as one continuous video. Draw the images at random, and the model is tested on images it has almost seen already.",
+            ? "Chaque pose a été filmée en une seule vidéo, et deux images qui se suivent sont presque identiques. Si l'on répartit les images au hasard entre l'entraînement et le test, le modèle est interrogé sur des images qu'il a presque déjà vues."
+            : "Each pose was filmed as one continuous video, and two images in a row are almost identical. If the images are split at random between training and testing, the model is questioned on images it has almost seen already.",
           figure: <SplitStrips fr={fr} />,
         },
         {
           title: fr ? "Même code, autre découpage\u00a0: 25 points de moins" : "Same code, different split: 25 points lower",
           lead: fr
-            ? "J'ai comparé les deux découpages, en gardant dans l'un d'eux la fin de chaque vidéo pour le test. Tous les modèles y perdent, et les plus simples s'effondrent."
-            : "I compared the two splits, one of them keeping the end of each video for the test. Every model loses accuracy there, and the simplest ones collapse.",
+            ? "J'ai donc refait le test en gardant la fin de chaque vidéo pour l'examen. Tous les modèles y perdent, et les plus simples s'effondrent."
+            : "So I ran the test again, keeping the end of each video for the exam. Every model loses accuracy, and the simplest ones collapse.",
           figure: (
             <>
               <PairBars

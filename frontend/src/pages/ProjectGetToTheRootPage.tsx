@@ -76,7 +76,7 @@ function brandTiles(fr: boolean): Tile[] {
         {
           icon: BadgeCheck,
           title: "L'autorité",
-          text: "La marque devient la voix scientifique là où circulent les fausses informations.",
+          text: "La marque répond avec ses sources, là où circulent les fausses informations.",
         },
         {
           icon: Flag,
@@ -93,7 +93,7 @@ function brandTiles(fr: boolean): Tile[] {
         {
           icon: BadgeCheck,
           title: "Authority",
-          text: "The brand becomes the scientific voice where false information spreads.",
+          text: "The brand answers with its sources, in the place where false information spreads.",
         },
         {
           icon: Flag,
@@ -267,7 +267,7 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
               },
               {
                 title: "Le pari marketing\u00a0: gagner la confiance avant la vente",
-                lead: "L'inquiétude naît sur les réseaux sociaux, et c'est là que la marque répond. Elle y gagne en crédibilité, pas en ventes immédiates.",
+                lead: "L'inquiétude naît sur les réseaux sociaux, et c'est là que la marque répond. Elle y cherche d'abord de la crédibilité, les ventes viennent après.",
                 figure: (
                   <div className="space-y-4">
                     <Sheet>
@@ -306,7 +306,7 @@ export function ProjectGetToTheRootPage({ onBack }: Props) {
               },
               {
                 title: "The marketing bet: earn trust before the sale",
-                lead: "The worry starts on social media, so that is where the brand answers. What it gains there is credibility, not immediate sales.",
+                lead: "The worry starts on social media, so that is where the brand answers. It looks for credibility first, and sales come later.",
                 figure: (
                   <div className="space-y-4">
                     <Sheet>

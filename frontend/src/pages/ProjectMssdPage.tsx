@@ -3,14 +3,16 @@ import {
   BellRing,
   CloudLightning,
   EyeOff,
+  Footprints,
   GitCompareArrows,
   Info,
   Maximize2,
+  MoveHorizontal,
   Network,
   RefreshCcw,
   Scale,
-  Sigma,
   Thermometer,
+  TrendingUp,
   Users,
   Wind,
 } from "lucide-react";
@@ -35,6 +37,38 @@ function problemTiles(fr: boolean): Tile[] {
         { icon: Thermometer, title: "A sensor drifts", text: "The agent receives slightly wrong values and trusts them." },
         { icon: Wind, title: "The wind picks up", text: "The same action no longer has the same effect." },
         { icon: CloudLightning, title: "A rare case occurs", text: "An extreme situation, never met during training." },
+      ];
+}
+
+function worldTiles(fr: boolean): Tile[] {
+  return fr
+    ? [
+        {
+          icon: MoveHorizontal,
+          title: "Un bâton en équilibre",
+          text: "L'agent pousse un chariot à gauche ou à droite pour garder un bâton debout. En cours de route, nous ajoutons du vent ou des rafales, nous doublons la gravité ou la longueur du bâton.",
+          chip: "CartPole",
+        },
+        {
+          icon: Footprints,
+          title: "Une marche au bord du vide",
+          text: "L'agent traverse une grille, case par case, en longeant une falaise. En cours de route, le sol devient glissant, le vent se lève ou la falaise s'étend.",
+          chip: "CliffWalking",
+        },
+      ]
+    : [
+        {
+          icon: MoveHorizontal,
+          title: "A pole to balance",
+          text: "The agent pushes a cart left or right to keep a pole upright. Along the way we add wind or gusts, or double the gravity or the length of the pole.",
+          chip: "CartPole",
+        },
+        {
+          icon: Footprints,
+          title: "A walk along the edge",
+          text: "The agent crosses a grid, square by square, beside a cliff. Along the way the floor turns slippery, the wind picks up or the cliff extends.",
+          chip: "CliffWalking",
+        },
       ];
 }
 
@@ -65,20 +99,41 @@ function steps(fr: boolean): StepItem[] {
           title: "Comparer",
           text: "Les 100 dernières observations, face à un enregistrement en conditions normales.",
         },
-        { icon: RefreshCcw, title: "Situer l'écart", text: "200 rotations de la séquence disent si cet écart est banal ou rare." },
-        { icon: Sigma, title: "Accumuler la preuve", text: "Tous les 25 pas, chaque sonde ajoute ou retire de la preuve." },
+        {
+          icon: RefreshCcw,
+          title: "Situer l'écart",
+          text: "Il y a toujours un petit écart. 200 comparaisons témoins disent si celui-ci est banal ou rare.",
+        },
+        {
+          icon: TrendingUp,
+          title: "Parier",
+          text: "Tous les 25 pas, chaque sonde parie que quelque chose a changé. Un écart rare la fait gagner, un écart banal la fait perdre.",
+        },
         {
           icon: BellRing,
           title: "Alerter",
-          text: "Au-delà d'un seuil fixé pour 5\u00a0% de fausses alarmes au plus.",
+          text: "L'alarme sonne quand une sonde a assez gagné. Le seuil vise 5\u00a0% de fausses alarmes au plus.",
           tone: "accent",
         },
       ]
     : [
         { icon: GitCompareArrows, title: "Compare", text: "The last 100 observations, against a recording made in normal conditions." },
-        { icon: RefreshCcw, title: "Place the gap", text: "200 rotations of the sequence tell whether that gap is ordinary or rare." },
-        { icon: Sigma, title: "Accumulate evidence", text: "Every 25 steps, each probe adds or removes evidence." },
-        { icon: BellRing, title: "Raise the alarm", text: "Above a threshold set for 5% false alarms at most.", tone: "accent" },
+        {
+          icon: RefreshCcw,
+          title: "Place the gap",
+          text: "There is always a small gap. 200 control comparisons tell whether this one is ordinary or rare.",
+        },
+        {
+          icon: TrendingUp,
+          title: "Bet",
+          text: "Every 25 steps, each probe bets that something has changed. A rare gap makes it win, an ordinary one makes it lose.",
+        },
+        {
+          icon: BellRing,
+          title: "Raise the alarm",
+          text: "The alarm sounds when a probe has won enough. The threshold aims for 5% false alarms at most.",
+          tone: "accent",
+        },
       ];
 }
 
@@ -155,15 +210,22 @@ export function ProjectMssdPage({ onBack }: Props) {
         {
           title: fr ? "Un agent déployé ne sait pas que le monde a changé" : "A deployed agent does not know the world has changed",
           lead: fr
-            ? "Une fois entraîné, l'agent est figé. Si les conditions changent, il continue d'agir comme si de rien n'était."
-            : "Once trained, the agent is frozen. If conditions change, it carries on as if nothing had happened.",
+            ? "Un agent est un programme qui apprend à agir par essais et erreurs. Une fois en service, il n'apprend plus et applique ce qu'il sait. Si le monde change autour de lui, il continue comme avant, et rien ne prévient ceux qui comptent sur lui."
+            : "An agent is a program that learns to act by trial and error. Once in service, it stops learning and applies what it knows. If the world changes around it, it carries on as before, and nothing warns the people who rely on it.",
           figure: <TileGrid tiles={problemTiles(fr)} />,
+        },
+        {
+          title: fr ? "Deux petits mondes que l'on peut dérégler" : "Two small worlds we can disturb",
+          lead: fr
+            ? "Pour juger une alarme, il faut savoir exactement à quel moment les conditions ont changé. Nous avons donc travaillé en simulation, dans deux environnements classiques du domaine, et provoqué les changements nous-mêmes."
+            : "To judge an alarm, you need to know exactly when conditions changed. So we worked in simulation, in two classic environments of the field, and caused the changes ourselves.",
+          figure: <TileGrid tiles={worldTiles(fr)} columns={2} />,
         },
         {
           title: fr ? "Trois sondes, une seule alarme" : "Three probes, one alarm",
           lead: fr
-            ? "Chaque sonde pose une question différente aux observations. La preuve s'accumule, et l'alarme sonne quand l'une d'elles en a réuni assez."
-            : "Each probe asks the observations a different question. Evidence builds up, and the alarm sounds when one of them has gathered enough.",
+            ? "Notre alarme compare ce que l'agent observe en ce moment avec un enregistrement fait quand tout allait bien. Trois sondes s'en chargent, et chacune pose sa propre question."
+            : "Our alarm compares what the agent observes right now with a recording made when all was well. Three probes do the work, and each asks its own question.",
           figure: (
             <>
               <TileGrid tiles={probeTiles(fr)} />
@@ -178,22 +240,22 @@ export function ProjectMssdPage({ onBack }: Props) {
         {
           title: fr ? "Quand la preuve monte, l'alarme sonne" : "When the evidence rises, the alarm sounds",
           lead: fr
-            ? "Tant que rien ne change, la preuve descend. Après un changement, elle remonte jusqu'au seuil, sauf quand les observations gardent l'air normal."
-            : "As long as nothing changes, the evidence goes down. After a change it climbs to the threshold, unless the observations still look normal.",
+            ? "Les gains accumulés par une sonde servent de preuve\u00a0: plus ils montent, plus il est difficile de croire que rien n'a changé. Tant que tout va bien, la courbe descend. Après un changement, elle remonte et finit par atteindre le seuil. Dans le troisième essai, la gravité a doublé et la courbe ne réagit pas."
+            : "What a probe has won so far serves as evidence: the higher it climbs, the harder it is to believe that nothing has changed. While all is well, the curve goes down. After a change, it climbs back and ends up reaching the threshold. In the third run, gravity has doubled and the curve does not react.",
           figure: <EvidenceCharts fr={fr} />,
         },
         {
           title: fr ? "Cinq changements vus, deux manqués" : "Five changes caught, two missed",
           lead: fr
-            ? "Doubler la gravité ou la longueur du bâton ne déclenche jamais l'alarme. L'agent compense peut-être si bien que ses observations restent normales, mais nous ne l'avons pas démontré."
-            : "Doubling gravity or the pole's length never triggers the alarm. The agent may compensate so well that its observations stay normal, but we did not prove it.",
+            ? "Chaque barre donne la part des 50 essais où l'alarme a sonné. Elle ne sonne jamais quand on double la gravité ou la longueur du bâton. L'agent rattrape peut-être si bien le bâton que ses observations restent normales, mais nous ne l'avons pas démontré."
+            : "Each bar is the share of the 50 runs in which the alarm sounded. It never sounds when gravity or the length of the pole is doubled. The agent may recover the pole so well that its observations stay normal, but we did not prove it.",
           figure: <ShareBars format={(n) => (fr ? `${n}\u00a0%` : `${n}%`)} rows={detectionRows(fr)} />,
         },
         {
           title: fr ? "Notre idée de départ était fausse" : "Our founding idea was wrong",
           lead: fr
-            ? "Chaque sonde devait reconnaître son type de changement, et donc nommer le problème. Elles se complètent bien pour détecter, mais celle qui sonne ne dit pas ce qui a changé."
-            : "Each probe was meant to recognise its own type of change, and so to name the problem. They complement each other well for detection, but the one that fires does not tell what changed.",
+            ? "Nous pensions que chaque sonde reconnaîtrait son type de changement, et que l'alarme dirait ainsi où chercher la panne. Ce n'est pas ce que montrent les essais. Les trois sondes se complètent bien pour détecter, mais savoir laquelle a sonné ne dit pas ce qui a changé."
+            : "We thought each probe would recognise its own type of change, so that the alarm would tell where to look for the fault. The runs do not show that. The three probes complement each other well for detection, but knowing which one fired does not tell what changed.",
           figure: (
             <>
               <ProbeMatrix fr={fr} />
@@ -214,15 +276,15 @@ export function ProjectMssdPage({ onBack }: Props) {
                 title: "L'alarme qui sonnait toujours",
                 points: [
                   "Les premières versions alertaient sur 85 à 100\u00a0% des essais sans aucun changement.",
-                  "Cause\u00a0: mélanger les observations détruit le lien entre deux instants voisins.",
-                  "Correction\u00a0: faire tourner la séquence au lieu de la mélanger. Les fausses alarmes tombent entre 0 et 2\u00a0%.",
+                  "Pour les comparaisons témoins, nous mélangions les observations. Or deux instants voisins se ressemblent, et le mélange efface ce lien\u00a0: les vraies données paraissaient toujours anormales.",
+                  "Nous faisons maintenant tourner la séquence, ce qui garde son ordre. Les fausses alarmes tombent entre 0 et 2\u00a0%.",
                 ],
               },
               {
                 icon: EyeOff,
                 title: "Ce que MSSD rate",
                 points: [
-                  "Un simple décalage des valeurs dans CartPole\u00a0: 0\u00a0% de détection, contre 90\u00a0% pour un test MMD classique.",
+                  "Un simple décalage des valeurs dans CartPole\u00a0: 0\u00a0% de détection, contre 90\u00a0% pour un test statistique classique, le MMD.",
                   "Ajouter l'action de l'agent aux observations devait aider. Les fausses alarmes dépassent alors 90\u00a0% dans 12 cas sur 14.",
                 ],
               },
@@ -249,15 +311,15 @@ export function ProjectMssdPage({ onBack }: Props) {
                 title: "The alarm that always rang",
                 points: [
                   "The first versions raised an alarm on 85 to 100% of runs where nothing had changed.",
-                  "Cause: shuffling the observations destroys the link between neighbouring moments.",
-                  "Fix: rotate the sequence instead of shuffling it. False alarms fall to between 0 and 2%.",
+                  "For the control comparisons, we were shuffling the observations. But two neighbouring moments look alike, and shuffling erases that link: the real data always seemed abnormal.",
+                  "We now rotate the sequence, which keeps its order. False alarms fall to between 0 and 2%.",
                 ],
               },
               {
                 icon: EyeOff,
                 title: "What MSSD misses",
                 points: [
-                  "A plain offset of the values in CartPole: 0% detection, against 90% for a standard MMD test.",
+                  "A plain offset of the values in CartPole: 0% detection, against 90% for a standard statistical test, MMD.",
                   "Adding the agent's action to the observations was meant to help. False alarms then exceed 90% in 12 cases out of 14.",
                 ],
               },

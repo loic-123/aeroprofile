@@ -465,3 +465,156 @@ export function BasinMatrix({ fr }: { fr: boolean }) {
     </figure>
   );
 }
+
+// ── A map read as a sum of waves ───────────────────────────────────────────
+
+const WAVE_X = Array.from({ length: 181 }, (_, i) => i / 180);
+const broad = (t: number) => 0.95 * Math.sin(2 * Math.PI * t - 0.6) + 0.5 * Math.sin(2 * Math.PI * 2 * t + 0.9);
+const fine = (t: number) => 0.2 * Math.sin(2 * Math.PI * 17 * t) + 0.13 * Math.sin(2 * Math.PI * 27 * t + 1.1);
+
+const WAVES = {
+  fr: {
+    panels: [
+      { title: "La carte", note: "Une mesure, le vent par exemple, relevée d'un bord à l'autre de la carte." },
+      { title: "Ses ondes larges", note: "Les grandes formes. C'est sur elles que le FNO apprend." },
+      { title: "Ses ondes fines", note: "Les petits détails. À cette étape, le FNO les laisse de côté." },
+    ],
+    caption: "Schéma dessiné pour l'explication. En additionnant les deux dernières courbes, on retrouve exactement la première.",
+  },
+  en: {
+    panels: [
+      { title: "The map", note: "One measurement, the wind for example, read from one edge of the map to the other." },
+      { title: "Its broad waves", note: "The large shapes. These are what the FNO learns from." },
+      { title: "Its fine waves", note: "The small details. At this stage, the FNO leaves them out." },
+    ],
+    caption: "Drawn for the explanation. Adding up the last two curves gives back exactly the first one.",
+  },
+};
+
+/** How a Fourier layer sees a field: broad waves kept, fine ones dropped. */
+export function WaveFigure({ fr }: { fr: boolean }) {
+  const c = WAVES[fr ? "fr" : "en"];
+  const curves = [(t: number) => broad(t) + fine(t), broad, fine];
+  const tone = ["text-muted-strong", "text-primary", "text-muted"];
+  const sign = ["", "=", "+"];
+  const path = (f: (t: number) => number) =>
+    WAVE_X.map((t, i) => `${i ? "L" : "M"}${(6 + t * 288).toFixed(1)} ${(60 - f(t) * 29).toFixed(1)}`).join("");
+  return (
+    <figure className="m-0">
+      <ul className="grid gap-3 md:gap-4 lg:grid-cols-3">
+        {c.panels.map((p, i) => (
+          <li key={p.title} className={`${FRAME} px-5 py-6`}>
+            <p className="text-[17px] font-semibold text-text">
+              {sign[i] && (
+                <span aria-hidden className="mr-2 font-mono text-muted">
+                  {sign[i]}
+                </span>
+              )}
+              {p.title}
+            </p>
+            <svg viewBox="0 0 300 120" aria-hidden className={`my-4 block h-auto w-full ${tone[i]}`}>
+              <line x1={6} x2={294} y1={60} y2={60} stroke="rgb(var(--c-border))" />
+              <path d={path(curves[i])} fill="none" stroke="currentColor" strokeWidth={i === 1 ? 3 : 2} strokeLinejoin="round" />
+            </svg>
+            <p className="text-sm leading-relaxed text-muted-strong">{p.note}</p>
+          </li>
+        ))}
+      </ul>
+      <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">{c.caption}</figcaption>
+    </figure>
+  );
+}
+
+// ── Learning by heart ──────────────────────────────────────────────────────
+
+/** Loss of the first FNO run, at the passes printed in its training log. */
+const PASSES = [1, 2, 3, 5, 10, 15];
+const SEEN = [1.754, 1.394, 1.1684, 0.9778, 0.6557, 0.4746];
+const UNSEEN = [1.6898, 1.5276, 1.3452, 1.3597, 1.8323, 2.252];
+
+const LEARNING = {
+  fr: {
+    seen: "erreur sur les tempêtes apprises",
+    unseen: "erreur sur des tempêtes jamais vues",
+    best: "version gardée",
+    axis: "passages sur les données",
+    label: "Après le troisième passage, l'erreur baisse encore sur les tempêtes apprises et remonte sur les autres.",
+    caption:
+      "Mon premier entraînement du FNO, aux passages notés dans son journal. Au quinzième, 81\u00a0% des directions sont justes sur les tempêtes apprises, 57\u00a0% sur les autres.",
+  },
+  en: {
+    seen: "error on the storms it learned from",
+    unseen: "error on storms it never saw",
+    best: "version kept",
+    axis: "passes over the data",
+    label: "After the third pass, the error keeps falling on the learned storms and rises on the others.",
+    caption:
+      "My first FNO training run, at the passes written in its log. At the fifteenth, 81% of directions are right on the learned storms, 57% on the others.",
+  },
+};
+
+/** The two curves, drawn for a given width so that the labels stay legible. */
+function LearningPlot({ fr, width, height, className }: { fr: boolean; width: number; height: number; className: string }) {
+  const c = LEARNING[fr ? "fr" : "en"];
+  const left = 26;
+  const right = width - 36;
+  const bottom = height - 46;
+  const x = (p: number) => left + ((p - 1) / 14) * (right - left);
+  const y = (v: number) => bottom - (v / 2.5) * (bottom - 12);
+  const path = (values: number[]) => values.map((v, i) => `${i ? "L" : "M"}${x(PASSES[i]).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+  const number = (v: number) => (fr ? v.toFixed(1).replace(".", ",") : v.toFixed(1));
+  const text = { fontSize: 12, fill: "rgb(var(--c-muted))" };
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className={className} role="img" aria-label={c.label}>
+      {[0, 1, 2].map((v) => (
+        <g key={v}>
+          <line x1={left} x2={right} y1={y(v)} y2={y(v)} stroke="rgb(var(--c-border))" />
+          <text x={left - 10} y={y(v) + 4} textAnchor="end" {...text}>
+            {v}
+          </text>
+        </g>
+      ))}
+      <line x1={x(3)} x2={x(3)} y1={12} y2={bottom} stroke="rgb(var(--c-muted))" strokeDasharray="2 4" />
+      <text x={x(3) + 8} y={22} fontSize={12} fontWeight={600} fill="rgb(var(--c-text))">
+        {c.best}
+      </text>
+      <path d={path(SEEN)} fill="none" stroke="rgb(var(--c-muted-strong))" strokeWidth={2} strokeDasharray="6 4" />
+      <path d={path(UNSEEN)} fill="none" stroke="rgb(var(--c-primary))" strokeWidth={3} strokeLinejoin="round" />
+      {PASSES.map((p, i) => (
+        <g key={p}>
+          <circle cx={x(p)} cy={y(SEEN[i])} r={3.5} fill="rgb(var(--c-muted-strong))" />
+          <circle cx={x(p)} cy={y(UNSEEN[i])} r={4.5} fill="rgb(var(--c-primary))" stroke="rgb(var(--c-panel))" strokeWidth={2} />
+          <text x={x(p)} y={bottom + 18} textAnchor="middle" {...text}>
+            {p}
+          </text>
+        </g>
+      ))}
+      {[SEEN[5], UNSEEN[5]].map((v) => (
+        <text key={v} x={right + 10} y={y(v) + 4} fontSize={13} fontWeight={600} fill="rgb(var(--c-text))">
+          {number(v)}
+        </text>
+      ))}
+      <text x={(left + right) / 2} y={height - 6} textAnchor="middle" {...text}>
+        {c.axis}
+      </text>
+    </svg>
+  );
+}
+
+/** Training error against error on unseen storms: where learning turns into memorising. */
+export function LearningCurve({ fr }: { fr: boolean }) {
+  const c = LEARNING[fr ? "fr" : "en"];
+  return (
+    <figure className="m-0">
+      <div className={`${FRAME} px-5 py-6 md:px-8 md:py-7`}>
+        <ul className="mb-5 flex flex-wrap gap-x-7 gap-y-2 text-sm text-muted-strong">
+          <Key swatch="h-0 w-6 border-t-[3px] border-primary">{c.unseen}</Key>
+          <Key swatch="h-0 w-6 border-t-2 border-dashed border-muted-strong">{c.seen}</Key>
+        </ul>
+        <LearningPlot fr={fr} width={310} height={250} className="block h-auto w-full sm:hidden" />
+        <LearningPlot fr={fr} width={1000} height={330} className="hidden h-auto w-full sm:block" />
+      </div>
+      <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">{c.caption}</figcaption>
+    </figure>
+  );
+}

@@ -77,12 +77,8 @@
     "line": "Un programme de musculation passé d'un classeur Excel à une application mobile.",
     "description": "Force Max : le programme de musculation de mon coach, passé d'un classeur Excel à une application mobile utilisable sans réseau à la salle. 841 633 valeurs comparées à l'Excel d'origine, 0 écart.",
     "accent": "#9489e5",
-    "points": [
-      "Utilisable sans réseau à la salle",
-      "841 633 valeurs comparées à l'Excel",
-      "0 écart"
-    ],
-    "image": "/og/force-max-1.jpg"
+    "cover": "/portfolio/shot-force-max.webp",
+    "image": "/og/force-max-2.jpg"
   },
   "nummus": {
     "title": "NUMMUS",
@@ -99,12 +95,8 @@
     "line": "Les données de pédalage que les plateformes grand public n'affichent pas.",
     "description": "Un tableau de bord d'entraînement cycliste qui exploite les données de pédalage que les plateformes grand public n'affichent pas, avec une alerte d'asymétrie gauche/droite tour par tour.",
     "accent": "#9489e5",
-    "points": [
-      "Données de pédalage des fichiers FIT",
-      "Alerte d'asymétrie gauche/droite",
-      "Tour par tour"
-    ],
-    "image": "/og/dashboard-1.jpg"
+    "cover": "/portfolio/shot-dashboard.webp",
+    "image": "/og/dashboard-2.jpg"
   },
   "mssd": {
     "title": "MSSD",
@@ -112,12 +104,8 @@
     "line": "Prévenir quand un agent d'IA a quitté les conditions de son entraînement.",
     "description": "MSSD, une alarme pour les agents d'IA déployés : elle surveille ce que l'agent observe et prévient quand le monde ne ressemble plus à celui de son entraînement. 23 100 essais simulés, 0 à 2 % de fausses alarmes. Projet d'équipe à Imperial College London.",
     "accent": "#9489e5",
-    "points": [
-      "Trois sondes, une seule alarme",
-      "23 100 essais simulés",
-      "0 à 2 % de fausses alarmes"
-    ],
-    "image": "/og/mssd-1.jpg"
+    "cover": "/portfolio/shot-mssd.webp",
+    "image": "/og/mssd-2.jpg"
   },
   "april-bain": {
     "title": "48 heures chez APRIL",
@@ -125,25 +113,17 @@
     "line": "Accélérer avec l'IA la tarification des bateaux de plaisance.",
     "description": "Hackathon HEC IA × APRIL × Bain & Company : un week-end au siège d'APRIL, à Lyon, pour accélérer avec l'IA la tarification des bateaux de plaisance. 3e prix, avec un prototype codé dans la nuit et montré en direct au jury.",
     "accent": "#60a5fa",
-    "points": [
-      "3e prix du défi APRIL Marine",
-      "48 heures, une équipe de 4",
-      "Un prototype montré en direct"
-    ],
-    "image": "/og/april-bain-1.jpg"
+    "cover": "/portfolio/shot-april-bain.webp",
+    "image": "/og/april-bain-2.jpg"
   },
   "microrobot": {
     "title": "Pose d'un microrobot",
     "eyebrow": "Recherche · vision par ordinateur",
     "line": "99,75 % de réussite, et pourquoi ce chiffre est trop beau.",
-    "description": "Retrouver l'inclinaison et la profondeur d'un microrobot à partir d'une seule image de microscope. 99,75 % de réussite avec un découpage aléatoire, 74 % dans l'ordre de la vidéo : une leçon sur la fuite de données. Projet individuel à Imperial College London.",
+    "description": "Retrouver l'inclinaison et la profondeur d'un microrobot à partir d'une seule image de microscope. 99,75 % de réussite quand les images de test sont tirées au hasard, 74 % quand elles viennent de la fin des vidéos : une leçon sur la fuite de données. Projet individuel à Imperial College London.",
     "accent": "#4ade80",
-    "points": [
-      "40 orientations à distinguer",
-      "99,75 % en découpage aléatoire",
-      "74 % en découpage chronologique"
-    ],
-    "image": "/og/microrobot-1.jpg"
+    "cover": "/portfolio/shot-microrobot.webp",
+    "image": "/og/microrobot-2.jpg"
   },
   "cyclones": {
     "title": "Cyclones d'un océan à l'autre",
@@ -151,11 +131,7 @@
     "line": "Apprendre dans le Pacifique Ouest, prévoir dans le Pacifique Sud.",
     "description": "Un modèle entraîné sur les cyclones du Pacifique Ouest peut-il prévoir ceux du Pacifique Sud, où les données manquent ? 8 modèles comparés, 13 à 24 points perdus en changeant d'hémisphère. Projet d'équipe à Imperial College London.",
     "accent": "#22d3ee",
-    "points": [
-      "6 bassins océaniques comparés",
-      "8 modèles, deux hémisphères",
-      "13 à 24 points perdus au transfert"
-    ],
-    "image": "/og/cyclones-1.jpg"
+    "cover": "/portfolio/shot-cyclones.webp",
+    "image": "/og/cyclones-2.jpg"
   }
 }

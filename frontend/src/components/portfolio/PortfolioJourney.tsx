@@ -310,7 +310,7 @@ export function PortfolioJourney({ onMore, onOpenExperience }: Props) {
               title={title}
               introBelow
               intro={pick({
-                fr: "Je fais le lien entre le business et la tech. Je peux m'asseoir avec une équipe le matin et lui montrer un prototype qui marche l'après-midi, pour qu'on discute de quelque chose de concret. Je connais assez bien l'IA pour dire ce qui est réaliste et ce qui prendrait des mois.",
+                fr: "Je fais le pont entre le business et la tech. Je peux me mettre autour d'une table avec une équipe le matin et lui montrer un prototype fonctionnel dès l'après-midi, pour que la discussion porte sur du concret. Je connais assez l'IA pour distinguer ce qui est réaliste de ce qui demanderait des mois.",
                 en: "I make the link between business and tech. I can sit with a team in the morning and show them a working prototype in the afternoon, so we discuss something real. I know AI well enough to tell what is realistic and what would take months.",
               })}
             />

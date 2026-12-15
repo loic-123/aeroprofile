@@ -114,18 +114,13 @@ export function PortfolioAbout() {
               <h1
                 id="about-title"
                 tabIndex={-1}
-                className="font-display text-3xl md:text-5xl leading-[1.08] text-text tracking-tight mb-9 text-balance focus-visible:outline-none"
+                className="font-display text-3xl md:text-5xl leading-[1.08] text-text tracking-tight mb-4 text-balance focus-visible:outline-none"
               >
                 {fr ? "Un besoin bien compris finit souvent en produit." : "A need well understood tends to end up as a product."}
               </h1>
-              <blockquote className="m-0 mb-9 border-l-2 border-primary pl-5 text-lg md:text-xl leading-snug text-text text-pretty">
-                <p>
-                  {fr ? (
-                    <>«&nbsp;On peut toujours essayer. Je préfère le montrer en vrai que sur une slide.&nbsp;»</>
-                  ) : (
-                    <>“We can always try. I'd rather show it live than on a slide.”</>
-                  )}
-                </p>
+              {/* His own words: kept in English on the French page too. */}
+              <blockquote lang="en" className="m-0 mb-9 border-l-2 border-primary pl-5 text-lg md:text-xl leading-snug text-text text-pretty">
+                <p>“We can always try. I'd rather show it live than on a slide.”</p>
               </blockquote>
             </FadeIn>
             <FadeIn delay={100}>
@@ -139,11 +134,11 @@ export function PortfolioAbout() {
                 tourner chez lui, en production, avec de vrais utilisateurs.
               </p>
               <p>
-                À HEC, je suis le gars de l'IA&nbsp;: mes amis me voient rarement sans Claude ouvert, et je suis
-                toujours en train de construire un nouvel agent ou un nouveau service. J'ai même mis en place un
-                couvre-feu pour que Claude arrête de coder avec moi tard le soir. Ce qui me motive, c'est la
-                curiosité, l'envie de bien faire les choses, et le moment où des gens utilisent vraiment ce que
-                j'ai construit.
+                À HEC, le «&nbsp;monsieur IA&nbsp;», c'est moi&nbsp;: mes amis me croisent rarement sans Claude
+                ouvert, et j'ai toujours un nouvel agent ou un nouveau service en chantier. J'ai même instauré un
+                couvre-feu, pour que Claude refuse de coder avec moi tard le soir. Ce qui me fait avancer, c'est la
+                curiosité, le goût du travail bien fait, et ce moment où des gens se servent pour de bon de quelque
+                chose que j'ai construit.
               </p>
               <p>
                 Sur beaucoup de ces projets, le client, c'est moi. Je les fais parce que je suis curieux, que

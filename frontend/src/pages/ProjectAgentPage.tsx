@@ -341,7 +341,8 @@ export function ProjectAgentPage({ onBack }: Props) {
                 icon: ShieldCheck,
                 title: "Ce qui est lu ailleurs reste une donnée",
                 points: [
-                  "Une réponse à une question, nourrie par une page web, un fichier ou une conversation, ne peut porter aucune action : le code la retire.",
+                  "Après avoir lu une page web, il peut poser un rappel ou ajouter un événement à mon agenda. Un mail ou un message attend mon oui, texte entier sous les yeux. Le code retire toute autre action.",
+                  "Une réponse tirée d'un fichier de mon Drive ne porte aucune action.",
                   "Quand des personnes hors de ma liste ont écrit dans la conversation que je lui fais lire, la préparation n'a aucun connecteur et ne peut ni modifier ni retirer un événement de mon agenda.",
                   "Pour l'adresse d'un lieu, le travail qui lit le web ne reçoit que le nom du lieu, et le code ne garde sa réponse que si elle se lit comme une adresse.",
                   "Le navigateur ne sait que lire, sans clic ni saisie. Le bac à sable ne sort que par un relais, en HTTPS et vers des adresses publiques.",
@@ -417,7 +418,8 @@ export function ProjectAgentPage({ onBack }: Props) {
                 icon: ShieldCheck,
                 title: "What is read elsewhere stays data",
                 points: [
-                  "An answer to a question, fed by a web page, a file or a conversation, cannot carry any action: the code strips it.",
+                  "After reading a web page, it can set a reminder or add an event to my calendar. An email or a message waits for my yes, with the full text in front of me. The code strips any other action.",
+                  "An answer drawn from a file in my Drive carries no action.",
                   "When people outside my list have written in the conversation I ask it to read, the preparation has no connector and can neither change nor remove an event in my calendar.",
                   "For the address of a place, the job that reads the web only receives the name of the place, and the code keeps its answer only if it reads like an address.",
                   "The browser can only read, with no click and no typing. The sandbox only gets out through a relay, over HTTPS and to public addresses.",

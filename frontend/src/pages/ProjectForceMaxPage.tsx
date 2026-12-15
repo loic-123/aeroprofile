@@ -21,7 +21,6 @@ import { useTranslation } from "react-i18next";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
 import { Sheet, StepLine, TileGrid, type Tile } from "../components/portfolio/ProjectBlocks";
 import { Block, HArrow, VArrow, Zone } from "../components/portfolio/McpDiagrams";
-import { StrengthAccent } from "../components/portfolio/accents";
 
 interface Props {
   onBack: () => void;
@@ -288,7 +287,7 @@ export function ProjectForceMaxPage({ onBack }: Props) {
       backLabel={t("project.back")}
       technicalHeading={t("project.under_the_hood")}
       accessNote={fr ? "Accès sur invitation" : "Invitation only"}
-      visual={<StrengthAccent />}
+      cover="/portfolio/shot-force-max.webp"
       eyebrow={fr ? "Projet · PWA hors-ligne" : "Project · offline-first PWA"}
       title="Force Max"
       tags={["TypeScript", "React 19", "Hono", "SQLite (Drizzle)", "PWA", "IndexedDB", "Vitest", "Docker"]}

@@ -17,7 +17,6 @@ import {
   Wind,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { DriftAccent } from "../components/portfolio/accents";
 import { FigureNote, Sheet, StepLine, TileGrid, type StepItem, type Tile } from "../components/portfolio/ProjectBlocks";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
 import { EvidenceCharts, ProbeMatrix, ShareBars } from "../components/portfolio/ResearchFigures";
@@ -165,7 +164,7 @@ export function ProjectMssdPage({ onBack }: Props) {
       onBack={onBack}
       backLabel={t("project.back")}
       technicalHeading={t("project.under_the_hood")}
-      visual={<DriftAccent />}
+      cover="/portfolio/shot-mssd.webp"
       eyebrow={fr ? "Recherche · sûreté de l'IA" : "Research · AI safety"}
       title="MSSD"
       tags={

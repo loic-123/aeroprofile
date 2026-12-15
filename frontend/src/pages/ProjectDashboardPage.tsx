@@ -331,7 +331,11 @@ export function ProjectDashboardPage({ onBack }: Props) {
   // torque arc + peak-power glow, TDC/BDC ticks, the leg's power share at the
   // centre, and torque-effectiveness / pedal-smoothness readouts + an L/R
   // balance bar. Circular (xMidYMid meet) so the dials never distort.
-  const visual = <PedalDialsVisual fr={fr} />;
+  const dials = (
+    <div className="mb-4 h-44 overflow-hidden rounded-2xl border border-border/60 bg-bg-elev md:mb-5 md:h-64">
+      <PedalDialsVisual fr={fr} />
+    </div>
+  );
 
   return (
     <ProjectPage
@@ -339,7 +343,7 @@ export function ProjectDashboardPage({ onBack }: Props) {
       backLabel={t("project.back")}
       technicalHeading={t("project.under_the_hood")}
       accessNote={fr ? "Accès privé\u00a0: données personnelles" : "Private access: personal data"}
-      visual={visual}
+      cover="/portfolio/shot-dashboard.webp"
       eyebrow={fr ? "Projet · tableau de bord d'entraînement" : "Project · training dashboard"}
       title="Intervals Dashboard"
       tags={
@@ -388,6 +392,7 @@ export function ProjectDashboardPage({ onBack }: Props) {
                 lead: "Il montre la qualité de mon coup de pédale, jambe par jambe, et la façon dont l'asymétrie évolue avec la fatigue.",
                 figure: (
                   <>
+                    {dials}
                     <TileGrid tiles={dynamicsTiles(true)} />
                     <FigureNote icon={LayoutDashboard} tone="primary">
                       À côté, l'écran affiche la courbe de puissance en échelle logarithmique, l'histogramme de
@@ -419,6 +424,7 @@ export function ProjectDashboardPage({ onBack }: Props) {
                 lead: "It shows the quality of my pedal stroke, leg by leg, and how the asymmetry changes with fatigue.",
                 figure: (
                   <>
+                    {dials}
                     <TileGrid tiles={dynamicsTiles(false)} />
                     <FigureNote icon={LayoutDashboard} tone="primary">
                       Alongside it, the screen shows the log-scale power curve, the power histogram, the session's

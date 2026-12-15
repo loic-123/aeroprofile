@@ -1,6 +1,5 @@
 import { CodeXml, Handshake, Lock, Megaphone, MessagesSquare, Moon, Presentation, TrendingUp, Trophy, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { SailAccent } from "../components/portfolio/accents";
 import { FigureNote, Sheet, StepLine, TileGrid, type StepItem, type Tile } from "../components/portfolio/ProjectBlocks";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
 
@@ -27,7 +26,7 @@ function weekend(fr: boolean): StepItem[] {
           icon: Moon,
           label: "samedi soir",
           title: "Coder le prototype",
-          text: "Je développe l'outil dans la nuit, pour avoir une vraie démonstration à montrer.",
+          text: "Le code se termine tard, pour avoir une vraie démonstration à montrer.",
         },
         {
           icon: Trophy,
@@ -54,7 +53,7 @@ function weekend(fr: boolean): StepItem[] {
           icon: Moon,
           label: "Saturday night",
           title: "Coding the prototype",
-          text: "I build the tool overnight, so that we have a real demo to show.",
+          text: "We code until late, so that we have a real demo to show.",
         },
         {
           icon: Trophy,
@@ -77,12 +76,12 @@ function pitchTiles(fr: boolean): Tile[] {
         {
           icon: Presentation,
           title: "Montrer avant d'expliquer",
-          text: "L'outil tourne en direct, et les explications viennent après.",
+          text: "L'outil tourne en direct, et la technique vient après.",
         },
         {
           icon: TrendingUp,
-          title: "Finir sur la valeur",
-          text: "Le chiffre d'affaires, le temps gagné et le quotidien des équipes d'APRIL Marine.",
+          title: "La valeur avant les modèles",
+          text: "Juste après la démonstration, ce qu'elle change pour APRIL Marine\u00a0: le chiffre d'affaires, le temps gagné, le quotidien des équipes.",
         },
       ]
     : [
@@ -94,12 +93,12 @@ function pitchTiles(fr: boolean): Tile[] {
         {
           icon: Presentation,
           title: "Showing before explaining",
-          text: "The tool runs live, and the explanations come afterwards.",
+          text: "The tool runs live, and the technology comes afterwards.",
         },
         {
           icon: TrendingUp,
-          title: "Ending on the value",
-          text: "Revenue, time saved and the daily work of APRIL Marine's teams.",
+          title: "Value before models",
+          text: "Right after the demo, what it changes for APRIL Marine: revenue, time saved, the teams' daily work.",
         },
       ];
 }
@@ -109,25 +108,25 @@ function partTiles(fr: boolean): Tile[] {
     ? [
         {
           icon: CodeXml,
-          title: "Ma part\u00a0: le prototype",
-          text: "Je l'ai développé, puis défendu devant le jury en parlant de rentabilité plutôt que de modèles.",
+          title: "Ma part\u00a0: le moteur d'IA",
+          text: "J'ai construit les modèles sur lesquels l'outil s'appuie, puis défendu le projet en parlant de rentabilité plutôt que d'algorithmes.",
         },
         {
           icon: Handshake,
           title: "Le reste de l'équipe",
-          text: "Le sens du business, l'art du pitch et la connaissance de l'assurance, sans lesquels l'outil n'aurait convaincu personne.",
+          text: "Un deuxième profil tech, qui connaît l'assurance, et deux profils business pour l'interface, la démonstration et le pitch.",
         },
       ]
     : [
         {
           icon: CodeXml,
-          title: "My part: the prototype",
-          text: "I built it, then defended it in front of the jury by talking about profitability rather than models.",
+          title: "My part: the AI engine",
+          text: "I built the models the tool relies on, then defended the project by talking about profitability rather than algorithms.",
         },
         {
           icon: Handshake,
           title: "The rest of the team",
-          text: "Business sense, pitching skills and knowledge of insurance, without which the tool would have convinced no one.",
+          text: "A second tech profile, who knows insurance, and two business profiles for the interface, the demo and the pitch.",
         },
       ];
 }
@@ -147,7 +146,7 @@ export function ProjectAprilPage({ onBack }: Props) {
       onBack={onBack}
       backLabel={t("project.back")}
       technicalHeading={t("project.under_the_hood")}
-      visual={<SailAccent />}
+      cover="/portfolio/shot-april-bain.webp"
       accessNote={fr ? "Travaux confidentiels" : "Confidential work"}
       eyebrow={fr ? "Hackathon HEC IA × APRIL × Bain & Company" : "HEC IA × APRIL × Bain & Company hackathon"}
       title={fr ? "48 heures chez APRIL" : "48 hours at APRIL"}
@@ -164,14 +163,14 @@ export function ProjectAprilPage({ onBack }: Props) {
       facts={
         fr
           ? [
-              { label: "Rôle", value: "Développement du prototype et démonstration" },
-              { label: "Équipe", value: "4 personnes, formée sur place" },
+              { label: "Rôle", value: "Moteur d'IA du prototype" },
+              { label: "Équipe", value: "4 personnes\u00a0: 2 tech, 2 business" },
               { label: "Période", value: "21 et 22 novembre 2026" },
               { label: "État", value: "3e prix, défi assurance plaisance" },
             ]
           : [
-              { label: "Role", value: "Prototype development and demo" },
-              { label: "Team", value: "4 people, formed on site" },
+              { label: "Role", value: "AI engine of the prototype" },
+              { label: "Team", value: "4 people: 2 tech, 2 business" },
               { label: "Period", value: "21 and 22 November 2026" },
               { label: "Status", value: "3rd prize, boat insurance challenge" },
             ]

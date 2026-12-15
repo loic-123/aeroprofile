@@ -198,8 +198,8 @@ export const FEATURED: FeaturedProject[] = [
       en: "A weekend at APRIL's headquarters, using AI to speed up the pricing of pleasure boats, from meeting the team to the demo in front of the jury.",
     },
     highlight: {
-      fr: "3e prix, avec un prototype codé dans la nuit et défendu en parlant de rentabilité.",
-      en: "3rd prize, with a prototype coded overnight and defended in terms of profitability.",
+      fr: "3e prix, avec un prototype codé en un week-end et défendu en parlant de rentabilité.",
+      en: "3rd prize, with a prototype coded in a weekend and defended in terms of profitability.",
     },
     context: { fr: "HEC Paris · nov. 2026 · équipe de 4", en: "HEC Paris · Nov. 2026 · team of 4" },
     // Confidentiality agreement with APRIL: public facts only, on the card

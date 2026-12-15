@@ -1,6 +1,5 @@
 import { Boxes, Compass, Database, EyeOff, FlipVertical2, Info, RefreshCw, Scale, Split, Tornado, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { CycloneAccent } from "../components/portfolio/accents";
 import { FigureNote, TileGrid, type Tile } from "../components/portfolio/ProjectBlocks";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
 import { BasinMatrix, LearningCurve, PairBars, WaveFigure, type PairRow } from "../components/portfolio/ResearchFigures";
@@ -112,7 +111,7 @@ export function ProjectCyclonesPage({ onBack }: Props) {
       onBack={onBack}
       backLabel={t("project.back")}
       technicalHeading={t("project.under_the_hood")}
-      visual={<CycloneAccent />}
+      cover="/portfolio/shot-cyclones.webp"
       eyebrow={fr ? "Recherche · climat" : "Research · climate"}
       title={fr ? "Cyclones d'un océan à l'autre" : "Cyclones across oceans"}
       tags={

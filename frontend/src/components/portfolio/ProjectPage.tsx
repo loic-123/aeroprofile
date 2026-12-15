@@ -67,6 +67,9 @@ interface Props {
   /** Where "back" leads: the landing, or the parent project for a sub-page. */
   backHref?: string;
   onBack: () => void;
+  /** Illustration for the header of a project with nothing publishable to
+   *  show: the same 1264 x 790 file as its card. Wins over `visual`. */
+  cover?: string;
   /** Fallback visual for the header, used only when there is no screenshot. */
   visual?: ReactNode;
   /** Free-form content for the right-hand column of the header (a mock-up,
@@ -107,6 +110,7 @@ export function ProjectPage({
   backLabel,
   backHref = homePath(),
   onBack,
+  cover,
   visual,
   aside,
   hero,
@@ -193,7 +197,8 @@ export function ProjectPage({
   // there is one, takes the whole width under both.
   const number = (n: number) => <p className="mb-3 font-mono text-xs text-primary">{String(n).padStart(2, "0")}</p>;
   const claimTitle = "text-balance font-display text-3xl leading-[1.1] tracking-tight text-text md:text-4xl";
-  const claimLead = "mt-4 max-w-[68ch] text-pretty text-base leading-relaxed text-muted-strong md:text-lg";
+  // No measure: the text runs the full width, like the Parcours introduction.
+  const claimLead = "mt-4 text-pretty text-base leading-relaxed text-muted-strong md:text-lg";
 
   // A section as a claim: its number, its title and one line under it, all
   // on the same left edge, then the visual on the full width.
@@ -222,10 +227,10 @@ export function ProjectPage({
         <div key={s.title} className="mt-10 md:mt-12">
           <h3 className="text-balance text-xl font-semibold leading-snug tracking-tight text-text md:text-2xl">{s.title}</h3>
           {s.lead && (
-            <div className="mt-2 max-w-[75ch] text-pretty text-base leading-relaxed text-muted-strong md:text-[17px]">{s.lead}</div>
+            <div className="mt-2 text-pretty text-base leading-relaxed text-muted-strong md:text-[17px]">{s.lead}</div>
           )}
           {s.body && (
-            <div className="mt-3 max-w-[70ch] space-y-4 text-pretty text-base leading-relaxed text-muted-strong md:text-[17px]">
+            <div className="mt-3 space-y-4 text-pretty text-base leading-relaxed text-muted-strong md:text-[17px]">
               {s.body}
             </div>
           )}
@@ -313,6 +318,18 @@ export function ProjectPage({
                 <figcaption className="mt-3 text-[13px] text-muted leading-relaxed">{lead.caption}</figcaption>
               )}
             </figure>
+          ) : cover ? (
+            <div className="lg:col-span-5">
+              {/* Decorative: an illustration, not the product. */}
+              <img
+                src={cover}
+                alt=""
+                width={1264}
+                height={790}
+                decoding="async"
+                className="w-full h-auto rounded-2xl border border-border-strong shadow-e3"
+              />
+            </div>
           ) : (
             !shots?.length &&
             visual && (

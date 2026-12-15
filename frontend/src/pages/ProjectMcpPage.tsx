@@ -17,7 +17,6 @@ import {
 import { useTranslation } from "react-i18next";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
 import { SubPageLink, TileGrid, type Tile } from "../components/portfolio/ProjectBlocks";
-import { McpAccent } from "../components/portfolio/accents";
 import { DiagramLoopMap, DiagramNeed, DiagramOverview } from "../components/portfolio/McpDiagrams";
 import { projectPath } from "../components/portfolio/routes";
 
@@ -215,7 +214,7 @@ export function ProjectMcpPage({ onBack }: Props) {
       backLabel={t("project.back")}
       technicalHeading={t("project.under_the_hood")}
       accessNote={fr ? "Accès privé : données personnelles" : "Private access: personal data"}
-      visual={<McpAccent />}
+      cover="/portfolio/shot-mcp.webp"
       eyebrow={fr ? "Projet · IA appliquée, MCP auto-hébergé" : "Project · applied AI, self-hosted MCP"}
       title={fr ? "Connecteurs MCP" : "MCP connectors"}
       tags={["Python", "MCP (FastMCP)", "OAuth 2.1", "Docker", "Traefik", "SQLite (FTS5)", "PSD2", "faster-whisper", "Claude Code"]}

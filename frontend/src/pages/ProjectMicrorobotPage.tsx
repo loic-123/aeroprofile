@@ -1,6 +1,5 @@
 import { Camera, Info, Layers, Lightbulb, RotateCw, Ruler, Scale, ScanEye, SlidersHorizontal, SunMedium } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { MicrorobotAccent } from "../components/portfolio/accents";
 import { FigureNote, TileGrid, type Tile } from "../components/portfolio/ProjectBlocks";
 import { ProjectPage } from "../components/portfolio/ProjectPage";
 import { PairBars, SplitStrips, type PairRow } from "../components/portfolio/ResearchFigures";
@@ -110,7 +109,7 @@ export function ProjectMicrorobotPage({ onBack }: Props) {
       onBack={onBack}
       backLabel={t("project.back")}
       technicalHeading={t("project.under_the_hood")}
-      visual={<MicrorobotAccent />}
+      cover="/portfolio/shot-microrobot.webp"
       eyebrow={fr ? "Recherche · vision par ordinateur" : "Research · computer vision"}
       title={fr ? "Pose d'un microrobot" : "Microrobot pose"}
       tags={["PyTorch", "ResNet", "VGG16", "MobileNetV3", "Transfer learning", "Optuna"]}

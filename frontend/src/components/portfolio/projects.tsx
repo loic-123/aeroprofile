@@ -203,8 +203,8 @@ export const FEATURED: FeaturedProject[] = [
       en: "3rd prize, with a prototype coded in a weekend and defended in terms of profitability.",
     },
     context: { fr: "HEC Paris · nov. 2026 · équipe de 4", en: "HEC Paris · Nov. 2026 · team of 4" },
-    // Confidentiality agreement with APRIL: the team's method in general
-    // terms, but no screenshot, figure, code or APRIL data.
+    // Confidentiality agreement with APRIL: the team's method, scores and two
+    // cleaned slides, but no code, APRIL data or business figure.
     privateNote: { fr: "Données et code confidentiels", en: "Confidential data and code" },
     // the cover is a generated illustration, not the product.
     cover: "/portfolio/shot-april-bain.webp",

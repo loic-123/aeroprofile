@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, AtSign, MessageCircle, PanelRightOpen } from "lucide-react";
 import { Sheet, StepLine } from "./ProjectBlocks";
+import { fitToScreen } from "./ProjectMedia";
 
 /**
  * Visuals of the Get to the Root project page, in the product's own design:
@@ -78,7 +79,7 @@ export function GttrHero({ fr }: HeroProps) {
       {/* The photograph keeps its own proportions, anchored to the bottom, so
           the three markers stay on their trolleys at every width; its top
           fades into the white of the header. */}
-      <div className="relative -mt-2 aspect-[1672/941] max-h-[760px] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,#000_30%)] sm:-mt-10 lg:-mt-24">
+      <div className="relative -mt-2 aspect-[1672/941] max-h-[clamp(420px,calc(100svh-6rem),760px)] w-full overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,#000_30%)] sm:-mt-10 lg:-mt-24">
         <div className="absolute inset-x-0 bottom-0 aspect-[1672/941]">
           <img
             src="/portfolio/gttr/lab-1280.webp"
@@ -569,6 +570,7 @@ export function GttrDemoVideo({ fr }: { fr: boolean }) {
     <figure className="m-0 max-w-[1264px]">
       <video
         ref={ref}
+        style={fitToScreen(1600 / 850)}
         poster="/portfolio/gttr/demo-loop-poster.webp"
         width={1600}
         height={850}

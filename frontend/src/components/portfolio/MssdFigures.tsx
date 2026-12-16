@@ -52,6 +52,7 @@ export function TrialClip({ clip, fr, legend = false }: { clip: keyof typeof CLI
   const lang = fr ? "fr" : "en";
   return (
     <MediaFigure
+      ratio={1600 / 900}
       caption={c.caption[lang]}
       legend={
         legend ? (

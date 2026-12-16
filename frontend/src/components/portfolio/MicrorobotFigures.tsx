@@ -35,7 +35,7 @@ interface PlateProps {
 /** A still plate, with the names of its panels set over it. */
 function Plate({ file, height, alt, legend, caption, labels }: PlateProps) {
   return (
-    <MediaFigure legend={legend} caption={caption}>
+    <MediaFigure ratio={1600 / height} legend={legend} caption={caption}>
       <div className="relative overflow-hidden rounded-xl bg-[#0b0e1a]">
         <img
           src={`${DIR}/${file}`}
@@ -85,6 +85,7 @@ export function PoseGrid({ fr }: { fr: boolean }) {
 export function PoseReplay({ fr }: { fr: boolean }) {
   return (
     <MediaFigure
+      ratio={1600 / 900}
       legend={<Legend items={angles(fr)} />}
       caption={
         fr
@@ -117,6 +118,7 @@ export function PoseReplay({ fr }: { fr: boolean }) {
 export function TwinImages({ fr }: { fr: boolean }) {
   return (
     <MediaFigure
+      ratio={1600 / 900}
       legend={
         <Legend
           items={[

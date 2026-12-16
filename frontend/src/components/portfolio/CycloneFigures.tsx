@@ -21,6 +21,7 @@ const CREDIT = {
 export function TwoStorms({ fr }: { fr: boolean }) {
   return (
     <MediaFigure
+      ratio={2}
       legend={
         <Legend
           items={[
@@ -72,6 +73,7 @@ export function TwoStorms({ fr }: { fr: boolean }) {
 export function TrackMap({ fr }: { fr: boolean }) {
   return (
     <MediaFigure
+      ratio={1600 / 900}
       legend={
         <Legend
           items={[
@@ -108,6 +110,7 @@ export function TrackMap({ fr }: { fr: boolean }) {
 export function MirrorCompare({ fr }: { fr: boolean }) {
   return (
     <MediaFigure
+      ratio={1560 / 510}
       caption={
         fr
           ? "Le vent de Harold le 7 avril 2020. À gauche, il tourne dans le sens des aiguilles d'une montre. Au milieu, ce que nos modèles ont reçu. À droite, un cyclone retourné correctement, qui tourne comme ceux du nord."
@@ -147,6 +150,7 @@ export function MirrorCompare({ fr }: { fr: boolean }) {
 export function WaveRebuild({ fr }: { fr: boolean }) {
   return (
     <MediaFigure
+      ratio={1600 / 900}
       caption={
         fr
           ? "Le vent de Mangkhut le 13 septembre 2018. À gauche, toutes les ondes de la carte, les plus larges au milieu du bord gauche\u00a0; le cadre entoure celles que l'on garde. Au milieu, leur nombre dans chaque direction, en ambre quand il atteint celui de mon modèle. À droite, la carte reconstruite avec ces seules ondes. La vidéo montre l'opération sur le vent lui-même\u00a0; dans le réseau, elle s'applique à des cartes intermédiaires qu'il a apprises."
@@ -173,6 +177,7 @@ export function WaveRebuild({ fr }: { fr: boolean }) {
 export function PredictionReplay({ fr }: { fr: boolean }) {
   return (
     <MediaFigure
+      ratio={1580 / 900}
       legend={
         <Legend
           items={[

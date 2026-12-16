@@ -18,6 +18,7 @@ const VIOLET = "#9489e5";
 export function TracerFigure({ fr }: { fr: boolean }) {
   return (
     <MediaFigure
+      ratio={1600 / 400}
       legend={
         <Legend
           items={[
@@ -52,6 +53,7 @@ export function TracerFigure({ fr }: { fr: boolean }) {
 export function FlowCompare({ fr }: { fr: boolean }) {
   return (
     <MediaFigure
+      ratio={1600 / 1248}
       legend={
         <Legend
           items={[

@@ -1,6 +1,6 @@
 import { useReducedMotion } from "framer-motion";
 import { ArrowDownToLine, FileText, Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 /**
  * What a project really produced, shown as it is: silent loops rendered from
@@ -10,6 +10,16 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const FRAME = "rounded-2xl border border-border bg-panel shadow-e1";
 const CAPTION = "mt-3 text-[13px] leading-relaxed text-muted";
+
+/**
+ * Narrows a visual so that all of it fits in the window, under the header,
+ * with its legend. `reserve` is the height taken by everything around it and
+ * `frame` the width its card adds, in rem. Below 40rem wide, a visual is too
+ * small to read: a phone held sideways scrolls instead.
+ */
+export function fitToScreen(ratio: number, reserve = 8, frame = 0): CSSProperties {
+  return { maxWidth: `max(40rem, calc((100svh - ${reserve}rem) * ${ratio.toFixed(4)} + ${frame}rem))` };
+}
 
 // ── Silent loops ───────────────────────────────────────────────────────────
 
@@ -110,10 +120,18 @@ export function LoopVideo({ src, poster, width, height, label, fr, labels, contr
   );
 }
 
+interface MediaFigureProps {
+  /** Width over height of what it holds, to keep it whole on the screen. */
+  ratio: number;
+  legend?: ReactNode;
+  caption?: ReactNode;
+  children: ReactNode;
+}
+
 /** A framed visual (video, picture) with its legend and its caption. */
-export function MediaFigure({ legend, caption, children }: { legend?: ReactNode; caption?: ReactNode; children: ReactNode }) {
+export function MediaFigure({ ratio, legend, caption, children }: MediaFigureProps) {
   return (
-    <figure className="m-0">
+    <figure className="mx-auto my-0" style={fitToScreen(ratio, 13, 3)}>
       <div className={`${FRAME} space-y-5 p-3 sm:p-4 md:p-6`}>
         {children}
         {legend}
@@ -163,7 +181,7 @@ export function Picture({ src, alt, width, height, caption, zoom }: PictureProps
     />
   );
   return (
-    <figure className="m-0">
+    <figure className="mx-auto my-0" style={fitToScreen(width / height)}>
       {zoom ? (
         <a href={src} target="_blank" rel="noopener noreferrer" title={zoom} className="block cursor-zoom-in rounded-2xl">
           {image}

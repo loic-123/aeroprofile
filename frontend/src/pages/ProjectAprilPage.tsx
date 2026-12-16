@@ -343,25 +343,52 @@ export function ProjectAprilPage({ onBack }: Props) {
             : "APRIL Marine, the part of APRIL that insures pleasure boats, wanted to know how AI could speed up its pricing. On Saturday morning we were four strangers around a table. On Sunday we were demonstrating a tool to the jury.",
           figure: (
             <>
-              <div className="mb-6 grid gap-4 md:grid-cols-2 md:gap-6">
-                <Picture
-                  src={`${DIR}/siege.webp`}
-                  width={1200}
-                  height={800}
-                  alt={fr ? "L'entrée du siège d'APRIL, à Lyon, avec le logo lumineux au mur." : "The entrance of APRIL's headquarters in Lyon, with the lit logo on the wall."}
-                  caption={fr ? "Le siège d'APRIL, à Lyon. Photo\u00a0: Agustin Lucardi, Lyon Video." : "APRIL's headquarters in Lyon. Photo: Agustin Lucardi, Lyon Video."}
-                />
-                <Picture
-                  src={`${DIR}/tableau.webp`}
-                  width={1200}
-                  height={800}
-                  alt={fr ? "Un tableau blanc\u00a0: «\u00a0Best Team, Dream Team, Dream Boat\u00a0!\u00a0» et un voilier dessiné avec quatre personnes à bord." : "A whiteboard: \"Best Team, Dream Team, Dream Boat!\" and a drawn sailing boat with four people on board."}
-                  caption={fr ? "Un tableau du week-end. Photo\u00a0: Agustin Lucardi, Lyon Video." : "A whiteboard from the weekend. Photo: Agustin Lucardi, Lyon Video."}
-                />
+              <div className="mb-6 grid gap-4 md:grid-cols-3 md:gap-6">
+                <div className="md:col-span-2">
+                  <Picture
+                    src={`${DIR}/equipe.webp`}
+                    width={1600}
+                    height={1067}
+                    alt={fr ? "Les quatre membres de l'équipe côte à côte, bras sur les épaules, dans les bureaux d'APRIL." : "The four team members side by side, arms around each other's shoulders, in APRIL's offices."}
+                    caption={fr ? "Notre équipe, dans les bureaux d'APRIL. Photo\u00a0: Agustin Lucardi, Lyon Video." : "Our team, in APRIL's offices. Photo: Agustin Lucardi, Lyon Video."}
+                  />
+                </div>
+                <div className="grid content-start gap-4 md:gap-6">
+                  <Picture
+                    src={`${DIR}/siege.webp`}
+                    width={1200}
+                    height={800}
+                    alt={fr ? "L'entrée du siège d'APRIL, à Lyon, avec le logo lumineux au mur." : "The entrance of APRIL's headquarters in Lyon, with the lit logo on the wall."}
+                    caption={fr ? "Le siège d'APRIL, à Lyon. Photo\u00a0: Agustin Lucardi, Lyon Video." : "APRIL's headquarters in Lyon. Photo: Agustin Lucardi, Lyon Video."}
+                  />
+                  <Picture
+                    src={`${DIR}/tableau.webp`}
+                    width={1200}
+                    height={800}
+                    alt={fr ? "Un tableau blanc\u00a0: «\u00a0Best Team, Dream Team, Dream Boat\u00a0!\u00a0» et un voilier dessiné avec quatre personnes à bord." : "A whiteboard: \"Best Team, Dream Team, Dream Boat!\" and a drawn sailing boat with four people on board."}
+                    caption={fr ? "Un tableau du week-end. Photo\u00a0: Agustin Lucardi, Lyon Video." : "A whiteboard from the weekend. Photo: Agustin Lucardi, Lyon Video."}
+                  />
+                </div>
               </div>
               <Sheet>
                 <StepLine steps={weekend(fr)} />
               </Sheet>
+              <div className="mt-6 grid gap-4 md:grid-cols-2 md:gap-6">
+                <Picture
+                  src={`${DIR}/echange.webp`}
+                  width={1200}
+                  height={800}
+                  alt={fr ? "Un membre de l'équipe discute avec une personne en veste APRIL Marine, devant un ordinateur portable." : "A team member talking with someone in an APRIL Marine jacket, in front of a laptop."}
+                  caption={fr ? "Samedi soir, un échange avec APRIL Marine. Photo\u00a0: Agustin Lucardi, Lyon Video." : "Saturday evening, talking with APRIL Marine. Photo: Agustin Lucardi, Lyon Video."}
+                />
+                <Picture
+                  src={`${DIR}/travail.webp`}
+                  width={1200}
+                  height={800}
+                  alt={fr ? "Trois membres de l'équipe au travail, l'un sur son ordinateur, les deux autres penchés sur le même bureau." : "Three team members at work, one on a computer, the other two leaning over the same desk."}
+                  caption={fr ? "L'équipe en plein travail. Photo\u00a0: Agustin Lucardi, Lyon Video." : "The team at work. Photo: Agustin Lucardi, Lyon Video."}
+                />
+              </div>
             </>
           ),
         },

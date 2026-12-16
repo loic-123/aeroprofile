@@ -220,7 +220,7 @@ export function PortfolioLandingPage() {
   const openProject = (slug: string) => go({ view: "project", slug });
   const openExperience = (slug: string) => go({ view: "experience", slug });
 
-  /** Click handler for the links to a landing section (header nav). */
+  /** Click handler for the link to the contact section (header nav). */
   const toSection = (id: string) => (e: MouseEvent) => {
     if (!isPlainLeftClick(e)) return;
     e.preventDefault();
@@ -264,14 +264,34 @@ export function PortfolioLandingPage() {
     };
   }, [theme]);
 
-  // Each entry is a section of the landing; from there a button leads to
-  // the detail page. On a detail page that holds a section of the same id
-  // (its own subject, or the contact panel), the link scrolls in place.
-  const sections = [
-    { id: "projects", label: t("portfolio.nav.projects") },
-    { id: "journey", label: t("portfolio.nav.journey") },
-    { id: "about", label: t("portfolio.nav.about") },
-    { id: "contact", label: t("portfolio.nav.contact") },
+  // The menu opens the detail pages. Contact has no page of its own: its
+  // link scrolls to the panel that closes the landing and the detail pages.
+  const toPage = (page: DetailPage) => (e: MouseEvent) => {
+    if (!isPlainLeftClick(e)) return;
+    e.preventDefault();
+    go({ view: page });
+  };
+  // A project belongs to "projects", an internship to "journey".
+  const activePage =
+    route.view === "project" ? "projects" : route.view === "experience" ? "journey" : route.view;
+  const menu = [
+    ...(["projects", "journey", "about"] as const).map((page) => ({
+      id: page as string,
+      label: t(`portfolio.nav.${page}`),
+      href: pagePath(page),
+      onClick: toPage(page),
+      active: activePage === page,
+      // "page" is the page itself, "true" one that sits under it.
+      current: activePage === page ? (route.view === page ? ("page" as const) : true) : undefined,
+    })),
+    {
+      id: "contact",
+      label: t("portfolio.nav.contact"),
+      href: `${homePath()}#contact`,
+      onClick: toSection("contact"),
+      active: false,
+      current: undefined,
+    },
   ];
   const back = (
     <BackLink href={homePath()} onNavigate={goHome}>
@@ -307,12 +327,15 @@ export function PortfolioLandingPage() {
           </a>
           <nav aria-label={t("portfolio.nav.label")} className="hidden md:block lg:ml-4">
             <ul className="flex items-center gap-1">
-              {sections.map((s) => (
+              {menu.map((s) => (
                 <li key={s.id}>
                   <a
-                    href={`${homePath()}#${s.id}`}
-                    onClick={toSection(s.id)}
-                    className="px-2.5 py-1.5 rounded whitespace-nowrap text-sm text-muted-strong hover:text-text hover:bg-border/60 transition-colors"
+                    href={s.href}
+                    onClick={s.onClick}
+                    aria-current={s.current}
+                    className={`px-2.5 py-1.5 rounded whitespace-nowrap text-sm hover:text-text hover:bg-border/60 transition-colors ${
+                      s.active ? "bg-border/60 text-text" : "text-muted-strong"
+                    }`}
                   >
                     {s.label}
                   </a>
@@ -361,7 +384,7 @@ export function PortfolioLandingPage() {
             {menuOpen ? <X size={18} aria-hidden /> : <Menu size={18} aria-hidden />}
           </button>
         </div>
-        {/* Phone menu: the same section links as the bar, one per row, then
+        {/* Phone menu: the same links as the bar, one per row, then
             the profiles the bar has no room for at this width. */}
         <nav
           id="phone-nav"
@@ -370,15 +393,18 @@ export function PortfolioLandingPage() {
           className="border-t border-border/60 md:hidden"
         >
           <ul className={`${WRAP} py-2`}>
-            {sections.map((s) => (
+            {menu.map((s) => (
               <li key={s.id}>
                 <a
-                  href={`${homePath()}#${s.id}`}
+                  href={s.href}
                   onClick={(e) => {
-                    toSection(s.id)(e);
+                    s.onClick(e);
                     setMenuOpen(false);
                   }}
-                  className="block rounded px-1 py-3 text-base text-text hover:text-primary-hover"
+                  aria-current={s.current}
+                  className={`block rounded px-1 py-3 text-base hover:text-primary-hover ${
+                    s.active ? "font-semibold text-primary" : "text-text"
+                  }`}
                 >
                   {s.label}
                 </a>

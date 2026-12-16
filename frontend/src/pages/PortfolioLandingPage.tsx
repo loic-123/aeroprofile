@@ -275,7 +275,7 @@ export function PortfolioLandingPage() {
   ];
   const back = (
     <BackLink href={homePath()} onNavigate={goHome}>
-      {t("project.back")}
+      {t("portfolio.back")}
     </BackLink>
   );
   const iconLink = "p-2 rounded text-muted hover:text-text hover:bg-border/60 transition-colors";
@@ -408,7 +408,7 @@ export function PortfolioLandingPage() {
           <>
             <Page
               key={subPage ? `${current.slug}/${subPage.slug}` : current.slug}
-              onBack={subPage ? () => openProject(current.slug) : goHome}
+              onBack={subPage ? () => openProject(current.slug) : () => go({ view: "projects" })}
             />
             {next && (
               <nav

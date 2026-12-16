@@ -626,6 +626,7 @@
     "ctaMethodsBody": "14 articles document the physical and statistical choices behind the tool."
   },
   "portfolio": {
+    "back": "Back to portfolio",
     "nav": {
       "label": "Portfolio sections",
       "projects": "Projects",
@@ -678,7 +679,7 @@
     }
   },
   "project": {
-    "back": "Back to portfolio",
+    "back": "Back to all projects",
     "under_the_hood": "Under the hood"
   },
   "footer": {

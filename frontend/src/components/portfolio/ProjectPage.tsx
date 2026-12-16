@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { FadeIn } from "../ui/FadeIn";
 import { isPlainLeftClick, useLang } from "./lang";
 import { WRAP } from "./layout";
-import { homePath } from "./routes";
+import { pagePath } from "./routes";
 import { PointCards, StatBand, type PointCard, type ProjectStat } from "./ProjectBlocks";
 
 export interface ProjectSection {
@@ -64,7 +64,7 @@ interface Props {
   /** Technical choices that need no visual, as cards of one-line points. */
   hood?: PointCard[];
   backLabel: string;
-  /** Where "back" leads: the landing, or the parent project for a sub-page. */
+  /** Where "back" leads: the list of projects, or the parent project for a sub-page. */
   backHref?: string;
   onBack: () => void;
   /** Illustration for the header of a project with nothing publishable to
@@ -108,7 +108,7 @@ export function ProjectPage({
   technicalLead,
   hood,
   backLabel,
-  backHref = homePath(),
+  backHref = pagePath("projects"),
   onBack,
   cover,
   visual,
@@ -118,8 +118,8 @@ export function ProjectPage({
   const { fr } = useLang();
   // French sets a space before the colon, English does not.
   const colon = fr ? "\u00a0: " : ": ";
-  // "Back" is navigation, so it is a real link (to the landing, or to the
-  // parent project); plain clicks are routed client-side, modified clicks
+  // "Back" is navigation, so it is a real link (to the list of projects, or
+  // to the parent project); plain clicks are routed client-side, modified clicks
   // keep the browser behaviour.
   const backLink = (size: number, className: string) => (
     <a

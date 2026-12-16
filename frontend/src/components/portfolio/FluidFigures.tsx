@@ -1,97 +1,197 @@
-import type { ReactNode } from "react";
+import { Legend, LoopVideo, MediaFigure } from "./ProjectMedia";
+import rollout from "./fluidRollout.json";
 
 /**
- * Figures of the fluid page. The pictures are not illustrations: they are
- * drawn from the course's simulation and from the FNO's own predictions
- * (vertical velocity, cyan where the fluid goes up, violet where it goes
- * down). They keep their dark ground in both themes.
+ * Figures of the fluid page. Nothing here is an illustration: the pictures and
+ * the loops are drawn from the course's simulation and from the predictions of
+ * the saved FNO, run again in December 2026. They keep their dark ground in
+ * both themes.
  */
 
 const FRAME = "rounded-2xl border border-border bg-panel shadow-e1";
 const DIR = "/portfolio/fluide";
 
-const UP = "bg-[#22d3ee]";
-const DOWN = "bg-[#9489e5]";
+const CYAN = "#22d3ee";
+const VIOLET = "#9489e5";
 
-function Legend({ fr }: { fr: boolean }) {
+/** Dye carried by the simulated flow: where the whirls come from. */
+export function TracerFigure({ fr }: { fr: boolean }) {
   return (
-    <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-strong">
-      <li className="flex items-center gap-2.5">
-        <span aria-hidden className={`h-3 w-3 rounded-full ${UP}`} />
-        {fr ? "le fluide monte" : "the fluid moves up"}
-      </li>
-      <li className="flex items-center gap-2.5">
-        <span aria-hidden className={`h-3 w-3 rounded-full ${DOWN}`} />
-        {fr ? "le fluide descend" : "the fluid moves down"}
-      </li>
-    </ul>
-  );
-}
-
-function Strip({ src, alt, children }: { src: string; alt: string; children?: ReactNode }) {
-  return (
-    <div>
-      {children}
-      <img src={`${DIR}/${src}.webp`} alt={alt} width={1600} height={400} loading="lazy" className="block h-auto w-full rounded-xl" />
-    </div>
-  );
-}
-
-/** The whole channel at one instant. */
-export function FlowFigure({ fr }: { fr: boolean }) {
-  return (
-    <figure className="m-0">
-      <div className={`${FRAME} space-y-5 p-4 md:p-6`}>
-        <Strip
-          src="flow"
-          alt={
-            fr
-              ? "Le canal vu de côté : derrière le cylindre, les zones où le fluide monte et celles où il descend se suivent."
-              : "The channel seen from the side: behind the cylinder, areas where the fluid moves up and down follow one another."
-          }
+    <MediaFigure
+      legend={
+        <Legend
+          items={[
+            { color: CYAN, text: fr ? "colorant versé au-dessus du cylindre" : "dye poured above the cylinder" },
+            { color: VIOLET, text: fr ? "colorant versé au-dessous" : "dye poured below it" },
+          ]}
         />
-        <Legend fr={fr} />
-      </div>
-      <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">
-        {fr
-          ? "Un instant de la simulation fournie par le cours. Le fluide entre à gauche et sort à droite. Le disque est le cylindre, vu en coupe."
-          : "One instant of the simulation supplied by the course. The fluid enters on the left and leaves on the right. The disc is the cylinder, seen in cross-section."}
-      </figcaption>
-    </figure>
+      }
+      caption={
+        fr
+          ? "Le fluide entre à gauche et sort à droite. Le disque est le cylindre, vu en coupe. Deux colorants virtuels sont versés dans l'écoulement calculé par le simulateur du cours\u00a0: ils ne font que suivre le courant. La boucle montre un cycle de tourbillons."
+          : "The fluid enters on the left and leaves on the right. The disc is the cylinder, seen in cross-section. Two virtual dyes are poured into the flow computed by the course's simulator: they only follow the current. The loop shows one cycle of whirls."
+      }
+    >
+      <LoopVideo
+        fr={fr}
+        src={`${DIR}/tracers.mp4`}
+        poster={`${DIR}/tracers.webp`}
+        width={1600}
+        height={400}
+        label={
+          fr
+            ? "Deux colorants contournent le cylindre puis s'enroulent en tourbillons, une fois en haut, une fois en bas."
+            : "Two dyes flow around the cylinder, then roll up into whirls, once above, once below."
+        }
+      />
+    </MediaFigure>
   );
 }
 
-/** The simulator, the network, and what separates them. */
+/** The simulator, the network, and what separates them, moving together. */
 export function FlowCompare({ fr }: { fr: boolean }) {
-  const rows = fr
-    ? [
-        { src: "flow", name: "Le simulateur", note: "ce qui s'est vraiment passé", alt: "Écoulement calculé par le simulateur." },
-        { src: "flow-fno", name: "Mon réseau", note: "prédit dix instants à l'avance", alt: "Le même instant prédit par le réseau, presque identique." },
-        { src: "flow-gap", name: "La différence", note: "couleurs vingt fois plus fortes", alt: "Différence entre les deux images, faible et dispersée, surtout derrière le cylindre." },
-      ]
-    : [
-        { src: "flow", name: "The simulator", note: "what really happened", alt: "Flow computed by the simulator." },
-        { src: "flow-fno", name: "My network", note: "predicted ten instants ahead", alt: "The same instant predicted by the network, almost identical." },
-        { src: "flow-gap", name: "The difference", note: "colours twenty times stronger", alt: "Difference between the two pictures, small and scattered, mostly behind the cylinder." },
-      ];
+  return (
+    <MediaFigure
+      legend={
+        <Legend
+          items={[
+            { color: CYAN, text: fr ? "le fluide monte" : "the fluid moves up" },
+            { color: VIOLET, text: fr ? "le fluide descend" : "the fluid moves down" },
+          ]}
+        />
+      }
+      caption={
+        fr
+          ? "Vitesse verticale sur les données de test. La bande du milieu montre toujours le dixième et dernier instant prédit. Dans celle du bas, la couleur dit dans quel sens le réseau se trompe."
+          : "Vertical velocity on the test data. The middle strip always shows the tenth and last predicted instant. In the bottom one, the colour shows which way the network is wrong."
+      }
+    >
+      <LoopVideo
+        fr={fr}
+        src={`${DIR}/compare.mp4`}
+        poster={`${DIR}/compare.webp`}
+        width={1600}
+        height={1248}
+        label={
+          fr
+            ? "Trois bandes animées\u00a0: l'écoulement du simulateur, celui prédit par le réseau, presque identique, et leur différence, faible et dispersée derrière le cylindre."
+            : "Three moving strips: the simulator's flow, the one predicted by the network, almost identical, and their difference, small and scattered behind the cylinder."
+        }
+        labels={
+          fr
+            ? [
+                { top: 0, text: "Le simulateur" },
+                { top: 33.97, text: "Mon réseau, dix instants à l'avance" },
+                { top: 67.95, text: "La différence, vingt fois amplifiée" },
+              ]
+            : [
+                { top: 0, text: "The simulator" },
+                { top: 33.97, text: "My network, ten instants ahead" },
+                { top: 67.95, text: "The difference, magnified twenty times" },
+              ]
+        }
+      />
+    </MediaFigure>
+  );
+}
+
+const ROLLOUT = {
+  fr: {
+    sim: "le simulateur",
+    net: "le réseau, nourri de ses propres prédictions",
+    probe: "Vitesse verticale en un point, derrière le cylindre",
+    error: "Erreur relative sur tout l'écoulement",
+    axis: "instants prédits",
+    probeLabel: "Les deux courbes oscillent au même rythme et se superposent sur presque toute la durée.",
+    errorLabel: "L'erreur reste proche de 0,5 % pendant 200 instants, puis monte jusqu'à 4,3 % au 490e.",
+    caption:
+      "Essai refait en décembre 2026 avec le réseau sauvegardé, sur les données de test. Le premier graphique va de -1 à 1, dans l'unité de vitesse de la simulation.",
+  },
+  en: {
+    sim: "the simulator",
+    net: "the network, fed with its own predictions",
+    probe: "Vertical velocity at one point behind the cylinder",
+    error: "Relative error over the whole flow",
+    axis: "predicted instants",
+    probeLabel: "The two curves oscillate at the same rhythm and overlap over almost the whole run.",
+    errorLabel: "The error stays close to 0.5% for 200 instants, then rises to 4.3% at the 490th.",
+    caption:
+      "Run again in December 2026 with the saved network, on the test data. The first chart goes from -1 to 1, in the simulation's unit of velocity.",
+  },
+};
+
+const TICKS = [0, 100, 200, 300, 400, 490];
+
+function RolloutPlot({ fr, kind, width, className }: { fr: boolean; kind: "probe" | "error"; width: number; className: string }) {
+  const c = ROLLOUT[fr ? "fr" : "en"];
+  const height = kind === "probe" ? 190 : 170;
+  const left = 34;
+  const right = width - 12;
+  const top = 12;
+  const bottom = height - 40;
+  const [low, high, marks] = kind === "probe" ? [-1, 1, [-1, 0, 1]] : [0, 5, [0, 2, 4]];
+  const x = (t: number) => left + (t / 490) * (right - left);
+  const y = (v: number) => bottom - ((v - low) / (high - low)) * (bottom - top);
+  const path = (values: number[], at: (i: number) => number) =>
+    values.map((v, i) => `${i ? "L" : "M"}${x(at(i)).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+  const text = { fontSize: 12, fill: "rgb(var(--c-muted))" };
+  const ticks = width < 400 ? TICKS.filter((t) => t !== 100 && t !== 300) : TICKS;
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className={className} role="img" aria-label={kind === "probe" ? c.probeLabel : c.errorLabel}>
+      {marks.map((m) => (
+        <g key={m}>
+          <line x1={left} x2={right} y1={y(m)} y2={y(m)} stroke="rgb(var(--c-border))" />
+          <text x={left - 8} y={y(m) + 4} textAnchor="end" {...text}>
+            {String(m).replace("-", "\u2212")}
+            {kind === "error" && m > 0 ? (fr ? "\u00a0%" : "%") : ""}
+          </text>
+        </g>
+      ))}
+      {kind === "probe" ? (
+        <>
+          <path d={path(rollout.sim, (i) => i * 3 + 1)} fill="none" stroke="rgb(var(--c-muted))" strokeWidth={5} strokeOpacity={0.45} strokeLinejoin="round" />
+          <path d={path(rollout.net, (i) => i * 3 + 1)} fill="none" stroke="rgb(var(--c-primary))" strokeWidth={1.8} strokeLinejoin="round" />
+        </>
+      ) : (
+        <path d={path(rollout.error, (i) => (i + 1) * 10)} fill="none" stroke="rgb(var(--c-primary))" strokeWidth={2.5} strokeLinejoin="round" />
+      )}
+      {ticks.map((t) => (
+        <text key={t} x={x(t)} y={bottom + 18} textAnchor={t === 490 ? "end" : "middle"} {...text}>
+          {t}
+        </text>
+      ))}
+      <text x={(left + right) / 2} y={height - 5} textAnchor="middle" {...text}>
+        {c.axis}
+      </text>
+    </svg>
+  );
+}
+
+/** The network left alone: each prediction becomes its next input. */
+export function RolloutCharts({ fr }: { fr: boolean }) {
+  const c = ROLLOUT[fr ? "fr" : "en"];
   return (
     <figure className="m-0">
-      <div className={`${FRAME} space-y-6 p-4 md:p-6`}>
-        {rows.map((r) => (
-          <Strip key={r.name} src={r.src} alt={r.alt}>
-            <p className="mb-2.5 text-[15px] font-semibold text-text">
-              {r.name}
-              <span className="ml-2.5 text-sm font-normal text-muted-strong">{r.note}</span>
-            </p>
-          </Strip>
+      <div className={`${FRAME} px-5 py-6 md:px-8 md:py-7`}>
+        <ul className="mb-6 flex flex-wrap gap-x-7 gap-y-2 text-sm text-muted-strong">
+          <li className="flex items-center gap-2.5">
+            <span aria-hidden className="h-0 w-6 shrink-0 border-t-[5px] border-muted/50" />
+            {c.sim}
+          </li>
+          <li className="flex items-center gap-2.5">
+            <span aria-hidden className="h-0 w-6 shrink-0 border-t-2 border-primary" />
+            {c.net}
+          </li>
+        </ul>
+        {(["probe", "error"] as const).map((kind) => (
+          <div key={kind} className={kind === "error" ? "mt-7" : ""}>
+            <p className="mb-3 text-[15px] font-semibold text-text">{c[kind]}</p>
+            <RolloutPlot fr={fr} kind={kind} width={330} className="block h-auto w-full sm:hidden" />
+            <RolloutPlot fr={fr} kind={kind} width={1000} className="hidden h-auto w-full sm:block" />
+          </div>
         ))}
-        <Legend fr={fr} />
       </div>
-      <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">
-        {fr
-          ? "Vitesse verticale au dixième et dernier instant prédit, sur une séquence du jeu de test. Dans la troisième image, la couleur dit dans quel sens le réseau se trompe."
-          : "Vertical velocity at the tenth and last predicted instant, on one sequence of the test set. In the third picture, the colour shows which way the network is wrong."}
-      </figcaption>
+      <figcaption className="mt-3 text-[13px] leading-relaxed text-muted">{c.caption}</figcaption>
     </figure>
   );
 }

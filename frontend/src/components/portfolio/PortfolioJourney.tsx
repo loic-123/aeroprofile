@@ -66,8 +66,8 @@ const EXPERIENCE: Entry[] = [
       en: "Data Scientist intern · NLP and LLM applications",
     },
     detail: {
-      fr: "Pipeline de clustering par LLM (Claude, FAISS) pour le tri des tickets IT : temps de traitement réduit de 99 % par rapport au tri manuel, 90 % d'accord avec le tri humain. Vainqueur d'un hackathon LLM interne.",
-      en: "An LLM clustering pipeline (Claude, FAISS) for IT ticket triage: processing time cut by 99% versus manual triage, 90% agreement with human triage. Won an internal LLM hackathon.",
+      fr: "Pipeline de clustering par LLM (Claude, FAISS) pour le tri des tickets IT : temps de traitement réduit de 99 % par rapport au tri manuel, 90 % d'accord avec le tri humain. Score de clustering de 85 %, contre 60 % pour la baseline, et coûts LLM réduits de plus de 50 % grâce au cache. Application Streamlit livrée à l'équipe support. Vainqueur d'un hackathon LLM interne.",
+      en: "An LLM clustering pipeline (Claude, FAISS) for IT ticket triage: processing time cut by 99% versus manual triage, 90% agreement with human triage. Clustering score of 85%, against 60% for the baseline, and LLM costs cut by more than 50% through caching. Shipped a Streamlit app to the support team. Won an internal LLM hackathon.",
     },
   },
   {

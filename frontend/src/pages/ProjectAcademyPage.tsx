@@ -276,13 +276,13 @@ export function ProjectAcademyPage({ onBack }: Props) {
         fr
           ? [
               { value: "250+", label: "apprenants actifs chaque semaine" },
-              { value: "25\u00a0000+", label: "réponses aux quiz" },
+              { value: "60\u00a0000+", label: "réponses aux quiz" },
               { value: "202", label: "leçons, sur 6 matières" },
               { value: "3", label: "semaines pour définir et développer la première version" },
             ]
           : [
               { value: "250+", label: "weekly active learners" },
-              { value: "25,000+", label: "quiz answers" },
+              { value: "60,000+", label: "quiz answers" },
               { value: "202", label: "lessons, across 6 subjects" },
               { value: "3", label: "weeks to define and build the first version" },
             ]

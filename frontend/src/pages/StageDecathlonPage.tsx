@@ -366,7 +366,7 @@ export function StageDecathlonPage({ onBack }: Props) {
                 title: "Tenir le coût",
                 points: [
                   "Traduction et reformulation fusionnées en un seul appel : le coût d'enrichissement est divisé par deux.",
-                  "Les textes longs sont résumés avant l'embedding, et tout résultat est mis en cache par empreinte du texte.",
+                  "Les textes longs sont résumés avant l'embedding, et tout résultat est mis en cache par empreinte du texte : plus de 50 % de coûts en moins.",
                   "Au total, environ un centime de dollar par ticket, suivi dans l'application.",
                 ],
               },
@@ -404,7 +404,7 @@ export function StageDecathlonPage({ onBack }: Props) {
                 title: "Keeping the cost down",
                 points: [
                   "Translation and rewording merged into a single call: the enrichment cost is halved.",
-                  "Long texts are summarised before embedding, and every result is cached by a hash of the text.",
+                  "Long texts are summarised before embedding, and every result is cached by a hash of the text: costs down by more than 50%.",
                   "In total, about one cent per ticket, tracked in the application.",
                 ],
               },

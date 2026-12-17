@@ -96,8 +96,8 @@ const EDUCATION: Entry[] = [
       en: "MSc in Marketing · Product Management & Tech track",
     },
     brief: {
-      fr: "1er master en marketing au monde (QS 2027) · membre du Board of Representatives",
-      en: "#1 Master in Marketing worldwide (QS 2027) · member of the Board of Representatives",
+      fr: "1er master en marketing au monde (QS 2027) · responsable partenariats de HEC IA · membre du Board of Representatives",
+      en: "#1 Master in Marketing worldwide (QS 2027) · Partnerships Officer at HEC IA · member of the Board of Representatives",
     },
   },
   {

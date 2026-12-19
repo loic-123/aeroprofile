@@ -22,22 +22,22 @@ export function PavmapPrototype({ fr }: { fr: boolean }) {
     <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-12">
       <figure className="mx-auto my-0 w-full max-w-[13rem] lg:max-w-none">
         <img
-          src={`${DIR}/edge.webp`}
+          src={`${DIR}/edge-entrainement.webp`}
           alt={
             fr
-              ? "L'écran de l'appli PavMap sur un compteur Garmin Edge 530 : vitesse, distance, durée, et une jauge de vibration à 712 mg."
-              : "The PavMap app screen on a Garmin Edge 530 bike computer: speed, distance, time, and a vibration gauge at 712 mg."
+              ? "L'écran de l'appli PavMap sur un compteur Garmin Edge 530 : puissance, cardio, vitesse, cadence, distance et durée, puis une jauge de vibration à 323 mg."
+              : "The PavMap app screen on a Garmin Edge 530 bike computer: power, heart rate, speed, cadence, distance and time, then a vibration gauge at 323 mg."
           }
-          width={316}
-          height={519}
+          width={318}
+          height={516}
           loading="lazy"
           decoding="async"
           className="block h-auto w-full"
         />
         <figcaption className={CAPTION}>
           {fr
-            ? "L'appli dans le simulateur de Garmin. La jauge suit la vibration en direct."
-            : "The app in Garmin's simulator. The gauge follows the vibration live."}
+            ? "L'appli dans le simulateur de Garmin, avec des valeurs d'exemple. Le cycliste garde ses données habituelles, et la jauge du bas suit la vibration en direct."
+            : "The app in Garmin's simulator, with sample values. The rider keeps the usual data, and the gauge at the bottom follows the vibration live."}
         </figcaption>
       </figure>
       <Picture

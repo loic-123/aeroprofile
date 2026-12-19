@@ -16,24 +16,37 @@ const DIR = "/portfolio/pavmap";
 
 // ── The prototype, as it is ────────────────────────────────────────────────
 
+/** The training page of the app, captured in Garmin's simulator in its two
+ *  displays. The gauge reads a different sample value in each capture. */
+const EDGE_SCREENS = [
+  { file: "edge-entrainement-clair.webp", only: "light-only", gauge: "648 mg" },
+  { file: "edge-entrainement-sombre.webp", only: "dark-only", gauge: "323 mg" },
+];
+
 /** The two ends of the chain: the app on the bike computer, the public map. */
 export function PavmapPrototype({ fr }: { fr: boolean }) {
   return (
     <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:gap-12">
       <figure className="mx-auto my-0 w-full max-w-[13rem] lg:max-w-none">
-        <img
-          src={`${DIR}/edge-entrainement.webp`}
-          alt={
-            fr
-              ? "L'écran de l'appli PavMap sur un compteur Garmin Edge 530 : puissance, cardio, vitesse, cadence, distance et durée, puis une jauge de vibration à 323 mg."
-              : "The PavMap app screen on a Garmin Edge 530 bike computer: power, heart rate, speed, cadence, distance and time, then a vibration gauge at 323 mg."
-          }
-          width={318}
-          height={516}
-          loading="lazy"
-          decoding="async"
-          className="block h-auto w-full"
-        />
+        {/* The app has a light and a dark display. The page shows the one that
+            matches its own palette: the HTML holds both captures and the CSS
+            displays one (.light-only and .dark-only in index.css). */}
+        {EDGE_SCREENS.map((screen) => (
+          <img
+            key={screen.file}
+            src={`${DIR}/${screen.file}`}
+            alt={
+              fr
+                ? `L'écran de l'appli PavMap sur un compteur Garmin Edge 530 : puissance, cardio, vitesse, cadence, distance et durée, puis une jauge de vibration à ${screen.gauge}.`
+                : `The PavMap app screen on a Garmin Edge 530 bike computer: power, heart rate, speed, cadence, distance and time, then a vibration gauge at ${screen.gauge}.`
+            }
+            width={318}
+            height={516}
+            loading="lazy"
+            decoding="async"
+            className={`${screen.only} h-auto w-full`}
+          />
+        ))}
         <figcaption className={CAPTION}>
           {fr
             ? "L'appli dans le simulateur de Garmin, avec des valeurs d'exemple. Le cycliste garde ses données habituelles, et la jauge du bas suit la vibration en direct."

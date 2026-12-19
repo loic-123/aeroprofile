@@ -107,6 +107,15 @@
     "cover": "/portfolio/shot-mssd.webp",
     "image": "/og/mssd-2.jpg"
   },
+  "pavmap": {
+    "title": "PavMap",
+    "eyebrow": "Concours Maillot Jaune des Étudiants · finaliste",
+    "line": "La carte de l'état des routes, mesurée par le compteur des cyclistes.",
+    "description": "PavMap cartographie l'état du revêtement des routes départementales à partir des vibrations que le compteur d'un cycliste enregistre pendant ses sorties. Projet d'une équipe de cinq étudiants d'HEC Paris, finaliste du concours Maillot Jaune des Étudiants (A.S.O.), avec un prototype qui va de l'appli Garmin à la carte.",
+    "accent": "#f5c518",
+    "cover": "/portfolio/shot-pavmap.webp",
+    "image": "/og/pavmap-1.jpg"
+  },
   "april-bain": {
     "title": "48 heures chez APRIL",
     "eyebrow": "Hackathon HEC IA × APRIL × Bain · 3e prix",

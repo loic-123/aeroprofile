@@ -13,6 +13,7 @@ import {
   HrvAccent,
   McpAccent,
   MicrorobotAccent,
+  RoadAccent,
   RootAccent,
   RoutingAccent,
   SailAccent,
@@ -37,6 +38,7 @@ import { ProjectMcpPage } from "../../pages/ProjectMcpPage";
 import { ProjectMicrorobotPage } from "../../pages/ProjectMicrorobotPage";
 import { ProjectMssdPage } from "../../pages/ProjectMssdPage";
 import { ProjectNummusPage } from "../../pages/ProjectNummusPage";
+import { ProjectPavmapPage } from "../../pages/ProjectPavmapPage";
 
 /**
  * Single source of truth for the portfolio's projects.
@@ -188,6 +190,26 @@ export const FEATURED: FeaturedProject[] = [
     cover: "/portfolio/shot-mssd.webp",
     Accent: DriftAccent,
     Page: ProjectMssdPage,
+  },
+  {
+    slug: "pavmap",
+    title: "PavMap",
+    eyebrow: { fr: "Concours Maillot Jaune des Étudiants · finaliste", en: "Maillot Jaune des Étudiants contest · finalist" },
+    pitch: {
+      fr: "La carte de l'état des routes départementales, mesurée par les vibrations que le compteur d'un cycliste enregistre pendant ses sorties.",
+      en: "A map of the condition of France's secondary roads, measured from the vibrations a cyclist's bike computer records during rides.",
+    },
+    highlight: {
+      fr: "Finaliste du concours d'A.S.O., avec un prototype qui va du compteur Garmin à la carte.",
+      en: "Finalist of the A.S.O. contest, with a prototype that runs from the Garmin bike computer to the map.",
+    },
+    context: { fr: "HEC Paris · déc. 2026 · équipe de 5", en: "HEC Paris · Dec. 2026 · team of 5" },
+    // The map is public and says itself that its rides are simulated. Private
+    // repository; neither the team's names nor the full report are published.
+    appHref: "https://pavmap.vercel.app/",
+    cover: "/portfolio/shot-pavmap.webp",
+    Accent: RoadAccent,
+    Page: ProjectPavmapPage,
   },
   {
     slug: "april-bain",

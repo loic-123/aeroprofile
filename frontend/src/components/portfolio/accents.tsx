@@ -441,6 +441,25 @@ export function CycloneAccent() {
   );
 }
 
+/** PavMap: a winding road cut into segments, one of them in poor condition. */
+export function RoadAccent() {
+  const stretches = [
+    { d: "M30 104 C70 96 92 70 128 66", tone: IRIS, opacity: 0.9 },
+    { d: "M136 65 C170 62 186 88 220 88", tone: IRIS, opacity: 0.55 },
+    { d: "M228 87 C258 85 270 52 300 46", tone: LIME, opacity: 0.95 },
+    { d: "M308 44 C330 40 350 44 372 36", tone: IRIS, opacity: 0.9 },
+  ];
+  return (
+    <svg {...SVG_PROPS} preserveAspectRatio="xMidYMid slice">
+      {stretches.map((s) => (
+        <path key={s.d} d={s.d} stroke={s.tone} strokeWidth="4" strokeLinecap="round" fill="none" opacity={s.opacity} />
+      ))}
+      <path d="M264 22 C253 22 245 30 245 40 C245 52 258 62 264 70 C270 62 283 52 283 40 C283 30 275 22 264 22 Z" stroke={LIME} strokeWidth="1.75" fill={LIME} fillOpacity={0.12} />
+      <circle cx={264} cy={40} r={5} fill={LIME} opacity={0.9} />
+    </svg>
+  );
+}
+
 /** 48 hours at APRIL: a sailing boat on two lines of water. */
 export function SailAccent() {
   return (

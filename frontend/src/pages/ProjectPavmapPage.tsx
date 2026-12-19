@@ -382,8 +382,8 @@ function teamTiles(fr: boolean): Tile[] {
         },
         {
           icon: CodeXml,
-          title: "Ma part\u00a0: la technique",
-          text: "L'étude de faisabilité sur les compteurs Garmin, puis le prototype\u00a0: l'appli, le programme d'analyse et la carte.",
+          title: "Ma part\u00a0: l'idée et la technique",
+          text: "L'idée de départ, née de mes sorties sur ces départementales, l'étude de faisabilité sur les compteurs Garmin, puis le prototype\u00a0: l'appli, le programme d'analyse et la carte.",
         },
         {
           icon: Trophy,
@@ -399,8 +399,8 @@ function teamTiles(fr: boolean): Tile[] {
         },
         {
           icon: CodeXml,
-          title: "My part: the engineering",
-          text: "The feasibility study on Garmin bike computers, then the prototype: the app, the analysis program and the map.",
+          title: "My part: the idea and the engineering",
+          text: "The original idea, born of my own rides on these roads, the feasibility study on Garmin bike computers, then the prototype: the app, the analysis program and the map.",
         },
         {
           icon: Trophy,
@@ -569,8 +569,8 @@ function hoodCards(fr: boolean): PointCard[] {
  * Dedicated project page for PavMap (/projets/pavmap): a map of the condition
  * of secondary roads, measured from the vibrations a cyclist's Garmin bike
  * computer records. Project of a team of five HEC Paris students for the
- * Maillot Jaune des Étudiants contest (A.S.O. x LCL), finalist; Loïc did the
- * technical feasibility and built the prototype. Public map, private repository.
+ * Maillot Jaune des Étudiants contest (A.S.O. x LCL), finalist; the idea is Loïc's, and he did
+ * the technical feasibility and built the prototype. Public map, private repository.
  *
  * The page must keep saying plainly that the map is made of simulated rides
  * and that no real ride has gone through the chain yet, until that changes in
@@ -605,13 +605,13 @@ export function ProjectPavmapPage({ onBack }: Props) {
       facts={
         fr
           ? [
-              { label: "Rôle", value: "Faisabilité technique et prototype de bout en bout" },
+              { label: "Rôle", value: "Idée d'origine, faisabilité technique et prototype de bout en bout" },
               { label: "Période", value: "Décembre 2026, en équipe de 5" },
               { label: "Contexte", value: "Concours Maillot Jaune des Étudiants 2026-2027 (A.S.O. × LCL), équipe HEC Paris" },
               { label: "État", value: "Finaliste. Carte en ligne sur des sorties simulées" },
             ]
           : [
-              { label: "Role", value: "Technical feasibility and end-to-end prototype" },
+              { label: "Role", value: "Original idea, technical feasibility and end-to-end prototype" },
               { label: "Period", value: "December 2026, team of 5" },
               { label: "Context", value: "Maillot Jaune des Étudiants 2026-2027 contest (A.S.O. × LCL), HEC Paris team" },
               { label: "Status", value: "Finalist. Map online on simulated rides" },

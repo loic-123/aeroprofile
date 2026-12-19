@@ -174,24 +174,6 @@ export const FEATURED: FeaturedProject[] = [
     Page: ProjectDropwisePage,
   },
   {
-    slug: "mssd",
-    title: "MSSD",
-    eyebrow: { fr: "Recherche · sûreté de l'IA", en: "Research · AI safety" },
-    pitch: {
-      fr: "Une alarme pour les agents d'IA déployés\u00a0: elle prévient quand le monde ne ressemble plus à celui de leur entraînement.",
-      en: "An alarm for deployed AI agents: it warns when the world no longer looks like the one they were trained in.",
-    },
-    highlight: {
-      fr: "23\u00a0100 essais simulés, 0 à 2\u00a0% de fausses alarmes, et une idée de départ réfutée.",
-      en: "23,100 simulated runs, 0 to 2% false alarms, and a founding idea proved wrong.",
-    },
-    context: { fr: "Imperial College London · févr. et mars 2026 · équipe de 3", en: "Imperial College London · Feb. and Mar. 2026 · team of 3" },
-    // the cover is a generated illustration, not the product.
-    cover: "/portfolio/shot-mssd.webp",
-    Accent: DriftAccent,
-    Page: ProjectMssdPage,
-  },
-  {
     slug: "pavmap",
     title: "PavMap",
     eyebrow: { fr: "Concours Maillot Jaune des Étudiants · finaliste", en: "Maillot Jaune des Étudiants contest · finalist" },
@@ -210,6 +192,24 @@ export const FEATURED: FeaturedProject[] = [
     cover: "/portfolio/shot-pavmap.webp",
     Accent: RoadAccent,
     Page: ProjectPavmapPage,
+  },
+  {
+    slug: "mssd",
+    title: "MSSD",
+    eyebrow: { fr: "Recherche · sûreté de l'IA", en: "Research · AI safety" },
+    pitch: {
+      fr: "Une alarme pour les agents d'IA déployés\u00a0: elle prévient quand le monde ne ressemble plus à celui de leur entraînement.",
+      en: "An alarm for deployed AI agents: it warns when the world no longer looks like the one they were trained in.",
+    },
+    highlight: {
+      fr: "23\u00a0100 essais simulés, 0 à 2\u00a0% de fausses alarmes, et une idée de départ réfutée.",
+      en: "23,100 simulated runs, 0 to 2% false alarms, and a founding idea proved wrong.",
+    },
+    context: { fr: "Imperial College London · févr. et mars 2026 · équipe de 3", en: "Imperial College London · Feb. and Mar. 2026 · team of 3" },
+    // the cover is a generated illustration, not the product.
+    cover: "/portfolio/shot-mssd.webp",
+    Accent: DriftAccent,
+    Page: ProjectMssdPage,
   },
   {
     slug: "april-bain",
